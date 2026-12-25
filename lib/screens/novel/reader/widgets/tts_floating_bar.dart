@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/screens/novel/reader/controller/reader_controller.dart';
 import 'package:anymex/utils/theme_extensions.dart';
@@ -39,11 +40,8 @@ class NovelTtsFloatingBar extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: context.colors.surfaceContainer,
+                  color: context.lookSheet,
                   borderRadius: BorderRadius.circular(40),
-                  border: Border.all(
-                    color: context.colors.outlineVariant.opaque(0.5),
-                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -52,39 +50,34 @@ class NovelTtsFloatingBar extends StatelessWidget {
                       context,
                       width: 44,
                       height: 52,
-                      borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(26),
-                        bottomLeft: Radius.circular(26),
-                        topRight: Radius.circular(8),
-                        bottomRight: Radius.circular(8),
-                      ),
-                      backgroundColor: context.colors.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(26),
+                      backgroundColor: context.lookRaised,
                       foregroundColor: context.colors.onSurface,
                       icon: Icons.skip_previous_rounded,
                       onTap: controller.ttsPrevious,
                     ),
-                    const SizedBox(width: 3),
+                    const SizedBox(width: 4),
                     _pillButton(
                       context,
                       width: 44,
                       height: 52,
-                      borderRadius: BorderRadius.circular(8),
-                      backgroundColor: context.colors.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(26),
+                      backgroundColor: context.lookRaised,
                       foregroundColor: context.colors.onSurface,
                       icon: Icons.remove_rounded,
                       onTap: () => controller.setTtsSpeed(
                         (controller.ttsSpeed.value - 0.1).clamp(0.1, 1.0),
                       ),
                     ),
-                    const SizedBox(width: 3),
+                    const SizedBox(width: 4),
                     _pillButton(
                       context,
                       width: 52,
                       height: 52,
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(26),
                       backgroundColor: controller.ttsPlaying.value
                           ? context.colors.primaryContainer
-                          : context.colors.surfaceContainerHigh,
+                          : context.lookRaised,
                       foregroundColor: controller.ttsPlaying.value
                           ? context.colors.onPrimaryContainer
                           : context.colors.onSurface,
@@ -93,31 +86,26 @@ class NovelTtsFloatingBar extends StatelessWidget {
                           : Icons.play_arrow_rounded,
                       onTap: controller.toggleTtsPlayback,
                     ),
-                    const SizedBox(width: 3),
+                    const SizedBox(width: 4),
                     _pillButton(
                       context,
                       width: 44,
                       height: 52,
-                      borderRadius: BorderRadius.circular(8),
-                      backgroundColor: context.colors.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(26),
+                      backgroundColor: context.lookRaised,
                       foregroundColor: context.colors.onSurface,
                       icon: Icons.add_rounded,
                       onTap: () => controller.setTtsSpeed(
                         (controller.ttsSpeed.value + 0.1).clamp(0.1, 1.0),
                       ),
                     ),
-                    const SizedBox(width: 3),
+                    const SizedBox(width: 4),
                     _pillButton(
                       context,
                       width: 44,
                       height: 52,
-                      borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(8),
-                        bottomLeft: Radius.circular(8),
-                        topRight: Radius.circular(26),
-                        bottomRight: Radius.circular(26),
-                      ),
-                      backgroundColor: context.colors.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(26),
+                      backgroundColor: context.lookRaised,
                       foregroundColor: context.colors.onSurface,
                       icon: Icons.skip_next_rounded,
                       onTap: controller.ttsNext,
@@ -127,7 +115,7 @@ class NovelTtsFloatingBar extends StatelessWidget {
                       context,
                       width: 64,
                       height: 52,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(26),
                       backgroundColor: context.colors.primary,
                       foregroundColor: context.colors.onPrimary,
                       icon: Icons.stop_rounded,

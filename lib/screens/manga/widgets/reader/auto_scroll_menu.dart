@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:ui';
 
 import 'package:anymex/l10n/l10n_extension.dart';
@@ -57,12 +58,12 @@ class ReaderAutoScrollMenu extends StatelessWidget {
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
                       color: isMaterial
-                          ? context.colors.surfaceContainer
+                          ? context.lookSheet
                           : context.colors.surfaceContainer.opaque(0.55),
                       borderRadius: BorderRadius.circular(40),
                       border: Border.all(
                         color: isMaterial
-                            ? context.colors.outlineVariant.opaque(0.5)
+                            ? Colors.transparent
                             : context.colors.onSurface.opaque(0.16),
                       ),
                     ),
@@ -73,14 +74,9 @@ class ReaderAutoScrollMenu extends StatelessWidget {
                           context: context,
                           width: 52,
                           height: 52,
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(26),
-                            bottomLeft: Radius.circular(26),
-                            topRight: Radius.circular(8),
-                            bottomRight: Radius.circular(8),
-                          ),
+                          borderRadius: BorderRadius.circular(26),
                           backgroundColor: isMaterial
-                              ? context.colors.surfaceContainerHigh
+                              ? context.lookRaised
                               : context.colors.surface.opaque(0.5),
                           foregroundColor: context.colors.onSurface,
                           icon: isMaterial
@@ -91,16 +87,16 @@ class ReaderAutoScrollMenu extends StatelessWidget {
                           onPressed: () =>
                               _changeSpeed(controller, _speedStep),
                         ),
-                        const SizedBox(width: 3),
+                        const SizedBox(width: 4),
                         _pillButton(
                           context: context,
                           width: 56,
                           height: 52,
-                          borderRadius: BorderRadius.circular(isMaterial ? 8 : 16),
+                          borderRadius: BorderRadius.circular(26),
                           backgroundColor: controller.autoScrollEnabled.value
                               ? context.colors.primaryContainer
                               : (isMaterial
-                                  ? context.colors.surfaceContainerHigh
+                                  ? context.lookRaised
                                   : context.colors.surface.opaque(0.5)),
                           foregroundColor: controller.autoScrollEnabled.value
                               ? context.colors.onPrimaryContainer
@@ -118,19 +114,14 @@ class ReaderAutoScrollMenu extends StatelessWidget {
                               : context.l10n.startAutoScroll,
                           onPressed: controller.toggleAutoScroll,
                         ),
-                        const SizedBox(width: 3),
+                        const SizedBox(width: 4),
                         _pillButton(
                           context: context,
                           width: 52,
                           height: 52,
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(8),
-                            bottomLeft: Radius.circular(8),
-                            topRight: Radius.circular(26),
-                            bottomRight: Radius.circular(26),
-                          ),
+                          borderRadius: BorderRadius.circular(26),
                           backgroundColor: isMaterial
-                              ? context.colors.surfaceContainerHigh
+                              ? context.lookRaised
                               : context.colors.surface.opaque(0.5),
                           foregroundColor: context.colors.onSurface,
                           icon: isMaterial
@@ -147,7 +138,7 @@ class ReaderAutoScrollMenu extends StatelessWidget {
                           width: 72,
                           height: 52,
                           borderRadius:
-                              BorderRadius.circular(isMaterial ? 18 : 26),
+                              BorderRadius.circular(26),
                           backgroundColor: context.colors.primary,
                           foregroundColor: context.colors.onPrimary,
                           icon: isMaterial

@@ -34,14 +34,14 @@ class AnymeXSliderM3Theme {
     this.inactiveColor,
     this.secondaryActiveColor,
     this.height = 32,
-    this.trackHeight = 32,
-    this.outerRadius = 12,
+    this.trackHeight = 4,
+    this.outerRadius = 2,
     this.innerRadius = 2,
-    this.thumbGap = 12,
-    this.edgeInset = 6,
-    this.thumbWidth = 4,
-    this.thumbHeight = 40,
-    this.thumbCornerRadius = 2,
+    this.thumbGap = 0,
+    this.edgeInset = 0,
+    this.thumbWidth = 18,
+    this.thumbHeight = 18,
+    this.thumbCornerRadius = 9,
     this.segmentGap = 4,
   });
 
@@ -557,7 +557,8 @@ class _AnymeXSliderM3ThumbShape extends SliderComponentShape {
 
   @override
   Size getPreferredSize(bool isEnabled, bool isDiscrete) {
-    return Size(width, height);
+    // Taller than it is drawn, so a finger can catch it.
+    return Size(width, height < 36 ? 36 : height);
   }
 
   @override

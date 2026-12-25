@@ -1,3 +1,5 @@
+import 'package:anymex/widgets/common/app_segmented.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 
 import 'package:anymex/database/isar_models/chapter.dart';
@@ -150,7 +152,7 @@ class _ReaderChaptersPanelState extends State<ReaderChaptersPanel> {
           color: Colors.transparent,
           child: Container(
             decoration: BoxDecoration(
-              color: context.colors.surface,
+              color: context.lookSheet,
               borderRadius: BorderRadius.circular(28),
               border: Border.all(
                 color: context.colors.outline.opaque(0.1, iReallyMeanIt: true),
@@ -205,14 +207,14 @@ class _ReaderChaptersPanelState extends State<ReaderChaptersPanel> {
               color: Colors.transparent,
               child: Container(
                 decoration: BoxDecoration(
-                  color: context.colors.surface,
+                  color: context.lookSheet,
                   borderRadius: const BorderRadius.horizontal(
-                    right: Radius.circular(36),
+                    right: Radius.circular(28),
                   ),
                 ),
                 child: ClipRRect(
                   borderRadius: const BorderRadius.horizontal(
-                    right: Radius.circular(36),
+                    right: Radius.circular(28),
                   ),
                   child: SafeArea(
                     right: false,
@@ -238,14 +240,14 @@ class _ReaderChaptersPanelState extends State<ReaderChaptersPanel> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 12, 10),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
           child: Row(
             children: [
               Expanded(
                 child: AnymeXText(
                   context.l10n.chaptersCount(items.length),
-                  size: 16,
-                  variant: TextVariant.bold,
+                  size: 18,
+                  variant: TextVariant.semiBold,
                   color: context.colors.onSurface,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -278,46 +280,30 @@ class _ReaderChaptersPanelState extends State<ReaderChaptersPanel> {
         ),
         if (widget.bookmarksTab != null)
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-            child: Row(
-              children: [
-                Expanded(
-                  child: _buildTabPill(
-                    context,
-                    label: context.l10n.chapters,
-                    selected: _tabIndex == 0,
-                    onTap: () => setState(() => _tabIndex = 0),
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: _buildTabPill(
-                    context,
-                    label: 'Saved',
-                    selected: _tabIndex == 1,
-                    onTap: () => setState(() => _tabIndex = 1),
-                  ),
-                ),
-              ],
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+            child: AppSegmented(
+              labels: [context.l10n.chapters, 'Saved'],
+              selectedIndex: _tabIndex,
+              onChanged: (index) => setState(() => _tabIndex = index),
             ),
           ),
         if (widget.bookmarksTab != null && _tabIndex == 1)
           Expanded(child: widget.bookmarksTab!)
         else ...[
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
           child: TextField(
             controller: _searchController,
             onChanged: (v) => setState(() => _searchQuery = v),
             style: TextStyle(
               color: context.colors.onSurface,
-              fontSize: 13,
+              fontSize: 14,
             ),
             decoration: InputDecoration(
               hintText: context.l10n.searchChapters,
               hintStyle: TextStyle(
                 color: context.colors.onSurfaceVariant,
-                fontSize: 13,
+                fontSize: 14,
               ),
               prefixIcon: Icon(
                 Icons.search_rounded,
@@ -339,9 +325,9 @@ class _ReaderChaptersPanelState extends State<ReaderChaptersPanel> {
                   : null,
               isDense: true,
               filled: true,
-              fillColor: context.colors.surfaceContainer,
+              fillColor: context.lookCard,
               contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide.none,
@@ -358,74 +344,43 @@ class _ReaderChaptersPanelState extends State<ReaderChaptersPanel> {
               final (origIndex, ch) = items[idx];
               final isCurrent = widget.currentChapter != null &&
                   _isSameChapter(ch, widget.currentChapter!);
-              final radius = isCurrent ? 16.0 : 24.0;
 
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Material(
-                  color: Colors.transparent,
-                  child: InkWell(
-                    onTap: () => widget.onChapterTap(origIndex, ch),
-                    borderRadius: BorderRadius.circular(radius),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      curve: Curves.easeOutCubic,
-                      height: 48,
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
-                      decoration: BoxDecoration(
-                        color: isCurrent
-                            ? context.colors.primaryContainer
-                            : context.colors.surfaceContainer,
-                        borderRadius: BorderRadius.circular(radius),
-                      ),
-                      child: Row(
-                        children: [
-                          if (ch.number != null) ...[
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 3),
-                              decoration: BoxDecoration(
-                                color: isCurrent
-                                    ? context.colors.primary.opaque(0.18)
-                                    : context.colors.surfaceContainerHigh,
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: AnymeXText(
-                                _formatChapterNumber(ch.number),
-                                size: 11,
-                                variant: TextVariant.bold,
-                                color: isCurrent
-                                    ? context.colors.onPrimaryContainer
-                                    : context.colors.onSurfaceVariant,
-                              ),
-                            ),
-                            const SizedBox(width: 10),
-                          ],
-                          Expanded(
-                            child: AnymeXText(
-                              ch.title ?? context.l10n.unknownChapter,
-                              size: 13,
-                              variant: isCurrent
-                                  ? TextVariant.semiBold
-                                  : TextVariant.regular,
-                              color: isCurrent
-                                  ? context.colors.onPrimaryContainer
-                                  : context.colors.onSurface,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
+              return GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => widget.onChapterTap(origIndex, ch),
+                child: Container(
+                  height: 52,
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  decoration: BoxDecoration(
+                    color: isCurrent ? context.lookRaised : null,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Row(
+                    children: [
+                      if (ch.number != null) ...[
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(minWidth: 30),
+                          child: AnymeXText.semiBold(
+                            _formatChapterNumber(ch.number),
+                            size: 13.5,
                           ),
-                          if (isCurrent) ...[
-                            const SizedBox(width: 8),
-                            Icon(
-                              Icons.check_rounded,
-                              size: 16,
-                              color: context.colors.onPrimaryContainer,
-                            ),
-                          ],
-                        ],
+                        ),
+                        const SizedBox(width: 10),
+                      ],
+                      Expanded(
+                        child: AnymeXText(
+                          ch.title ?? context.l10n.unknownChapter,
+                          size: 14,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                    ),
+                      if (isCurrent) ...[
+                        const SizedBox(width: 8),
+                        Icon(Icons.check_rounded,
+                            size: 18, color: context.colors.onSurface),
+                      ],
+                    ],
                   ),
                 ),
               );
@@ -434,40 +389,6 @@ class _ReaderChaptersPanelState extends State<ReaderChaptersPanel> {
         ),
         ],
       ],
-    );
-  }
-
-  Widget _buildTabPill(
-    BuildContext context, {
-    required String label,
-    required bool selected,
-    required VoidCallback onTap,
-  }) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          height: 36,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: selected
-                ? context.colors.primaryContainer
-                : context.colors.surfaceContainer,
-            borderRadius: BorderRadius.circular(selected ? 14 : 20),
-          ),
-          child: AnymeXText(
-            label,
-            size: 13,
-            variant: selected ? TextVariant.bold : TextVariant.semiBold,
-            color: selected
-                ? context.colors.onPrimaryContainer
-                : context.colors.onSurfaceVariant,
-          ),
-        ),
-      ),
     );
   }
 
@@ -488,8 +409,8 @@ class _ReaderChaptersPanelState extends State<ReaderChaptersPanel> {
           decoration: BoxDecoration(
             color: isActive
                 ? context.colors.primaryContainer
-                : context.colors.surfaceContainerHigh,
-            borderRadius: BorderRadius.circular(isActive ? 12 : 18),
+                : context.lookRaised,
+            borderRadius: BorderRadius.circular(18),
           ),
           child: Icon(
             icon,
