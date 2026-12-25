@@ -232,15 +232,6 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
                         }
                       });
                     },
-                    theme: AnymeXSliderM3Theme(
-                      activeColor: colors.primary,
-                      inactiveColor: colors.surfaceContainerHighest,
-                      trackHeight: 16,
-                      thumbHeight: 36,
-                      thumbWidth: 6,
-                      outerRadius: 8,
-                      thumbCornerRadius: 3,
-                    ),
                   ),
                   const SizedBox(height: 16),
                   Wrap(
@@ -303,7 +294,7 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
       title: context.l10n.playbackSpeed,
       subtitle: AnymeXText(
         '${_fmt(_currentSpeed)} · $_speedLabel',
-        style: TextStyle(fontSize: 12, color: cs.primary),
+        style: TextStyle(fontSize: 12, color: context.lookMuted),
       ),
       onClose: widget.onClose,
       child: Column(
@@ -343,8 +334,8 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: context.lookCard,
-                  borderRadius: BorderRadius.circular(10),
+                  color: context.lookRaised,
+                  borderRadius: BorderRadius.circular(16),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -483,18 +474,9 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
   }
 
   Widget _buildBottomBar(ColorScheme cs, ThemeData theme) {
-    return Container(
-      height: 76,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      decoration: BoxDecoration(
-        color: context.lookCard,
-        border: Border(
-          top: BorderSide(
-            color: cs.outlineVariant.withValues(alpha: 0.2),
-            width: 1,
-          ),
-        ),
-      ),
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+          20, 6, 20, MediaQuery.paddingOf(context).bottom + 10),
       child: Row(
         children: [
           Expanded(
@@ -502,9 +484,9 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
               onTap: _restoreSpeed,
               borderRadius: BorderRadius.circular(24),
               child: Container(
-                height: 52,
+                height: 48,
                 decoration: BoxDecoration(
-                  color: context.lookCard,
+                  color: context.lookRaised,
                   borderRadius: BorderRadius.circular(24),
                 ),
                 alignment: Alignment.center,
@@ -539,7 +521,7 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
               onTap: widget.onClose,
               borderRadius: BorderRadius.circular(24),
               child: Container(
-                height: 52,
+                height: 48,
                 decoration: BoxDecoration(
                   color: cs.primary,
                   borderRadius: BorderRadius.circular(24),

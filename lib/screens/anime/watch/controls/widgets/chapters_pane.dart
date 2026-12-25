@@ -25,7 +25,7 @@ class ChaptersPane extends StatelessWidget {
           isVisible: controller.isChaptersPaneOpened.value,
           onOverlayTap: _closePane,
           child: WatchSettingsPane(
-            title: 'Chapters & Timestamps',
+            title: 'Chapters',
             onClose: _closePane,
             child: Obx(() {
               final chaptersList = controller.chapters.toList();
@@ -52,7 +52,7 @@ class ChaptersPane extends StatelessWidget {
                 children: [
                   if (chaptersList.isNotEmpty) ...[
                     AnymeXSectionBuilder(
-                      title: 'Container Chapters',
+                      title: 'In this video',
                       children: chaptersList.asMap().entries.map((entry) {
                         final ch = entry.value;
                         final startMs = (ch.startSeconds * 1000).round();
@@ -93,7 +93,7 @@ class ChaptersPane extends StatelessWidget {
                   ],
                   if (skipList.isNotEmpty)
                     AnymeXSectionBuilder(
-                      title: 'Skip Segments',
+                      title: 'Parts you can skip',
                       children: skipList.map((seg) {
                         final isCurrent = seg.covers(currentMs / 1000.0);
                         return AnymeXTile(

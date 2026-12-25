@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 
 import 'package:anymex/database/isar_models/video.dart' as model;
@@ -179,8 +180,8 @@ class _SourcePopupContentState extends State<_SourcePopupContent> {
   ) {
     final isTesting = _isTestingAll.value;
     return Material(
-      color: cs.surfaceContainerHigh,
-      borderRadius: BorderRadius.circular(10),
+      color: context.lookRaised,
+      borderRadius: BorderRadius.circular(20),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: isTesting ? null : () => _testAllServers(servers),

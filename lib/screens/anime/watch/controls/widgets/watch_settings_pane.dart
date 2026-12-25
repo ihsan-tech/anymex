@@ -1,7 +1,9 @@
-import 'dart:io' show Platform;
-import 'package:flutter/material.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
+import 'package:anymex/widgets/common/round_button.dart';
+import 'package:flutter/material.dart';
 
+/// Inside of a player sheet: handle, centred title, close button, content.
 class WatchSettingsPane extends StatelessWidget {
   final String title;
   final Widget? subtitle;
@@ -22,61 +24,71 @@ class WatchSettingsPane extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-    final isDesktop = !Platform.isAndroid && !Platform.isIOS;
-    final topPadding = isDesktop
-        ? 14.0
-        : (MediaQuery.paddingOf(context).top + 8.0).clamp(12.0, 80.0);
+    final insets = MediaQuery.paddingOf(context);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: EdgeInsets.fromLTRB(20, topPadding, 20, 10),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AnymeXText(
-                      title,
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        fontFamily: 'GoogleSans',
-                        fontWeight: FontWeight.w600,
-                        fontSize: 22,
-                        color: cs.onSurface,
-                      ),
-                    ),
-                    if (subtitle != null) ...[
-                      const SizedBox(height: 2),
-                      subtitle!,
-                    ],
-                  ],
-                ),
+    return Padding(
+      padding: EdgeInsets.only(
+        left: insets.left * 0.6,
+        right: insets.right * 0.6,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: 10),
+          Center(
+            child: Container(
+              width: 58,
+              height: 4,
+              decoration: BoxDecoration(
+                color: context.lookMuted.withValues(alpha: 0.6),
+                borderRadius: BorderRadius.circular(2),
               ),
-              if (actions != null) ...[
-                ...actions!,
-                const SizedBox(width: 8),
-              ],
-              IconButton(
-                onPressed: onClose,
-                style: IconButton.styleFrom(
-                  backgroundColor: cs.surfaceContainerHigh,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 10),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 96),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AnymeXText.semiBold(
+                        title,
+                        size: 18,
+                        maxLines: 1,
+                        textAlign: TextAlign.center,
+                      ),
+                      if (subtitle != null) ...[
+                        const SizedBox(height: 2),
+                        subtitle!,
+                      ],
+                    ],
                   ),
                 ),
-                icon: Icon(Icons.close_rounded, color: cs.onSurface),
-              ),
-            ],
+                Row(
+                  children: [
+                    ...?actions,
+                    const Spacer(),
+                    RoundButton(
+                      size: 36,
+                      iconSize: 18,
+                      icon: Icons.close_rounded,
+                      label: MaterialLocalizations.of(context)
+                          .closeButtonTooltip,
+                      onTap: onClose,
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
-        if (tabBar != null) tabBar!,
-        Expanded(child: child),
-      ],
+          if (tabBar != null) tabBar!,
+          Expanded(child: child),
+        ],
+      ),
     );
   }
 }

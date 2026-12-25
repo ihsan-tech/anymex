@@ -35,29 +35,10 @@ class DelayRow extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: isOffset
-              ? colors.primary.withOpacity(0.4)
-              : colors.outline.withOpacity(0.12),
-          width: 1,
-        ),
       ),
       child: Row(
         children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: isOffset
-                  ? colors.primary.withOpacity(0.15)
-                  : colors.surfaceContainerHighest.withOpacity(0.4),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(
-              Icons.timer_outlined,
-              size: 18,
-              color: isOffset ? colors.primary : colors.onSurfaceVariant,
-            ),
-          ),
+          Icon(Icons.timer_outlined, size: 20, color: colors.onSurface),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -74,7 +55,7 @@ class DelayRow extends StatelessWidget {
                 AnymeXText(
                   _formatSeconds(seconds),
                   size: 12,
-                  color: isOffset ? colors.primary : colors.onSurfaceVariant,
+                  color: isOffset ? colors.tertiary : colors.onSurfaceVariant,
                   variant:
                       isOffset ? TextVariant.semiBold : TextVariant.regular,
                 ),
@@ -85,11 +66,11 @@ class DelayRow extends StatelessWidget {
             AnymexOnTap(
               onTap: () => onChange(Duration.zero),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                 margin: const EdgeInsets.only(right: 6),
                 decoration: BoxDecoration(
-                  color: colors.primary.withOpacity(0.12),
-                  borderRadius: BorderRadius.circular(8),
+                  color: context.lookRaised,
+                  borderRadius: BorderRadius.circular(16),
                 ),
                 child: AnymeXText(
                   context.l10n.actionReset,
@@ -127,11 +108,11 @@ class DelayRow extends StatelessWidget {
     return AnymexOnTap(
       onTap: onTap,
       child: Container(
-        width: 32,
-        height: 32,
+        width: 40,
+        height: 40,
         decoration: BoxDecoration(
-          color: context.lookCard,
-          borderRadius: BorderRadius.circular(10),
+          color: context.lookRaised,
+          shape: BoxShape.circle,
         ),
         child: Icon(icon, size: 18, color: colors.onSurface),
       ),

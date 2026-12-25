@@ -1,3 +1,5 @@
+import 'package:anymex/widgets/common/round_button.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io' show Platform;
 import 'dart:ui';
@@ -126,26 +128,13 @@ class _DynamicBottomSheetState extends State<DynamicBottomSheet>
                       width: double.infinity,
                       constraints: BoxConstraints(maxHeight: maxHeight),
                       decoration: BoxDecoration(
-                        color: context.theme.colorScheme.surfaceContainer
-                            .withValues(alpha: 0.82),
-                        borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(10),
-                          topRight: Radius.circular(10),
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: context.theme.colorScheme.shadow
-                                .withValues(alpha: 0.25),
-                            blurRadius: 24,
-                            offset: const Offset(0, -6),
-                          ),
-                        ],
+                        color: context.lookSheet.withValues(alpha: 0.94),
+                        borderRadius: const BorderRadius.vertical(
+                            top: Radius.circular(28)),
                       ),
                       child: ClipRRect(
-                        borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(10),
-                          topRight: Radius.circular(10),
-                        ),
+                        borderRadius: const BorderRadius.vertical(
+                            top: Radius.circular(28)),
                         child: AnimatedBuilder(
                           animation: _slideController,
                           builder: (context, childWidget) {
@@ -165,7 +154,7 @@ class _DynamicBottomSheetState extends State<DynamicBottomSheet>
                               Container(
                                 margin:
                                     const EdgeInsets.only(top: 12, bottom: 8),
-                                width: 40,
+                                width: 58,
                                 height: 4,
                                 decoration: BoxDecoration(
                                   color: context.theme.colorScheme.outline
@@ -187,30 +176,18 @@ class _DynamicBottomSheetState extends State<DynamicBottomSheet>
                                               .theme.textTheme.titleLarge
                                               ?.copyWith(
                                             fontFamily: 'GoogleSans',
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 22,
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 18,
                                             color: context
                                                 .theme.colorScheme.onSurface,
                                           ),
                                         ),
                                       ),
-                                      IconButton(
-                                        onPressed: _closeBottomSheet,
-                                        style: IconButton.styleFrom(
-                                          backgroundColor: context
-                                              .theme
-                                              .colorScheme
-                                              .surfaceContainerHigh,
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(10),
-                                          ),
-                                        ),
-                                        icon: Icon(
-                                          Icons.close_rounded,
-                                          color: context
-                                              .theme.colorScheme.onSurface,
-                                        ),
+                                      RoundButton(
+                                        size: 36,
+                                        iconSize: 18,
+                                        icon: Icons.close_rounded,
+                                        onTap: _closeBottomSheet,
                                       ),
                                     ],
                                   ),
@@ -346,57 +323,18 @@ class _BottomSheetListItemState extends State<_BottomSheetListItem>
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
-                    color: widget.isSelected
-                        ? context.theme.colorScheme.primary
-                            .opaque(0.12, iReallyMeanIt: true)
-                        : (_isHovered
-                            ? context.theme.colorScheme.primary
-                                .opaque(0.08, iReallyMeanIt: true)
-                            : Colors.transparent),
+                    color: widget.isSelected || _isHovered
+                        ? context.lookRaised
+                        : Colors.transparent,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: widget.isSelected
-                          ? context.theme.colorScheme.primary
-                              .opaque(0.3, iReallyMeanIt: true)
-                          : (_isHovered
-                              ? context.theme.colorScheme.primary
-                                  .opaque(0.2, iReallyMeanIt: true)
-                              : Colors.transparent),
-                      width: widget.isSelected ? 1.0 : 0.5,
-                    ),
-                    boxShadow: widget.isSelected || _isHovered
-                        ? [
-                            BoxShadow(
-                              color: context.theme.colorScheme.primary.opaque(
-                                  widget.isSelected ? 0.2 : 0.1,
-                                  iReallyMeanIt: true),
-                              blurRadius: widget.isSelected ? 12 : 8,
-                              offset: const Offset(0, 2),
-                            ),
-                          ]
-                        : null,
                   ),
                   child: Row(
                     children: [
                       if (widget.item.icon != null)
-                        Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: widget.isSelected
-                                ? context.theme.colorScheme.primary
-                                    .opaque(0.15, iReallyMeanIt: true)
-                                : context.theme.colorScheme.surfaceVariant
-                                    .opaque(0.3, iReallyMeanIt: true),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Icon(
-                            widget.item.icon,
-                            size: 20,
-                            color: widget.isSelected
-                                ? context.theme.colorScheme.primary
-                                : context.theme.colorScheme.onSurface
-                                    .opaque(0.7, iReallyMeanIt: true),
-                          ),
+                        Icon(
+                          widget.item.icon,
+                          size: 20,
+                          color: context.theme.colorScheme.onSurface,
                         ),
                       if (widget.item.icon != null) const SizedBox(width: 12),
                       Expanded(
@@ -434,18 +372,10 @@ class _BottomSheetListItemState extends State<_BottomSheetListItem>
                       if (widget.item.trailing != null)
                         widget.item.trailing!
                       else if (widget.isSelected)
-                        Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: BoxDecoration(
-                            color: context.theme.colorScheme.primary
-                                .opaque(0.15, iReallyMeanIt: true),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Icon(
-                            Icons.check,
-                            size: 16,
-                            color: context.theme.colorScheme.primary,
-                          ),
+                        Icon(
+                          Icons.check_rounded,
+                          size: 18,
+                          color: context.theme.colorScheme.onSurface,
                         ),
                     ],
                   ),
