@@ -281,10 +281,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
       radius: 20,
       enableGlow: true,
       color: c.surfaceContainerHighest.opaque(0.4),
-      border: Border.all(
-        color: c.outline.opaque(0.15),
-        width: 1.5,
-      ),
       child: Column(
         children: [
           Row(
@@ -878,10 +874,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
       radius: 20,
       enableGlow: true,
       color: c.surfaceContainerHighest.opaque(0.38),
-      border: Border.all(
-        color: c.outline.opaque(0.12),
-        width: 1.2,
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -947,10 +939,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
       radius: 20,
       enableGlow: true,
       color: c.surfaceContainerHighest.opaque(0.38),
-      border: Border.all(
-        color: c.outline.opaque(0.12),
-        width: 1.2,
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -2159,10 +2147,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
       radius: 20,
       enableGlow: true,
       color: c.surfaceContainerHighest.opaque(0.38),
-      border: Border.all(
-        color: c.outline.opaque(0.12),
-        width: 1.2,
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -2310,10 +2294,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
       radius: 20,
       enableGlow: true,
       color: c.surfaceContainerHighest.opaque(0.38),
-      border: Border.all(
-        color: c.outline.opaque(0.12),
-        width: 1.2,
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -2468,10 +2448,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
       radius: 20,
       enableGlow: true,
       color: c.surfaceContainerHighest.opaque(0.38),
-      border: Border.all(
-        color: c.outline.opaque(0.12),
-        width: 1.2,
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

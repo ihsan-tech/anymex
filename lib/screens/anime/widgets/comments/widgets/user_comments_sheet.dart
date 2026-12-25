@@ -92,10 +92,6 @@ class _UserCommentsSheetContentState extends State<_UserCommentsSheetContent> {
       clipBehavior: Clip.antiAlias,
       borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
       color: colorScheme.surface,
-      border: Border.all(
-        color: colorScheme.outlineVariant.withOpacity(0.2),
-        width: 1,
-      ),
       child: FutureBuilder<List<dynamic>>(
         future: _dataFuture,
         builder: (context, snapshot) {
@@ -368,11 +364,6 @@ class _UserCommentsSheetContentState extends State<_UserCommentsSheetContent> {
                 padding: const EdgeInsets.all(3.5),
                 shape: BoxShape.circle,
                 color: colorScheme.surface,
-                shadow: BoxShadow(
-                  color: Colors.black.withOpacity(0.25),
-                  blurRadius: 10,
-                  offset: const Offset(0, 3),
-                ),
                 child: AnymeXDecoratedAvatar(
                   avatarUrl: comment.avatarUrl,
                   decorationUrl: comment.avatarDecoration,
@@ -640,11 +631,7 @@ class _UserCommentsSheetContentState extends State<_UserCommentsSheetContent> {
 
     return AnymeXContainer(
       radius: 16,
-      color: colorScheme.surfaceContainerLow,
-      border: Border.all(
-        color: colorScheme.outlineVariant.withOpacity(0.2),
-        width: 1,
-      ),
+      color: context.lookCard,
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -696,11 +683,7 @@ class _UserCommentsSheetContentState extends State<_UserCommentsSheetContent> {
 
     return AnymeXContainer(
       radius: 16,
-      color: colorScheme.surfaceContainerLow,
-      border: Border.all(
-        color: colorScheme.outlineVariant.withOpacity(0.2),
-        width: 1,
-      ),
+      color: context.lookCard,
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -757,9 +740,6 @@ class _UserCommentsSheetContentState extends State<_UserCommentsSheetContent> {
           AnymeXContainer(
             radius: 10,
             color: context.lookRaised,
-            border: Border.all(
-              color: colorScheme.outlineVariant.withOpacity(0.25),
-            ),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             child: AnymeXText(
               '${p.key} +${p.value}',

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -585,7 +586,7 @@ class _RecordDialogState extends State<_RecordDialog> {
                   child: AnymeXContainer(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 12, vertical: 8),
-                    color: colors.surfaceContainerHighest,
+                    color: context.lookRaised,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: _conflicts.isEmpty

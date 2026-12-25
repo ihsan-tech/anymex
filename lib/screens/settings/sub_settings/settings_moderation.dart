@@ -1909,10 +1909,6 @@ class _UserManagementPageState extends State<UserManagementPage> {
                                           color: colorScheme.primary
                                               .withValues(alpha: 0.15),
                                           radius: 6,
-                                          border: Border.all(
-                                            color: colorScheme.primary
-                                                .withValues(alpha: 0.3),
-                                          ),
                                           child: Row(
                                             mainAxisSize: MainAxisSize.min,
                                             children: [

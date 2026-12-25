@@ -162,7 +162,6 @@ class _SettingsDonationState extends State<SettingsDonation> {
       width: double.infinity,
       color: context.lookRaised,
       radius: 12,
-      border: Border.all(color: colors.outlineVariant.opaque(0.2)),
       child: ListTile(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         onTap: onTap,
@@ -238,10 +237,6 @@ class _SettingsDonationState extends State<SettingsDonation> {
           padding: const EdgeInsets.all(16),
           color: colors.primary.opaque(0.08, iReallyMeanIt: true),
           radius: 16,
-          border: Border.all(
-            color: colors.primary.opaque(0.28, iReallyMeanIt: true),
-            width: 1.2,
-          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

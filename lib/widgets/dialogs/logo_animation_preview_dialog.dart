@@ -792,7 +792,7 @@ class _LogoAnimationPreviewDialogState
           height: 160,
           radius: 16,
           clipBehavior: Clip.antiAlias,
-          color: context.colors.surfaceContainer,
+          color: context.lookCard,
           child: Center(
             child: _buildPreviewLogo(120, activeCustomPath, activeCustomLogo),
           ),
@@ -845,10 +845,6 @@ class _LogoAnimationPreviewDialogState
           AnymeXContainer(
             radius: 12,
             color: context.colors.primary.withOpacity(0.12),
-            border: Border.all(
-              color: context.colors.primary.withOpacity(0.35),
-              width: 1.5,
-            ),
             child: InkWell(
               onTap: _showAddCustomLogoDialog,
               borderRadius: BorderRadius.circular(12.multiplyRadius()),

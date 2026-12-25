@@ -590,11 +590,6 @@ class _CommentsRepliesSheetState extends State<CommentsRepliesSheet> {
                           padding: const EdgeInsets.all(12),
                           color: context.lookRaised,
                           borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            color: colorScheme.outlineVariant
-                                .withValues(alpha: 0.15),
-                            width: 1,
-                          ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [

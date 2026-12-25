@@ -54,9 +54,6 @@ class _ExpandableCommentTextState extends State<ExpandableCommentText> {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           color: context.lookRaised,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: colors.outlineVariant.withValues(alpha: 0.25),
-          ),
           child: Row(
             children: [
               Icon(

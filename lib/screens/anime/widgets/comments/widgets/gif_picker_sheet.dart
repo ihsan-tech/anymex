@@ -358,9 +358,6 @@ class _GifPickerSheetState extends State<GifPickerSheet> {
                   height: 42,
                   color: context.lookRaised,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: colorScheme.outlineVariant.withValues(alpha: 0.3),
-                  ),
                   child: TextField(
                     controller: _searchController,
                     onChanged: _onSearchChanged,
@@ -445,10 +442,6 @@ class _GifPickerSheetState extends State<GifPickerSheet> {
                         height: 42,
                         color: context.lookRaised,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                          color: colorScheme.outlineVariant
-                              .withValues(alpha: 0.3),
-                        ),
                         child: TextField(
                           controller: _urlController,
                           style: TextStyle(

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/services/community_service.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/database/data_keys/keys.dart';
@@ -599,7 +600,7 @@ class _SettingsCommentsState extends State<SettingsComments> {
               AnymeXContainer(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 radius: 6,
-                color: theme.primaryContainer,
+                color: context.lookRaised,
                 child: AnymeXText(
                   label,
                   variant: TextVariant.bold,
@@ -614,8 +615,7 @@ class _SettingsCommentsState extends State<SettingsComments> {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             radius: 8,
-            color: theme.surfaceContainerHighest.opaque(0.4),
-            border: Border.all(color: theme.outlineVariant.opaque(0.3)),
+            color: context.lookCard,
             child: SelectableText(
               syntax,
               style: TextStyle(

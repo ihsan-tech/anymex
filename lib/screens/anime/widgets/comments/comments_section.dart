@@ -350,12 +350,8 @@ class _CommentSectionState extends State<CommentSection>
         }
         return false;
       },
-      child: Container(
-        margin: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-        decoration: BoxDecoration(
-          color: context.lookCard,
-          borderRadius: BorderRadius.circular(10),
-        ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -367,12 +363,12 @@ class _CommentSectionState extends State<CommentSection>
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 300),
                   curve: Curves.easeOutCubic,
-                  margin: const EdgeInsets.fromLTRB(14, 12, 14, 4),
+                  margin: const EdgeInsets.only(top: 10, bottom: 4),
                   alignment: Alignment.center,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   decoration: BoxDecoration(
-                    color: context.lookRaised,
+                    color: context.lookCard,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: AnymeXText(
@@ -398,122 +394,53 @@ class _CommentSectionState extends State<CommentSection>
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    final formatName =
-        StringExtensions(widget.media.mediaType.name).capitalize();
-
-    return Obx(() => Container(
-          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-          decoration: BoxDecoration(
-            color: context.lookRaised,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
-            border: Border(
-              bottom: BorderSide(
-                color: colorScheme.onSurface.opaque(0.06, iReallyMeanIt: true),
-              ),
-            ),
-          ),
+    return Obx(() => SizedBox(
+          height: 44,
           child: Row(
             children: [
-              if (widget.media.poster.isNotEmpty)
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
-                  child: AnymeXImage(
-                    imageUrl: widget.media.poster,
-                    width: 32,
-                    height: 44,
-                    fit: BoxFit.cover,
-                  ),
-                )
-              else
-                AnymeXContainer(
-                  width: 32,
-                  height: 44,
-                  color: colorScheme.surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(6),
-                  child: Icon(
-                    Icons.movie_outlined,
-                    size: 18,
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              const SizedBox(width: 10),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AnymeXText(
-                      widget.media.title.isNotEmpty
-                          ? widget.media.title
-                          : context.l10n.comments,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      size: 14.5,
-                      variant: TextVariant.bold,
-                      color: colorScheme.onSurface,
-                    ),
-                    const SizedBox(height: 2),
-                    Row(
-                      children: [
-                        AnymeXContainer(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 5, vertical: 1),
-                          color: colorScheme.primary.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(4),
-                          child: AnymeXText(
-                            formatName,
-                            size: 10,
-                            variant: TextVariant.bold,
-                            color: colorScheme.primary,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        AnymeXText(
-                          controller.totalCommentsCount.value > 0
-                              ? '${controller.totalCommentsCount.value} comments'
-                              : _getTotalCommentCount(controller.comments),
-                          color: colorScheme.onSurfaceVariant,
-                          size: 11.5,
-                        ),
-                      ],
-                    ),
-                  ],
+                child: AnymeXText(
+                  controller.totalCommentsCount.value > 0
+                      ? '${controller.totalCommentsCount.value} comments'
+                      : _getTotalCommentCount(controller.comments),
+                  size: 13.5,
+                  color: context.lookMuted,
+                  maxLines: 1,
                 ),
               ),
               if (widget.showInlineInput) ...[
-                _buildSortChip(context, controller),
-                const SizedBox(width: 4),
                 SizedBox(
-                  width: 36,
-                  height: 36,
+                  width: 42,
+                  height: 42,
                   child: IconButton(
                     padding: EdgeInsets.zero,
                     onPressed: () => LeaderboardSheet.show(context),
                     icon: Icon(
                       Icons.emoji_events_outlined,
-                      color: colorScheme.primary,
-                      size: 18,
+                      color: colorScheme.onSurface,
+                      size: 20,
                     ),
                     tooltip: context.l10n.leaderboard,
                   ),
                 ),
                 SizedBox(
-                  width: 36,
-                  height: 36,
+                  width: 42,
+                  height: 42,
                   child: IconButton(
                     padding: EdgeInsets.zero,
                     onPressed: () =>
                         showPolicySheet(context, PolicyType.commentRules),
                     icon: Icon(
                       Icons.assignment_outlined,
-                      color: colorScheme.primary,
-                      size: 18,
+                      color: colorScheme.onSurface,
+                      size: 20,
                     ),
                     tooltip: context.l10n.commentRules,
                   ),
                 ),
                 Obx(() => SizedBox(
-                      width: 36,
-                      height: 36,
+                      width: 42,
+                      height: 42,
                       child: IconButton(
                         padding: EdgeInsets.zero,
                         onPressed: controller.isRefreshing.value
@@ -532,12 +459,13 @@ class _CommentSectionState extends State<CommentSection>
                               )
                             : Icon(
                                 Icons.refresh,
-                                size: 18,
-                                color: colorScheme.onSurfaceVariant,
+                                size: 20,
+                                color: colorScheme.onSurface,
                               ),
                         tooltip: context.l10n.refreshComments,
                       ),
                     )),
+                _buildSortChip(context, controller),
               ],
             ],
           ),
@@ -557,29 +485,23 @@ class _CommentSectionState extends State<CommentSection>
     return PopupMenuButton<String>(
       onSelected: (sort) => controller.setSort(sort),
       child: AnymeXContainer(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
         margin: const EdgeInsets.only(left: 4),
-        color: context.lookCard,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: colorScheme.outlineVariant.opaque(0.3),
-        ),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: context.lookOutline),
         child: Obx(() => Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.sort_rounded,
-                    size: 16, color: colorScheme.onSurfaceVariant),
-                const SizedBox(width: 4),
                 AnymeXText(
                   sortOptions
                       .firstWhere((s) => s.$1 == controller.currentSort.value)
                       .$2,
-                  color: colorScheme.onSurfaceVariant,
-                  size: 12,
+                  size: 13,
                   variant: TextVariant.semiBold,
                   maxLines: null,
                 ),
-                Icon(Icons.arrow_drop_down_rounded,
+                const SizedBox(width: 2),
+                Icon(Icons.keyboard_arrow_down_rounded,
                     size: 16, color: colorScheme.onSurfaceVariant),
               ],
             )),
@@ -837,13 +759,9 @@ class _CommentSectionState extends State<CommentSection>
           ListView.separated(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+            padding: const EdgeInsets.only(bottom: 16),
             itemCount: controller.comments.length,
-            separatorBuilder: (context, index) => AnymeXContainer(
-              height: 1,
-              margin: const EdgeInsets.only(left: 48, top: 16, bottom: 16),
-              color: colorScheme.outlineVariant.opaque(0.15),
-            ),
+            separatorBuilder: (context, index) => const SizedBox(height: 10),
             itemBuilder: (context, index) {
               return _buildCommentWithReplies(
                   context, controller.comments[index], controller, 0,
@@ -976,7 +894,24 @@ class _CommentSectionState extends State<CommentSection>
     return CommentSectionController.formatCommentTimestamp(isoString);
   }
 
+  /// A top level comment and its replies share one card.
   Widget _buildCommentWithReplies(BuildContext context, Comment comment,
+      CommentSectionController controller, int depth,
+      {bool isParentLocked = false}) {
+    final thread = _buildThread(context, comment, controller, depth,
+        isParentLocked: isParentLocked);
+    if (depth > 0) return thread;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+      decoration: BoxDecoration(
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: thread,
+    );
+  }
+
+  Widget _buildThread(BuildContext context, Comment comment,
       CommentSectionController controller, int depth,
       {bool isParentLocked = false}) {
     final theme = Theme.of(context);
@@ -995,21 +930,17 @@ class _CommentSectionState extends State<CommentSection>
           if (isTarget)
             AnymeXContainer(
               margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              color: colorScheme.primary.opaque(0.08),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: colorScheme.primary.opaque(0.3),
-              ),
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              
               child: Row(
                 children: [
                   Icon(Icons.notifications_active_rounded,
-                      size: 14, color: colorScheme.primary),
+                      size: 14, color: colorScheme.tertiary),
                   const SizedBox(width: 6),
                   AnymeXText(
                     'Notification Target',
                     style: theme.textTheme.bodySmall?.copyWith(
-                      color: colorScheme.primary,
+                      color: colorScheme.tertiary,
                       fontWeight: FontWeight.w600,
                       fontSize: 12,
                     ),
@@ -1021,21 +952,17 @@ class _CommentSectionState extends State<CommentSection>
           if (comment.pinned == true && depth == 0)
             AnymeXContainer(
               margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              color: colorScheme.primary.opaque(0.08),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: colorScheme.primary.opaque(0.2),
-              ),
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              
               child: Row(
                 children: [
                   Icon(Icons.push_pin_rounded,
-                      size: 14, color: colorScheme.primary),
+                      size: 14, color: colorScheme.tertiary),
                   const SizedBox(width: 6),
                   AnymeXText(
                     'Pinned',
                     style: theme.textTheme.bodySmall?.copyWith(
-                      color: colorScheme.primary,
+                      color: colorScheme.tertiary,
                       fontWeight: FontWeight.w600,
                       fontSize: 12,
                     ),
@@ -1060,21 +987,17 @@ class _CommentSectionState extends State<CommentSection>
               AnymeXContainer(
                 margin: const EdgeInsets.only(bottom: 8),
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                color: colorScheme.primary.opaque(0.08),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                  color: colorScheme.primary.opaque(0.3),
-                ),
+                    const EdgeInsets.symmetric(vertical: 2),
+                
                 child: Row(
                   children: [
                     Icon(Icons.notifications_active_rounded,
-                        size: 14, color: colorScheme.primary),
+                        size: 14, color: colorScheme.tertiary),
                     const SizedBox(width: 6),
                     AnymeXText(
                       'Notification Target',
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: colorScheme.primary,
+                        color: colorScheme.tertiary,
                         fontWeight: FontWeight.w600,
                         fontSize: 12,
                       ),
@@ -1087,21 +1010,17 @@ class _CommentSectionState extends State<CommentSection>
               AnymeXContainer(
                 margin: const EdgeInsets.only(bottom: 8),
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                color: colorScheme.primary.opaque(0.08),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                  color: colorScheme.primary.opaque(0.2),
-                ),
+                    const EdgeInsets.symmetric(vertical: 2),
+                
                 child: Row(
                   children: [
                     Icon(Icons.push_pin_rounded,
-                        size: 14, color: colorScheme.primary),
+                        size: 14, color: colorScheme.tertiary),
                     const SizedBox(width: 6),
                     AnymeXText(
                       'Pinned',
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: colorScheme.primary,
+                        color: colorScheme.tertiary,
                         fontWeight: FontWeight.w600,
                         fontSize: 12,
                       ),
@@ -1192,9 +1111,6 @@ class _CommentSectionState extends State<CommentSection>
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             color: context.lookCard,
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(
-              color: colorScheme.outlineVariant.opaque(0.2),
-            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -1278,9 +1194,6 @@ class _CommentSectionState extends State<CommentSection>
                               color:
                                   context.lookCard,
                               borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: colorScheme.outlineVariant.opaque(0.2),
-                              ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
@@ -1604,10 +1517,6 @@ class _CommentSectionState extends State<CommentSection>
                 padding: const EdgeInsets.all(12),
                 color: context.lookCard,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                  color: colorScheme.primary.opaque(0.3, iReallyMeanIt: true),
-                  width: 1.5,
-                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -1903,10 +1812,27 @@ class _CommentSectionState extends State<CommentSection>
                           ],
                         ),
                       ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 4),
                     Row(
                       children: [
-                        const Spacer(),
+                        _buildCompactVoteButton(
+                          context: context,
+                          icon: Icons.arrow_upward_rounded,
+                          count: comment.likes,
+                          isActive: comment.userVote == 1,
+                          onTap: () => controller.handleVote(comment, 1),
+                          colorScheme: colorScheme,
+                        ),
+                        const SizedBox(width: 10),
+                        _buildCompactVoteButton(
+                          context: context,
+                          icon: Icons.arrow_downward_rounded,
+                          count: comment.dislikes,
+                          isActive: comment.userVote == -1,
+                          onTap: () => controller.handleVote(comment, -1),
+                          colorScheme: colorScheme,
+                        ),
+                        const SizedBox(width: 18),
                         if (!effectiveLocked) ...[
                           GestureDetector(
                             onTap: () {
@@ -1922,12 +1848,17 @@ class _CommentSectionState extends State<CommentSection>
                                 controller.toggleReply(comment.id);
                               }
                             },
-                            child: AnymeXText(
-                              'Reply',
-                              color: colorScheme.onSurfaceVariant,
-                              size: 12,
-                              variant: TextVariant.semiBold,
-                              maxLines: null,
+                            behavior: HitTestBehavior.opaque,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              child: Row(
+                                children: [
+                                  Icon(Icons.reply_rounded,
+                                      size: 17, color: colorScheme.onSurface),
+                                  const SizedBox(width: 6),
+                                  const AnymeXText('Reply', size: 12.5),
+                                ],
+                              ),
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -1959,24 +1890,7 @@ class _CommentSectionState extends State<CommentSection>
                           }),
                           const SizedBox(width: 12),
                         ],
-                        _buildCompactVoteButton(
-                          context: context,
-                          icon: Icons.arrow_upward_rounded,
-                          count: comment.likes,
-                          isActive: comment.userVote == 1,
-                          onTap: () => controller.handleVote(comment, 1),
-                          colorScheme: colorScheme,
-                        ),
-                        const SizedBox(width: 10),
-                        _buildCompactVoteButton(
-                          context: context,
-                          icon: Icons.arrow_downward_rounded,
-                          count: comment.dislikes,
-                          isActive: comment.userVote == -1,
-                          onTap: () => controller.handleVote(comment, -1),
-                          colorScheme: colorScheme,
-                        ),
-                        const SizedBox(width: 10),
+                        const Spacer(),
                         GestureDetector(
                           onTap: () => _showCommentContextMenu(context, comment,
                               controller, isOwnComment, canModerate),
@@ -1984,9 +1898,9 @@ class _CommentSectionState extends State<CommentSection>
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 4, vertical: 4),
                             child: Icon(
-                              Icons.more_vert_rounded,
-                              size: 16,
-                              color: colorScheme.onSurfaceVariant.opaque(0.6),
+                              Icons.more_horiz_rounded,
+                              size: 20,
+                              color: colorScheme.onSurface,
                             ),
                           ),
                         ),
@@ -2053,25 +1967,27 @@ class _CommentSectionState extends State<CommentSection>
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(6),
-      child: Row(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
             icon,
-            size: 14,
+            size: 17,
             color:
-                isActive ? colorScheme.primary : colorScheme.onSurfaceVariant,
+                isActive ? colorScheme.tertiary : colorScheme.onSurface,
           ),
-          const SizedBox(width: 3),
+          const SizedBox(width: 6),
           AnymeXText(
             count > 999 ? '${(count / 1000).toStringAsFixed(1)}k' : '$count',
-            size: 12,
-            variant: TextVariant.semiBold,
+            size: 12.5,
             color:
-                isActive ? colorScheme.primary : colorScheme.onSurfaceVariant,
+                isActive ? colorScheme.tertiary : colorScheme.onSurface,
             maxLines: null,
           ),
         ],
+      ),
       ),
     );
   }
@@ -2092,10 +2008,6 @@ class _CommentSectionState extends State<CommentSection>
             height: avatarSize,
             shape: BoxShape.circle,
             color: context.lookRaised,
-            border: Border.all(
-              color: colorScheme.outlineVariant.opaque(0.2),
-              width: 0.8,
-            ),
             child: Icon(
               Icons.delete_outline_rounded,
               size: avatarSize * 0.5,
@@ -2148,10 +2060,7 @@ class _CommentSectionState extends State<CommentSection>
             padding: const EdgeInsets.fromLTRB(14, 0, 14, 16),
             child: AnymeXContainer(
               borderRadius: BorderRadius.circular(10),
-              color: colorScheme.surfaceContainerHigh,
-              border: Border.all(
-                color: colorScheme.outlineVariant.withValues(alpha: 0.2),
-              ),
+              color: context.lookRaised,
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
               child: SingleChildScrollView(
                 child: Column(
@@ -2468,10 +2377,7 @@ class _CommentSectionState extends State<CommentSection>
         insetPadding: const EdgeInsets.symmetric(horizontal: 24),
         child: AnymeXContainer(
           borderRadius: BorderRadius.circular(10),
-          color: colorScheme.surfaceContainerHigh,
-          border: Border.all(
-            color: colorScheme.outlineVariant.withOpacity(0.2),
-          ),
+          color: context.lookRaised,
           padding: const EdgeInsets.all(20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -2556,10 +2462,7 @@ class _CommentSectionState extends State<CommentSection>
         insetPadding: const EdgeInsets.symmetric(horizontal: 24),
         child: AnymeXContainer(
           borderRadius: BorderRadius.circular(10),
-          color: colorScheme.surfaceContainerHigh,
-          border: Border.all(
-            color: colorScheme.outlineVariant.withOpacity(0.2),
-          ),
+          color: context.lookRaised,
           padding: const EdgeInsets.all(20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -2642,10 +2545,7 @@ class _CommentSectionState extends State<CommentSection>
         insetPadding: const EdgeInsets.symmetric(horizontal: 24),
         child: AnymeXContainer(
           borderRadius: BorderRadius.circular(10),
-          color: colorScheme.surfaceContainerHigh,
-          border: Border.all(
-            color: colorScheme.outlineVariant.withOpacity(0.2),
-          ),
+          color: context.lookRaised,
           padding: const EdgeInsets.all(20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -2801,7 +2701,7 @@ class _CommentSectionState extends State<CommentSection>
               const SizedBox(height: 8),
               AnymeXContainer(
                 padding: const EdgeInsets.all(12),
-                color: colorScheme.surfaceContainerLow,
+                color: context.lookCard,
                 borderRadius: BorderRadius.circular(10),
                 child: AnymeXText(
                   '"${comment.commentText}"',
@@ -3404,7 +3304,7 @@ class _CommentSectionState extends State<CommentSection>
           builder: (context, scrollController) {
             return AnymeXContainer(
               padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-              color: colorScheme.surfaceContainerLow,
+              color: context.lookCard,
               borderRadius:
                   const BorderRadius.vertical(top: Radius.circular(20)),
               child: Column(
@@ -3865,30 +3765,15 @@ class _CommentSectionState extends State<CommentSection>
   Widget _buildTag(BuildContext context, String tag) {
     final colorScheme = context.colors;
 
-    Color tagColor = colorScheme.primary;
-    if (tag.toLowerCase().contains('spoiler')) {
-      tagColor = Colors.red;
-    } else if (tag.toLowerCase().contains('theory')) {
-      tagColor = Colors.orange;
-    } else if (tag.toLowerCase().contains('review')) {
-      tagColor = Colors.teal;
-    }
+    final tagColor = tag.toLowerCase().contains('spoiler')
+        ? colorScheme.error
+        : colorScheme.onSurface;
 
     return AnymeXContainer(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      color: tagColor.withOpacity(0.1),
-      borderRadius: BorderRadius.circular(8),
-      border: Border.all(
-        color: tagColor.withOpacity(0.2),
-        width: 1,
-      ),
-      child: AnymeXText(
-        tag,
-        color: tagColor,
-        size: 11,
-        variant: TextVariant.bold,
-        maxLines: null,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: context.lookOutline),
+      child: AnymeXText(tag, color: tagColor, size: 11.5, maxLines: 1),
     );
   }
 }

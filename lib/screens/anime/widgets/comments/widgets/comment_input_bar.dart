@@ -143,9 +143,9 @@ class _CommentInputBarState extends State<CommentInputBar> {
       final localUsers = _getLocalUsers(controller.comments);
 
       return Container(
-        margin: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+        margin: const EdgeInsets.fromLTRB(0, 10, 0, 6),
         decoration: BoxDecoration(
-          color: context.lookRaised,
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(10),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -346,10 +346,10 @@ class _CommentInputBarState extends State<CommentInputBar> {
                     borderRadius: BorderRadius.circular(8),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 4),
+                          horizontal: 11, vertical: 6),
                       decoration: BoxDecoration(
-                        color: colorScheme.primary.opaque(0.18, iReallyMeanIt: true),
-                        borderRadius: BorderRadius.circular(8),
+                        color: context.lookRaised,
+                        borderRadius: BorderRadius.circular(16),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -382,19 +382,16 @@ class _CommentInputBarState extends State<CommentInputBar> {
                     borderRadius: BorderRadius.circular(8),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 4),
+                          horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? colorScheme.primary.opaque(0.18, iReallyMeanIt: true)
-                            : colorScheme.surfaceContainerLow
-                                .opaque(0.4, iReallyMeanIt: true),
-                        borderRadius: BorderRadius.circular(8),
+                            ? colorScheme.primary
+                            : Colors.transparent,
+                        borderRadius: BorderRadius.circular(16),
                         border: Border.all(
                           color: isSelected
-                              ? colorScheme.primary.opaque(0.4, iReallyMeanIt: true)
-                              : colorScheme.onSurface
-                                  .opaque(0.08, iReallyMeanIt: true),
-                          width: 1,
+                              ? colorScheme.primary
+                              : context.lookOutline,
                         ),
                       ),
                       child: AnymeXText(
@@ -404,8 +401,8 @@ class _CommentInputBarState extends State<CommentInputBar> {
                             ? TextVariant.bold
                             : TextVariant.regular,
                         color: isSelected
-                            ? colorScheme.primary
-                            : colorScheme.onSurfaceVariant,
+                            ? colorScheme.onPrimary
+                            : colorScheme.onSurface,
                       ),
                     ),
                   ),

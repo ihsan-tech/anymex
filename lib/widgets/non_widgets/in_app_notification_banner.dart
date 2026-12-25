@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/utils/theme_extensions.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_container.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_decorated_avatar.dart';
@@ -205,17 +206,8 @@ class _InAppBannerWidgetState extends State<_InAppBannerWidget>
                         behavior: HitTestBehavior.opaque,
                         child: AnymeXContainer(
                           padding: const EdgeInsets.fromLTRB(10, 10, 6, 10),
-                          color: cs.surfaceContainerHigh,
+                          color: context.lookRaised,
                           radius: 18,
-                          border: Border.all(
-                            color: cs.outlineVariant.opaque(0.35),
-                            width: 0.8,
-                          ),
-                          shadow: BoxShadow(
-                            color: Colors.black.opaque(0.25),
-                            blurRadius: 20,
-                            offset: const Offset(0, 8),
-                          ),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [

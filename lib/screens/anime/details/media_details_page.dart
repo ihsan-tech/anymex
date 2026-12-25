@@ -1137,7 +1137,7 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
                     AnymeXContainer(
                       width: 34,
                       height: 46,
-                      color: colorScheme.surfaceContainerHighest,
+                      color: context.lookRaised,
                       borderRadius: BorderRadius.circular(8),
                       child: Icon(
                         Icons.forum_outlined,
@@ -1312,10 +1312,6 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
       color:
           context.lookRaised,
       borderRadius: BorderRadius.circular(10),
-      border: Border.all(
-        color: colorScheme.onSurface.opaque(0.08, iReallyMeanIt: true),
-        width: 1,
-      ),
       child: Row(
         children: [
           Icon(
