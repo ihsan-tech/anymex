@@ -35,7 +35,7 @@ jobs:
       - name: System libraries
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ninja-build cmake clang mpv libgtk-3-dev libblkid-dev liblzma-dev pkg-config libmpv-dev libwebkit2gtk-4.1-dev libsecret-1-dev libnotify-dev libayatana-appindicator3-dev xvfb openbox dbus-x11 imagemagick
+          sudo apt-get install -y -qq ninja-build cmake clang mpv libgtk-3-dev libblkid-dev liblzma-dev pkg-config libmpv-dev libwebkit2gtk-4.1-dev libsecret-1-dev libnotify-dev libayatana-appindicator3-dev xvfb openbox dbus-x11 imagemagick pulseaudio pulseaudio-utils libasound2-plugins fonts-noto-cjk
       - name: Build
         run: |
           set -o pipefail
@@ -49,6 +49,12 @@ jobs:
           APP=$(find build/linux -path "*debug/bundle/*" -maxdepth 6 -type f -perm -u+x ! -name "*.so" | head -1)
           echo "$APP"
           export LIBGL_ALWAYS_SOFTWARE=1 GDK_BACKEND=x11
+          # The machine has no sound card, so give the app a silent one.
+          printf 'pcm.!default pulse\nctl.!default pulse\n' > ~/.asoundrc
+          export XDG_RUNTIME_DIR=/tmp/xdg && mkdir -p -m 700 $XDG_RUNTIME_DIR
+          pulseaudio --start --exit-idle-time=-1 || true
+          pactl load-module module-null-sink sink_name=quiet || true
+          pactl set-default-sink quiet || true
           timeout 900 xvfb-run -a -s "-screen 0 1280x1000x24" dbus-run-session -- bash -c "openbox & sleep 1; '$APP'" > run.txt 2>&1 || true
           tail -40 run.txt
           ls "$PICTURES" | wc -l
