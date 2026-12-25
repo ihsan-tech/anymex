@@ -30,6 +30,9 @@ class AppSegmented extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fits = labels.length <= 4;
+    // Four labels of very different lengths don't fit in four equal parts.
+    final byLength = labels.length == 4 &&
+        labels.any((label) => label.length > 9);
 
     final row = Row(
       mainAxisSize: fits ? MainAxisSize.max : MainAxisSize.min,
@@ -37,7 +40,10 @@ class AppSegmented extends StatelessWidget {
       children: [
         for (var i = 0; i < labels.length; i++)
           if (fits)
-            Expanded(child: _segment(context, i, scrolls: false))
+            Expanded(
+              flex: byLength ? labels[i].length + 5 : 1,
+              child: _segment(context, i, scrolls: false),
+            )
           else
             _segment(context, i, scrolls: true),
       ],

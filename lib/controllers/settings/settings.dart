@@ -648,18 +648,9 @@ class Settings extends GetxController {
   }
 
   void showWelcomeDialog(BuildContext context) {
-    // if (General.isFirstTime.get<bool>(true)) {
-    if (true) {
+    // Only until the person has finished or skipped it once.
+    if (General.isFirstTime.get<bool>(true)) {
       OnboardingScreen.show(context);
-      return;
-    }
-
-    if (linksFetched) {
-      _checkAndShowJoinDialog(context);
-    } else {
-      onLinksReady = () {
-        _checkAndShowJoinDialog(context);
-      };
     }
   }
 

@@ -99,8 +99,7 @@ class _AnymeXHistoryPageState extends State<AnymeXHistoryPage> {
     final theme = Theme.of(context);
     final isDesktop = MediaQuery.sizeOf(context).width > 600;
     final statusBarHeight = MediaQuery.paddingOf(context).top;
-    final newLook =
-        !isDesktop && Get.find<Settings>().navBarStyle == 2;
+    final newLook = Get.find<Settings>().navBarStyle == 2;
     final double appBarHeight = kToolbarHeight + 20 + (newLook ? 108 : 0);
     final double bottomPadding =
         isDesktop ? 20.0 : (MediaQuery.paddingOf(context).bottom + 120.0);
@@ -165,7 +164,8 @@ class _AnymeXHistoryPageState extends State<AnymeXHistoryPage> {
                   padding: const EdgeInsets.all(16),
                   sliver: SliverGrid(
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: isDesktop ? 4 : 1,
+                      crossAxisCount:
+                          isDesktop ? (MediaQuery.sizeOf(context).width / 420).ceil().clamp(2, 4) : 1,
                       mainAxisSpacing: 16,
                       crossAxisSpacing: 16,
                       mainAxisExtent: getHistoryCardHeight(

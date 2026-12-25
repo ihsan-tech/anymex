@@ -1,3 +1,4 @@
+import 'package:anymex/controllers/network/cloudflare_watch.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:get/get.dart';
 import 'package:anymex/utils/function.dart';
@@ -44,7 +45,8 @@ class LogInterceptor extends Interceptor {
         ["cloudflare-nginx", "cloudflare"]
             .contains(response.headerMap['server']?.toLowerCase());
 
-    if (cloudflare) {
+    if (cloudflare &&
+        CloudflareWatch.add(response.request.url.toString())) {
       snackBar(
         Get.context!.l10n.detectedCloudflareProtectionTapTo,
         title: 'Cloudflare',

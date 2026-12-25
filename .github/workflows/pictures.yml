@@ -45,6 +45,7 @@ jobs:
       - name: Walk through the app
         run: |
           export PICTURES="$PWD/pictures"
+          export QUICK="${{ contains(github.event.head_commit.message, '[quick]') }}"
           mkdir -p "$PICTURES"
           APP=$(find build/linux -path "*debug/bundle/*" -maxdepth 6 -type f -perm -u+x ! -name "*.so" | head -1)
           echo "$APP"

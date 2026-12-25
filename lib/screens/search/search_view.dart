@@ -1,3 +1,12 @@
+import 'package:anymex/utils/plain_error.dart';
+import 'package:anymex/controllers/services/trakt/trakt_service.dart';
+import 'package:anymex/controllers/services/simkl/simkl_service.dart';
+import 'package:anymex/controllers/services/mangaupdates/mangaupdates_service.dart';
+import 'package:anymex/controllers/services/mangabaka/mangabaka_service.dart';
+import 'package:anymex/controllers/services/mal/mal_service.dart';
+import 'package:anymex/controllers/services/kitsu/kitsu_service.dart';
+import 'package:anymex/controllers/network/cloudflare_watch.dart';
+import 'dart:async';
 import 'package:anymex/widgets/common/round_button.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'dart:convert';
@@ -71,6 +80,30 @@ class ExtensionSearchItem {
   });
 }
 
+/// Starts at most [atOnce] jobs together. Zero means all of them.
+class _Queue {
+  final int atOnce;
+  final List<void Function()> _waiting = [];
+  int _running = 0;
+
+  _Queue(this.atOnce);
+
+  Future<T> add<T>(Future<T> Function() job) {
+    if (atOnce <= 0) return Future.sync(job);
+    final done = Completer<T>();
+    void start() {
+      _running++;
+      Future.sync(job).then(done.complete, onError: done.completeError).whenComplete(() {
+        _running--;
+        if (_waiting.isNotEmpty) _waiting.removeAt(0)();
+      });
+    }
+
+    _running < atOnce ? start() : _waiting.add(start);
+    return done.future;
+  }
+}
+
 class SearchPage extends StatefulWidget {
   final String searchTerm;
   final dynamic source;
@@ -126,6 +159,14 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
   List<dynamic> _extensionFilterList = [];
   List<dynamic> _extensionActiveFilters = [];
   bool _extensionFiltersLoaded = false;
+
+  double _liftBefore = 0;
+
+  /// True while the page shows titles to look through, with nothing typed.
+  bool _isFeed = false;
+
+  /// Grows with every new search, so a slow answer to an old one is dropped.
+  int _ticket = 0;
 
   final FocusNode _searchFocusNode = FocusNode();
   final FocusNode _shortcutFocusNode = FocusNode(debugLabel: 'SearchShortcuts');
@@ -204,6 +245,9 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
         _selectedTypeOverride = ItemType.manga;
       }
     }
+    _liftBefore = snackBarLift.value;
+    // Messages sit above the floating bar of this page.
+    snackBarLift.value = 72;
     _initializeAnimations();
     _initializeData();
 
@@ -233,21 +277,23 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
         _performSearch();
       });
     } else if (_selectedSource != null) {
-      if (_selectedSource!.supportsPopular == true) {
-        _extensionBrowseMode = _ExtensionBrowseMode.popular;
-      } else if (_selectedSource!.supportsLatest == true) {
-        _extensionBrowseMode = _ExtensionBrowseMode.latest;
-      }
+      _browseSelectedSource();
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _performSearch();
       });
-    } else if (widget.autoFocus) {
+    } else {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          _searchFocusNode.requestFocus();
-        }
+        if (!mounted) return;
+        if (widget.autoFocus) _searchFocusNode.requestFocus();
+        _performSearch();
       });
     }
+    _searchFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    // The recent searches show while the search box is open.
+    if (mounted && _isFeed) setState(() {});
   }
 
   FilterConfig _resolvedFilterConfig() {
@@ -395,28 +441,17 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
         _extensionBrowseMode != _ExtensionBrowseMode.search;
 
     if (searchQuery.isEmpty &&
-        !isAdult &&
         !hasActiveContent &&
         !isExtBrowse &&
         !hasActiveExtFilters) {
-      setState(() {
-        _searchState = SearchState.initial;
-        _searchResults = null;
-        _activeFilters = {};
-        _errorMessage = null;
-        _currentPage = 1;
-        _isLoadingMore = false;
-        _hasMoreResults = false;
-        _lastSearchQuery = '';
-        _lastApiFilters = {};
-        _extensionSearchItems.clear();
-        _allSourcesCache.clear();
-        _singleSourceCache.clear();
-      });
+      await _showFeed();
       return;
     }
 
+    final ticket = ++_ticket;
+
     setState(() {
+      _isFeed = false;
       _searchState = SearchState.loading;
       _errorMessage = null;
       _currentPage = 1;
@@ -468,7 +503,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
     }
 
     await Future.delayed(const Duration(milliseconds: 300));
-    if (!mounted) return;
+    if (!mounted || ticket != _ticket) return;
 
     try {
       final effectiveFilters = Map<String, dynamic>.from(apiFilters);
@@ -491,7 +526,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
             page: 1,
           ))) ??
           [];
-      if (!mounted) return;
+      if (!mounted || ticket != _ticket) return;
 
       final uniqueResults = <Media>[];
       final seen = <String>{};
@@ -522,7 +557,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
         _resultsScrollController.jumpTo(0);
       }
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted || ticket != _ticket) return;
       setState(() {
         _searchState = SearchState.error;
         _errorMessage = _getErrorMessage(e);
@@ -534,6 +569,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
   }
 
   Future<void> _performSingleSourceSearch(String searchQuery) async {
+    final ticket = _ticket;
     final queryKey = searchQuery.toLowerCase().trim();
     final filterKey = _extensionActiveFilters.hashCode.toString();
     final cacheKey = '${_selectedSource!.id}|$queryKey|$filterKey';
@@ -557,11 +593,12 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
     if (_extensionActiveFilters.isEmpty &&
         _allSourcesCache.containsKey(queryKey)) {
       final allItems = _allSourcesCache[queryKey]!;
-      final match =
-          allItems.firstWhereOrNull((e) => e.source.id == _selectedSource!.id);
+      final match = allItems.firstWhereOrNull((e) =>
+          e.source.id == _selectedSource!.id && e.cachedError == null);
       if (match != null) {
         try {
           final rawList = await match.future;
+          if (!mounted || ticket != _ticket) return;
           final mediaList = rawList
               .map((e) => Media.froXMedia(e, effectiveType)
                 ..sourceId = _selectedSource!.id
@@ -586,9 +623,10 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
 
     try {
       final res = await _selectedSource!.methods
-          .search(searchQuery, 1, _extensionActiveFilters);
+          .search(searchQuery, 1, _extensionActiveFilters)
+          .timeout(_patience(_selectedSource!));
       final rawList = res.list;
-      if (!mounted) return;
+      if (!mounted || ticket != _ticket) return;
 
       final mediaList = rawList
           .map((e) => Media.froXMedia(e, effectiveType)
@@ -610,19 +648,20 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
         _resultsScrollController.jumpTo(0);
       }
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted || ticket != _ticket) return;
       setState(() {
         _searchState = SearchState.error;
-        _errorMessage = e.toString();
+        _errorMessage = plainError(e);
         _hasMoreResults = false;
       });
     }
   }
 
   Future<void> _performPopularBrowse() async {
+    final ticket = _ticket;
     try {
-      final pages = await _selectedSource!.methods.getPopular(1);
-      if (!mounted) return;
+      final pages = await _selectedSource!.methods.getPopular(1).timeout(_patience(_selectedSource!));
+      if (!mounted || ticket != _ticket) return;
       final mediaList = pages.list
           .map((e) => Media.froXMedia(e, effectiveType)
             ..sourceId = _selectedSource!.id
@@ -640,19 +679,20 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
         _resultsScrollController.jumpTo(0);
       }
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted || ticket != _ticket) return;
       setState(() {
         _searchState = SearchState.error;
-        _errorMessage = e.toString();
+        _errorMessage = plainError(e);
         _hasMoreResults = false;
       });
     }
   }
 
   Future<void> _performLatestBrowse() async {
+    final ticket = _ticket;
     try {
-      final pages = await _selectedSource!.methods.getLatestUpdates(1);
-      if (!mounted) return;
+      final pages = await _selectedSource!.methods.getLatestUpdates(1).timeout(_patience(_selectedSource!));
+      if (!mounted || ticket != _ticket) return;
       final mediaList = pages.list
           .map((e) => Media.froXMedia(e, effectiveType)
             ..sourceId = _selectedSource!.id
@@ -670,10 +710,10 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
         _resultsScrollController.jumpTo(0);
       }
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted || ticket != _ticket) return;
       setState(() {
         _searchState = SearchState.error;
-        _errorMessage = e.toString();
+        _errorMessage = plainError(e);
         _hasMoreResults = false;
       });
     }
@@ -744,37 +784,248 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
     _performSearch();
   }
 
+  /// How long an extension may take. The Java based ones are slower.
+  static Duration _patience(Source source) =>
+      (source.managerId ?? '').endsWith('-desktop')
+          ? const Duration(seconds: 45)
+          : const Duration(seconds: 20);
+
+  /// Sora extensions can only search, they have no list of popular titles.
+  static bool _isSearchOnly(Source source) => source.managerId == 'sora';
+
+  static bool _hasLatest(Source source) =>
+      source.supportsLatest == true ||
+      const {'mangayomi', 'lnreader'}.contains(source.managerId);
+
+  Future<List<dynamic>> _searchIn(Source source, String query) => source.methods
+      .search(query, 1, [])
+      .timeout(_patience(source))
+      .then<List<dynamic>>((res) => res.list);
+
+  Future<List<dynamic>> _popularIn(Source source) => source.methods
+      .getPopular(1)
+      .timeout(_patience(source))
+      .then<List<dynamic>>((res) => res.list);
+
   void _performAllSourcesSearch(String searchQuery) {
     final key = '${effectiveType.name}|${searchQuery.toLowerCase().trim()}';
+    _showSourceRows(
+      key,
+      searchQuery,
+      (source) => _searchIn(source, searchQuery),
+    );
+  }
 
-    if (_allSourcesCache.containsKey(key)) {
-      setState(() {
-        _extensionSearchItems =
-            List<ExtensionSearchItem>.from(_allSourcesCache[key]!);
-        _lastSearchQuery = searchQuery;
-        _searchState = _allSourcesCache[key]!.isEmpty
-            ? SearchState.empty
-            : SearchState.success;
-      });
+  /// One row per installed extension. Rows that failed or found nothing the
+  /// last time are asked again.
+  void _showSourceRows(
+    String key,
+    String query,
+    Future<List<dynamic>> Function(Source source) load, {
+    int atOnce = 0,
+  }) {
+    final before = _allSourcesCache[key] ?? const <ExtensionSearchItem>[];
+    final queue = _Queue(atOnce);
+    final items = <ExtensionSearchItem>[
+      for (final source in effectiveType.extensions)
+        before.firstWhereOrNull((item) =>
+                item.source.id == source.id &&
+                !(item.isResolved &&
+                    (item.cachedError != null ||
+                        (item.cachedData?.isEmpty ?? true)))) ??
+            ExtensionSearchItem(
+              source: source,
+              // A row further down may not listen yet when this fails.
+              future: queue.add(() => load(source))..ignore(),
+            ),
+    ];
+
+    CloudflareWatch.shown = {
+      for (final item in items) CloudflareWatch.hostOf(item.source.baseUrl),
+    };
+    _allSourcesCache[key] = items;
+    setState(() {
+      _extensionSearchItems = List<ExtensionSearchItem>.from(items);
+      _lastSearchQuery = query;
+      _searchState = items.isEmpty ? SearchState.empty : SearchState.success;
+    });
+  }
+
+  /// Titles to look through before anything is typed.
+  Future<void> _showFeed() async {
+    final ticket = ++_ticket;
+    setState(() {
+      _isFeed = true;
+      _searchState = SearchState.loading;
+      _searchResults = null;
+      _activeFilters = {};
+      _errorMessage = null;
+      _currentPage = 1;
+      _isLoadingMore = false;
+      _hasMoreResults = false;
+      _lastSearchQuery = '';
+      _lastApiFilters = {};
+      _extensionSearchItems = [];
+    });
+
+    if (isExtensionMode) {
+      if (_selectedSource != null) {
+        // Only for extensions that can't list anything by themselves.
+        setState(() => _searchState = SearchState.initial);
+        return;
+      }
+      _showSourceRows(
+        '${effectiveType.name}|popular titles',
+        '',
+        (source) => _isSearchOnly(source)
+            ? Future.value(const <dynamic>[])
+            : _popularIn(source),
+        atOnce: 4,
+      );
       return;
     }
 
-    final installed = effectiveType.extensions;
-    final items = installed.map((s) {
-      final Future<List<dynamic>> future =
-          s.methods.search(searchQuery, 1, []).then<List<dynamic>>((res) {
-        return res.list;
+    try {
+      var results = <Media>[];
+      var filters = <String, dynamic>{};
+      if (_searchServiceType == ServicesType.anilist) {
+        filters = _buildApiFilters('');
+        final key = _buildSearchCacheKey('', filters);
+        final known = _serviceSearchCache[key];
+        if (known != null && known.results.isNotEmpty) {
+          results = List<Media>.from(known.results);
+          _currentPage = known.page;
+        } else {
+          results = List<Media>.from(
+            await _searchServiceType.service.search(SearchParams(
+              query: '',
+              isManga: isManga,
+              filters: {
+                ...filters,
+                if (effectiveType == ItemType.novel)
+                  'format_in': const ['NOVEL'],
+              },
+              args: false,
+              page: 1,
+            )),
+          );
+          if (results.isNotEmpty) {
+            _serviceSearchCache[key] = (
+              results: List<Media>.from(results),
+              hasMore: true,
+              page: 1,
+            );
+          }
+        }
+      } else {
+        results = _serviceFeed();
+        if (results.isEmpty) {
+          await _searchServiceType.service
+              .fetchHomePage()
+              .timeout(const Duration(seconds: 25));
+          if (!mounted || ticket != _ticket) return;
+          results = _serviceFeed();
+        }
+      }
+      if (!mounted || ticket != _ticket) return;
+      final seen = <String>{};
+      results = results.where((media) => seen.add(_mediaKey(media))).toList();
+      setState(() {
+        _searchResults = results;
+        _lastApiFilters = filters;
+        _hasMoreResults =
+            _searchServiceType == ServicesType.anilist && results.isNotEmpty;
+        _searchState =
+            results.isEmpty ? SearchState.initial : SearchState.success;
       });
+    } catch (e) {
+      Logger.i('Could not load titles for the search page: $e');
+      if (!mounted || ticket != _ticket) return;
+      setState(() {
+        _searchState = SearchState.error;
+        _errorMessage = plainError(e);
+      });
+    }
+  }
 
-      return ExtensionSearchItem(source: s, future: future);
-    }).toList();
+  /// The lists that the chosen account type also shows on its own pages.
+  List<Media> _serviceFeed() {
+    final type = effectiveType;
+    switch (_searchServiceType) {
+      case ServicesType.mal:
+        final mal = Get.find<MalService>();
+        return type == ItemType.anime
+            ? [...mal.popularAnimes, ...mal.trendingAnimes, ...mal.topAnimes]
+            : [...mal.trendingManga, ...mal.topManga];
+      case ServicesType.simkl:
+        final simkl = Get.find<SimklService>();
+        return [...simkl.trendingMovies, ...simkl.trendingSeries];
+      case ServicesType.trakt:
+        final trakt = Get.find<TraktService>();
+        return [
+          ...trakt.trendingMovies,
+          ...trakt.trendingShows,
+          ...trakt.popularMovies,
+          ...trakt.popularShows,
+        ];
+      case ServicesType.kitsu:
+        final kitsu = Get.find<KitsuService>();
+        return switch (type) {
+          ItemType.anime => [
+              ...kitsu.popularAnime,
+              ...kitsu.trendingAnime,
+              ...kitsu.topRatedAnime,
+            ],
+          ItemType.manga => [
+              ...kitsu.popularManga,
+              ...kitsu.trendingManga,
+              ...kitsu.topRatedManga,
+            ],
+          ItemType.novel => [...kitsu.popularNovels, ...kitsu.topRatedNovels],
+        };
+      case ServicesType.mangabaka:
+        final baka = Get.find<MangaBakaService>();
+        return type == ItemType.novel
+            ? [
+                ...baka.popularNovels,
+                ...baka.trendingNovels,
+                ...baka.topRatedNovels,
+              ]
+            : [
+                ...baka.popularManga,
+                ...baka.trendingManga,
+                ...baka.topRatedManga,
+              ];
+      case ServicesType.mangaupdates:
+        final updates = Get.find<MangaUpdatesService>();
+        return type == ItemType.novel
+            ? [...updates.popularNovels, ...updates.topNovels]
+            : [
+                ...updates.popularManga,
+                ...updates.topManga,
+                ...updates.newestManga,
+              ];
+      default:
+        return const [];
+    }
+  }
 
-    _allSourcesCache[key] = items;
-    setState(() {
-      _extensionSearchItems = items;
-      _lastSearchQuery = searchQuery;
-      _searchState = items.isEmpty ? SearchState.empty : SearchState.success;
-    });
+  /// What a page of one extension opens with.
+  void _browseSelectedSource() {
+    final source = _selectedSource;
+    _extensionBrowseMode = source == null || _isSearchOnly(source)
+        ? _ExtensionBrowseMode.search
+        : _ExtensionBrowseMode.popular;
+  }
+
+  /// Lets the person pass a site's check, then asks the site again.
+  Future<void> _verifySource(Source source) async {
+    final address = source.baseUrl;
+    if (address == null || address.isEmpty) return;
+    final done = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(builder: (_) => CloudflareBypassWebView(url: address)),
+    );
+    if (done == true && mounted) await _performSearch();
   }
 
   Future<void> _loadMoreResults() async {
@@ -790,6 +1041,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
     });
 
     final nextPage = _currentPage + 1;
+    final ticket = _ticket;
 
     try {
       List<Media> results = [];
@@ -841,7 +1093,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
             [];
       }
 
-      if (!mounted) return;
+      if (!mounted || ticket != _ticket) return;
 
       if (results.isEmpty) {
         setState(() {
@@ -879,12 +1131,12 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
       }
     } catch (e) {
       Logger.i('Failed to load more search results: $e');
-      if (!mounted) return;
+      if (!mounted || ticket != _ticket) return;
       setState(() {
         _hasMoreResults = false;
       });
     } finally {
-      if (mounted) {
+      if (mounted && ticket == _ticket) {
         setState(() {
           _isLoadingMore = false;
         });
@@ -907,6 +1159,8 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
 
   @override
   void dispose() {
+    snackBarLift.value = _liftBefore;
+    CloudflareWatch.shown = {};
     _unregisterShortcuts?.call();
     _resultsScrollController
       ..removeListener(_onResultsScroll)
@@ -1054,9 +1308,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
         <String>[],
       );
     });
-    if (_searchController.text.trim().isNotEmpty) {
-      _performSearch(query: _searchController.text.trim());
-    }
+    _performSearch(query: _searchController.text.trim());
   }
 
   void _switchSearchService(ServicesType nextService) {
@@ -1097,9 +1349,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
         <String>[],
       );
     });
-    if (_searchController.text.trim().isNotEmpty) {
-      _performSearch(query: _searchController.text.trim());
-    }
+    _performSearch(query: _searchController.text.trim());
   }
 
   void _cycleSearchMediaType() {
@@ -1151,17 +1401,9 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
       hintText: hintText,
       onSubmitted: (query) => _performSearch(query: query),
       onClear: () {
-        setState(() {
-          _searchState = SearchState.initial;
-          _searchResults = null;
-          _currentPage = 1;
-          _isLoadingMore = false;
-          _hasMoreResults = false;
-          _showScrollToTop.value = false;
-          _lastSearchQuery = '';
-          _lastApiFilters = {};
-          _extensionSearchItems.clear();
-        });
+        _showScrollToTop.value = false;
+        _browseSelectedSource();
+        _performSearch(query: '');
       },
       trailing: [
         if (!isExtensionMode &&
@@ -1305,16 +1547,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
                           _selectedSource = src;
                           _sourceController.setActiveSource(src);
                           if (_searchController.text.trim().isEmpty) {
-                            if (src.supportsPopular == true) {
-                              _extensionBrowseMode =
-                                  _ExtensionBrowseMode.popular;
-                            } else if (src.supportsLatest == true) {
-                              _extensionBrowseMode =
-                                  _ExtensionBrowseMode.latest;
-                            } else {
-                              _extensionBrowseMode =
-                                  _ExtensionBrowseMode.search;
-                            }
+                            _browseSelectedSource();
                           } else {
                             _extensionBrowseMode = _ExtensionBrowseMode.search;
                           }
@@ -1337,8 +1570,8 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
 
   Widget _buildExtensionSingleSourceControls() {
     final src = _selectedSource!;
-    final hasLatest = src.supportsLatest == true;
-    final hasPopular = src.supportsPopular == true;
+    final hasLatest = _hasLatest(src);
+    final hasPopular = !_isSearchOnly(src);
     final hasFilters = _extensionFilterList.isNotEmpty;
     final hasActiveFilters = _extensionActiveFilters.isNotEmpty;
 
@@ -1357,6 +1590,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
               _searchResults = null;
               _searchState = SearchState.initial;
             });
+            _performSearch();
           },
         ),
       if (hasPopular)
@@ -1563,7 +1797,9 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
       return _buildInitialState();
     }
 
-    final bottomPadding = MediaQuery.paddingOf(context).bottom + 84.0;
+    final bottomPadding = MediaQuery.paddingOf(context).bottom + 96.0;
+    final isFeed = _isFeed;
+    final query = _lastSearchQuery;
 
     return ListView.builder(
       controller: _resultsScrollController,
@@ -1571,14 +1807,24 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
       cacheExtent: 600,
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       padding: EdgeInsets.fromLTRB(0, 4, 0, bottomPadding),
-      itemCount: _extensionSearchItems.length,
+      itemCount: _extensionSearchItems.length + 1,
       itemBuilder: (context, index) {
-        final item = _extensionSearchItems[index];
+        if (index == 0) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: _recentSearches(),
+          );
+        }
+        final item = _extensionSearchItems[index - 1];
         return SourceSearchCarousel(
           key: ObjectKey(item),
           source: item.source,
           future: item.future,
           type: effectiveType,
+          isFeed: isFeed,
+          emptyText: isFeed && _isSearchOnly(item.source)
+              ? 'This extension only works with search'
+              : null,
           isInitiallyResolved: item.isResolved,
           initialData: item.cachedData,
           initialError: item.cachedError,
@@ -1591,17 +1837,52 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
             item.isResolved = false;
             item.cachedData = null;
             item.cachedError = null;
-            return item.source.methods
-                .search(_lastSearchQuery, 1, [])
-                .then<List<dynamic>>((res) => res.list);
+            return isFeed
+                ? _popularIn(item.source)
+                : _searchIn(item.source, query);
           },
         );
       },
     );
   }
 
+  /// Recent searches, while the search box is open and still empty.
+  Widget _recentSearches({bool always = false}) {
+    if (!always && (!_isFeed || !_searchFocusNode.hasFocus)) {
+      return const SizedBox.shrink();
+    }
+    return Obx(() {
+      if (_searchedTerms.isEmpty) return const SizedBox.shrink();
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: InlineSearchHistory(
+          searchTerms: _searchedTerms,
+          isManga: isManga,
+          serviceType: _searchServiceType,
+          onTermSelected: (term) {
+            _searchController.text = term;
+            _performSearch(query: term);
+          },
+          onTermFill: (term) {
+            _searchController.text = term;
+            _searchController.selection = TextSelection.collapsed(
+              offset: term.length,
+            );
+            _searchFocusNode.requestFocus();
+          },
+          onHistoryUpdated: (updatedTerms) {
+            setState(() {
+              _searchedTerms.value = updatedTerms;
+            });
+            _saveHistory();
+          },
+        ),
+      );
+    });
+  }
+
   Widget _buildInitialState() {
-    final bottomPadding = MediaQuery.paddingOf(context).bottom + 84.0;
+    final bottomPadding = MediaQuery.paddingOf(context).bottom + 96.0;
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
@@ -1610,28 +1891,18 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          InlineSearchHistory(
-            searchTerms: _searchedTerms,
-            isManga: isManga,
-            serviceType: _searchServiceType,
-            onTermSelected: (term) {
-              _searchController.text = term;
-              _performSearch(query: term);
-            },
-            onTermFill: (term) {
-              _searchController.text = term;
-              _searchController.selection = TextSelection.collapsed(
-                offset: term.length,
-              );
-              _searchFocusNode.requestFocus();
-            },
-            onHistoryUpdated: (updatedTerms) {
-              setState(() {
-                _searchedTerms.value = updatedTerms;
-              });
-              _saveHistory();
-            },
-          ),
+          _recentSearches(always: true),
+          if (_selectedSource != null && _isSearchOnly(_selectedSource!))
+            Padding(
+              padding: const EdgeInsets.only(top: 40),
+              child: Center(
+                child: AnymeXText(
+                  'This extension only works with search',
+                  size: 13,
+                  color: context.lookMuted,
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -1647,7 +1918,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
         itemWidth: 160,
       ),
     );
-    final bottomPadding = MediaQuery.paddingOf(context).bottom + 84.0;
+    final bottomPadding = MediaQuery.paddingOf(context).bottom + 96.0;
 
     return GridView.builder(
       padding: EdgeInsets.fromLTRB(16, 12, 16, bottomPadding),
@@ -1705,6 +1976,17 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
             color: Theme.of(context).colorScheme.onSurface.opaque(0.7),
           ),
           const SizedBox(height: 24),
+          if (_selectedSource != null)
+            Obx(() => CloudflareWatch.isBlocked(_selectedSource?.baseUrl)
+                ? Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: TextButton.icon(
+                      onPressed: () => _verifySource(_selectedSource!),
+                      icon: const Icon(Icons.shield_outlined, size: 18),
+                      label: const AnymeXText.semiBold('Verify', size: 14),
+                    ),
+                  )
+                : const SizedBox.shrink()),
           ElevatedButton.icon(
             onPressed: () => _performSearch(),
             icon: Icon(Iconsax.refresh, color: context.colors.onPrimary),
@@ -1775,7 +2057,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
         _isLoadingMore ? (isList ? 1 : crossAxisCount) : 0;
     final itemCount = results.length + loadingSkeletonCount;
 
-    final bottomPadding = MediaQuery.paddingOf(context).bottom + 84.0;
+    final bottomPadding = MediaQuery.paddingOf(context).bottom + 96.0;
     final colors = Theme.of(context).colorScheme;
     final displayQuery = (_lastSearchQuery.isNotEmpty
             ? _lastSearchQuery
@@ -1793,25 +2075,37 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                _recentSearches(),
                 Row(
                   children: [
                     Expanded(
                       child: AnymeXText.semiBold(
-                        displayQuery.isNotEmpty ? displayQuery : 'Explore',
+                        displayQuery.isNotEmpty
+                            ? displayQuery
+                            : _extensionBrowseMode ==
+                                        _ExtensionBrowseMode.latest &&
+                                    _selectedSource != null
+                                ? context.l10n.latest
+                                : context.l10n.popular,
                         size: 20,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    AnymeXText(
-                      '${results.length} results',
-                      size: 12.5,
-                      color: context.lookMuted,
-                    ),
+                    if (displayQuery.isNotEmpty ||
+                        _activeFilters.isNotEmpty) ...[
+                      const SizedBox(width: 10),
+                      AnymeXText(
+                        '${results.length} results',
+                        size: 12.5,
+                        color: context.lookMuted,
+                      ),
+                    ],
                   ],
                 ),
-                const SizedBox(height: 10),
+                if (displayQuery.isNotEmpty || _activeFilters.isNotEmpty)
+                  const SizedBox(height: 10),
+                if (displayQuery.isNotEmpty || _activeFilters.isNotEmpty)
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),

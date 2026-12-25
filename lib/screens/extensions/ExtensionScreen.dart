@@ -636,8 +636,8 @@ class _ExtensionScreenState extends State<ExtensionScreen>
           .toList();
 
       return Container(
-          height: 38,
-          margin: const EdgeInsets.only(top: 8, bottom: 8),
+          height: 44,
+          margin: const EdgeInsets.only(top: 6, bottom: 4),
           padding: const EdgeInsets.only(left: 16),
           alignment: Alignment.centerLeft,
           width: double.infinity,

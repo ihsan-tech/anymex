@@ -138,11 +138,12 @@ class _AnimeHomePageState extends State<AnimeHomePage> {
     final statusBarHeight = MediaQuery.paddingOf(context).top;
     // With the four-tab bar the search box and the Anime / Manga / Novel
     // switch sit in the header, so the list starts lower.
-    final newLook =
-        !isDesktop && Get.find<Settings>().navBarStyle == 2;
+    final newLook = Get.find<Settings>().navBarStyle == 2;
+    // Turned phones have little height, so the two rows become one.
+    final sideBySide = isDesktop && widget.type == null;
     final double appBarHeight = kToolbarHeight +
         20 +
-        (newLook ? (widget.type == null ? 98 : 54) : 0);
+        (newLook ? (widget.type == null && !sideBySide ? 98 : 54) : 0);
     final double bottomNavBarHeight =
         isDesktop ? 20.0 : (MediaQuery.paddingOf(context).bottom + 65.0);
 
@@ -240,18 +241,26 @@ class _AnimeHomePageState extends State<AnimeHomePage> {
                     : title,
                 subtitleWidget: const HeaderGreetingSubtitle(),
                 bottom: newLook
-                    ? Column(
-                        mainAxisSize: MainAxisSize.min,
+                    ? Flex(
+                        direction: sideBySide ? Axis.horizontal : Axis.vertical,
+                        mainAxisSize:
+                            sideBySide ? MainAxisSize.max : MainAxisSize.min,
                         children: [
                           if (serviceHandler.serviceType.value !=
                               ServicesType.offline)
-                            _SearchField(
-                              onTap: () => _openSearch(
-                                  context, currentType, serviceHandler),
+                            Flexible(
+                              flex: sideBySide ? 1 : 0,
+                              child: _SearchField(
+                                onTap: () => _openSearch(
+                                    context, currentType, serviceHandler),
+                              ),
                             ),
                           if (widget.type == null) ...[
-                            const SizedBox(height: 10),
-                            const MediaModeSelector(),
+                            const SizedBox(height: 10, width: 10),
+                            Flexible(
+                              flex: sideBySide ? 1 : 0,
+                              child: const MediaModeSelector(),
+                            ),
                           ],
                         ],
                       )
