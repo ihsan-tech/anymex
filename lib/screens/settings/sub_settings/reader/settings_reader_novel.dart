@@ -205,7 +205,6 @@ class _SettingsReaderNovelState extends State<SettingsReaderNovel> {
             decoration: BoxDecoration(
               color: bgColor.withValues(alpha: _novelBackgroundOpacity),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: colors.outline.opaque(0.12)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex_extension_runtime_bridge/anymex_extension_runtime_bridge.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
@@ -91,11 +92,8 @@ class NotificationScreen extends GetView<NotificationController> {
           height: 44,
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
-            color: colorScheme.surfaceContainerHighest.opaque(0.35),
+            color: context.lookCard,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: colorScheme.outlineVariant.opaque(0.15),
-            ),
           ),
           child: Row(
             children: [
@@ -1351,11 +1349,8 @@ class _AnilistNotificationCard extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: colorScheme.surfaceContainerHighest.opaque(0.2),
+            color: context.lookCard,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: colorScheme.outlineVariant.opaque(0.12),
-            ),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,

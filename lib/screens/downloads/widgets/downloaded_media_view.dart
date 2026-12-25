@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 import 'dart:ui';
 import 'package:anymex/l10n/l10n_extension.dart';
@@ -611,13 +612,6 @@ class _DownloadedMediaViewState extends State<DownloadedMediaView> {
                       height: posterHeight,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(posterRadius),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.35),
-                            blurRadius: 16,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(posterRadius),
@@ -1351,7 +1345,7 @@ class _DownloadedMediaViewState extends State<DownloadedMediaView> {
                         width: 52,
                         height: 76,
                         decoration: BoxDecoration(
-                          color: theme.surfaceContainer.withOpacity(0.5),
+                          color: context.lookCard,
                           borderRadius: BorderRadius.circular(10),
                           image: firstImageFile != null
                               ? DecorationImage(

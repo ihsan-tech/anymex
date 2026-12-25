@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:ui';
 
 import 'package:anymex/utils/theme_extensions.dart';
@@ -68,14 +69,6 @@ class FilterSidePane extends StatelessWidget {
                           ? Colors.white.withValues(alpha: 0.22)
                           : Colors.white.withValues(alpha: 0.65),
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black
-                            .withValues(alpha: isDark ? 0.45 : 0.14),
-                        blurRadius: 32,
-                        offset: const Offset(-6, 8),
-                      ),
-                    ],
                   ),
                   child: child,
                 ),
@@ -278,7 +271,7 @@ Widget buildFilterSectionCard(
     width: double.infinity,
     padding: const EdgeInsets.all(14),
     decoration: BoxDecoration(
-      color: colors.surfaceContainer.opaque(0.42, iReallyMeanIt: true),
+      color: context.lookCard,
       borderRadius: BorderRadius.circular(18),
     ),
     child: Column(

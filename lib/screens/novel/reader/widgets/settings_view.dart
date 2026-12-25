@@ -112,13 +112,6 @@ class _NovelSettingsPanelState extends State<NovelSettingsPanel>
                 decoration: BoxDecoration(
                   color: context.lookSheet,
                   borderRadius: paneRadius,
-                  boxShadow: [
-                    BoxShadow(
-                      color: context.colors.shadow.opaque(0.18),
-                      blurRadius: 20,
-                      offset: const Offset(0, 8),
-                    ),
-                  ],
                 ),
                 child: SafeArea(
                   top: !isDesktop,
@@ -697,7 +690,7 @@ class _NovelSettingsPanelState extends State<NovelSettingsPanel>
                     padding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 10),
                     decoration: BoxDecoration(
-                      color: context.colors.secondaryContainer,
+                      color: context.lookRaised,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
@@ -745,7 +738,7 @@ class _NovelSettingsPanelState extends State<NovelSettingsPanel>
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
-                  color: context.colors.surfaceContainer,
+                  color: context.lookCard,
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Row(
@@ -780,7 +773,7 @@ class _NovelSettingsPanelState extends State<NovelSettingsPanel>
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
-                  color: context.colors.secondaryContainer,
+                  color: context.lookRaised,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Row(

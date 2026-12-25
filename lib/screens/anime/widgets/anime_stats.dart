@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors
 
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/controllers/services/anilist/anilist_data.dart';
@@ -290,12 +291,8 @@ class AnimeStats extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                         decoration: BoxDecoration(
-                          color: colorScheme.surfaceContainerHighest.opaque(0.4),
+                          color: context.lookCard,
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: colorScheme.outline.opaque(0.2),
-                            width: 1.5,
-                          ),
                         ),
                         child: Row(
                           children: [
@@ -357,10 +354,6 @@ class AnimeStats extends StatelessWidget {
                   color: colorScheme.surfaceContainerHighest
                       .opaque(0.4, iReallyMeanIt: true),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: colorScheme.outline.opaque(0.2),
-                    width: 1.5,
-                  ),
                 ),
                 child: Row(
                   children: [
@@ -495,10 +488,6 @@ class AnimeStats extends StatelessWidget {
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: colorScheme.primary.opaque(0.3, iReallyMeanIt: true),
-          width: 1.5,
-        ),
       ),
       child: Column(
         children: [
@@ -537,12 +526,8 @@ class AnimeStats extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerHighest.opaque(0.4),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: colorScheme.outline.opaque(0.2),
-          width: 1.5,
-        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -586,12 +571,8 @@ class AnimeStats extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerHighest.opaque(0.35),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: colorScheme.outline.opaque(0.15, iReallyMeanIt: true),
-          width: 1.5,
-        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -790,10 +771,6 @@ class AnimeStats extends StatelessWidget {
             decoration: BoxDecoration(
               color: colorScheme.surface.opaque(0.4),
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: colorScheme.primary.opaque(0.1),
-                width: 1,
-              ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -893,10 +870,6 @@ class _CollapsibleBoxState extends State<_CollapsibleBox> with SingleTickerProvi
         decoration: BoxDecoration(
           color: widget.colorScheme.surfaceContainerHighest.opaque(0.35),
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: widget.colorScheme.outline.opaque(0.15, iReallyMeanIt: true),
-            width: 1.5,
-          ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

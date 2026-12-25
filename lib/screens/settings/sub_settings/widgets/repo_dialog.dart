@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 
@@ -113,13 +114,6 @@ class _GitHubRepoDialogState extends State<GitHubRepoDialog> {
         decoration: BoxDecoration(
           color: colorScheme.surface,
           borderRadius: BorderRadius.circular(10),
-          boxShadow: [
-            BoxShadow(
-              color: colorScheme.shadow.opaque(0.15),
-              blurRadius: 24,
-              offset: const Offset(0, 8),
-            ),
-          ],
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -129,7 +123,7 @@ class _GitHubRepoDialogState extends State<GitHubRepoDialog> {
             Container(
               padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
               decoration: BoxDecoration(
-                color: colorScheme.surfaceContainer.opaque(0.3),
+                color: context.lookCard,
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(10),
                   topRight: Radius.circular(10),
@@ -140,7 +134,7 @@ class _GitHubRepoDialogState extends State<GitHubRepoDialog> {
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: colorScheme.primaryContainer,
+                      color: context.lookRaised,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Icon(
@@ -198,7 +192,7 @@ class _GitHubRepoDialogState extends State<GitHubRepoDialog> {
                             : colorScheme.outline.opaque(0.3),
                         width: 1,
                       ),
-                      color: colorScheme.surfaceContainerLowest,
+                      color: context.lookCard,
                     ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(10),

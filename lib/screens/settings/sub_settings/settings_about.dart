@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/screens/other_features.dart';
@@ -95,14 +96,6 @@ class _AboutPageState extends State<AboutPage> {
                                 color: theme.colorScheme.surfaceContainer
                                     .opaque(0.5),
                                 borderRadius: BorderRadius.circular(10),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black
-                                        .opaque(0.1, iReallyMeanIt: true),
-                                    blurRadius: 10,
-                                    offset: const Offset(0, 2),
-                                  ),
-                                ],
                               ),
                               child: Column(
                                 children: [
@@ -159,14 +152,6 @@ class _AboutPageState extends State<AboutPage> {
                                     color: theme.colorScheme.primary,
                                     width: 3,
                                   ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black
-                                          .opaque(0.2, iReallyMeanIt: true),
-                                      blurRadius: 10,
-                                      offset: const Offset(0, 2),
-                                    ),
-                                  ],
                                 ),
                                 child: const AnymeXAnimatedLogo(
                                   size: 70,
@@ -180,7 +165,7 @@ class _AboutPageState extends State<AboutPage> {
                     Container(
                       margin: const EdgeInsets.symmetric(horizontal: 4),
                       decoration: BoxDecoration(
-                          color: context.colors.surfaceContainer.opaque(0.5),
+                          color: context.lookCard,
                           borderRadius: BorderRadius.circular(12)),
                       child: CustomSection(
                         icon: Iconsax.link_circle,
@@ -220,7 +205,7 @@ class _AboutPageState extends State<AboutPage> {
                     Container(
                       margin: const EdgeInsets.symmetric(horizontal: 4),
                       decoration: BoxDecoration(
-                        color: theme.colorScheme.surfaceContainer.opaque(0.5),
+                        color: context.lookCard,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: CustomSection(
@@ -280,7 +265,7 @@ class _AboutPageState extends State<AboutPage> {
                     Container(
                       margin: const EdgeInsets.symmetric(horizontal: 4),
                       decoration: BoxDecoration(
-                        color: theme.colorScheme.surfaceContainer.opaque(0.5),
+                        color: context.lookCard,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: CustomSection(
@@ -367,12 +352,8 @@ class _ForksPage extends StatelessWidget {
                 return Container(
                   margin: const EdgeInsets.only(bottom: 12),
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.surfaceContainer.opaque(0.5),
+                    color: context.lookCard,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: colors.outlineVariant.withOpacity(0.35),
-                      width: 1,
-                    ),
                   ),
                   child: ListTile(
                     contentPadding:

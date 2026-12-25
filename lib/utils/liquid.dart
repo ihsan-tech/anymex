@@ -644,9 +644,6 @@ class _LiquidPreviewPageState extends State<LiquidPreviewPage> {
                   decoration: BoxDecoration(
                     color: colorScheme.surface.withValues(alpha: 0.85),
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(
-                      color: colorScheme.outline.withValues(alpha: 0.15),
-                    ),
                   ),
                   child: SingleChildScrollView(
                     child: Column(

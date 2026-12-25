@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/services/background/anilist_background_sync.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/services/image_upload_service.dart';
@@ -608,7 +609,7 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
                   constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.48),
                   child: local.isEmpty
                       ? Container(width: double.infinity, padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(color: context.colors.surfaceContainer.opaque(0.6), borderRadius: BorderRadius.circular(14)),
+                          decoration: BoxDecoration(color: context.lookCard, borderRadius: BorderRadius.circular(14)),
                           child: AnymeXText(context.l10n.noCustomListsYet2, style: TextStyle(color: context.colors.onSurface.opaque(0.65))))
                       : ListView.separated(
                           shrinkWrap: true, itemCount: local.length,
@@ -1144,9 +1145,8 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
           if (!_aboutPreview) ...[
             Container(
               decoration: BoxDecoration(
-                color: context.colors.surfaceContainer.opaque(0.72),
+                color: context.lookCard,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: context.colors.outline.opaque(0.25)),
               ),
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
@@ -1180,9 +1180,8 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
               constraints: const BoxConstraints(minHeight: 120),
               padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
               decoration: BoxDecoration(
-                color: context.colors.surfaceContainer.opaque(0.72),
+                color: context.lookCard,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: context.colors.outline.opaque(0.25)),
               ),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [

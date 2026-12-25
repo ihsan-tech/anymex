@@ -132,11 +132,6 @@ class _DynamicBottomSheetState extends State<DynamicBottomSheet>
                           topLeft: Radius.circular(10),
                           topRight: Radius.circular(10),
                         ),
-                        border: Border.all(
-                          color: context.theme.colorScheme.outlineVariant
-                              .withValues(alpha: 0.2),
-                          width: 1,
-                        ),
                         boxShadow: [
                           BoxShadow(
                             color: context.theme.colorScheme.shadow

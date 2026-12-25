@@ -308,11 +308,8 @@ class EpisodeSection extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: colors.surfaceContainer.opaque(0.55, iReallyMeanIt: true),
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: colors.outlineVariant.opaque(0.2, iReallyMeanIt: true),
-          ),
         ),
         child: Row(
           children: [

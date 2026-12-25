@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/screens/anime/watch/controller/player_utils.dart';
 import 'package:anymex/screens/anime/watch/preview/seek_preview_engine.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
@@ -27,12 +28,8 @@ class SeekPreviewCard extends StatelessWidget {
     return Container(
       width: cardWidth,
       decoration: BoxDecoration(
-        color: cs.surfaceContainerHighest,
+        color: context.lookRaised,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: cs.outlineVariant.withValues(alpha: 0.5),
-          width: 1.5,
-        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.4),

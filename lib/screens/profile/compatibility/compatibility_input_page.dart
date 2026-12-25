@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'dart:ui';
@@ -290,14 +291,6 @@ class _CompatibilityInputPageState extends State<CompatibilityInputPage> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(color: borderColor, width: 2.5),
-              boxShadow: [
-                if (avatar != null && avatar.isNotEmpty)
-                  BoxShadow(
-                    color: shadowColor,
-                    blurRadius: 16,
-                    spreadRadius: 2,
-                  ),
-              ],
             ),
             child: ClipOval(
               child: avatar != null && avatar.isNotEmpty
@@ -404,14 +397,6 @@ class _CompatibilityInputPageState extends State<CompatibilityInputPage> {
                           ? colorScheme.primary.opaque(0.6)
                           : colorScheme.primary.opaque(0.3),
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color:
-                            colorScheme.primary.opaque(isMatched ? 0.35 : 0.15),
-                        blurRadius: isMatched ? 16 : 8,
-                        spreadRadius: isMatched ? 2 : 0,
-                      ),
-                    ],
                   ),
                   child: Center(
                     child: Icon(
@@ -426,11 +411,8 @@ class _CompatibilityInputPageState extends State<CompatibilityInputPage> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(
-                    color: colorScheme.surfaceContainerHighest.opaque(0.8),
+                    color: context.lookRaised,
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(
-                      color: colorScheme.outline.opaque(0.08),
-                    ),
                   ),
                   child: AnymeXText(
                     context.l10n.vs,
@@ -645,15 +627,6 @@ class _CompatibilityInputPageState extends State<CompatibilityInputPage> {
                   : context.colors.outline.opaque(0.1),
               width: isSelected ? 1.5 : 1,
             ),
-            boxShadow: isSelected
-                ? [
-                    BoxShadow(
-                      color: context.colors.primary.opaque(0.2),
-                      blurRadius: 10,
-                      spreadRadius: 1,
-                    ),
-                  ]
-                : null,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -741,9 +714,8 @@ class _CompatibilityInputPageState extends State<CompatibilityInputPage> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerHighest.opaque(0.3),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: colorScheme.outline.opaque(0.1)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

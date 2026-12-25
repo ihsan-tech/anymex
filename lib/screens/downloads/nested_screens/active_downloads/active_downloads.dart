@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'package:anymex/controllers/source/source_controller.dart';
@@ -85,7 +86,6 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
             decoration: BoxDecoration(
               color: theme.primary.opaque(0.15),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: theme.primary.opaque(0.2)),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -193,7 +193,7 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       decoration: BoxDecoration(
-        color: theme.surfaceContainer.opaque(0.35),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isGroupDownloading
@@ -396,7 +396,7 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
                                       padding: const EdgeInsets.all(8),
                                       decoration: BoxDecoration(
                                         color:
-                                            theme.primaryContainer.opaque(0.3),
+                                            context.lookRaised,
                                         shape: BoxShape.circle,
                                       ),
                                       child: Icon(Icons.pause_rounded,
@@ -412,7 +412,7 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
                                       padding: const EdgeInsets.all(8),
                                       decoration: BoxDecoration(
                                         color:
-                                            theme.primaryContainer.opaque(0.3),
+                                            context.lookRaised,
                                         shape: BoxShape.circle,
                                       ),
                                       child: Icon(Icons.play_arrow_rounded,
@@ -571,9 +571,8 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: theme.surfaceContainerHighest.opaque(0.28),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: theme.outline.opaque(0.08)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -597,7 +596,7 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: theme.primaryContainer.opaque(0.25),
+                          color: context.lookRaised,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: AnymeXText(
@@ -619,7 +618,7 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
                     child: Container(
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
-                        color: theme.primaryContainer.opaque(0.3),
+                        color: context.lookRaised,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(Icons.pause_rounded,
@@ -633,7 +632,7 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
                     child: Container(
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
-                        color: theme.primaryContainer.opaque(0.3),
+                        color: context.lookRaised,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(Icons.play_arrow_rounded,
@@ -661,7 +660,7 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
                   child: Container(
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
-                      color: theme.surfaceContainerHighest.opaque(0.4),
+                      color: context.lookRaised,
                       shape: BoxShape.circle,
                     ),
                     child: Icon(Icons.close_rounded,
@@ -723,7 +722,7 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
                   decoration: BoxDecoration(
-                    color: theme.primaryContainer.opaque(0.25),
+                    color: context.lookRaised,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Row(
@@ -753,7 +752,7 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color: theme.tertiaryContainer,
+                      color: context.lookRaised,
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: AnymeXText(context.l10n.selectServer,

@@ -587,14 +587,6 @@ class _AnilistMangaListState extends State<AnilistMangaList>
                         .opaque(0.08, iReallyMeanIt: true),
                 width: 0.5,
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.opaque(0.08, iReallyMeanIt: true),
-                  blurRadius: 24,
-                  spreadRadius: 0,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,

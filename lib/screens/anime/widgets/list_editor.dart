@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/widgets/non_widgets/snackbar.dart';
 import 'dart:async';
@@ -688,7 +689,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -898,7 +899,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color:
-              colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
+              context.lookCard,
           borderRadius: BorderRadius.circular(22),
         ),
         child: Column(
@@ -993,7 +994,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -1037,7 +1038,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
@@ -1078,7 +1079,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -1666,10 +1667,6 @@ class _ListEditorModalState extends State<ListEditorModal> {
               color: colors.surfaceContainerHighest
                   .opaque(0.65, iReallyMeanIt: true),
               borderRadius: BorderRadius.circular(22),
-              border: Border.all(
-                color: colors.outlineVariant.opaque(0.28, iReallyMeanIt: true),
-                width: 0.8,
-              ),
             ),
             alignment: Alignment.center,
             child: TextField(

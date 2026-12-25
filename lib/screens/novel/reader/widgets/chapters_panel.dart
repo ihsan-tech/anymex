@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/screens/novel/reader/controller/reader_controller.dart';
 import 'package:anymex/utils/theme_extensions.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
@@ -117,7 +118,7 @@ class NovelChaptersPanel extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.fromLTRB(12, 10, 6, 10),
             decoration: BoxDecoration(
-              color: context.colors.surfaceContainer,
+              color: context.lookCard,
               borderRadius: BorderRadius.circular(18),
             ),
             child: Row(

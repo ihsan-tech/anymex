@@ -695,11 +695,6 @@ class _CommentsRepliesSheetState extends State<CommentsRepliesSheet> {
                           color: colorScheme.surfaceContainerHighest
                               .opaque(0.2, iReallyMeanIt: true),
                           borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            color: colorScheme.onSurface
-                                .opaque(0.08, iReallyMeanIt: true),
-                            width: 1,
-                          ),
                         ),
                         child: AnymeXText(
                           context.l10n.youNeedToBeLoggedIn2,

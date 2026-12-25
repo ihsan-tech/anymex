@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/sync/cloud/cloud_sync_controller.dart';
 import 'package:anymex/controllers/sync/gist_sync_controller.dart';
 import 'package:anymex/database/data_keys/keys.dart';
@@ -267,7 +268,7 @@ class _CloudSyncStatusCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
       decoration: BoxDecoration(
-        color: colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: connected
@@ -422,10 +423,6 @@ class _CloudSyncStatusCard extends StatelessWidget {
                           color: colors.surfaceContainerHighest
                               .opaque(0.4, iReallyMeanIt: true),
                           borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            color: colors.outlineVariant
-                                .opaque(0.5, iReallyMeanIt: true),
-                          ),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -611,11 +608,8 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: colors.surfaceContainer.opaque(0.4),
+              color: context.lookCard,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: colors.outlineVariant.opaque(0.5),
-              ),
             ),
             child: Row(
               children: [
@@ -770,10 +764,8 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
         children: [
           Container(
             decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainer.opaque(0.4),
+              color: context.lookCard,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                  color: theme.colorScheme.outlineVariant.opaque(0.5)),
             ),
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -1184,10 +1176,6 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
       decoration: BoxDecoration(
         color: colorScheme.surface.opaque(0.3, iReallyMeanIt: true),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: colorScheme.outlineVariant.opaque(0.2, iReallyMeanIt: true),
-          width: 1,
-        ),
       ),
       child: Row(
         children: [

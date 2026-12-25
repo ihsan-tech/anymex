@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:get/get.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/utils/theme_extensions.dart';
@@ -130,11 +131,8 @@ class ContentErrorWidget extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: colors.surfaceContainer.opaque(0.5, iReallyMeanIt: true),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: colors.onSurface.opaque(0.06, iReallyMeanIt: true),
-        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -231,7 +229,7 @@ class ContentErrorWidget extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 8),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.2, iReallyMeanIt: true),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: accentColor.opaque(0.25, iReallyMeanIt: true),

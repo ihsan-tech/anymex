@@ -158,14 +158,6 @@ class _ClassicNavBarState extends State<_ClassicNavBar>
                 theme.colorScheme.onSurface.opaque(0.12, iReallyMeanIt: true),
             width: 0.8,
           ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.opaque(0.12, iReallyMeanIt: true),
-              blurRadius: 24,
-              spreadRadius: 0,
-              offset: const Offset(0, 6),
-            ),
-          ],
         ),
         child: ClipRRect(
           borderRadius: borderRadius,
@@ -270,11 +262,6 @@ class _ClassicNavBarState extends State<_ClassicNavBar>
                                   BorderRadius.circular(25.multiplyRadius()),
                               color: theme.colorScheme.primary
                                   .opaque(0.14, iReallyMeanIt: true),
-                              border: Border.all(
-                                color: theme.colorScheme.primary
-                                    .opaque(0.2, iReallyMeanIt: true),
-                                width: 0.6,
-                              ),
                             ),
                           ),
                         );

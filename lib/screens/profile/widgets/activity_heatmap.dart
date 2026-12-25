@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/models/Anilist/anilist_profile.dart';
 import 'package:flutter/material.dart';
@@ -154,11 +155,8 @@ class _ActivityHeatmapState extends State<ActivityHeatmap> {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: context.theme.colorScheme.surfaceContainerLow.withOpacity(0.35),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: context.theme.colorScheme.outlineVariant.withOpacity(0.3),
-        ),
       ),
       padding: const EdgeInsets.all(14),
       child: Padding(
@@ -253,14 +251,8 @@ class _ActivityHeatmapState extends State<ActivityHeatmap> {
                                       preferBelow: false,
                                       verticalOffset: 14,
                                       decoration: BoxDecoration(
-                                        color: context.theme.colorScheme
-                                            .surfaceContainerHighest,
+                                        color: context.lookRaised,
                                         borderRadius: BorderRadius.circular(8),
-                                        border: Border.all(
-                                          color: context
-                                              .theme.colorScheme.outlineVariant
-                                              .withOpacity(0.3),
-                                        ),
                                       ),
                                       textStyle: TextStyle(
                                         fontSize: 11,

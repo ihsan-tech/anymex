@@ -1120,11 +1120,6 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
                 color: colorScheme.surfaceContainerHighest
                     .opaque(0.25, iReallyMeanIt: true),
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                  color:
-                      colorScheme.onSurface.opaque(0.08, iReallyMeanIt: true),
-                  width: 1,
-                ),
               ),
               child: Row(
                 children: [
@@ -1499,18 +1494,6 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
                 color: theme.colorScheme.secondaryContainer
                     .opaque(0.4, iReallyMeanIt: true),
                 borderRadius: BorderRadius.circular(24.multiplyRadius()),
-                border: Border.all(
-                  color: theme.colorScheme.outline
-                      .opaque(0.12, iReallyMeanIt: true),
-                  width: 0.8,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.opaque(0.12, iReallyMeanIt: true),
-                    blurRadius: 16,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
               ),
               child: Row(
                 children: [

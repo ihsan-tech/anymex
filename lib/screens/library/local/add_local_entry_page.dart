@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -318,7 +319,7 @@ class _AddLocalEntryPageState extends State<AddLocalEntryPage> {
         width: 118,
         height: 172,
         decoration: BoxDecoration(
-          color: colors.surfaceContainerHighest.withValues(alpha: 0.35),
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: hasCover

@@ -78,17 +78,6 @@ class ListTileWithCheckMark extends StatelessWidget {
               if (leading != null)
                 Container(
                     decoration: BoxDecoration(
-                      boxShadow: [
-                        BoxShadow(
-                          color: color.opaque(
-                              Theme.of(context).brightness == Brightness.dark
-                                  ? 0.3
-                                  : 0.6),
-                          blurRadius: 58.0,
-                          spreadRadius: 2.0,
-                          offset: const Offset(-2.0, 0),
-                        ),
-                      ],
                     ),
                     child: leading!)
               else if (icon != null)

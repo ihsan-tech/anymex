@@ -273,15 +273,6 @@ class BlurredContainer extends StatelessWidget {
                 theme.colorScheme.onSurface.opaque(0.2, iReallyMeanIt: true),
             width: borderWidth,
           ),
-          boxShadow: elevation != null
-              ? [
-                  BoxShadow(
-                    color: Colors.black.opaque(0.1, iReallyMeanIt: true),
-                    blurRadius: elevation!,
-                    offset: const Offset(0, 2),
-                  )
-                ]
-              : null,
         ),
         child: ClipRRect(
           borderRadius: borderRadius ?? BorderRadius.circular(10),

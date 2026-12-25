@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 import 'package:anymex/screens/manga/controller/reader_controller.dart';
 import 'package:anymex/services/upscale/mode_chains.dart';
@@ -150,7 +151,7 @@ class _UpscaleSettingsPageState extends State<UpscaleSettingsPage> {
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(
-                        color: colors.surfaceContainer,
+                        color: context.lookCard,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: AnymeXText(
@@ -205,11 +206,8 @@ class _UpscaleSettingsPageState extends State<UpscaleSettingsPage> {
                   height: h,
                   width: w,
                   decoration: BoxDecoration(
-                    color: colors.surfaceContainerHighest.withOpacity(0.35),
+                    color: context.lookCard,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: colors.outline.withOpacity(0.12),
-                    ),
                   ),
                   child: Stack(
                     fit: StackFit.expand,
@@ -276,12 +274,6 @@ class _UpscaleSettingsPageState extends State<UpscaleSettingsPage> {
                         child: Container(
                           decoration: const BoxDecoration(
                             color: Colors.white,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black45,
-                                blurRadius: 4,
-                              ),
-                            ],
                           ),
                         ),
                       ),
@@ -302,13 +294,6 @@ class _UpscaleSettingsPageState extends State<UpscaleSettingsPage> {
                             decoration: BoxDecoration(
                               color: Colors.white,
                               shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.35),
-                                  blurRadius: 6,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
                             ),
                             child: Icon(
                               Icons.compare_arrows_rounded,

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 import 'package:anymex/controllers/services/backup_restore/backup_restore_service.dart';
@@ -562,11 +563,8 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     color:
-                        theme.colorScheme.surfaceContainerHighest.opaque(0.5),
+                        context.lookCard,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: theme.colorScheme.outlineVariant.opaque(0.3),
-                    ),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,

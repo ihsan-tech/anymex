@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 
 import 'package:anymex/services/shortcuts/shortcut_action.dart';
@@ -594,11 +595,6 @@ class _DoubleTapSeekWidgetState extends State<DoubleTapSeekWidget>
                       ),
                       decoration: BoxDecoration(
                         color: colorScheme.surface.opaque(0.15),
-                        border: Border.all(
-                          color: colorScheme.primary
-                              .opaque(_glowAnimation.value * 0.5),
-                          width: 1.5,
-                        ),
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
@@ -646,12 +642,7 @@ class _DoubleTapSeekWidgetState extends State<DoubleTapSeekWidget>
                         child: Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(20),
-                            gradient: LinearGradient(
-                              colors: [
-                                colorScheme.primary.opaque(0.18),
-                                colorScheme.tertiary.opaque(0.18),
-                              ],
-                            ),
+                            color: context.lookCard,
                           ),
                         ),
                       ),
@@ -727,7 +718,7 @@ class _DoubleTapSeekWidgetState extends State<DoubleTapSeekWidget>
                           child: Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(30),
-                              color: colorScheme.secondaryContainer,
+                              color: context.lookRaised,
                             ),
                           ),
                         ),

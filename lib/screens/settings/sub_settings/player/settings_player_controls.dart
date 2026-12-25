@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:convert';
 
 import 'package:anymex/constants/contants.dart';
@@ -860,10 +861,6 @@ class _SettingsPlayerControlsState extends State<SettingsPlayerControls> {
       width: width,
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.32),
-        border: Border.all(
-          color: Colors.white.withValues(alpha: 0.35),
-          width: 0.8,
-        ),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -931,11 +928,8 @@ class _SettingsPlayerControlsState extends State<SettingsPlayerControls> {
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 10),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: colorScheme.primaryContainer.opaque(0.18, iReallyMeanIt: true),
+        color: context.lookRaised,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: colorScheme.primary.opaque(0.4, iReallyMeanIt: true),
-        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1121,7 +1115,7 @@ class _SettingsPlayerControlsState extends State<SettingsPlayerControls> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
-                    color: colors.primaryContainer.opaque(0.4),
+                    color: context.lookRaised,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Row(

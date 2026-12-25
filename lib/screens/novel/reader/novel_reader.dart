@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:ui';
 
@@ -247,15 +248,6 @@ class _NovelReaderState extends State<NovelReader>
                       decoration: BoxDecoration(
                         color: context.colors.surface.opaque(0.7),
                         borderRadius: BorderRadius.circular(28),
-                        border: Border.all(
-                            color: context.colors.onSurface.opaque(0.18)),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.opaque(0.15),
-                            blurRadius: 14,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -439,7 +431,7 @@ class _NovelReaderState extends State<NovelReader>
                     vertical: 12,
                   ),
                   decoration: BoxDecoration(
-                    color: context.colors.surfaceContainer,
+                    color: context.lookCard,
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: progressColor.opaque(0.3),

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:anymex/utils/theme_extensions.dart';
@@ -32,7 +33,7 @@ class DelayRow extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: colors.surfaceContainer.withOpacity(0.4),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: isOffset
@@ -129,9 +130,8 @@ class DelayRow extends StatelessWidget {
         width: 32,
         height: 32,
         decoration: BoxDecoration(
-          color: colors.surfaceContainerHighest.withOpacity(0.5),
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: colors.outline.withOpacity(0.1)),
         ),
         child: Icon(icon, size: 18, color: colors.onSurface),
       ),

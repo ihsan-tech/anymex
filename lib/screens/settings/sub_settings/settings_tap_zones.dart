@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/models/reader/tap_zones.dart';
 import 'package:anymex/repositories/tap_zone_repository.dart';
@@ -242,12 +243,8 @@ class VisualZoneEditor extends StatelessWidget {
         return Container(
           margin: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainer,
+            color: context.lookCard,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: theme.colorScheme.primary.withOpacity(0.2),
-              width: 1,
-            ),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -398,10 +395,6 @@ class VisualZoneEditor extends StatelessWidget {
                     margin: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
                       color: Theme.of(context).colorScheme.primary.withOpacity(0.08),
-                      border: Border.all(
-                        color: Theme.of(context).colorScheme.primary.withOpacity(0.2),
-                        width: 1,
-                      ),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Center(
@@ -475,7 +468,7 @@ class _ElegantSegmentedControl extends StatelessWidget {
       height: 50,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(0.2),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(25),
         border: Border.all(
           color: Theme.of(context).dividerColor.withOpacity(0.05),
@@ -498,13 +491,6 @@ class _ElegantSegmentedControl extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.primary,
                     borderRadius: BorderRadius.circular(21),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Theme.of(context).colorScheme.primary.withOpacity(0.3),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
-                      )
-                    ],
                   ),
                 ),
               ),

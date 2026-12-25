@@ -106,16 +106,6 @@ class DonationDialog extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.colors.primary.opaque(0.12, iReallyMeanIt: true),
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: context.colors.primary.opaque(0.28, iReallyMeanIt: true),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: context.colors.primary.opaque(0.15, iReallyMeanIt: true),
-            blurRadius: 16,
-            spreadRadius: 1,
-          ),
-        ],
       ),
       child: Icon(
         Icons.favorite_rounded,
@@ -136,9 +126,6 @@ class DonationDialog extends StatelessWidget {
         color: context.colors.surfaceContainerHighest
             .opaque(0.5, iReallyMeanIt: true),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: context.colors.onSurface.opaque(0.06, iReallyMeanIt: true),
-        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -161,9 +148,6 @@ class DonationDialog extends StatelessWidget {
         decoration: BoxDecoration(
           color: context.colors.primary.opaque(0.08, iReallyMeanIt: true),
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: context.colors.primary.opaque(0.28, iReallyMeanIt: true),
-          ),
         ),
         child: Row(
           children: [

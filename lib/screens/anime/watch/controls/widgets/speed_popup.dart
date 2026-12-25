@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'package:anymex/database/kv_helper.dart';
@@ -342,11 +343,8 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: cs.surfaceContainerHighest.withValues(alpha: 0.45),
+                  color: context.lookCard,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: cs.outlineVariant.withValues(alpha: 0.18),
-                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -378,7 +376,7 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: cs.primaryContainer,
+                  color: context.lookRaised,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Row(
@@ -489,7 +487,7 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
       height: 76,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       decoration: BoxDecoration(
-        color: cs.surfaceContainerLow.withValues(alpha: 0.35),
+        color: context.lookCard,
         border: Border(
           top: BorderSide(
             color: cs.outlineVariant.withValues(alpha: 0.2),
@@ -506,12 +504,8 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
               child: Container(
                 height: 52,
                 decoration: BoxDecoration(
-                  color: cs.surfaceContainerHighest.withValues(alpha: 0.45),
+                  color: context.lookCard,
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(
-                    color: cs.outlineVariant.withValues(alpha: 0.2),
-                    width: 1,
-                  ),
                 ),
                 alignment: Alignment.center,
                 child: Row(

@@ -1,5 +1,6 @@
 library;
 
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 
 import 'dart:io';
@@ -710,7 +711,7 @@ class _LogoAnimationPreviewDialogState
       height: 40,
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: context.colors.surfaceContainerHighest.withOpacity(0.5),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(

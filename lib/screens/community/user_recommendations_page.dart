@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/services/community_service.dart';
 import 'package:anymex/models/Media/media.dart';
@@ -367,7 +368,7 @@ class _Avatar extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: Theme.of(context).colorScheme.primaryContainer,
+        color: context.lookRaised,
       ),
       clipBehavior: Clip.antiAlias,
       child: hasAvatar

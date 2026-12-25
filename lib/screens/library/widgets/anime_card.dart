@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/settings/methods.dart';
 import 'package:anymex/database/isar_models/offline_media.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
@@ -60,7 +61,7 @@ class AnimeCard extends StatelessWidget {
                         borderRadius: BorderRadius.only(
                           bottomRight: Radius.circular(12.multiplyRadius()),
                         ),
-                        color: context.colors.secondaryContainer,
+                        color: context.lookRaised,
                       ),
                       clipBehavior: Clip.antiAlias,
                       child: Row(
@@ -91,7 +92,7 @@ class AnimeCard extends StatelessWidget {
                           topLeft: Radius.circular(12.multiplyRadius()),
                           bottomRight: Radius.circular(12.multiplyRadius()),
                         ),
-                        color: context.colors.secondaryContainer,
+                        color: context.lookRaised,
                       ),
                       clipBehavior: Clip.antiAlias,
                       child: Row(

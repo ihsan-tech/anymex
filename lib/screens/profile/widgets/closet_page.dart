@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/database/comments/model/user_customization.dart';
 import 'package:anymex/l10n/app_localizations.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
@@ -268,7 +269,7 @@ class _ClosetPageState extends State<ClosetPage> {
           margin: const EdgeInsets.all(12),
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
           decoration: BoxDecoration(
-            color: colorScheme.surfaceContainer,
+            color: context.lookCard,
             borderRadius: BorderRadius.circular(20),
           ),
           child: SafeArea(
@@ -394,12 +395,8 @@ class _ClosetPageState extends State<ClosetPage> {
       onTap: () => _openItemPopup(item),
       child: Container(
         decoration: BoxDecoration(
-          color: colorScheme.surfaceContainer,
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: colorScheme.outline.withOpacity(0.08),
-            width: 1.0,
-          ),
         ),
         child: Column(
           children: [
@@ -480,9 +477,8 @@ class _ClosetPageState extends State<ClosetPage> {
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
-          color: colorScheme.surfaceContainer,
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: colorScheme.outline.withOpacity(0.08)),
         ),
         child: Row(
           children: [
@@ -634,7 +630,7 @@ class _ClosetItemPopupState extends State<_ClosetItemPopup> {
       margin: const EdgeInsets.all(12),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainer,
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(20),
       ),
       child: SafeArea(
@@ -811,8 +807,7 @@ class _ClosetItemPopupState extends State<_ClosetItemPopup> {
       height: 150,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: colorScheme.surfaceContainerHigh,
-        border: Border.all(color: colorScheme.outline.withOpacity(0.12)),
+        color: context.lookRaised,
         image: bannerUrl != null && bannerUrl.isNotEmpty
             ? DecorationImage(
                 image: CachedNetworkImageProvider(bannerUrl),

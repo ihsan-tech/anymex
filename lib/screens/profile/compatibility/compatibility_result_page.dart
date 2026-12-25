@@ -429,13 +429,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                   color: borderColor.opaque(0.85),
                   width: 2.5,
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: borderColor.withOpacity(0.2),
-                    blurRadius: 12,
-                    spreadRadius: 2,
-                  ),
-                ],
               ),
               child: ClipOval(
                 child: avatar.isNotEmpty
@@ -1150,9 +1143,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
           decoration: BoxDecoration(
             color: c.surfaceContainerHigh.opaque(0.35),
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: c.outline.opaque(0.08),
-            ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1262,13 +1252,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                 borderRadius: BorderRadius.circular(6),
                 border:
                     Border.all(color: Colors.black.withOpacity(0.5), width: 1),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.35),
-                    blurRadius: 4,
-                    offset: const Offset(1, 1),
-                  ),
-                ],
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(5),
@@ -1806,13 +1789,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               border: Border.all(color: c.primary, width: 1.5),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: c.primary.withOpacity(0.2),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
                             ),
                             child: ClipOval(
                               child: (card.imageUrl != null &&
@@ -1942,9 +1918,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                   decoration: BoxDecoration(
                     color: c.surfaceContainerHigh.opaque(0.45),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: c.outlineVariant.opaque(0.3),
-                    ),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -2127,13 +2100,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                       color: c.primary.opaque(0.6),
                       width: 1.5,
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: c.primary.withOpacity(0.12),
-                        blurRadius: 8,
-                        spreadRadius: 1,
-                      ),
-                    ],
                   ),
                   child: ClipOval(
                     child: (imageUrl != null && imageUrl.isNotEmpty)
@@ -2467,10 +2433,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
           decoration: BoxDecoration(
             color: c.surface.opaque(0.4),
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: c.outline.opaque(0.1),
-              width: 1,
-            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -2660,10 +2622,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                       decoration: BoxDecoration(
                         color: c.surfaceContainerHigh.opaque(0.25),
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                          color: c.outline.opaque(0.08),
-                          width: 1,
-                        ),
                       ),
                       child: Row(
                         children: [

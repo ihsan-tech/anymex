@@ -511,7 +511,7 @@ class HeaderLogoButton extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: context.colors.secondaryContainer.opaque(0.5),
+          color: context.lookRaised,
           shape: BoxShape.circle,
         ),
         child: Center(
@@ -1200,20 +1200,6 @@ class _FloatingHeaderWrapper extends StatelessWidget {
           color: theme.colorScheme.onSurface.opaque(0.08, iReallyMeanIt: true),
           width: 0.5,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.opaque(0.08, iReallyMeanIt: true),
-            blurRadius: 24,
-            spreadRadius: 0,
-            offset: const Offset(0, 4),
-          ),
-          BoxShadow(
-            color: theme.colorScheme.primary.opaque(0.04, iReallyMeanIt: true),
-            blurRadius: 40,
-            spreadRadius: -8,
-            offset: const Offset(0, 8),
-          ),
-        ],
       ),
       child: ClipRRect(
         borderRadius: borderRadius,

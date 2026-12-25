@@ -106,16 +106,6 @@ class MangaSettingsPanel extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: context.lookSheet,
                     borderRadius: paneRadius,
-                    border: Border.all(
-                      color: context.colors.outline.opaque(0.1, iReallyMeanIt: true),
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: context.colors.shadow.opaque(0.18),
-                        blurRadius: 20,
-                        offset: const Offset(0, 8),
-                      ),
-                    ],
                   ),
                   child: ClipRRect(
                     borderRadius: paneRadius,
@@ -393,7 +383,7 @@ class _ReadingModePage extends StatelessWidget {
                   trailing: Container(
                     padding: const EdgeInsets.all(3),
                     decoration: BoxDecoration(
-                      color: context.colors.surfaceContainer,
+                      color: context.lookCard,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
@@ -443,7 +433,7 @@ class _ReadingModePage extends StatelessWidget {
                   trailing: Container(
                     padding: const EdgeInsets.all(3),
                     decoration: BoxDecoration(
-                      color: context.colors.surfaceContainer,
+                      color: context.lookCard,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
@@ -495,7 +485,7 @@ class _ReadingModePage extends StatelessWidget {
                   trailing: Container(
                     padding: const EdgeInsets.all(3),
                     decoration: BoxDecoration(
-                      color: context.colors.surfaceContainer,
+                      color: context.lookCard,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(

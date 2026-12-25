@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/models/Media/media.dart';
 import 'package:anymex/screens/anime/details_page.dart';
@@ -139,7 +140,7 @@ abstract class BaseBigCarouselState<T extends BaseBigCarousel>
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                color: colors.secondaryContainer,
+                color: context.lookRaised,
                 shape: BoxShape.circle,
               ),
               child: Icon(

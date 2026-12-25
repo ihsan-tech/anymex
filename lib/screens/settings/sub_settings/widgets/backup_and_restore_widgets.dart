@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:anymex/controllers/services/backup_restore/backup_restore_service.dart';
@@ -53,11 +54,8 @@ class PasswordInputDialogState extends State<PasswordInputDialog> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
             decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainerHighest.opaque(0.35),
+              color: context.lookCard,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: theme.colorScheme.outline.opaque(0.15),
-              ),
             ),
             child: Row(
               children: [
@@ -131,10 +129,8 @@ class LoadingDialog extends StatelessWidget {
       elevation: 0,
       child: Container(
         decoration: BoxDecoration(
-          color: theme.colorScheme.surfaceContainer.opaque(0.4),
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(10),
-          border:
-              Border.all(color: theme.colorScheme.outlineVariant.opaque(0.5)),
         ),
         child: Padding(
           padding: const EdgeInsets.all(32.0),
@@ -193,10 +189,8 @@ class LibraryDashboard extends StatelessWidget {
     return Expanded(
       child: Container(
         decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surfaceContainer.opaque(0.4),
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-              color: Theme.of(context).colorScheme.outlineVariant.opaque(0.5)),
         ),
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -266,9 +260,8 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
     final theme = Theme.of(context);
     return Container(
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainer.opaque(0.4),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: theme.colorScheme.outlineVariant.opaque(0.5)),
       ),
       child: child,
     );
@@ -378,7 +371,7 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.opaque(0.3),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
@@ -472,7 +465,7 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: theme.colorScheme.primaryContainer.opaque(0.3),
+                color: context.lookRaised,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
@@ -830,7 +823,6 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
         decoration: BoxDecoration(
           color: theme.colorScheme.surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-          border: Border.all(color: theme.colorScheme.outlineVariant),
         ),
         child: Column(
           children: [
@@ -1324,9 +1316,6 @@ class _ExportBackupSheetState extends State<ExportBackupSheet> {
                               color: theme.colorScheme.surfaceContainerHighest
                                   .opaque(0.35),
                               borderRadius: BorderRadius.circular(16),
-                              border: Border.all(
-                                color: theme.colorScheme.outline.opaque(0.15),
-                              ),
                             ),
                             child: Row(
                               children: [
@@ -1387,9 +1376,6 @@ class _ExportBackupSheetState extends State<ExportBackupSheet> {
                               color: theme.colorScheme.surfaceContainerHighest
                                   .opaque(0.35),
                               borderRadius: BorderRadius.circular(16),
-                              border: Border.all(
-                                color: theme.colorScheme.outline.opaque(0.15),
-                              ),
                             ),
                             child: Row(
                               children: [

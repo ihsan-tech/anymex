@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/screens/anime/watch/controller/player_controller.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/episodes_pane.dart';
@@ -164,9 +165,8 @@ class _SyncSubsContentState extends State<_SyncSubsContent> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: cs.surfaceContainerHighest.withOpacity(0.4),
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: cs.outline.withOpacity(0.15)),
         ),
         child: AnymeXText(
           label,
@@ -187,7 +187,6 @@ class _SyncSubsContentState extends State<_SyncSubsContent> {
         decoration: BoxDecoration(
           color: cs.primary.withOpacity(0.1),
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: cs.primary.withOpacity(0.2)),
         ),
         child: Icon(Icons.sync_rounded, size: 18, color: cs.primary),
       ),

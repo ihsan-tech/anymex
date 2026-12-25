@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/models/Media/media.dart';
 import 'package:anymex/models/mangaupdates/news_item.dart';
@@ -65,11 +66,8 @@ class NewsPage extends StatelessWidget {
                           child: Container(
                             padding: const EdgeInsets.all(16),
                             decoration: BoxDecoration(
-                              color: colorScheme.surfaceContainerHighest.opaque(0.4),
+                              color: context.lookCard,
                               borderRadius: BorderRadius.circular(10),
-                              border: Border.all(
-                                color: colorScheme.outline.opaque(0.1),
-                              ),
                             ),
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,

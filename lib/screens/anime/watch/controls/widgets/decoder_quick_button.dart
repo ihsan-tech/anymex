@@ -78,10 +78,6 @@ class DecoderQuickButton extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: const Color(0x66181818),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: Colors.white.withOpacity(0.18),
-                      width: 1.0,
-                    ),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withOpacity(0.25),

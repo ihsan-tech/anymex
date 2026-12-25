@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/screens/settings/sub_settings/settings_about.dart';
 import 'package:anymex/utils/theme_extensions.dart';
@@ -96,7 +97,7 @@ class ProfileSection extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainer,
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -188,7 +189,7 @@ class InfoCard extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           margin: const EdgeInsets.fromLTRB(10, 0, 10, 10),
           decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainerHigh,
+            color: context.lookRaised,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(
@@ -249,7 +250,7 @@ class CustomSection extends StatelessWidget {
           Container(
             padding: const EdgeInsets.fromLTRB(15, 10, 15, 10),
             decoration: BoxDecoration(
-                color: context.colors.surfaceContainerHigh.opaque(0.6),
+                color: context.lookCard,
                 borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(12),
                     topRight: Radius.circular(12))),

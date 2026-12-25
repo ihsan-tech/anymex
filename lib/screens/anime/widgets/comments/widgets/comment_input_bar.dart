@@ -147,10 +147,6 @@ class _CommentInputBarState extends State<CommentInputBar> {
           color: colorScheme.surfaceContainerHighest
               .opaque(0.2, iReallyMeanIt: true),
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: colorScheme.onSurface.opaque(0.08, iReallyMeanIt: true),
-            width: 1,
-          ),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         child: Stack(
@@ -199,11 +195,6 @@ class _CommentInputBarState extends State<CommentInputBar> {
                         decoration: BoxDecoration(
                           color: colorScheme.primary.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            color:
-                                colorScheme.primary.withValues(alpha: 0.25),
-                            width: 1,
-                          ),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -248,11 +239,6 @@ class _CommentInputBarState extends State<CommentInputBar> {
                         decoration: BoxDecoration(
                           color: colorScheme.primary.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            color:
-                                colorScheme.primary.withValues(alpha: 0.25),
-                            width: 1,
-                          ),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -366,10 +352,6 @@ class _CommentInputBarState extends State<CommentInputBar> {
                       decoration: BoxDecoration(
                         color: colorScheme.primary.opaque(0.18, iReallyMeanIt: true),
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(
-                          color: colorScheme.primary.opaque(0.4, iReallyMeanIt: true),
-                          width: 1,
-                        ),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,

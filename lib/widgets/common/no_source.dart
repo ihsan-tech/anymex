@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 import 'package:anymex/screens/extensions/ExtensionScreen.dart';
@@ -20,11 +21,8 @@ class NoSourceSelectedWidget extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 8),
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.2, iReallyMeanIt: true),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: colors.onSurface.opaque(0.08, iReallyMeanIt: true),
-        ),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -33,7 +31,7 @@ class NoSourceSelectedWidget extends StatelessWidget {
             width: 64,
             height: 64,
             decoration: BoxDecoration(
-              color: colors.primaryContainer.opaque(0.25, iReallyMeanIt: true),
+              color: context.lookRaised,
               shape: BoxShape.circle,
             ),
             child: Icon(

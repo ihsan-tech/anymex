@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/database/isar_models/chapter.dart';
 import 'package:anymex/database/isar_models/offline_media.dart';
@@ -66,7 +67,7 @@ class MangaChapterDownloadConfirm extends StatelessWidget {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                color: theme.primaryContainer.opaque(0.3),
+                color: context.lookRaised,
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Icon(HugeIcons.strokeRoundedDownload04,
@@ -95,9 +96,8 @@ class MangaChapterDownloadConfirm extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: theme.surfaceContainer.opaque(0.4),
+              color: context.lookCard,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: theme.outline.opaque(0.12)),
             ),
             child: Column(
               children: [
@@ -132,7 +132,6 @@ class MangaChapterDownloadConfirm extends StatelessWidget {
             decoration: BoxDecoration(
               color: theme.primary.opaque(0.08),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: theme.primary.opaque(0.2)),
             ),
             child: Row(
               children: [

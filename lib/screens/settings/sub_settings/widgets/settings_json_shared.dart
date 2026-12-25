@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:convert';
 
@@ -182,7 +183,7 @@ class JsonThemesSheetState extends State<JsonThemesSheet>
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: context.colors.secondaryContainer,
+                color: context.lookRaised,
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Icon(Icons.style_rounded,
@@ -243,7 +244,7 @@ class JsonThemesSheetState extends State<JsonThemesSheet>
               padding: const EdgeInsets.symmetric(
                   horizontal: 8, vertical: 2),
               decoration: BoxDecoration(
-                color: context.colors.secondaryContainer,
+                color: context.lookRaised,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: AnymeXText(
@@ -495,7 +496,7 @@ class _EmptyState extends StatelessWidget {
             width: 72,
             height: 72,
             decoration: BoxDecoration(
-              color: context.colors.surfaceContainerHighest,
+              color: context.lookRaised,
               borderRadius: BorderRadius.circular(24),
             ),
             child: Icon(Icons.style_outlined,

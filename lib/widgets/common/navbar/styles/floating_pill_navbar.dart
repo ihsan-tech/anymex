@@ -137,14 +137,6 @@ class _FloatingPillNavBarState extends State<_FloatingPillNavBar>
                   .opaque(0.12, iReallyMeanIt: true),
               width: 0.8,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.opaque(0.12, iReallyMeanIt: true),
-                blurRadius: 24,
-                spreadRadius: 0,
-                offset: const Offset(0, 6),
-              ),
-            ],
           ),
           child: ClipRRect(
             borderRadius: borderRadius,
@@ -307,19 +299,6 @@ class _FloatingPillNavBarState extends State<_FloatingPillNavBar>
                                     color: theme.colorScheme.surfaceContainer
                                         .withValues(alpha: 0.95),
                                     borderRadius: BorderRadius.circular(26),
-                                    border: Border.all(
-                                      color: theme.colorScheme.primary
-                                          .withValues(alpha: 0.6),
-                                      width: 1.5,
-                                    ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black
-                                            .withValues(alpha: 0.35),
-                                        blurRadius: 16,
-                                        offset: const Offset(0, 6),
-                                      ),
-                                    ],
                                   ),
                                   child: _FloatingPillNavItem(
                                     item: widget.items[index],

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/watchium/watchium_models.dart';
 import 'package:anymex/controllers/watchium/watchium_service.dart';
@@ -87,7 +88,7 @@ class _WatchiumCreateSheetState extends State<WatchiumCreateSheet> {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: cs.primaryContainer.opaque(0.3),
+              color: context.lookRaised,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(Icons.live_tv_rounded, size: 20, color: cs.primary),
@@ -309,9 +310,8 @@ class _WatchiumCreateSheetState extends State<WatchiumCreateSheet> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
-              color: cs.surfaceContainerLow,
+              color: context.lookCard,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: cs.outline.opaque(0.2)),
             ),
             child: Row(
               children: [
@@ -368,7 +368,6 @@ class _WatchiumCreateSheetState extends State<WatchiumCreateSheet> {
             decoration: BoxDecoration(
               color: cs.primary.opaque(0.08),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: cs.primary.opaque(0.15)),
             ),
             child: Row(
               children: [
@@ -731,9 +730,8 @@ class _WatchiumCreateSheetState extends State<WatchiumCreateSheet> {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 16),
               decoration: BoxDecoration(
-                color: cs.surfaceContainerLow,
+                color: context.lookCard,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: cs.outline.opaque(0.15)),
               ),
               child: SelectableText(
                 code,

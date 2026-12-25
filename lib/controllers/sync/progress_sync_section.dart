@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -64,7 +65,7 @@ class _GistSyncCard extends StatelessWidget {
 
       return Container(
         decoration: BoxDecoration(
-          color: colors.surfaceContainerLow.withOpacity(0.4),
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isLogged
@@ -229,11 +230,8 @@ class _GistSyncCard extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color:
-                                colors.surfaceContainerHigh.withOpacity(0.45),
+                                context.lookCard,
                             borderRadius: BorderRadius.circular(14),
-                            border: Border.all(
-                              color: colors.outlineVariant.withOpacity(0.2),
-                            ),
                           ),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,

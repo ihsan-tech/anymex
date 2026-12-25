@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/models/Anilist/anilist_profile.dart';
@@ -143,12 +144,8 @@ class FavoritesSection extends StatelessWidget {
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: context.theme.colorScheme.surfaceContainer.withOpacity(0.35),
+                          color: context.lookCard,
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: context.theme.colorScheme.outlineVariant
-                                .withOpacity(0.3),
-                          ),
                         ),
                         child: AnymeXText(
                           studio.name ?? '',

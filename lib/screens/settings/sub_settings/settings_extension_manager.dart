@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 
@@ -539,10 +540,8 @@ class _SettingsExtensionManagerState extends State<SettingsExtensionManager> {
         width: double.infinity,
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
-          color: colors.surfaceContainer.withValues(alpha: 0.4),
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(10),
-          border:
-              Border.all(color: colors.outlineVariant.withValues(alpha: 0.5)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -672,7 +671,7 @@ class _SettingsExtensionManagerState extends State<SettingsExtensionManager> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 decoration: BoxDecoration(
-                  color: colors.tertiaryContainer.withValues(alpha: 0.5),
+                  color: context.lookRaised,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -714,7 +713,7 @@ class _SettingsExtensionManagerState extends State<SettingsExtensionManager> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
-            color: colors.surfaceContainerHighest.withValues(alpha: 0.6),
+            color: context.lookCard,
             borderRadius: BorderRadius.circular(8),
           ),
           child: AnymeXText(

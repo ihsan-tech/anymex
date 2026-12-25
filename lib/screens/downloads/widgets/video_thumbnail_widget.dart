@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
@@ -116,7 +117,7 @@ class _VideoThumbnailWidgetState extends State<VideoThumbnailWidget> {
           width: widget.width,
           height: widget.height,
           decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainer.withOpacity(0.5),
+            color: context.lookCard,
           ),
           child: Center(
             child: Icon(

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/screens/anime/misc/calendar.dart';
 import 'package:anymex/screens/anime/misc/list_exporter.dart';
@@ -156,12 +157,8 @@ class _FeatureCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: cs.surfaceContainerHighest.withOpacity(0.3),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: cs.outline.withOpacity(0.12),
-          width: 1,
-        ),
       ),
       child: Material(
         color: Colors.transparent,

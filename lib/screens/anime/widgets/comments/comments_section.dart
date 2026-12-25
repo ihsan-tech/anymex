@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:intl/intl.dart';
 import 'package:anymex/database/comments/model/commentum_role.dart';
@@ -352,12 +353,8 @@ class _CommentSectionState extends State<CommentSection>
       child: Container(
         margin: const EdgeInsets.fromLTRB(16, 10, 16, 0),
         decoration: BoxDecoration(
-          color: colorScheme.surfaceContainer.opaque(0.35, iReallyMeanIt: true),
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: colorScheme.onSurface.opaque(0.08, iReallyMeanIt: true),
-            width: 1,
-          ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -378,11 +375,6 @@ class _CommentSectionState extends State<CommentSection>
                     color: colorScheme.surfaceContainerHighest
                         .opaque(0.2, iReallyMeanIt: true),
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: colorScheme.onSurface
-                          .opaque(0.08, iReallyMeanIt: true),
-                      width: 1,
-                    ),
                   ),
                   child: AnymeXText(
                     context.l10n.needLoginToComment,

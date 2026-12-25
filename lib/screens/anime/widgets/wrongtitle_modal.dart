@@ -131,13 +131,6 @@ class _WrongTitleModalState extends State<WrongTitleModal> {
                       topRight: Radius.circular(22),
                       bottomRight: Radius.circular(22),
                     ),
-                    border: Border.all(
-                      color: Theme.of(context)
-                          .colorScheme
-                          .onSurface
-                          .opaque(0.08, iReallyMeanIt: true),
-                      width: 0.5,
-                    ),
                   ),
                   child: IconButton(
                     padding: EdgeInsets.zero,

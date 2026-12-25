@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:ui';
 
@@ -197,11 +198,6 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
               color: theme.colorScheme.surfaceContainer
                   .opaque(0.45, iReallyMeanIt: true),
               borderRadius: BorderRadius.circular(18.multiplyRadius()),
-              border: Border.all(
-                color: theme.colorScheme.onSurface
-                    .opaque(0.08, iReallyMeanIt: true),
-                width: 0.8,
-              ),
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(18.multiplyRadius()),
@@ -282,11 +278,6 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
                                 color: theme.colorScheme.surfaceContainerHighest
                                     .opaque(0.4, iReallyMeanIt: true),
                                 borderRadius: rightRadius,
-                                border: Border.all(
-                                  color: theme.colorScheme.onSurface
-                                      .opaque(0.06, iReallyMeanIt: true),
-                                  width: 0.8,
-                                ),
                               ),
                               child: Icon(
                                 Icons.arrow_forward_ios_rounded,
@@ -356,11 +347,6 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
             decoration: BoxDecoration(
               color: theme.colorScheme.primary.opaque(0.12, iReallyMeanIt: true),
               borderRadius: leftRadius,
-              border: Border.all(
-                color:
-                    theme.colorScheme.primary.opaque(0.2, iReallyMeanIt: true),
-                width: 0.8,
-              ),
             ),
             child: Icon(
               Iconsax.edit,
@@ -991,12 +977,10 @@ class __ListMediaEditorBottomSheetState
                     child: Container(
                       height: 46,
                       decoration: BoxDecoration(
-                        color: colors.surfaceContainer.withOpacity(0.4),
+                        color: context.lookCard,
                         borderRadius: const BorderRadius.horizontal(
                             left: Radius.circular(12),
                             right: Radius.circular(5)),
-                        border:
-                            Border.all(color: colors.outline.withOpacity(0.1)),
                       ),
                       padding: const EdgeInsets.symmetric(horizontal: 14),
                       child: Row(
@@ -1048,9 +1032,7 @@ class __ListMediaEditorBottomSheetState
                           width: 46,
                           height: 46,
                           decoration: BoxDecoration(
-                            border: Border.all(
-                                color: colors.outline.withOpacity(0.1)),
-                            color: colors.surfaceContainer.withOpacity(0.4),
+                            color: context.lookCard,
                             borderRadius: const BorderRadius.horizontal(
                                 right: Radius.circular(10),
                                 left: Radius.circular(5)),
@@ -1227,9 +1209,7 @@ class __ListMediaEditorBottomSheetState
                     padding: const EdgeInsets.symmetric(
                         horizontal: 20, vertical: 12),
                     decoration: BoxDecoration(
-                      color: colors.surfaceContainer.withOpacity(0.85),
-                      border:
-                          Border.all(color: colors.outline.withOpacity(0.15)),
+                      color: context.lookCard,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:ui' as ui;
 
@@ -490,7 +491,7 @@ class _ActivityCardState extends State<ActivityCard> {
                   bottom: 12,
                 ),
                 decoration: BoxDecoration(
-                  color: context.theme.colorScheme.surfaceContainer,
+                  color: context.lookCard,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: ActivityComposerSheet(
@@ -530,11 +531,8 @@ class _ActivityCardState extends State<ActivityCard> {
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
         decoration: BoxDecoration(
-          color: context.theme.colorScheme.surfaceContainer.withOpacity(0.35),
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: context.theme.colorScheme.outlineVariant.withOpacity(0.22),
-          ),
         ),
         clipBehavior: Clip.antiAlias,
         child: Stack(
@@ -1018,11 +1016,8 @@ class _ActivityActionChip extends StatelessWidget {
             child: Ink(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
-                color: colorScheme.surfaceContainerHighest.withOpacity(0.34),
+                color: context.lookCard,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                  color: colorScheme.outlineVariant.withOpacity(0.32),
-                ),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -1075,9 +1070,6 @@ class _ActivityAnilistCardState extends State<_ActivityAnilistCard> {
               color: context.theme.colorScheme.surfaceContainerHighest
                   .withOpacity(0.42),
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: context.theme.colorScheme.outlineVariant.withOpacity(0.22),
-              ),
             ),
           );
         }
@@ -1113,17 +1105,6 @@ class _ActivityAnilistCardState extends State<_ActivityAnilistCard> {
               color: context.theme.colorScheme.surfaceContainerHighest
                   .withOpacity(0.52),
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color:
-                    context.theme.colorScheme.outlineVariant.withOpacity(0.28),
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: context.theme.colorScheme.shadow.withOpacity(0.05),
-                  blurRadius: 14,
-                  offset: const Offset(0, 5),
-                ),
-              ],
             ),
             child: Row(
               children: [

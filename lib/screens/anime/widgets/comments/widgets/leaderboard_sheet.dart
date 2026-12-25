@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/database/comments/model/leaderboard_entry.dart';
@@ -208,20 +209,13 @@ class _LeaderboardSheetState extends State<LeaderboardSheet> {
 
               return AnymeXContainer(
                 decoration: BoxDecoration(
-                  color: colorScheme.surfaceContainerHigh,
+                  color: context.lookRaised,
                   image: nameplateImg != null
                       ? DecorationImage(
                           image: CachedNetworkImageProvider(nameplateImg),
                           fit: BoxFit.cover,
                         )
                       : null,
-                  boxShadow: [
-                    BoxShadow(
-                      color: colorScheme.shadow.withValues(alpha: 0.15),
-                      blurRadius: 8,
-                      offset: const Offset(0, -2),
-                    ),
-                  ],
                 ),
                 child: AnymeXContainer(
                   padding: const EdgeInsets.symmetric(

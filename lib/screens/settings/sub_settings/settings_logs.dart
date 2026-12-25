@@ -502,10 +502,6 @@ class _SettingsLogsState extends State<SettingsLogs> {
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceVariant.opaque(0.18),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: theme.colorScheme.outline.withOpacity(0.08),
-          width: 0.5,
-        ),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(10),

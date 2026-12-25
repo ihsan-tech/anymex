@@ -79,7 +79,6 @@ class ContinueWatchingCard extends StatelessWidget {
                       color: context.colors.primary
                           .opaque(0.8, iReallyMeanIt: true),
                       borderRadius: BorderRadius.circular(6),
-                      border: Border.all(color: Colors.white12, width: 0.5),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -107,8 +106,6 @@ class ContinueWatchingCard extends StatelessWidget {
                           color:
                               Colors.black.opaque(0.65, iReallyMeanIt: true),
                           shape: BoxShape.circle,
-                          border:
-                              Border.all(color: Colors.white24, width: 0.5),
                         ),
                         child: const Icon(Icons.close_rounded,
                             size: 14, color: Colors.white),
@@ -123,7 +120,6 @@ class ContinueWatchingCard extends StatelessWidget {
                         color: context.colors.primary
                             .opaque(0.8, iReallyMeanIt: true),
                         shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white24),
                       ),
                       child: Icon(
                         Icons.play_arrow_rounded,
@@ -146,13 +142,6 @@ class ContinueWatchingCard extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: colorScheme.primary,
                           borderRadius: BorderRadius.circular(6),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.opaque(0.3),
-                              blurRadius: 4,
-                              offset: const Offset(0, 2),
-                            )
-                          ],
                         ),
                         child: AnymeXText(media.formattedEpisodeTitle ?? '',
                           size: 11,

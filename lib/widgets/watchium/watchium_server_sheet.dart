@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/controllers/watchium/watchium_models.dart';
 import 'package:anymex/database/data_keys/keys.dart';
@@ -156,7 +157,7 @@ class _WatchiumServerSheetContent extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: theme.primaryContainer.opaque(0.3),
+              color: context.lookRaised,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(HugeIcons.strokeRoundedPlay,
@@ -216,12 +217,8 @@ class _ServerTile extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: theme.surfaceContainer.opaque(0.3),
+              color: context.lookCard,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: theme.outline.opaque(0.15),
-                width: 1,
-              ),
             ),
             child: Row(
               children: [

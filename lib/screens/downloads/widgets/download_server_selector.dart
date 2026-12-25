@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'package:anymex/screens/downloads/controller/download_controller.dart';
@@ -262,7 +263,7 @@ class _DownloadServerSelectorState extends State<DownloadServerSelector> {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: theme.primaryContainer.opaque(0.3),
+              color: context.lookRaised,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(HugeIcons.strokeRoundedPlay,
@@ -339,9 +340,8 @@ class _DownloadServerSelectorState extends State<DownloadServerSelector> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                   decoration: BoxDecoration(
-                    color: theme.primaryContainer.opaque(0.3),
+                    color: context.lookRaised,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: theme.primary.opaque(0.4)),
                   ),
                   child:
                       AnymeXText(context.l10n.retry, size: 14, color: theme.primary),
@@ -468,8 +468,6 @@ class _DownloadServerSelectorState extends State<DownloadServerSelector> {
                                         decoration: BoxDecoration(
                                           color: theme.primary.withOpacity(0.12),
                                           borderRadius: BorderRadius.circular(6),
-                                          border: Border.all(
-                                              color: theme.primary.withOpacity(0.3)),
                                         ),
                                         child: Row(
                                           mainAxisSize: MainAxisSize.min,
@@ -738,7 +736,7 @@ class _DownloadServerSelectorState extends State<DownloadServerSelector> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 10, vertical: 8),
                               decoration: BoxDecoration(
-                                color: theme.surfaceContainer.opaque(0.4),
+                                color: context.lookCard,
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Row(
@@ -779,7 +777,7 @@ class _DownloadServerSelectorState extends State<DownloadServerSelector> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 10, vertical: 8),
                               decoration: BoxDecoration(
-                                color: theme.surfaceContainer.opaque(0.4),
+                                color: context.lookCard,
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Row(

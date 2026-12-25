@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/offline/offline_storage_controller.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
@@ -241,23 +242,8 @@ class _ChapterSliverSectionState extends State<ChapterSliverSection> {
             sliver: DecoratedSliver(
               decoration: BoxDecoration(
                 color:
-                    Theme.of(context).colorScheme.surfaceContainer.opaque(0.3),
+                    context.lookCard,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color:
-                      context.colors.outline.opaque(0.2, iReallyMeanIt: true),
-                  width: 1.5,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Theme.of(context)
-                      .colorScheme
-                      .shadow
-                      .opaque(0.08, iReallyMeanIt: true),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
               ),
               sliver: SliverPadding(
                 padding: const EdgeInsets.all(16),
@@ -323,10 +309,6 @@ class _ChapterSliverSectionState extends State<ChapterSliverSection> {
                   .surfaceContainer
                   .opaque(0.3),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: context.colors.outline.opaque(0.2, iReallyMeanIt: true),
-                width: 1.5,
-              ),
             ),
             child: Row(
               children: [
@@ -368,12 +350,6 @@ class _ChapterSliverSectionState extends State<ChapterSliverSection> {
                           .primaryContainer
                           .opaque(0.4),
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: Theme.of(context)
-                            .colorScheme
-                            .outline
-                            .opaque(0.3),
-                      ),
                     ),
                     child: AnymeXText(context.l10n.wrongTitle,
                       size: 12,

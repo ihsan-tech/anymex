@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/database/isar_models/daily_activity.dart';
@@ -742,11 +743,6 @@ class _UserStatsPageState extends State<UserStatsPage> {
                                                 .colors.surfaceContainerHighest,
                                             borderRadius:
                                                 BorderRadius.circular(8),
-                                            border: Border.all(
-                                              color: context
-                                                  .colors.outlineVariant
-                                                  .withOpacity(0.3),
-                                            ),
                                           ),
                                           textStyle: TextStyle(
                                             fontSize: 11,
@@ -819,7 +815,7 @@ class _UserStatsPageState extends State<UserStatsPage> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: context.colors.surfaceContainerLowest.opaque(0.2),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -927,10 +923,6 @@ class _UserStatsPageState extends State<UserStatsPage> {
                         .colorScheme
                         .surfaceContainerHighest
                         .opaque(0.3),
-                    border: Border.all(
-                      color: context.colors.outline
-                          .opaque(0.1, iReallyMeanIt: true),
-                    ),
                   ),
                   child: Material(
                     color: Colors.transparent,

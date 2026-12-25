@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 
@@ -430,7 +431,7 @@ class _SettingsUiState extends State<SettingsUi> {
                               width: double.infinity,
                               margin: const EdgeInsets.symmetric(vertical: 4),
                               decoration: BoxDecoration(
-                                color: theme.colorScheme.surfaceContainerHigh,
+                                color: context.lookRaised,
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: ListTile(

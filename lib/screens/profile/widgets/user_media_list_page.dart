@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:math';
 
@@ -662,7 +663,7 @@ class _UserMediaListPageState extends State<UserMediaListPage>
                     margin:
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                     decoration: BoxDecoration(
-                      color: colors.surfaceContainerHighest.withOpacity(0.5),
+                      color: context.lookCard,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(

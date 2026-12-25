@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/controllers/services/community_service.dart';
@@ -833,9 +834,8 @@ class _RecommendSheetState extends State<RecommendSheet> {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: colors.primaryContainer.withOpacity(0.3),
+                color: context.lookRaised,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: colors.primary.withOpacity(0.3)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -948,10 +948,8 @@ class _RecommendSheetState extends State<RecommendSheet> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: colors.surfaceContainerLow,
+                    color: context.lookCard,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                        color: colors.outlineVariant.withOpacity(0.5)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1064,9 +1062,8 @@ class _RecommendSheetState extends State<RecommendSheet> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: colors.outlineVariant),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:math';
 
@@ -66,7 +67,7 @@ class _ProfileStatsTabState extends State<ProfileStatsTab> {
             height: 50,
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              color: colorScheme.surfaceContainerHighest.withOpacity(0.2),
+              color: context.lookCard,
               borderRadius: BorderRadius.circular(25),
               border: Border.all(
                 color: Theme.of(context).dividerColor.withOpacity(0.05),
@@ -357,15 +358,6 @@ class _ProfileStatsTabState extends State<ProfileStatsTab> {
           decoration: BoxDecoration(
             color: selected ? c.primary : Colors.transparent,
             borderRadius: BorderRadius.circular(21),
-            boxShadow: selected
-                ? [
-                    BoxShadow(
-                      color: c.primary.withOpacity(0.3),
-                      blurRadius: 8,
-                      offset: const Offset(0, 2),
-                    )
-                  ]
-                : null,
           ),
           alignment: Alignment.center,
           child: AnimatedDefaultTextStyle(
@@ -422,10 +414,6 @@ class _ProfileStatsTabState extends State<ProfileStatsTab> {
       decoration: BoxDecoration(
         color: c.surfaceContainerHighest.opaque(0.4),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: c.outline.opaque(0.2),
-          width: 1.5,
-        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -759,10 +747,6 @@ class _ProfileStatsTabState extends State<ProfileStatsTab> {
             decoration: BoxDecoration(
               color: c.surface.opaque(0.4),
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: c.primary.opaque(0.1),
-                width: 1,
-              ),
             ),
             child: Row(
               children: [

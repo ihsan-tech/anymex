@@ -387,7 +387,6 @@ class _SettingsReaderState extends State<SettingsReader> {
             decoration: BoxDecoration(
               color: bgColor.withValues(alpha: _novelBackgroundOpacity),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: colors.outline.opaque(0.12)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/controllers/services/community_service.dart';
@@ -628,7 +629,7 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 5, vertical: 1),
                             decoration: BoxDecoration(
-                              color: colors.primaryContainer.withOpacity(0.4),
+                              color: context.lookRaised,
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: AnymeXText(context.l10n.you,
@@ -776,9 +777,8 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
 
     return Container(
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.35),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.outline.withOpacity(0.12)),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       child: _voteLoading
@@ -859,7 +859,7 @@ class _ReasonAvatar extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: colors.primaryContainer,
+        color: context.lookRaised,
       ),
       clipBehavior: Clip.antiAlias,
       child: hasAvatar

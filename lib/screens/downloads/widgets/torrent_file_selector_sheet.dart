@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -146,7 +147,7 @@ class _TorrentFileSelectorSheetState extends State<TorrentFileSelectorSheet> {
                 child: Container(
                   padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
-                    color: colors.surfaceContainerHighest.withValues(alpha: 0.5),
+                    color: context.lookRaised,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(Icons.close_rounded,

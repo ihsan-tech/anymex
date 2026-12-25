@@ -554,10 +554,6 @@ class _AnilistMediaCardState extends State<_AnilistMediaCard> {
                     color: context.theme.colorScheme.surfaceContainerHighest
                         .withOpacity(0.5),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: context.theme.colorScheme.outlineVariant
-                          .withOpacity(0.3),
-                    ),
                   ),
                   child: Row(
                     children: [

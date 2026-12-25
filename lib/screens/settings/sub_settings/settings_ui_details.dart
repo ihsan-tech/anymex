@@ -513,13 +513,6 @@ class _SettingsUiDetailsState extends State<SettingsUiDetails> {
         decoration: BoxDecoration(
           color: colors.surface,
           borderRadius: BorderRadius.circular(cardRadius),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.4),
-              blurRadius: 28,
-              offset: const Offset(0, 10),
-            ),
-          ],
         ),
       );
     }
@@ -531,13 +524,6 @@ class _SettingsUiDetailsState extends State<SettingsUiDetails> {
         decoration: BoxDecoration(
           color: isOled ? Colors.black : colors.surface,
           borderRadius: BorderRadius.circular(cardRadius),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.4),
-              blurRadius: 28,
-              offset: const Offset(0, 10),
-            ),
-          ],
         ),
         clipBehavior: Clip.antiAlias,
         child: Builder(builder: (context) {
@@ -715,11 +701,6 @@ class _SettingsUiDetailsState extends State<SettingsUiDetails> {
                                   left: Radius.circular(10),
                                   right: Radius.circular(5),
                                 ),
-                                border: Border.all(
-                                  color: colors.primary
-                                      .opaque(0.25, iReallyMeanIt: true),
-                                  width: 1.2,
-                                ),
                               ),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -758,11 +739,6 @@ class _SettingsUiDetailsState extends State<SettingsUiDetails> {
                                 borderRadius: const BorderRadius.horizontal(
                                   left: Radius.circular(5),
                                   right: Radius.circular(10),
-                                ),
-                                border: Border.all(
-                                  color: colors.onSurface
-                                      .opaque(0.08, iReallyMeanIt: true),
-                                  width: 1.2,
                                 ),
                               ),
                               child: Row(
@@ -804,10 +780,6 @@ class _SettingsUiDetailsState extends State<SettingsUiDetails> {
                             color: colors.surfaceContainerHighest
                                 .opaque(0.3, iReallyMeanIt: true),
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(
-                              color: colors.onSurface
-                                  .opaque(0.08, iReallyMeanIt: true),
-                            ),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,

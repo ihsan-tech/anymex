@@ -178,13 +178,6 @@ class _FpsMeterState extends State<FpsMeter> {
                         .withValues(alpha: isDark ? 0.35 : 0.5),
                     width: 1.0,
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: isDark ? 0.28 : 0.12),
-                      blurRadius: 10,
-                      offset: const Offset(0, 3),
-                    ),
-                  ],
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,

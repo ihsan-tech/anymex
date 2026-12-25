@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:anymex/screens/profile/user_profile_page.dart';
@@ -306,7 +307,7 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
                       bottom: 12 + MediaQuery.paddingOf(context).bottom,
                     ),
                     decoration: BoxDecoration(
-                      color: context.theme.colorScheme.surfaceContainer,
+                      color: context.lookCard,
                       border: Border(
                         top: BorderSide(
                           color: context.theme.dividerColor.withOpacity(0.1),

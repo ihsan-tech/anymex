@@ -550,21 +550,6 @@ class _UserProfileHeaderState extends State<UserProfileHeader> {
                                                           .withOpacity(0.5),
                                             )
                                           : null,
-                                      boxShadow: _isFollowHovered
-                                          ? [
-                                              BoxShadow(
-                                                color: widget.isFollowingUser ==
-                                                        true
-                                                    ? const Color(0xFFE85D75)
-                                                        .withOpacity(0.3)
-                                                    : context.theme.colorScheme
-                                                        .primary
-                                                        .withOpacity(0.3),
-                                                blurRadius: 10,
-                                                spreadRadius: 1,
-                                              ),
-                                            ]
-                                          : [],
                                     ),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,

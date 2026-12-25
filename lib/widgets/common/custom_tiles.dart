@@ -175,8 +175,6 @@ class CustomSwitchTile extends StatelessWidget {
           const SizedBox(width: 6),
           Container(
               decoration: BoxDecoration(
-                boxShadow:
-                    switchValue && !disabled ? [glowingShadow(context)] : [],
               ),
               child: Switch(
                 value: switchValue,

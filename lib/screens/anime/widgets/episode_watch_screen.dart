@@ -503,7 +503,6 @@ class _EpisodeWatchScreenState extends State<EpisodeWatchScreen> {
               width: 2,
               color: context.colors.primary,
             ),
-            boxShadow: [glowingShadow(context)],
           ),
           child: AnymeXText(context.l10n.ep2(formatted.toString()),
             variant: TextVariant.bold,

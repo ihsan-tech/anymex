@@ -93,18 +93,6 @@ void _showBottomSheetUI(BuildContext context, String title, String content) {
         decoration: BoxDecoration(
           color: context.colors.surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-          border: Border.all(
-            color: context.colors.outline.opaque(0.12),
-            width: 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: context.colors.shadow.opaque(0.15),
-              blurRadius: 32,
-              offset: const Offset(0, -8),
-              spreadRadius: 0,
-            ),
-          ],
         ),
         child: Column(
           children: [

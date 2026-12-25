@@ -681,10 +681,6 @@ class ActivityComposerSheetState extends State<ActivityComposerSheet> {
                         color: context.theme.colorScheme.surfaceContainerLow
                             .opaque(0.4, iReallyMeanIt: true),
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                          color: context.theme.colorScheme.onSurface
-                              .opaque(0.08, iReallyMeanIt: true),
-                        ),
                       ),
                       child: SingleChildScrollView(
                         child: _textController.text.trim().isEmpty

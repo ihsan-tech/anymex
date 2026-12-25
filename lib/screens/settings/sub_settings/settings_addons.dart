@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/utils/theme_extensions.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_dialog.dart';
@@ -171,7 +172,7 @@ class _SettingsAddonsState extends State<SettingsAddons> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(24),
       ),
       child: Row(
@@ -372,7 +373,7 @@ class _SettingsAddonsState extends State<SettingsAddons> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color:
-              colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
+              context.lookCard,
           borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
@@ -493,7 +494,7 @@ class _SettingsAddonsState extends State<SettingsAddons> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color:
-              colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
+              context.lookCard,
           borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
@@ -559,7 +560,7 @@ class _SettingsAddonsState extends State<SettingsAddons> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(

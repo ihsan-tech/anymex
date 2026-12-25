@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/watchium/watchium_models.dart';
 import 'package:anymex/controllers/watchium/watchium_service.dart';
@@ -499,14 +500,6 @@ class _WatchiumPartyPopupContentState
                             decoration: BoxDecoration(
                               color: cs.primary,
                               borderRadius: BorderRadius.circular(18),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.opaque(0.3,
-                                      iReallyMeanIt: true),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
                             ),
                             child: Icon(Icons.keyboard_arrow_down_rounded,
                                 color: cs.onPrimary, size: 22),
@@ -592,12 +585,8 @@ class _WatchiumPartyPopupContentState
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: cs.surfaceContainerHighest.opaque(0.5,
-                        iReallyMeanIt: true),
+                    color: context.lookCard,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                        color:
-                            cs.outline.opaque(0.2, iReallyMeanIt: true)),
                   ),
                   alignment: Alignment.center,
                   child: AnymeXText(
@@ -802,10 +791,6 @@ class _WatchiumPartyPopupContentState
           decoration: BoxDecoration(
             color: cs.primary.opaque(0.12, iReallyMeanIt: true),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: cs.primary.opaque(0.25, iReallyMeanIt: true),
-              width: 0.8,
-            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -881,7 +866,7 @@ class _WatchiumPartyPopupContentState
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
-                  color: cs.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
+                  color: context.lookCard,
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
                     color: (ready ? Colors.green : Colors.orange)
@@ -943,12 +928,8 @@ class _WatchiumPartyPopupContentState
 
                 return Container(
                   decoration: BoxDecoration(
-                    color: cs.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
+                    color: context.lookCard,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: cs.onSurface.opaque(0.08, iReallyMeanIt: true),
-                      width: 0.8,
-                    ),
                   ),
                   child: AnymeXTile(
                     title: title,
@@ -1045,7 +1026,7 @@ class _WatchiumPartyPopupContentState
         icon: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: cs.surfaceContainerHigh,
+            color: context.lookRaised,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Icon(Icons.more_vert, size: 18, color: cs.onSurface),
@@ -1332,7 +1313,7 @@ class _WatchiumPartyPopupContentState
       child: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: cs.surfaceContainerHigh,
+          color: context.lookRaised,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Icon(

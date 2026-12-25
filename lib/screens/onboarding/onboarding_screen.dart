@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 
 import 'package:anymex/constants/contants.dart';
@@ -344,7 +345,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       width: double.infinity,
       padding: padding ?? const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
       ),
       child: child,

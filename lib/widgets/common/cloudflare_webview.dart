@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/utils/function.dart';
 import 'package:anymex/widgets/non_widgets/snackbar.dart';
@@ -190,14 +191,7 @@ class _CloudflareBypassWebViewState extends State<CloudflareBypassWebView> {
             Container(
               padding: const EdgeInsets.fromLTRB(4, 8, 8, 12),
               decoration: BoxDecoration(
-                color: colors.surfaceContainer,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.12),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
+                color: context.lookCard,
               ),
               child: Row(
                 children: [

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/screens/anime/watch/controller/player_controller.dart';
 import 'package:anymex/screens/anime/watch/controller/player_utils.dart';
@@ -20,7 +21,7 @@ class ChaptersBottomSheet extends StatelessWidget {
       ),
       padding: const EdgeInsets.symmetric(vertical: 16),
       decoration: BoxDecoration(
-        color: cs.surfaceContainerHighest,
+        color: context.lookRaised,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
       ),
       child: Column(

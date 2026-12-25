@@ -42,10 +42,6 @@ class IosMediaIndicatorTheme extends MediaIndicatorTheme {
                 decoration: BoxDecoration(
                   color: colors.surface.opaque(0.2),
                   borderRadius: BorderRadius.circular(32),
-                  border: Border.all(
-                    color: Colors.white.opaque(0.1),
-                    width: 1,
-                  ),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.opaque(0.1),

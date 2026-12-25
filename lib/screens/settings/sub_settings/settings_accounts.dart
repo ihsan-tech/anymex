@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/controllers/services/storage/anymex_cache_manager.dart';
@@ -130,7 +131,7 @@ class _SettingsAccountsState extends State<SettingsAccounts> {
       height: 38,
       padding: const EdgeInsets.all(7),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.35),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Image.asset(

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
@@ -229,7 +230,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
         width: double.infinity,
         height: 280,
         decoration: BoxDecoration(
-          color: colorScheme.surfaceContainerLowest.withValues(alpha: 0.3),
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: colorScheme.outline.opaque(0.2),
@@ -244,7 +245,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
               width: 80,
               height: 80,
               decoration: BoxDecoration(
-                color: colorScheme.primaryContainer,
+                color: context.lookRaised,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Icon(
@@ -333,13 +334,6 @@ class _SauceFinderViewState extends State<SauceFinderView> {
           decoration: BoxDecoration(
             color: colorScheme.primary,
             borderRadius: BorderRadius.circular(10),
-            boxShadow: [
-              BoxShadow(
-                color: colorScheme.primary.opaque(0.3),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
-              ),
-            ],
           ),
           child: Material(
             color: Colors.transparent,
@@ -382,10 +376,8 @@ class _SauceFinderViewState extends State<SauceFinderView> {
           width: double.infinity,
           height: 48,
           decoration: BoxDecoration(
-              color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                  color: colorScheme.outline.withValues(alpha: 0.5))),
+              color: context.lookCard,
+              borderRadius: BorderRadius.circular(14)),
           child: Material(
             color: Colors.transparent,
             child: InkWell(
@@ -450,7 +442,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
       width: double.infinity,
       padding: const EdgeInsets.all(40),
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLowest.withValues(alpha: 0.3),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(24),
       ),
       child: Column(
@@ -576,7 +568,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
       width: double.infinity,
       height: 300,
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLowest.withValues(alpha: 0.3),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -586,7 +578,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
             width: 80,
             height: 80,
             decoration: BoxDecoration(
-              color: colorScheme.surfaceContainerHighest,
+              color: context.lookRaised,
               borderRadius: BorderRadius.circular(20),
             ),
             child: Icon(
@@ -623,12 +615,8 @@ class _SauceFinderViewState extends State<SauceFinderView> {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLowest.withValues(alpha: 0.3),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: colorScheme.outline.opaque(0.1),
-          width: 1,
-        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -684,13 +672,6 @@ class _SauceFinderViewState extends State<SauceFinderView> {
                   decoration: BoxDecoration(
                     color: colorScheme.primary,
                     borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
-                      BoxShadow(
-                        color: colorScheme.primary.opaque(0.3),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
                   ),
                   child: Material(
                     color: Colors.transparent,

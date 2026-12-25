@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:async';
 import 'dart:math';
 
@@ -834,12 +835,8 @@ class _LoaderLogSession {
                       width: double.infinity,
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: colors.surfaceContainer.withValues(alpha: 0.55),
+                        color: dialogCtx.lookCard,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                          color: colors.outlineVariant.withValues(alpha: 0.18),
-                          width: 0.8,
-                        ),
                       ),
                       child: Obx(
                         () => ListView.separated(

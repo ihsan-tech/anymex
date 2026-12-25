@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:anymex/utils/theme_extensions.dart';
@@ -96,18 +97,8 @@ class _DictionaryPopupState extends State<DictionaryPopup>
               maxHeight: MediaQuery.sizeOf(context).height * 0.4,
             ),
             decoration: BoxDecoration(
-              color: context.colors.surfaceContainer,
+              color: context.lookCard,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: context.colors.outline.opaque(0.2),
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.opaque(0.2),
-                  blurRadius: 20,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,

@@ -242,9 +242,6 @@ class _WatchOfflineState extends State<WatchOffline> {
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceVariant.opaque(0.3),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: theme.colorScheme.outline.opaque(0.2),
-        ),
       ),
       child: Row(
         children: [
@@ -502,9 +499,6 @@ class _WatchOfflineState extends State<WatchOffline> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
           color: theme.colorScheme.surfaceVariant.opaque(0.3),
-          border: Border.all(
-            color: theme.colorScheme.outline.opaque(0.1),
-          ),
         ),
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -516,9 +510,6 @@ class _WatchOfflineState extends State<WatchOffline> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
                   color: theme.colorScheme.primary.opaque(0.1),
-                  border: Border.all(
-                    color: theme.colorScheme.primary.opaque(0.3),
-                  ),
                 ),
                 child: _buildPosterWidget(theme, poster),
               ),
@@ -585,9 +576,6 @@ class _WatchOfflineState extends State<WatchOffline> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
           color: theme.colorScheme.surfaceVariant.opaque(0.3),
-          border: Border.all(
-            color: theme.colorScheme.outline.opaque(0.1),
-          ),
         ),
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -599,9 +587,6 @@ class _WatchOfflineState extends State<WatchOffline> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
                   color: theme.colorScheme.primary.opaque(0.1),
-                  border: Border.all(
-                    color: theme.colorScheme.primary.opaque(0.3),
-                  ),
                 ),
                 child: _buildPosterWidget(theme, season.poster),
               ),
@@ -653,9 +638,6 @@ class _WatchOfflineState extends State<WatchOffline> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
           color: theme.colorScheme.surfaceVariant.opaque(0.3),
-          border: Border.all(
-            color: theme.colorScheme.outline.opaque(0.1),
-          ),
         ),
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -667,9 +649,6 @@ class _WatchOfflineState extends State<WatchOffline> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
                   color: theme.colorScheme.primary.opaque(0.1),
-                  border: Border.all(
-                    color: theme.colorScheme.primary.opaque(0.3),
-                  ),
                 ),
                 child: _buildPosterWidget(theme, chapter!.poster),
               ),
@@ -719,9 +698,6 @@ class _WatchOfflineState extends State<WatchOffline> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
           color: theme.colorScheme.surfaceVariant.opaque(0.3),
-          border: Border.all(
-            color: theme.colorScheme.outline.opaque(0.1),
-          ),
         ),
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -733,9 +709,6 @@ class _WatchOfflineState extends State<WatchOffline> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
                   color: theme.colorScheme.primary.opaque(0.1),
-                  border: Border.all(
-                    color: theme.colorScheme.primary.opaque(0.3),
-                  ),
                 ),
                 child: _buildPosterWidget(theme, ''),
               ),
@@ -1005,10 +978,6 @@ class _WatchOfflineState extends State<WatchOffline> {
       decoration: BoxDecoration(
         color: Get.theme.colorScheme.surfaceContainerHighest.opaque(0.6),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: Get.theme.colorScheme.outline.opaque(0.12),
-          width: 1,
-        ),
       ),
       padding: const EdgeInsets.all(4),
       child: Row(
@@ -1062,15 +1031,6 @@ class _WatchOfflineState extends State<WatchOffline> {
         decoration: BoxDecoration(
           color: isSelected ? theme.colorScheme.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(10),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: theme.colorScheme.primary.opaque(0.3),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
-                  ),
-                ]
-              : null,
         ),
         child: Material(
           color: Colors.transparent,
@@ -1172,9 +1132,6 @@ class _WatchOfflineState extends State<WatchOffline> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
           color: theme.colorScheme.surfaceVariant.opaque(0.3),
-          border: Border.all(
-            color: theme.colorScheme.outline.opaque(0.1),
-          ),
         ),
         child: Padding(
           padding: const EdgeInsets.all(16),

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/watchium/watchium_models.dart';
 import 'package:anymex/controllers/watchium/watchium_service.dart';
@@ -250,12 +251,8 @@ class _WatchTogetherPopupContentState
           width: double.infinity,
           padding: const EdgeInsets.symmetric(vertical: 16),
           decoration: BoxDecoration(
-            color: cs.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
+            color: context.lookCard,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: cs.onSurface.opaque(0.08, iReallyMeanIt: true),
-              width: 0.8,
-            ),
           ),
           child: SelectableText(
             code,
@@ -317,7 +314,7 @@ class _WatchTogetherPopupContentState
                 child: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: cs.surfaceContainerHigh,
+                    color: context.lookRaised,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(

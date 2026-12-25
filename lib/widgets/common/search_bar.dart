@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/services/widgets/widgets_builders.dart';
 import 'package:anymex/controllers/settings/methods.dart';
@@ -195,13 +196,8 @@ class TappableSearchBar extends StatelessWidget {
             height: 48,
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
             decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainerHighest.opaque(0.35),
+              color: context.lookCard,
               borderRadius: borderRadius,
-              border: Border.all(
-                color: theme.colorScheme.onSurface
-                    .opaque(0.08, iReallyMeanIt: true),
-                width: 0.5,
-              ),
             ),
             child: Row(
               children: [

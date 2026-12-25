@@ -192,7 +192,7 @@ class _SettingsExtensionsState extends State<SettingsExtensions> {
       height: 40,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.55, iReallyMeanIt: true),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(14),
       ),
       clipBehavior: Clip.antiAlias,
@@ -489,7 +489,7 @@ class _SettingsExtensionsState extends State<SettingsExtensions> {
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             color:
-                colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
+                context.lookCard,
             borderRadius: BorderRadius.circular(10),
           ),
           child: Column(
@@ -542,7 +542,7 @@ class _SettingsExtensionsState extends State<SettingsExtensions> {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color:
-                colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
+                context.lookCard,
             borderRadius: BorderRadius.circular(10),
           ),
           child: Column(

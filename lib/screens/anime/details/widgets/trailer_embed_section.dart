@@ -400,13 +400,6 @@ class _TrailerEmbedPlayerState extends State<TrailerEmbedPlayer> {
                     decoration: BoxDecoration(
                       color: colors.primary.withValues(alpha: 0.92),
                       shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.35),
-                          blurRadius: 12,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
                     ),
                     child: Icon(
                       Icons.play_arrow_rounded,

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/database/comments/model/comment.dart';
@@ -389,15 +390,7 @@ class _UserCommentsSheetContentState extends State<_UserCommentsSheetContent> {
   static Widget _buildDefaultBanner(ColorScheme colorScheme) {
     return AnymeXContainer(
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            colorScheme.primary.withOpacity(0.3),
-            colorScheme.secondary.withOpacity(0.2),
-            colorScheme.surfaceContainerHigh,
-          ],
-        ),
+        color: colorScheme.surfaceContainer,
       ),
     );
   }
@@ -464,13 +457,6 @@ class _UserCommentsSheetContentState extends State<_UserCommentsSheetContent> {
               image: CachedNetworkImageProvider(resolvedUrl),
               fit: BoxFit.cover,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.2),
-                blurRadius: 8,
-                offset: const Offset(0, 2),
-              ),
-            ],
           ),
           child: AnymeXContainer(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),

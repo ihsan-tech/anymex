@@ -125,16 +125,6 @@ class MediaModeSelector extends StatelessWidget {
                 width: 0.8,
               )
             : null,
-        boxShadow: isVertical
-            ? [
-                BoxShadow(
-                  color: Colors.black.opaque(0.12, iReallyMeanIt: true),
-                  blurRadius: 24,
-                  spreadRadius: 0,
-                  offset: const Offset(0, 6),
-                ),
-              ]
-            : null,
       );
 
       final options = customOptions!.map((opt) {
@@ -266,16 +256,6 @@ class MediaModeSelector extends StatelessWidget {
                     .opaque(0.12, iReallyMeanIt: true),
                 width: 0.8,
               )
-            : null,
-        boxShadow: isVertical
-            ? [
-                BoxShadow(
-                  color: Colors.black.opaque(0.12, iReallyMeanIt: true),
-                  blurRadius: 24,
-                  spreadRadius: 0,
-                  offset: const Offset(0, 6),
-                ),
-              ]
             : null,
       );
     

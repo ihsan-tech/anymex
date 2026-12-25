@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 
 import 'package:anymex/controllers/settings/settings.dart';
@@ -434,10 +435,8 @@ class _SettingsPlayerEngineState extends State<SettingsPlayerEngine> {
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
                     color:
-                        colors.surfaceContainerHighest.withValues(alpha: 0.4),
+                        context.lookCard,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                        color: colors.outline.withValues(alpha: 0.1)),
                   ),
                   child: Row(
                     children: [
@@ -480,10 +479,8 @@ class _SettingsPlayerEngineState extends State<SettingsPlayerEngine> {
                   child: Container(
                     decoration: BoxDecoration(
                       color:
-                          colors.surfaceContainerHighest.withValues(alpha: 0.3),
+                          context.lookCard,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                          color: colors.outline.withValues(alpha: 0.2)),
                     ),
                     padding: const EdgeInsets.all(12),
                     child: TextField(
@@ -559,11 +556,8 @@ class _SettingsPlayerEngineState extends State<SettingsPlayerEngine> {
       margin: const EdgeInsets.fromLTRB(10, 4, 10, 10),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: context.colors.primaryContainer.opaque(0.2),
+        color: context.lookRaised,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: context.colors.primary.opaque(0.35),
-        ),
       ),
       child: Row(
         children: [

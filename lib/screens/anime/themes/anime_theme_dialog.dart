@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:ui';
 
@@ -200,19 +201,8 @@ class _AnimeThemePlayerDialogState extends State<AnimeThemePlayerDialog> {
           desktopValue: 500.0,
         ),
         decoration: BoxDecoration(
-          color: colors.surfaceContainer.withValues(alpha: 0.95),
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(24.multiplyRadius()),
-          border: Border.all(
-            color: colors.outlineVariant.withValues(alpha: 0.3),
-            width: 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.35),
-              blurRadius: 30,
-              offset: const Offset(0, 10),
-            ),
-          ],
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(24.multiplyRadius()),
@@ -409,13 +399,6 @@ class _AnimeThemePlayerDialogState extends State<AnimeThemePlayerDialog> {
                           decoration: BoxDecoration(
                             color: colors.primary,
                             shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: colors.primary.withValues(alpha: 0.35),
-                                blurRadius: 14,
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
                           ),
                           child: Icon(
                             _isPlaying

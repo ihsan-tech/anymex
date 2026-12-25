@@ -106,11 +106,6 @@ class _InstalledExtensionsGridViewState
                   color:
                       context.colors.primary.opaque(0.12, iReallyMeanIt: true),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color:
-                        context.colors.primary.opaque(0.2, iReallyMeanIt: true),
-                    width: 0.5,
-                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -244,11 +239,6 @@ class _ExtensionCard extends StatelessWidget {
           color: theme.colorScheme.surfaceContainerHighest
               .opaque(0.35, iReallyMeanIt: true),
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color:
-                theme.colorScheme.onSurface.opaque(0.08, iReallyMeanIt: true),
-            width: 0.5,
-          ),
         ),
         child: Row(
           children: [

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/models/Anilist/anilist_profile.dart';
 import 'package:anymex/screens/profile/widgets/user_media_list_page.dart';
@@ -146,39 +147,6 @@ class DesktopStatsGrid extends StatelessWidget {
                           width: isHovered ? 2.5 : 1.0,
                           strokeAlign: BorderSide.strokeAlignOutside,
                         ),
-                        boxShadow: hasThumbs
-                            ? [
-                                BoxShadow(
-                                  color: Colors.black
-                                      .withOpacity(isHovered ? 0.7 : 0.45),
-                                  blurRadius: isHovered ? 24 : 20,
-                                  spreadRadius: isHovered ? 4 : 2,
-                                  offset: const Offset(0, 8),
-                                ),
-                                if (isHovered)
-                                  BoxShadow(
-                                    color: context.theme.colorScheme.primary
-                                        .withOpacity(0.4),
-                                    blurRadius: 28,
-                                    spreadRadius: 6,
-                                  ),
-                              ]
-                            : (isHovered
-                                ? [
-                                    BoxShadow(
-                                      color: Colors.black.withOpacity(0.2),
-                                      blurRadius: 16,
-                                      spreadRadius: 2,
-                                      offset: const Offset(0, 4),
-                                    ),
-                                    BoxShadow(
-                                      color: context.theme.colorScheme.primary
-                                          .withOpacity(0.35),
-                                      blurRadius: 24,
-                                      spreadRadius: 4,
-                                    ),
-                                  ]
-                                : null),
                       ),
                       child: Stack(
                         children: [
@@ -347,7 +315,7 @@ class ScoreCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(compact ? 10 : 12),
       decoration: BoxDecoration(
-        color: context.theme.colorScheme.secondaryContainer.withOpacity(0.35),
+        color: context.lookRaised,
         borderRadius: BorderRadius.circular(compact ? 14 : 16),
       ),
       child: Row(
@@ -497,15 +465,6 @@ class _PressableHighlightCardState extends State<_PressableHighlightCard> {
                       : colors.outlineVariant.withOpacity(0.3),
                   width: widget.imageUrl != null && _isPressed ? 1.5 : 1,
                 ),
-                boxShadow: widget.imageUrl != null && _isPressed
-                    ? [
-                        BoxShadow(
-                          color: colors.primary.withOpacity(0.3),
-                          blurRadius: 16,
-                          spreadRadius: 2,
-                        )
-                      ]
-                    : null,
               ),
               child: Stack(
                 fit: StackFit.passthrough,

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/service_handler/params.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
@@ -330,7 +331,7 @@ class _TrackSheetState extends State<_TrackSheet> {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: theme.surfaceContainer.withOpacity(0.3),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: bound
@@ -575,10 +576,8 @@ class _TrackSheetState extends State<_TrackSheet> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
               decoration: BoxDecoration(
-                color: theme.surfaceContainer.withOpacity(0.3),
+                color: context.lookCard,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                    color: theme.outlineVariant.withOpacity(0.15)),
               ),
               child: Row(
                 children: categories.map((c) {
@@ -810,9 +809,8 @@ class _TrackSheetState extends State<_TrackSheet> {
   ) {
     return Container(
       decoration: BoxDecoration(
-        color: theme.surfaceContainer.withOpacity(0.25),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: theme.outlineVariant.withOpacity(0.15)),
       ),
       child: ListTile(
         contentPadding:

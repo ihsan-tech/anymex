@@ -444,7 +444,6 @@ Map<String, Widget> buildPlayerControlButtonMap(
                         decoration: BoxDecoration(
                           color: Colors.red,
                           borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: Colors.white, width: 1.2),
                         ),
                         alignment: Alignment.center,
                         child: Text(
@@ -463,10 +462,6 @@ Map<String, Widget> buildPlayerControlButtonMap(
                         decoration: BoxDecoration(
                           color: Colors.red,
                           shape: BoxShape.circle,
-                          border: Border.all(
-                            color: Colors.white,
-                            width: 1.5,
-                          ),
                         ),
                       ),
               ),

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/controllers/services/anilist/anilist_data.dart';
@@ -317,12 +318,8 @@ List<Widget> _withSpacers(List<Widget> widgets, double spacing) {
 
 BoxDecoration _cardDecoration(ColorScheme colors) {
   return BoxDecoration(
-    color: colors.surfaceContainerHighest.opaque(0.4, iReallyMeanIt: true),
+    color: colors.surfaceContainerLow,
     borderRadius: BorderRadius.circular(28),
-    border: Border.all(
-      color: colors.onSurface.opaque(0.07, iReallyMeanIt: true),
-      width: 1,
-    ),
   );
 }
 
@@ -833,12 +830,6 @@ Widget buildStatsGrid(BuildContext context, Media media,
                     decoration: BoxDecoration(
                       color: statusDotColor,
                       shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: statusDotColor.withValues(alpha: 0.5),
-                          blurRadius: 4,
-                        ),
-                      ],
                     ),
                   ),
                   const SizedBox(width: 6),
@@ -1845,7 +1836,7 @@ Widget? buildSeasonsSection(BuildContext context, Media mediaData) {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: colors.surfaceContainerHighest,
+              color: context.lookRaised,
               shape: BoxShape.circle,
               border: Border.all(color: colors.surfaceContainer, width: 4),
             ),
@@ -1886,7 +1877,7 @@ Widget? buildSeasonsSection(BuildContext context, Media mediaData) {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: colors.surfaceContainerHighest,
+              color: context.lookRaised,
               shape: BoxShape.circle,
               border: Border.all(color: colors.surfaceContainer, width: 4),
             ),
@@ -2180,11 +2171,8 @@ Widget? buildExtensionExtraInfoCard(BuildContext context, Media media) {
     width: double.infinity,
     padding: const EdgeInsets.all(14),
     decoration: BoxDecoration(
-      color: colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
+      color: context.lookCard,
       borderRadius: BorderRadius.circular(10),
-      border: Border.all(
-        color: colors.outlineVariant.opaque(0.2, iReallyMeanIt: true),
-      ),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -2234,11 +2222,8 @@ Widget? buildExternalLinksCard(BuildContext context, Media media) {
     width: double.infinity,
     padding: const EdgeInsets.all(14),
     decoration: BoxDecoration(
-      color: colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
+      color: context.lookCard,
       borderRadius: BorderRadius.circular(10),
-      border: Border.all(
-        color: colors.outlineVariant.opaque(0.2, iReallyMeanIt: true),
-      ),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,

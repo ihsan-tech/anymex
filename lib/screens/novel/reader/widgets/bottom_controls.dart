@@ -339,11 +339,8 @@ class NovelBottomControls extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: context.colors.surfaceContainer,
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(40),
-          border: Border.all(
-            color: context.colors.outlineVariant.opaque(0.5),
-          ),
         ),
         child: Row(
           children: [

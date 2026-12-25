@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:async';
 
 import 'package:anymex/controllers/service_handler/params.dart';
@@ -531,7 +532,7 @@ class _RateAndCompleteDialogState extends State<RateAndCompleteDialog> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
               decoration: BoxDecoration(
-                color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+                color: context.lookCard,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Row(

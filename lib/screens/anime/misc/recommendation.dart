@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/ai/animeo.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
@@ -402,11 +403,8 @@ class _AIRecommendationState extends State<AIRecommendation> {
         child: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: colors.surfaceContainerHighest.opaque(0.35, iReallyMeanIt: true),
+            color: context.lookCard,
             borderRadius: BorderRadius.circular(16.multiplyRoundness()),
-            border: Border.all(
-              color: colors.outline.opaque(0.12, iReallyMeanIt: true),
-            ),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,

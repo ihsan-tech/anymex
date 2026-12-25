@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 
@@ -189,9 +190,8 @@ class _SettingsDonationState extends State<SettingsDonation> {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: colors.surfaceContainer.opaque(0.4),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: colors.primary.opaque(0.25), width: 1.2),
       ),
       child: Column(
         children: [
@@ -298,10 +298,6 @@ class _SettingsDonationState extends State<SettingsDonation> {
                         color: colors.surfaceContainerHighest
                             .opaque(0.6, iReallyMeanIt: true),
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                          color: colors.outlineVariant
-                              .opaque(0.25, iReallyMeanIt: true),
-                        ),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -333,14 +329,6 @@ class _SettingsDonationState extends State<SettingsDonation> {
                       decoration: BoxDecoration(
                         color: colors.primary,
                         borderRadius: BorderRadius.circular(10),
-                        boxShadow: [
-                          BoxShadow(
-                            color: colors.primary
-                                .opaque(0.25, iReallyMeanIt: true),
-                            blurRadius: 10,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,

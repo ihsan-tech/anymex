@@ -253,10 +253,6 @@ class _CollapsibleBoxState extends State<_CollapsibleBox>
         decoration: BoxDecoration(
           color: widget.colorScheme.surfaceContainerHighest.opaque(0.35),
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: widget.colorScheme.outline.opaque(0.15, iReallyMeanIt: true),
-            width: 1.5,
-          ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
