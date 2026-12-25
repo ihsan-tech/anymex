@@ -1,0 +1,124 @@
+import 'package:anymex/constants/app_look.dart';
+import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+/// Equal-width switch, such as Anime / Manga / Novel.
+/// With many labels it scrolls sideways instead of squeezing the text.
+class AppSegmented extends StatelessWidget {
+  final List<String> labels;
+  final int selectedIndex;
+  final ValueChanged<int> onChanged;
+  final double height;
+  final double fontSize;
+  final List<Widget Function(Color color, double size)?>? iconBuilders;
+
+  const AppSegmented({
+    super.key,
+    required this.labels,
+    required this.selectedIndex,
+    required this.onChanged,
+    this.height = 44,
+    this.fontSize = 13,
+    this.iconBuilders,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final fits = labels.length <= 4;
+
+    final row = Row(
+      mainAxisSize: fits ? MainAxisSize.max : MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < labels.length; i++)
+          if (fits)
+            Expanded(child: _segment(context, i, scrolls: false))
+          else
+            _segment(context, i, scrolls: true),
+      ],
+    );
+
+    return Container(
+      height: height,
+      padding: const EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: fits
+          ? row
+          : ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: row,
+              ),
+            ),
+    );
+  }
+
+  Widget _segment(BuildContext context, int index, {required bool scrolls}) {
+    final colors = Theme.of(context).colorScheme;
+    final selected = index == selectedIndex;
+    final foreground = selected ? colors.onSurface : context.lookMuted;
+    final builders = iconBuilders;
+    final icon =
+        builders != null && index < builders.length ? builders[index] : null;
+
+    return Builder(
+      builder: (segmentContext) => Semantics(
+        button: true,
+        selected: selected,
+        label: labels[index],
+        excludeSemantics: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            if (selected) return;
+            HapticFeedback.selectionClick();
+            onChanged(index);
+            if (scrolls) {
+              Scrollable.ensureVisible(
+                segmentContext,
+                duration: const Duration(milliseconds: 250),
+                curve: Curves.easeInOut,
+                alignment: 0.5,
+              );
+            }
+          },
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.center,
+            padding: EdgeInsets.symmetric(horizontal: scrolls ? 16 : 6),
+            decoration: BoxDecoration(
+              color: selected
+                  ? context.lookRaised
+                  : context.lookRaised.withValues(alpha: 0),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (icon != null) ...[
+                  icon(foreground, fontSize + 4),
+                  const SizedBox(width: 7),
+                ],
+                Flexible(
+                  child: AnymeXText(
+                    labels[index],
+                    size: fontSize,
+                    maxLines: 1,
+                    variant: TextVariant.semiBold,
+                    color: foreground,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

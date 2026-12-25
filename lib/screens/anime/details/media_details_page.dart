@@ -1,0 +1,1584 @@
+import 'package:anymex/l10n/l10n_extension.dart';
+import 'dart:ui';
+import 'package:anymex/database/isar_models/episode.dart';
+import 'package:anymex/utils/media_share.dart';
+import 'package:anymex/models/Media/media.dart';
+import 'package:anymex/screens/anime/details/controller/media_details_controller.dart';
+import 'package:iconsax/iconsax.dart';
+import 'package:hugeicons/hugeicons.dart';
+import 'package:anymex/screens/anime/details/widgets/media_stats_section.dart';
+import 'package:anymex/screens/anime/details/widgets/media_characters_section.dart';
+import 'package:anymex/screens/anime/details/widgets/media_quick_actions.dart';
+import 'package:anymex/screens/anime/widgets/comments/comments_section.dart';
+import 'package:anymex/screens/anime/widgets/comments/controller/comment_preloader.dart';
+import 'package:anymex/screens/anime/widgets/comments/controller/comments_controller.dart';
+import 'package:anymex/screens/anime/widgets/comments/widgets/comment_input_bar.dart';
+import 'package:anymex/screens/anime/widgets/comments/widgets/leaderboard_sheet.dart';
+import 'package:anymex/widgets/common/policy_sheet.dart';
+import 'package:anymex/screens/anime/widgets/episode_section.dart';
+import 'package:anymex/screens/manga/widgets/chapter_section.dart';
+import 'package:anymex/utils/string_extensions.dart';
+import 'package:anymex/utils/theme_extensions.dart';
+import 'package:anymex/utils/function.dart' hide StringExtensions;
+import 'package:anymex/utils/ui_extensions/sizing.dart';
+import 'package:shimmer/shimmer.dart';
+import 'package:anymex/screens/anime/widgets/episode_list_builder.dart';
+import 'package:anymex/screens/manga/reading_page.dart';
+import 'package:anymex/screens/novel/reader/novel_reader.dart';
+import 'package:anymex/screens/manga/widgets/track_dialog.dart';
+import 'package:anymex/database/data_keys/keys.dart';
+import 'package:anymex/services/local_library/local_library_paths.dart';
+import 'package:anymex/utils/color_extractor.dart';
+import 'package:anymex/controllers/track/track_binding_controller.dart';
+import 'package:anymex/controllers/service_handler/service_handler.dart';
+import 'package:anymex/controllers/settings/settings.dart';
+import 'package:anymex/widgets/anime/media_header.dart';
+import 'package:anymex/widgets/anymex_widgets/anymex_titlebar.dart';
+import 'package:anymex/widgets/common/anymex_scaffold.dart';
+import 'package:anymex/widgets/common/baked_blur_image.dart';
+import 'package:anymex/widgets/common/reusable_carousel.dart';
+import 'package:anymex_extension_runtime_bridge/anymex_extension_runtime_bridge.dart';
+import 'package:anymex/widgets/anymex_widgets/anymex_container.dart';
+import 'package:anymex/widgets/anymex_widgets/anymex_image.dart';
+import 'package:anymex/widgets/common/navbar.dart';
+import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
+import 'package:anymex/widgets/helper/platform_builder.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:anymex/controllers/settings/methods.dart';
+import 'package:anymex/widgets/anymex_widgets/anymex_linear_indicator.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:anymex/widgets/common/sliver_slide_fade_transition.dart';
+import 'package:anymex/l10n/ui_labels.dart';
+
+class MediaDetailsPage extends StatefulWidget {
+  final Media media;
+  final String tag;
+  final Source? source;
+  final int? initialTabIndex;
+  final String? scrollToCommentId;
+  final bool isLibraryEntry;
+
+  const MediaDetailsPage({
+    super.key,
+    required this.media,
+    required this.tag,
+    this.source,
+    this.initialTabIndex,
+    this.scrollToCommentId,
+    this.isLibraryEntry = false,
+  });
+
+  @override
+  State<MediaDetailsPage> createState() => _MediaDetailsPageState();
+}
+
+class _MediaDetailsPageState extends State<MediaDetailsPage>
+    with TickerProviderStateMixin {
+  late final MediaDetailsController controller;
+  late final RxString _posterColor;
+  late final Set<int> _visitedTabs;
+  bool _isRouteAnimating = true;
+  late final AnimationController _tabTransitionController;
+  late final Tween<Offset> _slideOffsetTween;
+  late final Animation<Offset> _tabPositionAnimation;
+  late final Animation<double> _tabOpacityAnimation;
+  double _dragDistanceX = 0.0;
+  int _lastTrackpadScrollTime = 0;
+  final ScrollController _scrollController = ScrollController();
+  final ValueNotifier<bool> _showScrolledTitle = ValueNotifier(false);
+
+  static final Map<String, ColorScheme> _posterSchemeCache = {};
+  static ColorScheme? _getPosterScheme(Color? seed, Brightness brightness) {
+    if (seed == null) return null;
+    final key = '${seed.value}_${brightness.name}';
+    return _posterSchemeCache.putIfAbsent(
+      key,
+      () => ColorScheme.fromSeed(brightness: brightness, seedColor: seed),
+    );
+  }
+
+  CommentSectionController get _commentController {
+    final media = widget.media;
+    final progress = controller.currentContentProgress.value;
+    final existing = _findCommentController();
+    if (existing != null) {
+      _syncCommentProgress(existing, progress);
+      return existing;
+    }
+    return Get.put(
+      CommentSectionController(
+        media: media,
+        initialProgress: progress,
+      ),
+      tag: media.uniqueId,
+    );
+  }
+
+  CommentSectionController? _findCommentController() {
+    final tag = widget.media.uniqueId;
+    if (Get.isRegistered<CommentSectionController>(tag: tag)) {
+      return Get.find<CommentSectionController>(tag: tag);
+    }
+    return CommentPreloader.to.getPreloadedController(tag);
+  }
+
+  /// Applies the current chapter/episode to the comment tag after the frame,
+  /// so the reactive update never runs during a build.
+  void _syncCommentProgress(CommentSectionController ctrl, int progress) {
+    if (ctrl.initialProgress == progress) return;
+    if (_pendingCommentProgress == progress) return;
+    _pendingCommentProgress = progress;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _pendingCommentProgress = null;
+      if (!mounted) return;
+      ctrl.updateProgress(progress);
+    });
+  }
+
+  String? _lastExtractedUrl;
+  Worker? _mediaColorWorker;
+  Worker? _commentProgressWorker;
+  int? _pendingCommentProgress;
+
+  void _resolveDynamicColor(Media media, {bool allowExtract = false}) {
+    final usePoster = settingsController.usePosterForBlur;
+    final effectiveCover =
+        (media.cover?.isNotEmpty == true ? media.cover! : media.poster);
+    final targetUrl = usePoster ? media.poster : effectiveCover;
+
+    if (_posterColor.value.isEmpty && media.color.isNotEmpty) {
+      _posterColor.value = media.color;
+    }
+
+    if (targetUrl.isEmpty) {
+      if (!usePoster && _posterColor.value.isNotEmpty) {
+        _posterColor.value = '';
+      }
+      return;
+    }
+
+    final cached = ImageColorExtractor.getCachedColor(targetUrl);
+    if (cached != null) {
+      final hex = '#${cached.value.toRadixString(16).padLeft(8, '0')}';
+      if (_posterColor.value != hex) {
+        _posterColor.value = hex;
+      }
+      _lastExtractedUrl = targetUrl;
+      return;
+    }
+
+    if (!allowExtract || _isRouteAnimating || _lastExtractedUrl == targetUrl) {
+      return;
+    }
+
+    _lastExtractedUrl = targetUrl;
+    ImageColorExtractor.extractColor(targetUrl).then((c) {
+      if (c != null && mounted) {
+        final hex = '#${c.value.toRadixString(16).padLeft(8, '0')}';
+        if (_isRouteAnimating) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted && !_isRouteAnimating) {
+              _posterColor.value = hex;
+            }
+          });
+        } else {
+          _posterColor.value = hex;
+        }
+      }
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_onScroll);
+    _tabTransitionController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 320),
+    )..value = 1.0;
+
+    final curve = CurvedAnimation(
+      parent: _tabTransitionController,
+      curve: Curves.easeOutCubic,
+    );
+    _tabOpacityAnimation = curve;
+    _slideOffsetTween = Tween<Offset>(
+      begin: Offset.zero,
+      end: Offset.zero,
+    );
+    _tabPositionAnimation = _slideOffsetTween.animate(curve);
+
+    final usePoster = settingsController.usePosterForBlur;
+    _posterColor =
+        (usePoster && widget.media.color.isNotEmpty ? widget.media.color : '')
+            .obs;
+    _resolveDynamicColor(widget.media, allowExtract: false);
+    final tabs = _visibleTabs;
+    int initialPage;
+    if (widget.scrollToCommentId != null) {
+      final commentIdx = tabs.indexOf('comments');
+      initialPage = commentIdx >= 0 ? commentIdx : 0;
+    } else if (widget.initialTabIndex != null) {
+      initialPage = widget.initialTabIndex!.clamp(0, tabs.length - 1);
+    } else {
+      final defIdx = tabs.indexOf(settingsController.defaultDetailsTab);
+      initialPage = defIdx >= 0 ? defIdx : 0;
+    }
+    _visitedTabs = {initialPage};
+    controller = Get.put(
+      MediaDetailsController(
+        initialMedia: widget.media,
+        tag: widget.tag,
+        initialSource: widget.source,
+        initialTabIndex: initialPage,
+        isLibraryEntry: widget.isLibraryEntry,
+      ),
+      tag: widget.tag,
+    );
+    _mediaColorWorker = ever(controller.media, (m) {
+      if (!_isRouteAnimating) {
+        _resolveDynamicColor(m, allowExtract: true);
+      }
+    });
+    // Keep the comment tag in sync with the current episode/chapter.
+    // Listening to the reactive progress (instead of offlineMedia) also
+    // picks up progress edits made on the info tab and episode/chapter
+    // selections in the lists, which don't touch the offline record.
+    _commentProgressWorker =
+        ever(controller.currentContentProgress, (progress) {
+      final commentCtrl = _findCommentController();
+      if (commentCtrl != null) {
+        _syncCommentProgress(commentCtrl, progress);
+      }
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final route = ModalRoute.of(context);
+      if (route != null && route.animation != null) {
+        if (route.animation!.isCompleted) {
+          _isRouteAnimating = false;
+          _resolveDynamicColor(controller.media.value, allowExtract: true);
+          if (mounted) setState(() {});
+        } else {
+          route.animation!.addStatusListener((status) {
+            if (status == AnimationStatus.completed && mounted) {
+              setState(() => _isRouteAnimating = false);
+              _resolveDynamicColor(controller.media.value, allowExtract: true);
+            }
+          });
+        }
+      } else {
+        _isRouteAnimating = false;
+        _resolveDynamicColor(controller.media.value, allowExtract: true);
+        if (mounted) setState(() {});
+      }
+    });
+  }
+
+  void _onScroll() {
+    if (!_scrollController.hasClients) return;
+    final threshold = MediaQuery.sizeOf(context).width > 700 ? 250.0 : 210.0;
+    final shouldShow = _scrollController.offset > threshold;
+    if (_showScrolledTitle.value != shouldShow) {
+      _showScrolledTitle.value = shouldShow;
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollController.removeListener(_onScroll);
+    _scrollController.dispose();
+    _showScrolledTitle.dispose();
+    _tabTransitionController.dispose();
+    _mediaColorWorker?.dispose();
+    _commentProgressWorker?.dispose();
+    Get.delete<MediaDetailsController>(tag: widget.tag);
+    final isPreloaded = CommentPreloader.to.isPreloaded(widget.media.uniqueId);
+    if (!isPreloaded &&
+        Get.isRegistered<CommentSectionController>(
+            tag: widget.media.uniqueId)) {
+      Get.delete<CommentSectionController>(tag: widget.media.uniqueId);
+    }
+    super.dispose();
+  }
+
+  List<String> get _visibleTabs {
+    final enabled = List<String>.from(settingsController.enabledDetailsTabs);
+    if (widget.scrollToCommentId != null && !enabled.contains('comments')) {
+      enabled.add('comments');
+    }
+    return enabled.isEmpty ? ['overview'] : enabled;
+  }
+
+  Widget _buildTabSliverById(String id, BuildContext context) {
+    switch (id) {
+      case 'content':
+        return _buildContentTab(context);
+      case 'comments':
+        return _buildCommentsTab(context);
+      case 'overview':
+      default:
+        return _buildOverviewTab(context);
+    }
+  }
+
+  void _onTabSelected(int index) {
+    _visitedTabs.add(index);
+    if (controller.selectedPage.value == index) return;
+    final direction = index > controller.selectedPage.value ? 1.0 : -1.0;
+    _slideOffsetTween.begin = Offset(0.06 * direction, 0.0);
+    controller.selectedPage.value = index;
+    _tabTransitionController.forward(from: 0.0);
+  }
+
+  void _nextTab() {
+    final current = controller.selectedPage.value;
+    if (current < _visibleTabs.length - 1) {
+      _onTabSelected(current + 1);
+    }
+  }
+
+  void _previousTab() {
+    final current = controller.selectedPage.value;
+    if (current > 0) {
+      _onTabSelected(current - 1);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      final currentMedia = controller.media.value;
+      if (!_isRouteAnimating && _lastExtractedUrl == null) {
+        _resolveDynamicColor(currentMedia, allowExtract: true);
+      }
+
+      final activeColor = _posterColor.value.isNotEmpty
+          ? _posterColor.value
+          : (settingsController.usePosterForBlur ? currentMedia.color : '');
+      final isDetailsOled = settingsController.detailsOledMode;
+      final posterSeed =
+          (activeColor.isNotEmpty && settingsController.usePosterColor)
+              ? AnymeXScaffold.parseColor(activeColor)
+              : null;
+      final basePosterScheme = posterSeed != null
+          ? _getPosterScheme(posterSeed, Theme.of(context).brightness)
+          : null;
+      final posterScheme = (basePosterScheme != null && isDetailsOled)
+          ? basePosterScheme.copyWith(
+              surface: Colors.black,
+              surfaceDim: Colors.black,
+              surfaceBright: Colors.black,
+              surfaceContainerLowest: Colors.black,
+            )
+          : basePosterScheme;
+
+      Widget buildScaffold(BuildContext themedContext) {
+        return AnymeXScaffold(
+          disabled: true,
+          extendBehindTitleBar: true,
+          color: isDetailsOled ? '' : _posterColor.value,
+          isOled: isDetailsOled,
+          extendBody: true,
+          resizeToAvoidBottomInset: false,
+          bottomNavigationBar: buildBottomNavBar(themedContext),
+          body: Obx(() {
+            final isDetailsOled = settingsController.detailsOledMode;
+            final blurScope = settingsController.detailsBlurScope;
+            final isMesh = settingsController.detailsBlurStyle == 1;
+            final isBaked = isMesh || settingsController.useComputedBlur;
+            final blurAmount =
+                UISettingsKeys.detailsBlurAmount.get<double>(20.0);
+            final brightness =
+                UISettingsKeys.detailsBackdropBrightness.get<double>(1.0);
+            final media = controller.media.value;
+            final posterUrl = media.poster;
+            final effectiveCover =
+                (media.cover?.isNotEmpty == true ? media.cover! : posterUrl);
+            final usePoster = settingsController.usePosterForBlur;
+            final blurSourceUrl = usePoster ? posterUrl : effectiveCover;
+            final blurFallbackUrl = usePoster ? effectiveCover : posterUrl;
+            final tintBlur = settingsController.tintBlur;
+            final colors = themedContext.colors;
+            final blurColor = tintBlur ? colors.primary.opaque(0.4) : null;
+            final isDark =
+                Theme.of(themedContext).brightness == Brightness.dark;
+            final baseArtworkColor = tintBlur
+                ? colors.primary
+                : (AnymeXScaffold.parseColor(_posterColor.value) ??
+                    colors.primary);
+            final gradientBgColor = Color.alphaBlend(
+              baseArtworkColor.withValues(alpha: isDark ? 0.20 : 0.12),
+              colors.surface,
+            );
+
+            final scrollView = ScrollConfiguration(
+              behavior: ScrollConfiguration.of(themedContext)
+                  .copyWith(scrollbars: false),
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: Listener(
+                  onPointerSignal: (signal) {
+                    if (signal is PointerScrollEvent) {
+                      final dx = signal.scrollDelta.dx;
+                      final dy = signal.scrollDelta.dy;
+                      if (dx.abs() > 30 && dx.abs() > dy.abs()) {
+                        final now = DateTime.now().millisecondsSinceEpoch;
+                        if (now - _lastTrackpadScrollTime > 350) {
+                          _lastTrackpadScrollTime = now;
+                          if (dx > 30) {
+                            _nextTab();
+                          } else if (dx < -30) {
+                            _previousTab();
+                          }
+                        }
+                      }
+                    }
+                  },
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    onHorizontalDragStart: (_) {
+                      _dragDistanceX = 0.0;
+                    },
+                    onHorizontalDragUpdate: (details) {
+                      _dragDistanceX += details.primaryDelta ?? 0.0;
+                    },
+                    onHorizontalDragEnd: (details) {
+                      final velocity = details.primaryVelocity ?? 0.0;
+                      if (velocity < -200 || _dragDistanceX < -50) {
+                        _nextTab();
+                      } else if (velocity > 200 || _dragDistanceX > 50) {
+                        _previousTab();
+                      }
+                      _dragDistanceX = 0.0;
+                    },
+                    onHorizontalDragCancel: () {
+                      _dragDistanceX = 0.0;
+                    },
+                    child: CustomScrollView(
+                      controller: _scrollController,
+                      physics: const AlwaysScrollableScrollPhysics(
+                        parent: BouncingScrollPhysics(),
+                      ),
+                      slivers: [
+                        SliverToBoxAdapter(
+                          child: Obx(() => MediaHeader(
+                                tag: widget.tag,
+                                data: controller.media.value,
+                                posterUrl: controller.media.value.poster,
+                                userStatus: controller.mediaStatus.value,
+                                userProgress:
+                                    '${controller.mediaProgress.value}',
+                                extendBehindTitleBar:
+                                    AnymeXTitleBar.isSupported,
+                                showTopControls: false,
+                                quickActions: buildMediaQuickActions(
+                                  themedContext,
+                                  controller,
+                                  padding: EdgeInsets.zero,
+                                  height: 46,
+                                ),
+                                onShare: () => MediaShare.showOptions(
+                                  context: themedContext,
+                                  baseMedia: controller.media.value,
+                                  hydratedMedia: controller.media.value,
+                                  isManga:
+                                      controller.isManga || controller.isNovel,
+                                ),
+                              )),
+                        ),
+                        Obx(() {
+                          final tabs = _visibleTabs;
+                          final selected = controller.selectedPage.value
+                              .clamp(0, tabs.length - 1);
+                          return SliverSlideFadeTransition(
+                            opacity: _tabOpacityAnimation,
+                            position: _tabPositionAnimation,
+                            sliver: SliverMainAxisGroup(
+                              slivers: [
+                                for (int i = 0; i < tabs.length; i++)
+                                  _visitedTabs.contains(i)
+                                      ? SliverVisibility(
+                                          visible: selected == i,
+                                          maintainState: true,
+                                          sliver: _buildTabSliverById(
+                                              tabs[i], themedContext),
+                                        )
+                                      : const SliverToBoxAdapter(
+                                          child: SizedBox.shrink()),
+                              ],
+                            ),
+                          );
+                        }),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            );
+
+            Widget buildBlurredImage({double? height}) {
+              final immediateBlur =
+                  UISettingsKeys.immediateBlur.get<bool>(false);
+              Widget child;
+              if (blurSourceUrl.isEmpty ||
+                  (!immediateBlur && _isRouteAnimating)) {
+                child = Container(
+                  key: const ValueKey('blur_placeholder'),
+                  height: height ?? double.infinity,
+                  width: double.infinity,
+                  color: gradientBgColor,
+                );
+              } else if (blurAmount <= 0) {
+                child = KeyedSubtree(
+                  key: const ValueKey('blur_none'),
+                  child: ColorFiltered(
+                    colorFilter: ColorFilter.matrix([
+                      brightness,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      brightness,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      brightness,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                    ]),
+                    child: AnymeXImage(
+                      imageUrl: blurSourceUrl,
+                      errorImage: blurFallbackUrl,
+                      radius: 0,
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                      height: height ?? double.infinity,
+                      color: blurColor,
+                    ),
+                  ),
+                );
+              } else {
+                child = KeyedSubtree(
+                  key: const ValueKey('blur_actual'),
+                  child: isBaked
+                      ? BakedBlurImage(
+                          url: blurSourceUrl,
+                          fallback: blurFallbackUrl,
+                          saturation: 1.0,
+                          blurAmount: blurAmount,
+                          brightness: brightness,
+                          color: blurColor,
+                          fit: BoxFit.cover,
+                          height: height,
+                          width: double.infinity,
+                          fadeBottom: true,
+                          isMesh: isMesh,
+                        )
+                      : ColorFiltered(
+                          colorFilter: ColorFilter.matrix([
+                            brightness,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            brightness,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            brightness,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            1,
+                            0,
+                          ]),
+                          child: ImageFiltered(
+                            imageFilter: ImageFilter.blur(
+                                sigmaX: blurAmount, sigmaY: blurAmount),
+                            child: AnymeXImage(
+                              imageUrl: blurSourceUrl,
+                              errorImage: blurFallbackUrl,
+                              radius: 0,
+                              fit: BoxFit.cover,
+                              width: double.infinity,
+                              height: height ?? double.infinity,
+                              color: blurColor,
+                              memCacheWidth: 80,
+                            ),
+                          ),
+                        ),
+                );
+              }
+              return AnimatedSwitcher(
+                duration: const Duration(milliseconds: 300),
+                child: child,
+              );
+            }
+
+            final topBar = Positioned(
+              top: MediaQuery.paddingOf(themedContext).top + 6,
+              left: 16,
+              right: 16,
+              child: ValueListenableBuilder<bool>(
+                valueListenable: _showScrolledTitle,
+                builder: (_, showTitle, __) => Obx(
+                  () => MediaHeaderTopBar(
+                    data: controller.media.value,
+                    showTitle: showTitle,
+                    onShare: () => MediaShare.showOptions(
+                      context: themedContext,
+                      baseMedia: controller.media.value,
+                      hydratedMedia: controller.media.value,
+                      isManga: controller.isManga || controller.isNovel,
+                    ),
+                  ),
+                ),
+              ),
+            );
+
+            if (isDetailsOled || blurScope == 0) {
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  scrollView,
+                  topBar,
+                ],
+              );
+            }
+
+            if (blurScope == 2) {
+              final washHeight =
+                  (MediaQuery.sizeOf(themedContext).height * 0.48)
+                      .clamp(320.0, 520.0);
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  Positioned.fill(
+                    child: Container(
+                      color: gradientBgColor,
+                    ),
+                  ),
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: washHeight,
+                    child: RepaintBoundary(
+                      child: buildBlurredImage(height: washHeight),
+                    ),
+                  ),
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: washHeight + 1.0,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: const [0.0, 0.30, 0.60, 0.85, 1.0],
+                          colors: [
+                            gradientBgColor.withValues(
+                                alpha: isDark ? 0.30 : 0.10),
+                            gradientBgColor.withValues(
+                                alpha: isDark ? 0.55 : 0.25),
+                            gradientBgColor.withValues(
+                                alpha: isDark ? 0.85 : 0.65),
+                            gradientBgColor,
+                            gradientBgColor,
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  scrollView,
+                  topBar,
+                ],
+              );
+            }
+
+            return Stack(
+              fit: StackFit.expand,
+              children: [
+                Positioned.fill(
+                  child: RepaintBoundary(
+                    child: buildBlurredImage(),
+                  ),
+                ),
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          colors.surface.withValues(alpha: 0.40),
+                          colors.surface.withValues(alpha: 0.65),
+                          colors.surface.withValues(alpha: 0.90),
+                        ],
+                        stops: const [0.0, 0.45, 1.0],
+                      ),
+                    ),
+                  ),
+                ),
+                scrollView,
+                topBar,
+              ],
+            );
+          }),
+        );
+      }
+
+      final baseTheme = Theme.of(context);
+      final effectiveTheme = posterScheme != null
+          ? baseTheme.copyWith(colorScheme: posterScheme)
+          : baseTheme;
+
+      return Theme(
+        data: effectiveTheme,
+        child: Builder(builder: (ctx) => buildScaffold(ctx)),
+      );
+    });
+  }
+
+  Widget buildBottomNavBar(BuildContext context) {
+    final isAnime = controller.isAnime;
+
+    NavItem navItemFor(String id) {
+      switch (id) {
+        case 'content':
+          return NavItem(
+            selectedIcon: isAnime ? Iconsax.play5 : Icons.menu_book_rounded,
+            unselectedIcon: isAnime ? Iconsax.play : Icons.menu_book_outlined,
+            label: isAnime ? context.l10n.watch : context.l10n.read,
+            onTap: (index) => _onTabSelected(index),
+          );
+        case 'comments':
+          return NavItem(
+            selectedIcon: HugeIcons.strokeRoundedComment01,
+            unselectedIcon: HugeIcons.strokeRoundedComment02,
+            label: context.l10n.comments,
+            onTap: (index) => _onTabSelected(index),
+          );
+        case 'overview':
+        default:
+          return NavItem(
+            selectedIcon: Iconsax.info_circle5,
+            unselectedIcon: Iconsax.info_circle,
+            label: context.l10n.info,
+            onTap: (index) => _onTabSelected(index),
+          );
+      }
+    }
+
+    return Obx(() {
+      final tabs = _visibleTabs;
+      final navItems = tabs.map(navItemFor).toList();
+      final selected = controller.selectedPage.value.clamp(0, tabs.length - 1);
+      final isContentTab = tabs[selected] == 'content';
+      final isDesktop =
+          getResponsiveValue(context, mobileValue: false, desktopValue: true);
+
+      final child = Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AnimatedSize(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOutCubic,
+            child: isContentTab
+                ? _buildContinueButton(context)
+                : const SizedBox.shrink(),
+          ),
+          if (navItems.length > 1)
+            SafeArea(
+              top: false,
+              // The four-tab bar leaves room for the home indicator itself.
+              bottom: settingsController.navBarStyle != 2,
+              child: ResponsiveNavBar(
+                isDesktop: false,
+                currentIndex: selected,
+                margin: EdgeInsets.fromLTRB(
+                    32, 0, 32, settingsController.bottomNavBarMargin),
+                items: navItems,
+              ),
+            ),
+        ],
+      );
+      if (isDesktop) {
+        return Align(
+          alignment: Alignment.bottomCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 450),
+            child: child,
+          ),
+        );
+      }
+      return child;
+    });
+  }
+
+  Widget _buildShimmerCarousel(BuildContext context) {
+    final colors = context.colors;
+    return Shimmer.fromColors(
+      baseColor:
+          colors.surfaceContainerHighest.opaque(0.2, iReallyMeanIt: true),
+      highlightColor:
+          colors.surfaceContainerHighest.opaque(0.4, iReallyMeanIt: true),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Container(
+                width: 120,
+                height: 16,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              height: 180,
+              width: double.infinity,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                clipBehavior: Clip.none,
+                itemCount: 5,
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 5),
+                    child: Container(
+                      width: 110,
+                      height: 160,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStatsShimmer(BuildContext context) {
+    final colors = context.colors;
+    return Shimmer.fromColors(
+      baseColor:
+          colors.surfaceContainerHighest.opaque(0.2, iReallyMeanIt: true),
+      highlightColor:
+          colors.surfaceContainerHighest.opaque(0.4, iReallyMeanIt: true),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: double.infinity,
+              height: 50,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ).bottomSpacing(12),
+            Container(
+              width: double.infinity,
+              height: 120,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ).bottomSpacing(12),
+            Container(
+              width: double.infinity,
+              height: 100,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildOverviewTab(BuildContext context) {
+    return Obx(() {
+      final mediaData = controller.media.value;
+
+      final rels = (mediaData.relations ?? []);
+
+      return SliverMainAxisGroup(
+        slivers: [
+          SliverToBoxAdapter(
+            child: RepaintBoundary(
+              child: Obx(() {
+                if (controller.isAnilistLoading.value || _isRouteAnimating) {
+                  return _buildStatsShimmer(context).bottomSpacing(16);
+                }
+                return KeyedSubtree(
+                  key: const ValueKey('media_stats'),
+                  child: buildMediaStatsSection(context, controller)
+                      .bottomSpacing(16)
+                      .animate()
+                      .fadeIn(
+                        duration: const Duration(milliseconds: 250),
+                        curve: Curves.easeOut,
+                      ),
+                );
+              }),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: RepaintBoundary(
+              child: Obx(() {
+                if (controller.isAnilistLoading.value) {
+                  return _buildShimmerCarousel(context);
+                }
+                return KeyedSubtree(
+                  key: const ValueKey('media_characters'),
+                  child: buildCharactersSection(context, mediaData),
+                );
+              }),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: RepaintBoundary(
+              child: Obx(() {
+                if (controller.isAnilistLoading.value) {
+                  return _buildShimmerCarousel(context);
+                }
+                if (rels.isEmpty) return const SizedBox.shrink();
+                return KeyedSubtree(
+                  key: const ValueKey('media_relations'),
+                  child: ReusableCarousel(
+                    data: rels,
+                    title: context.l10n.relations,
+                    variant: DataVariant.relation,
+                  ).bottomSpacing(16),
+                );
+              }),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: RepaintBoundary(
+              child: Obx(() {
+                if (controller.isSecondaryLoading.value) {
+                  return _buildShimmerCarousel(context);
+                }
+                if (mediaData.staff == null || mediaData.staff!.isEmpty) {
+                  return const SizedBox.shrink();
+                }
+                return KeyedSubtree(
+                  key: const ValueKey('media_staff'),
+                  child: ReusableCarousel(
+                    data: mediaData.staff!,
+                    title: context.l10n.staff,
+                    variant: DataVariant.staff,
+                  ).bottomSpacing(16),
+                );
+              }),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: RepaintBoundary(
+              child: Obx(() {
+                if (controller.isAnilistLoading.value) {
+                  return _buildShimmerCarousel(context);
+                }
+                final recs = mediaData.recommendations;
+                if (recs.isEmpty) return const SizedBox.shrink();
+                return KeyedSubtree(
+                  key: const ValueKey('media_recommendations'),
+                  child: ReusableCarousel(
+                    data: recs,
+                    title: controller.isNovel
+                        ? uiLabel(Get.context!.l10n, 'Recommended Novels')
+                        : (controller.isAnime
+                            ? uiLabel(Get.context!.l10n, 'Recommended Anime')
+                            : uiLabel(Get.context!.l10n, 'Recommended Manga')),
+                    variant: DataVariant.recommendation,
+                    type: controller.isNovel
+                        ? ItemType.novel
+                        : (controller.isAnime
+                            ? ItemType.anime
+                            : ItemType.manga),
+                  ),
+                );
+              }),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: RepaintBoundary(
+              child: Obx(() {
+                final related = controller.media.value.relatedMedia;
+                if (related == null || related.isEmpty) {
+                  return const SizedBox.shrink();
+                }
+                return KeyedSubtree(
+                  key: const ValueKey('media_extension_related'),
+                  child: ReusableCarousel(
+                    data: related,
+                    title: context.l10n.relations,
+                    variant: DataVariant.regular,
+                    type: controller.isNovel
+                        ? ItemType.novel
+                        : (controller.isAnime
+                            ? ItemType.anime
+                            : ItemType.manga),
+                  ).bottomSpacing(16),
+                );
+              }),
+            ),
+          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 250)),
+        ],
+      );
+    });
+  }
+
+  Widget _buildContentTab(BuildContext context) {
+    if (controller.isAnime) {
+      return SliverMainAxisGroup(
+        slivers: [
+          EpisodeSection(
+            searchedTitle: controller.searchedTitle,
+            anilistData: controller.media.value,
+            episodeList: controller.episodeList,
+            episodeError: controller.episodeError,
+            isAnify: controller.isAnify,
+            showAnify: controller.showAnify,
+            disableAnifyForCurrentSource:
+                controller.disableAnifyForCurrentSource,
+            isSliverMode: true,
+            mapToAnilist: () async {},
+            getDetailsFromSource: (m) =>
+                controller.fetchSourceDetailsFromMedia(m),
+            tag: widget.tag,
+          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 250)),
+        ],
+      );
+    }
+
+    return SliverMainAxisGroup(
+      slivers: [
+        ChapterSection(
+          searchedTitle: controller.searchedTitle,
+          anilistData: controller.media.value,
+          chapterList: controller.chapterList,
+          chapterError: controller.episodeError,
+          tag: widget.tag,
+        ),
+        const SliverToBoxAdapter(child: SizedBox(height: 250)),
+      ],
+    );
+  }
+
+  Widget _buildCommentsTab(BuildContext context) {
+    final commentCtrl = _commentController;
+    final colorScheme = Theme.of(context).colorScheme;
+    final media = controller.media.value;
+
+    final formatName = StringExtensions(media.mediaType.name).capitalize();
+
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              decoration: BoxDecoration(
+                color: colorScheme.surfaceContainerHighest
+                    .opaque(0.25, iReallyMeanIt: true),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color:
+                      colorScheme.onSurface.opaque(0.08, iReallyMeanIt: true),
+                  width: 1,
+                ),
+              ),
+              child: Row(
+                children: [
+                  if (media.poster.isNotEmpty)
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: AnymeXImage(
+                        imageUrl: media.poster,
+                        width: 34,
+                        height: 46,
+                        fit: BoxFit.cover,
+                      ),
+                    )
+                  else
+                    AnymeXContainer(
+                      width: 34,
+                      height: 46,
+                      color: colorScheme.surfaceContainerHighest,
+                      borderRadius: BorderRadius.circular(8),
+                      child: Icon(
+                        Icons.forum_outlined,
+                        size: 20,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AnymeXText(
+                          media.displayTitle.isNotEmpty
+                              ? media.displayTitle
+                              : context.l10n.comments,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          size: 15,
+                          variant: TextVariant.bold,
+                          color: colorScheme.onSurface,
+                        ),
+                        const SizedBox(height: 3),
+                        Row(
+                          children: [
+                            AnymeXContainer(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 6, vertical: 2),
+                              color:
+                                  colorScheme.primary.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(4),
+                              child: AnymeXText(
+                                formatName,
+                                size: 10,
+                                variant: TextVariant.bold,
+                                color: colorScheme.primary,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Obx(() {
+                              final count = commentCtrl.commentCount.value;
+                              return AnymeXText(
+                                '$count ${count == 1 ? 'comment' : 'comments'}',
+                                size: 12,
+                                color: colorScheme.onSurfaceVariant,
+                              );
+                            }),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  PopupMenuButton<String>(
+                    onSelected: (sort) => commentCtrl.setSort(sort),
+                    icon: Icon(
+                      Icons.sort_rounded,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                    tooltip: context.l10n.sortComments,
+                    itemBuilder: (context) => [
+                      PopupMenuItem(
+                        value: 'top',
+                        child: Row(
+                          children: [
+                            if (commentCtrl.currentSort.value == 'top')
+                              Icon(Icons.check_rounded,
+                                  size: 18, color: colorScheme.primary)
+                            else
+                              const SizedBox(width: 18),
+                            const SizedBox(width: 8),
+                            AnymeXText(context.l10n.topComments,
+                                maxLines: null),
+                          ],
+                        ),
+                      ),
+                      PopupMenuItem(
+                        value: 'newest',
+                        child: Row(
+                          children: [
+                            if (commentCtrl.currentSort.value == 'newest')
+                              Icon(Icons.check_rounded,
+                                  size: 18, color: colorScheme.primary)
+                            else
+                              const SizedBox(width: 18),
+                            const SizedBox(width: 8),
+                            AnymeXText(context.l10n.newestFirst,
+                                maxLines: null),
+                          ],
+                        ),
+                      ),
+                      PopupMenuItem(
+                        value: 'oldest',
+                        child: Row(
+                          children: [
+                            if (commentCtrl.currentSort.value == 'oldest')
+                              Icon(Icons.check_rounded,
+                                  size: 18, color: colorScheme.primary)
+                            else
+                              const SizedBox(width: 18),
+                            const SizedBox(width: 8),
+                            AnymeXText(context.l10n.oldestFirst,
+                                maxLines: null),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.emoji_events_outlined, size: 21),
+                    onPressed: () => LeaderboardSheet.show(context),
+                    tooltip: context.l10n.leaderboard,
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.assignment_outlined, size: 20),
+                    onPressed: () =>
+                        showPolicySheet(context, PolicyType.commentRules),
+                    tooltip: context.l10n.commentRules,
+                  ),
+                  Obx(() => IconButton(
+                        icon: commentCtrl.isRefreshing.value
+                            ? SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                    colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              )
+                            : const Icon(Icons.refresh_rounded, size: 20),
+                        onPressed: commentCtrl.isRefreshing.value
+                            ? null
+                            : () => commentCtrl.forceRefresh(),
+                        tooltip: context.l10n.refreshComments,
+                      )),
+                ],
+              ),
+            ),
+          ),
+        ),
+        SliverToBoxAdapter(
+          child: Obx(() {
+            if (!serviceHandler.isLoggedIn.value) {
+              return _buildLoginToCommentCard(context);
+            }
+            return CommentInputBar(
+              controller: commentCtrl,
+              focusNode: commentCtrl.commentFocusNode,
+            );
+          }),
+        ),
+        SliverToBoxAdapter(
+          child: CommentSection(
+            media: media,
+            scrollToCommentId: widget.scrollToCommentId,
+            showInlineInput: false,
+            showHeader: false,
+          ),
+        ),
+        const SliverToBoxAdapter(child: SizedBox(height: 120)),
+      ],
+    );
+  }
+
+  Widget _buildLoginToCommentCard(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    return AnymeXContainer(
+      margin: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      color:
+          colorScheme.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(
+        color: colorScheme.onSurface.opaque(0.08, iReallyMeanIt: true),
+        width: 1,
+      ),
+      child: Row(
+        children: [
+          Icon(
+            Icons.lock_outline_rounded,
+            size: 22,
+            color: colorScheme.primary,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: AnymeXText(
+              context.l10n.logInToJoinTheConversation,
+              size: 13,
+              color: colorScheme.onSurfaceVariant,
+              maxLines: 2,
+            ),
+          ),
+          const SizedBox(width: 12),
+          InkWell(
+            onTap: () => serviceHandler.login(context),
+            borderRadius: BorderRadius.circular(20),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              decoration: BoxDecoration(
+                color: colorScheme.primary,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: AnymeXText(
+                context.l10n.logIn,
+                size: 13,
+                variant: TextVariant.semiBold,
+                color: colorScheme.onPrimary,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildContinueButton(BuildContext context) {
+    return Obx(() {
+      final tabs = _visibleTabs;
+      final selectedPage =
+          controller.selectedPage.value.clamp(0, tabs.length - 1);
+      final isLoading = controller.isLoading.value;
+      final isAnime = controller.isAnime;
+      final count = isAnime
+          ? controller.episodeList.length
+          : controller.chapterList.length;
+
+      final bool hasContent = count > 0 && !isLoading;
+      final bool showButton = tabs[selectedPage] == 'content' && hasContent;
+
+      if (!showButton) return const SizedBox.shrink();
+
+      String titleText = '';
+      String imageUrl = '';
+      double progressVal = 0.0;
+      VoidCallback? onTap;
+
+      if (isAnime) {
+        final ep = controller.getContinueEpisode();
+        if (ep == null) return const SizedBox.shrink();
+        final matchedEp = controller.episodeList.firstWhereOrNull((e) =>
+            (e.link != null && e.link!.isNotEmpty && e.link == ep.link) ||
+            e.isSameEpisode(ep));
+        final episodeNumber =
+            formatEpisodeNumberLabel(ep.number, title: ep.title);
+        final rawEpTitle = (matchedEp?.title?.trim().isNotEmpty == true)
+            ? matchedEp!.title!.trim()
+            : (ep.title?.trim() ?? '');
+        final hasSpecificTitle = rawEpTitle.isNotEmpty &&
+            !rawEpTitle.toLowerCase().startsWith('episode');
+        titleText = hasSpecificTitle
+            ? context.l10n
+                .epShortWithTitle(episodeNumber.toString(), rawEpTitle)
+            : 'Episode $episodeNumber';
+        imageUrl = ep.thumbnail?.isNotEmpty == true
+            ? ep.thumbnail!
+            : controller.media.value.poster;
+        progressVal = controller.getEpisodeProgress(ep);
+        onTap = () async {
+          HapticFeedback.lightImpact();
+          controller.bumpCurrentContentProgress(
+              (double.tryParse(ep.number) ?? 0).toInt());
+          await EpisodeListBuilder.showServerSheet(
+            context,
+            episode: ep,
+            episodeList: controller.episodeList,
+            anilistData: controller.media.value,
+          );
+          controller.refreshProgress();
+        };
+      } else {
+        final ch = controller.getContinueChapter();
+        if (ch == null) return const SizedBox.shrink();
+        final matchedCh = controller.chapterList.firstWhereOrNull((c) =>
+            (c.link != null && c.link!.isNotEmpty && c.link == ch.link) ||
+            (c.number != null && c.number == ch.number));
+        final rawChTitle = (matchedCh?.title?.trim().isNotEmpty == true)
+            ? matchedCh!.title!.trim()
+            : (ch.title?.trim() ?? '');
+        final hasSpecificTitle = rawChTitle.isNotEmpty &&
+            !rawChTitle.toLowerCase().startsWith('chapter');
+        titleText = hasSpecificTitle
+            ? context.l10n.chShortWithTitle(ch.number.toString(), rawChTitle)
+            : 'Chapter ${ch.number}';
+        imageUrl = controller.media.value.poster;
+        progressVal = controller.getChapterProgress(ch);
+        onTap = () async {
+          HapticFeedback.lightImpact();
+          controller.bumpCurrentContentProgress(ch.number?.toInt() ?? 0);
+          final activeSource = controller.activeSource.value;
+          final isLocal =
+              LocalLibraryPaths.isLocalMediaId(controller.media.value.id) ||
+                  ch.sourceName == 'local';
+          if (controller.isNovel) {
+            if (!isLocal && activeSource == null) return;
+            await navigate(() => NovelReader(
+                  chapter: ch,
+                  media: controller.media.value,
+                  chapters: controller.chapterList,
+                  source: activeSource,
+                ));
+            controller.refreshProgress();
+          } else {
+            if (!isLocal && activeSource == null) return;
+            final mediaData = controller.media.value;
+            final shouldTrackValue =
+                await TrackBindingController.resolveShouldTrack(
+              media: mediaData,
+              context: context,
+              askDialog: (ctx, id) => showTrackingDialog(ctx, dbId: id),
+            );
+
+            final filteredChapters = controller.currentScanlatorChapters;
+
+            await navigate(() => ReadingPage(
+                  anilistData: mediaData,
+                  chapterList: filteredChapters,
+                  currentChapter: ch,
+                  shouldTrack: shouldTrackValue ?? false,
+                ));
+            controller.refreshProgress();
+          }
+        };
+      }
+
+      final clampedProgress = progressVal.clamp(0.0, 1.0);
+      final theme = Theme.of(context);
+
+      return TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0.0, end: 1.0),
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOutBack,
+        builder: (context, value, child) {
+          return Transform.scale(
+            scale: value,
+            child: Opacity(
+              opacity: value.clamp(0.0, 1.0),
+              child: child,
+            ),
+          );
+        },
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          child: GestureDetector(
+            onTap: onTap,
+            behavior: HitTestBehavior.opaque,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
+              height: 60,
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.secondaryContainer
+                    .opaque(0.4, iReallyMeanIt: true),
+                borderRadius: BorderRadius.circular(24.multiplyRadius()),
+                border: Border.all(
+                  color: theme.colorScheme.outline
+                      .opaque(0.12, iReallyMeanIt: true),
+                  width: 0.8,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.opaque(0.12, iReallyMeanIt: true),
+                    blurRadius: 16,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: SizedBox(
+                      width: 60,
+                      height: 38,
+                      child: AnymeXImage(
+                        imageUrl: imageUrl,
+                        fit: BoxFit.cover,
+                        radius: 0,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AnymeXText(
+                          titleText,
+                          size: 11.5,
+                          variant: TextVariant.semiBold,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          isMarquee: true,
+                        ),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(50),
+                          child: AnymeXLinearIndicator(
+                            value: clampedProgress > 0 ? clampedProgress : 0.05,
+                            minHeight: 8,
+                            color: theme.colorScheme.primary,
+                            backgroundColor:
+                                theme.colorScheme.onSurface.withOpacity(0.1),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  GestureDetector(
+                    onTap: onTap,
+                    child: Container(
+                      height: 32,
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.primary.opaque(0.9),
+                        borderRadius:
+                            BorderRadius.circular(32.multiplyRadius()),
+                      ),
+                      child: Icon(
+                        isAnime
+                            ? Icons.play_arrow_rounded
+                            : Icons.menu_book_rounded,
+                        size: 16,
+                        color: theme.colorScheme.onPrimary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    });
+  }
+}
