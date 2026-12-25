@@ -636,7 +636,7 @@ void main(List<String> args) {
   app.main(args);
   Future<void>(() async {
     try {
-      await _walk().timeout(const Duration(minutes: 14));
+      await _walk().timeout(const Duration(minutes: 17));
       _say('done');
     } catch (e, st) {
       _say('stopped: $e\n$st');

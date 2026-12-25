@@ -56,7 +56,7 @@ jobs:
           pulseaudio --start --exit-idle-time=-1 || true
           pactl load-module module-null-sink sink_name=quiet || true
           pactl set-default-sink quiet || true
-          timeout 1000 xvfb-run -a -s "-screen 0 1280x1000x24" dbus-run-session -- bash -c "openbox & sleep 1; '$APP'" > run.txt 2>&1 || true
+          timeout 1150 xvfb-run -a -s "-screen 0 1280x1000x24" dbus-run-session -- bash -c "openbox & sleep 1; '$APP'" > run.txt 2>&1 || true
           tail -40 run.txt
           ls "$PICTURES" | wc -l
       - name: Save the pictures

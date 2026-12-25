@@ -896,8 +896,9 @@ class Settings extends GetxController {
 
   List<String> get navigationTabOrder {
     final raw = KvHelper.get<String>(_currentTabOrderKey, defaultVal: '');
-    final isDesktop =
-        Get.context != null && MediaQuery.of(Get.context!).size.width > 600;
+    // The shorter side, so a phone keeps its tabs when it is turned.
+    final isDesktop = Get.context != null &&
+        MediaQuery.of(Get.context!).size.shortestSide > 600;
     final authService =
         Get.isRegistered<ServiceHandler>() ? Get.find<ServiceHandler>() : null;
     final isExtensionsService =
