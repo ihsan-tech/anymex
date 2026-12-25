@@ -1,0 +1,45 @@
+# Converts a big Kotatsu file here, because a phone is too slow for it.
+# Run it by hand. The result is put under Releases > kotatsu, and this is the
+# link to paste in the app (Repositories > Manga > Kotatsu):
+#   https://github.com/<you>/<repo>/releases/download/kotatsu/kotatsu.jar
+name: Kotatsu file
+
+on:
+  workflow_dispatch:
+    inputs:
+      link:
+        description: Direct link of the Kotatsu .jar file
+        required: true
+        default: https://github.com/Shebyyy/kotatsu-multi-parsers/releases/latest/download/glitch-228.jar
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Convert
+        env:
+          LINK: ${{ inputs.link }}
+        run: |
+          curl -fsSL --retry 3 -o runtime.jar https://github.com/RyanYuuki/AnymeXExtensionRuntimeBridge/releases/latest/download/anymex_desktop_runtime.jar
+          curl -fsSL --retry 3 -o in.jar "$LINK"
+          java -cp runtime.jar tool/kotatsu/Convert.java in.jar kotatsu.jar
+          sites=$(unzip -Z1 kotatsu.jar | grep -c '^org/koitharu/kotatsu/parsers/site/' || true)
+          echo "Site files: $sites"
+          if [ "$sites" -eq 0 ]; then echo "::error::This file does not fit the app"; exit 1; fi
+      - name: Put it under Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LINK: ${{ inputs.link }}
+        run: |
+          gh release view kotatsu >/dev/null 2>&1 || gh release create kotatsu --prerelease --title "Kotatsu file" --notes "Converted for the iPhone app."
+          gh release edit kotatsu --notes "Converted for the iPhone app from $LINK"
+          gh release upload kotatsu kotatsu.jar --clobber

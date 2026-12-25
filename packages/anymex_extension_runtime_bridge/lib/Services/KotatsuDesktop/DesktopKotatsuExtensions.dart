@@ -1,11 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import '../../Logger.dart';
 import '../../anymex_extension_runtime_bridge.dart';
 import '../../Settings/KvStore.dart';
 import '../Mangayomi/http/m_client.dart';
+import 'KotatsuPlugin.dart';
 
 class DesktopKotatsuExtensions extends DesktopExtensionBase {
   @override
@@ -57,51 +59,130 @@ class DesktopKotatsuExtensions extends DesktopExtensionBase {
     );
   }
 
+  static const _loadTime = Duration(minutes: 10);
+
+  /// Only one file fits, so links are handled one after the other.
+  static Future<void> _adding = Future.value();
+
   @override
-  Future<void> addRepo(String repoUrl, ItemType type) async {
+  Future<void> addRepo(String repoUrl, ItemType type) {
+    final done = _adding.then((_) => _addRepo(repoUrl, type));
+    _adding = done.catchError((_) {});
+    return done;
+  }
+
+  Future<void> _addRepo(String repoUrl, ItemType type) async {
+    File? download;
+    File? converted;
     try {
       final uri = Uri.tryParse(repoUrl);
-      if (uri == null || !uri.hasScheme) {
-        throw Exception("Invalid repo URL");
+      if (uri == null || !uri.hasScheme || uri.host.isEmpty) {
+        throw Exception('This is not a valid link.');
       }
 
       final repos = _loadRepos(type);
       if (repos.any((r) => r.url == repoUrl)) return;
 
-      final extPath = await _getExtensionsPath();
-      final jarFile = File(p.join(extPath, 'plugin.jar'));
-      final markerFile = File(p.join(extPath, '.plugin_jar_converted'));
-
-      if (await markerFile.exists()) {
-        await markerFile.delete();
-      }
-      final cacheFile = File(p.join(extPath, 'kotatsu_extensions_cache.json'));
-      if (await cacheFile.exists()) {
-        await cacheFile.delete();
-      }
+      await ensureRuntimeStarted();
 
       final client = MClient.init();
-      final res = await client.get(uri);
+      final link = await resolveKotatsuLink(repoUrl, (url) async {
+        final page = await client.get(url);
+        return page.statusCode == 200 ? page.body : null;
+      });
+      final res = await client.get(Uri.parse(link));
       if (res.statusCode != 200) {
-        throw Exception("Failed to download plugin jar");
+        throw Exception(
+            'The file could not be downloaded (error ${res.statusCode}).');
       }
 
-      final dir = Directory(extPath);
-      if (!await dir.exists()) {
-        await dir.create(recursive: true);
+      final info = await compute(inspectKotatsuPlugin, res.bodyBytes);
+      if (info.problem != null) throw Exception(info.problem);
+      if (info.needsConverting &&
+          Platform.isIOS &&
+          info.codeSize > maxCodeSizeOnPhone) {
+        throw Exception(
+            'This file is made for Android and too big to convert on a phone. '
+            'Use one that is already converted.');
       }
-      await jarFile.writeAsBytes(res.bodyBytes);
 
-      final repo = Repo(url: repoUrl, managerId: id);
-      final updatedRepos = List<Repo>.from(repos)..add(repo);
-      _saveRepos(updatedRepos, type);
+      final extPath = await _getExtensionsPath();
+      final stamp = DateTime.now().millisecondsSinceEpoch;
+      download =
+          File(p.join(Directory.systemTemp.path, 'plugin_$stamp.jar'));
+      await download.writeAsBytes(res.bodyBytes, flush: true);
 
+      var ready = download;
+      if (info.needsConverting) {
+        converted =
+            File(p.join(Directory.systemTemp.path, 'plugin_ready_$stamp.jar'));
+        await BridgeDispatcher().invokeMethod(
+          'dex2jar',
+          {'dexPath': download.path, 'outJarPath': converted.path},
+          timeout: _loadTime,
+        );
+        if (!await converted.exists() || await converted.length() == 0) {
+          throw Exception('The file could not be converted.');
+        }
+        ready = converted;
+      }
+
+      // The old file is replaced only now, so a bad link leaves it working.
+      await _clearLoaded(extPath);
+      await ready.copy(p.join(extPath, 'plugin.jar'));
+
+      final sites = await _loadSites(extPath, timeout: _loadTime);
+      if (sites.isEmpty) {
+        await _clearLoaded(extPath);
+        _saveRepos(const [], type);
+        getReposRx(type).value = const [];
+        await setInstalled(ItemType.manga, const []);
+        getAvailableRx(ItemType.manga).value = const [];
+        throw Exception('No manga site in this file works with the app.');
+      }
+
+      _saveRepos([Repo(url: repoUrl, managerId: id)], type);
       await fetchInstalledMangaExtensions();
       await fetchMangaExtensions();
     } catch (e) {
       Logger.log("Failed to add Desktop Kotatsu repo $repoUrl: $e");
       rethrow;
+    } finally {
+      for (final file in [download, converted]) {
+        try {
+          if (file != null && await file.exists()) await file.delete();
+        } catch (_) {}
+      }
     }
+  }
+
+  Future<void> _clearLoaded(String extPath) async {
+    for (final name in const [
+      'plugin.jar',
+      '.plugin_jar_converted',
+      'kotatsu_extensions_cache.json',
+    ]) {
+      final file = File(p.join(extPath, name));
+      if (await file.exists()) await file.delete();
+    }
+  }
+
+  /// Every manga site in the file. The Java part keeps a list of them, so only
+  /// the first call for a file is slow.
+  Future<List<KotatsuSource>> _loadSites(String extPath,
+      {Duration timeout = const Duration(minutes: 5)}) async {
+    var data = await BridgeDispatcher().invokeMethod(
+      'kotatsuLoadExtensions',
+      {'folderPath': extPath},
+      timeout: timeout,
+    );
+    if (data is String) data = jsonDecode(data);
+    if (data is! List) return const [];
+    return data.map((e) {
+      final src = KotatsuSource.fromJson(Map<String, dynamic>.from(e));
+      src.managerId = id;
+      return src;
+    }).toList();
   }
 
   @override
@@ -148,7 +229,6 @@ class DesktopKotatsuExtensions extends DesktopExtensionBase {
 
   @override
   Future<void> fetchInstalledNovelExtensions() async {}
-  Future<void> _ensureDexConverted(String extPath, File jarFile) async {}
 
   @override
   Future<void> fetchInstalledMangaExtensions() async {
@@ -164,53 +244,19 @@ class DesktopKotatsuExtensions extends DesktopExtensionBase {
       final extPath = await _getExtensionsPath();
       final jarFile = File(p.join(extPath, 'plugin.jar'));
       if (!await jarFile.exists()) {
-        try {
-          Logger.log(
-              'Kotatsu plugin.jar missing but repo exists. Downloading...');
-          final client = MClient.init();
-          final res = await client.get(Uri.parse(repos.first.url));
-          if (res.statusCode == 200) {
-            final dir = Directory(extPath);
-            if (!await dir.exists()) {
-              await dir.create(recursive: true);
-            }
-            await jarFile.writeAsBytes(res.bodyBytes);
-            Logger.log('Kotatsu plugin.jar downloaded successfully.');
-          } else {
-            Logger.log(
-                'Failed to download Kotatsu plugin.jar: HTTP ${res.statusCode}');
-            await setInstalled(ItemType.manga, const []);
-            return;
-          }
-        } catch (e) {
-          Logger.log('Error downloading Kotatsu plugin.jar: $e');
-          await setInstalled(ItemType.manga, const []);
-          return;
-        }
-      }
-
-      await _ensureDexConverted(extPath, jarFile);
-
-      final result =
-          await BridgeDispatcher().invokeMethod('kotatsuLoadExtensions', {
-        'folderPath': extPath,
-      });
-
-      var data = result;
-      if (data is String) {
-        data = jsonDecode(data);
-      }
-
-      if (data == null || data is! List) {
+        // Get it again in the background, for example after a restored backup.
+        Logger.log('Kotatsu file is missing. Downloading it again...');
+        _saveRepos(const [], ItemType.manga);
+        unawaited(addRepo(repos.first.url, ItemType.manga).catchError((_) {
+          _saveRepos(repos, ItemType.manga);
+          getReposRx(ItemType.manga).value = repos;
+        }));
         await setInstalled(ItemType.manga, const []);
         return;
       }
 
-      final allSources = data.map((e) {
-        final src = KotatsuSource.fromJson(Map<String, dynamic>.from(e));
-        src.managerId = id;
-        return src;
-      }).toList();
+      await ensureRuntimeStarted();
+      final allSources = await _loadSites(extPath);
 
       final activeIds = getVal<List<String>>('kotatsu_active_sources') ?? [];
       final activeSet = activeIds.toSet();
@@ -242,28 +288,8 @@ class DesktopKotatsuExtensions extends DesktopExtensionBase {
         return;
       }
 
-      await _ensureDexConverted(extPath, jarFile);
-
-      final result =
-          await BridgeDispatcher().invokeMethod('kotatsuLoadExtensions', {
-        'folderPath': extPath,
-      });
-
-      var data = result;
-      if (data is String) {
-        data = jsonDecode(data);
-      }
-
-      if (data == null || data is! List) {
-        getAvailableRx(ItemType.manga).value = const [];
-        return;
-      }
-
-      final allSources = data.map((e) {
-        final src = KotatsuSource.fromJson(Map<String, dynamic>.from(e));
-        src.managerId = id;
-        return src;
-      }).toList();
+      await ensureRuntimeStarted();
+      final allSources = await _loadSites(extPath);
 
       final activeIds = getVal<List<String>>('kotatsu_active_sources') ?? [];
       final activeSet = activeIds.toSet();

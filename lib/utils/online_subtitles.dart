@@ -188,6 +188,7 @@ Future<List<OnlineSubtitle>> searchOnlineSubtitles({
   int? year,
   int? season,
   bool movie = false,
+  bool onlyThisSeason = false,
 }) async {
   final lang = 'sublanguageid-$language';
   final q = 'query-${Uri.encodeComponent(query.trim().toLowerCase())}';
@@ -238,7 +239,9 @@ Future<List<OnlineSubtitle>> searchOnlineSubtitles({
   if (imdb != null) {
     final seasons = movie
         ? const <int>[0]
-        : [if (season != null && season > 1) season, 1];
+        : onlyThisSeason
+            ? [season ?? 1]
+            : [if (season != null && season > 1) season, 1];
     for (final s in seasons) {
       final path = movie
           ? 'movie/$imdb.json'
@@ -283,7 +286,8 @@ Future<List<OnlineSubtitle>> searchOnlineSubtitles({
   }
 
   if (episode != null) {
-    await attempt('episode-$episode/$q/season-1/$lang');
+    final listed = onlyThisSeason ? (season ?? 1) : 1;
+    await attempt('episode-$episode/$q/season-$listed/$lang');
   }
   await attempt('$q/$lang');
 

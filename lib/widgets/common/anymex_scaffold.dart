@@ -1,3 +1,4 @@
+import 'package:anymex/widgets/common/top_fade.dart';
 import 'dart:io';
 import 'package:anymex/controllers/settings/methods.dart';
 import 'package:anymex/controllers/settings/settings.dart';
@@ -675,7 +676,7 @@ class _HeaderBodyShellState extends State<_HeaderBodyShell> {
             return Stack(
               children: [
                 Positioned.fill(
-                  child: childWithPadding,
+                  child: ScrollFade(child: childWithPadding),
                 ),
                 AnimatedPositioned(
                   duration: const Duration(milliseconds: 450),

@@ -1,3 +1,4 @@
+import 'package:anymex/widgets/common/top_fade.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_section_builder.dart';
 import 'package:anymex/widgets/common/anymex_pills.dart';
 import 'package:anymex/widgets/common/round_button.dart';
@@ -278,13 +279,15 @@ class _SettingsExtensionsState extends State<SettingsExtensions> {
     }
 
     final before = activeManager.getReposRx(type).value.length;
+    // Kotatsu holds one file, so its count stays the same when it is replaced.
+    final replaces = activeManager.id.startsWith('kotatsu') && before > 0;
     await em.addRepos(toAdd, type, activeManager.id);
     activeManager.getReposRx(type).refresh();
     widget.onSave?.call();
     if (mounted) setState(() {});
     final after = activeManager.getReposRx(type).value.length;
     return (
-      added: (after - before).clamp(0, toAdd.length),
+      added: replaces ? 1 : (after - before).clamp(0, toAdd.length),
       duplicates: duplicates,
     );
   }
@@ -321,23 +324,19 @@ class _SettingsExtensionsState extends State<SettingsExtensions> {
         type: _tab,
         manager: targetManager,
         colors: context.colors,
+        // A failure is shown inside the window, with the link still there.
         onAdd: (urls) async {
-          try {
-            final result = await _addRepos(_tab, urls, targetManager);
-            if (!mounted) return;
-            if (result.added > 0) {
-              snackBar(context.l10n.reposAddedCount(result.added));
-            } else if (result.duplicates > 0) {
-              snackBar(result.duplicates == 1
-                  ? 'Repository already added.'
-                  : 'Repositories already added.');
-            } else {
-              snackBar('Could not save repository. Check the URL and try again.');
-            }
-          } catch (e) {
-            if (mounted) {
-              snackBar('Failed to add repository: $e');
-            }
+          final result = await _addRepos(_tab, urls, targetManager);
+          if (!mounted) return;
+          if (result.added > 0) {
+            snackBar(context.l10n.reposAddedCount(result.added));
+          } else if (result.duplicates > 0) {
+            snackBar(result.duplicates == 1
+                ? 'Repository already added.'
+                : 'Repositories already added.');
+          } else {
+            throw Exception(
+                'Could not save repository. Check the URL and try again.');
           }
         },
       ),
@@ -371,7 +370,8 @@ class _SettingsExtensionsState extends State<SettingsExtensions> {
 
     return AnymeXScaffold(
       showHeader: false,
-      body: SingleChildScrollView(
+      body: ScrollFade(
+        child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(
           parent: AlwaysScrollableScrollPhysics(),
         ),
@@ -435,6 +435,7 @@ class _SettingsExtensionsState extends State<SettingsExtensions> {
               ),
           ],
         ),
+      ),
       ),
     );
   }
@@ -882,6 +883,8 @@ class _AddRepoDialogState extends State<_AddRepoDialog> {
   bool _loading = false;
   String? _error;
 
+  bool get _isKotatsu => widget.manager.id.startsWith('kotatsu');
+
   @override
   void dispose() {
     _ctrl.dispose();
@@ -910,7 +913,6 @@ class _AddRepoDialogState extends State<_AddRepoDialog> {
           _error = e.toString().replaceFirst('Exception: ', '');
           _loading = false;
         });
-        snackBar(context.l10n.failedToAddRepo(_error.toString()));
       }
     } finally {
       if (mounted && _error == null) setState(() => _loading = false);
@@ -978,7 +980,9 @@ class _AddRepoDialogState extends State<_AddRepoDialog> {
           ),
           const SizedBox(height: 10),
           AnymeXText(
-            context.l10n.enterOneOrMoreRepository,
+            _isKotatsu
+                ? 'Paste the direct link of a Kotatsu .jar file. Only one can be used at a time, a new one replaces the old one.'
+                : context.l10n.enterOneOrMoreRepository,
             variant: TextVariant.regular,
             size: 12,
             color: c.onSurfaceVariant,
@@ -997,7 +1001,9 @@ class _AddRepoDialogState extends State<_AddRepoDialog> {
               height: 1.45,
             ),
             decoration: InputDecoration(
-              hintText: 'https://raw.githubusercontent.com/...',
+              hintText: _isKotatsu
+                  ? 'https://github.com/.../kotatsu.jar'
+                  : 'https://raw.githubusercontent.com/...',
               hintStyle: TextStyle(
                 fontSize: 12,
                 color: c.onSurfaceVariant.opaque(0.65, iReallyMeanIt: true),
@@ -1026,7 +1032,9 @@ class _AddRepoDialogState extends State<_AddRepoDialog> {
                 const SizedBox(width: 12),
                 Flexible(
                   child: AnymeXText(
-                    context.l10n.addingRepositoryFetchingExtensions,
+                    _isKotatsu
+                        ? 'Getting the manga sites ready. The first time can take a few minutes, keep the app open.'
+                        : context.l10n.addingRepositoryFetchingExtensions,
                     variant: TextVariant.regular,
                     size: 12,
                     color: c.onSurfaceVariant,

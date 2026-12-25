@@ -378,6 +378,17 @@ class _SettingsPlayerSubtitlesState extends State<SettingsPlayerSubtitles> {
                 ),
               ),
               AnymeXTile.toggle(
+                icon: Icons.travel_explore_rounded,
+                title: 'Find subtitles automatically',
+                subtitle:
+                    'Searches online when a video comes without subtitles',
+                value: PlayerKeys.autoOnlineSubtitles.get<bool>(true),
+                onChanged: (val) {
+                  PlayerKeys.autoOnlineSubtitles.set(val);
+                  setState(() {});
+                },
+              ),
+              AnymeXTile.toggle(
                 icon: HugeIcons.strokeRoundedTranslate,
                 title: context.l10n.autoTranslateSubtitles,
                 subtitle: context.l10n.useAiToTranslateSoftSubtitles,
