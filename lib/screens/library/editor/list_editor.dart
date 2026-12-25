@@ -319,40 +319,22 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
     final isHidden = offlineStorage.isCustomListHidden(
         listData.listName, widget.type.index);
 
-    final leftRadius = BorderRadius.only(
-      topLeft: Radius.circular(18.multiplyRadius()),
-      bottomLeft: Radius.circular(18.multiplyRadius()),
-      topRight: Radius.circular(5.multiplyRadius()),
-      bottomRight: Radius.circular(5.multiplyRadius()),
-    );
-    final middleRadius = BorderRadius.circular(5.multiplyRadius());
-    final rightRadius = BorderRadius.only(
-      topRight: Radius.circular(18.multiplyRadius()),
-      bottomRight: Radius.circular(18.multiplyRadius()),
-      topLeft: Radius.circular(5.multiplyRadius()),
-      bottomLeft: Radius.circular(5.multiplyRadius()),
-    );
-
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         AnymexOnTap(
           scale: 0.92,
           onTap: () => _showRenameDialog(index),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primary.opaque(0.12, iReallyMeanIt: true),
-              borderRadius: leftRadius,
-            ),
+          child: SizedBox(
+            width: 40,
+            height: 40,
             child: Icon(
               Iconsax.edit,
-              color: theme.colorScheme.primary,
-              size: 16,
+              color: theme.colorScheme.onSurface,
+              size: 19,
             ),
           ),
         ),
-        const SizedBox(width: 3),
         AnymexOnTap(
           scale: 0.92,
           onTap: () async {
@@ -368,50 +350,29 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
                   : '"${listData.listName}" is now hidden from Library',
             );
           },
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            decoration: BoxDecoration(
-              color: isHidden
-                  ? Colors.amber.opaque(0.14, iReallyMeanIt: true)
-                  : theme.colorScheme.surfaceContainerHighest
-                      .opaque(0.4, iReallyMeanIt: true),
-              borderRadius: middleRadius,
-              border: Border.all(
-                color: isHidden
-                    ? Colors.amber.opaque(0.35, iReallyMeanIt: true)
-                    : theme.colorScheme.onSurface
-                        .opaque(0.08, iReallyMeanIt: true),
-                width: 0.8,
-              ),
-            ),
+          child: SizedBox(
+            width: 40,
+            height: 40,
             child: Icon(
               isHidden ? Iconsax.eye_slash : Iconsax.eye,
               color: isHidden
                   ? Colors.amber
                   : theme.colorScheme.onSurface
                       .opaque(0.65, iReallyMeanIt: true),
-              size: 16,
+              size: 19,
             ),
           ),
         ),
-        const SizedBox(width: 3),
         AnymexOnTap(
           scale: 0.92,
           onTap: () => _showDeleteDialog(index),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.error.opaque(0.12, iReallyMeanIt: true),
-              borderRadius: rightRadius,
-              border: Border.all(
-                color: theme.colorScheme.error.opaque(0.2, iReallyMeanIt: true),
-                width: 0.8,
-              ),
-            ),
+          child: SizedBox(
+            width: 40,
+            height: 40,
             child: Icon(
               Iconsax.trash,
               color: theme.colorScheme.error,
-              size: 16,
+              size: 19,
             ),
           ),
         ),
@@ -426,7 +387,7 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
       children: [
         _buildHistoryCard(theme),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -456,7 +417,7 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
               : ReorderableListView.builder(
                   onReorder: _isReordering ? _onReorder : (a, b) {},
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                   itemCount: _lists.length,
                   buildDefaultDragHandles: false,
                   itemBuilder: (context, index) {
@@ -650,10 +611,8 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
       onPressed: _showCreateListDialog,
       backgroundColor: theme.colorScheme.primary,
       foregroundColor: theme.colorScheme.onPrimary,
-      elevation: 4,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
-      ),
+      elevation: 0,
+      shape: const StadiumBorder(),
       icon: const Icon(Icons.add_rounded),
       label: AnymeXText(
         context.l10n.newList,

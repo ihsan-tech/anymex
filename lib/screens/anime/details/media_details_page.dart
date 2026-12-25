@@ -653,11 +653,42 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
               ),
             );
 
+            final topFade = Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: MediaQuery.paddingOf(themedContext).top + 76,
+              child: IgnorePointer(
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: _showScrolledTitle,
+                  builder: (_, scrolled, __) => AnimatedOpacity(
+                    duration: const Duration(milliseconds: 200),
+                    opacity: scrolled ? 1 : 0,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            themedContext.colors.surface,
+                            themedContext.colors.surface,
+                            themedContext.colors.surface.withValues(alpha: 0),
+                          ],
+                          stops: const [0, 0.72, 1],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            );
+
             if (isDetailsOled || blurScope == 0) {
               return Stack(
                 fit: StackFit.expand,
                 children: [
                   scrollView,
+                  topFade,
                   topBar,
                 ],
               );
@@ -710,6 +741,7 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
                     ),
                   ),
                   scrollView,
+                  topFade,
                   topBar,
                 ],
               );
@@ -740,6 +772,7 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
                   ),
                 ),
                 scrollView,
+                topFade,
                 topBar,
               ],
             );
@@ -1108,95 +1141,83 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
     final colorScheme = Theme.of(context).colorScheme;
     final media = controller.media.value;
 
-    final formatName = StringExtensions(media.mediaType.name).capitalize();
 
     return SliverMainAxisGroup(
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: BoxDecoration(
-                color: context.lookRaised,
-                borderRadius: BorderRadius.circular(10),
-              ),
+            child: SizedBox(
+              height: 44,
               child: Row(
                 children: [
-                  if (media.poster.isNotEmpty)
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: AnymeXImage(
-                        imageUrl: media.poster,
-                        width: 34,
-                        height: 46,
-                        fit: BoxFit.cover,
-                      ),
-                    )
-                  else
-                    AnymeXContainer(
-                      width: 34,
-                      height: 46,
-                      color: context.lookRaised,
-                      borderRadius: BorderRadius.circular(8),
-                      child: Icon(
-                        Icons.forum_outlined,
-                        size: 20,
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  const SizedBox(width: 12),
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AnymeXText(
-                          media.displayTitle.isNotEmpty
-                              ? media.displayTitle
-                              : context.l10n.comments,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          size: 15,
-                          variant: TextVariant.bold,
-                          color: colorScheme.onSurface,
-                        ),
-                        const SizedBox(height: 3),
-                        Row(
-                          children: [
-                            AnymeXContainer(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 6, vertical: 2),
-                              color:
-                                  colorScheme.primary.withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(4),
-                              child: AnymeXText(
-                                formatName,
-                                size: 10,
-                                variant: TextVariant.bold,
-                                color: colorScheme.primary,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Obx(() {
-                              final count = commentCtrl.commentCount.value;
-                              return AnymeXText(
-                                '$count ${count == 1 ? 'comment' : 'comments'}',
-                                size: 12,
-                                color: colorScheme.onSurfaceVariant,
-                              );
-                            }),
-                          ],
-                        ),
-                      ],
-                    ),
+                    child: Obx(() {
+                      final count = commentCtrl.commentCount.value;
+                      return AnymeXText(
+                        '$count ${count == 1 ? 'comment' : 'comments'}',
+                        size: 13.5,
+                        color: context.lookMuted,
+                      );
+                    }),
                   ),
+                  IconButton(
+                    icon: const Icon(Icons.emoji_events_outlined, size: 21),
+                    onPressed: () => LeaderboardSheet.show(context),
+                    tooltip: context.l10n.leaderboard,
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.assignment_outlined, size: 20),
+                    onPressed: () =>
+                        showPolicySheet(context, PolicyType.commentRules),
+                    tooltip: context.l10n.commentRules,
+                  ),
+                  Obx(() => IconButton(
+                        icon: commentCtrl.isRefreshing.value
+                            ? SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                    colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              )
+                            : const Icon(Icons.refresh_rounded, size: 20),
+                        onPressed: commentCtrl.isRefreshing.value
+                            ? null
+                            : () => commentCtrl.forceRefresh(),
+                        tooltip: context.l10n.refreshComments,
+                      )),
                   PopupMenuButton<String>(
                     onSelected: (sort) => commentCtrl.setSort(sort),
-                    icon: Icon(
-                      Icons.sort_rounded,
-                      color: colorScheme.onSurfaceVariant,
-                    ),
                     tooltip: context.l10n.sortComments,
+                    child: Container(
+                      height: 36,
+                      margin: const EdgeInsets.only(left: 6),
+                      padding: const EdgeInsets.fromLTRB(14, 0, 8, 0),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: context.lookOutline),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Obx(() => AnymeXText.semiBold(
+                                switch (commentCtrl.currentSort.value) {
+                                  'newest' => 'Newest',
+                                  'oldest' => 'Oldest',
+                                  _ => 'Top',
+                                },
+                                size: 13,
+                              )),
+                          const SizedBox(width: 2),
+                          Icon(Icons.keyboard_arrow_down_rounded,
+                              size: 18, color: colorScheme.onSurface),
+                        ],
+                      ),
+                    ),
                     itemBuilder: (context) => [
                       PopupMenuItem(
                         value: 'top',
@@ -1245,35 +1266,6 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
                       ),
                     ],
                   ),
-                  IconButton(
-                    icon: const Icon(Icons.emoji_events_outlined, size: 21),
-                    onPressed: () => LeaderboardSheet.show(context),
-                    tooltip: context.l10n.leaderboard,
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.assignment_outlined, size: 20),
-                    onPressed: () =>
-                        showPolicySheet(context, PolicyType.commentRules),
-                    tooltip: context.l10n.commentRules,
-                  ),
-                  Obx(() => IconButton(
-                        icon: commentCtrl.isRefreshing.value
-                            ? SizedBox(
-                                width: 18,
-                                height: 18,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  valueColor: AlwaysStoppedAnimation<Color>(
-                                    colorScheme.onSurfaceVariant,
-                                  ),
-                                ),
-                              )
-                            : const Icon(Icons.refresh_rounded, size: 20),
-                        onPressed: commentCtrl.isRefreshing.value
-                            ? null
-                            : () => commentCtrl.forceRefresh(),
-                        tooltip: context.l10n.refreshComments,
-                      )),
                 ],
               ),
             ),
@@ -1309,8 +1301,7 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
     return AnymeXContainer(
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 12),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      color:
-          context.lookRaised,
+      color: context.lookCard,
       borderRadius: BorderRadius.circular(10),
       child: Row(
         children: [

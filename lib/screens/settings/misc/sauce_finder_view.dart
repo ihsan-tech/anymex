@@ -145,8 +145,8 @@ class _SauceFinderViewState extends State<SauceFinderView> {
         AnymeXText(
           context.l10n.uploadImage,
           style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w600,
+            fontSize: 17,
+            fontWeight: FontWeight.w500,
             color: colorScheme.onSurface,
             letterSpacing: -0.3,
           ),
@@ -200,7 +200,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
               context.l10n.chooseImage,
               style: TextStyle(
                 fontSize: 18,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w500,
                 color: colorScheme.onSurface,
                 letterSpacing: -0.2,
               ),
@@ -301,7 +301,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
                             context.l10n.findSource,
                             style: TextStyle(
                               fontSize: 16,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               color: colorScheme.onPrimary,
                               letterSpacing: -0.1,
                             ),
@@ -359,8 +359,8 @@ class _SauceFinderViewState extends State<SauceFinderView> {
         AnymeXText(
           context.l10n.results,
           style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w600,
+            fontSize: 17,
+            fontWeight: FontWeight.w500,
             color: colorScheme.onSurface,
             letterSpacing: -0.3,
           ),
@@ -398,7 +398,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
             context.l10n.searchingDatabase,
             style: TextStyle(
               fontSize: 16,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w500,
               color: colorScheme.onSurface,
               letterSpacing: -0.2,
             ),
@@ -448,7 +448,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
             context.l10n.searchFailed,
             style: TextStyle(
               fontSize: 18,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w500,
               color: colorScheme.error,
               letterSpacing: -0.2,
             ),
@@ -489,7 +489,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
                         context.l10n.tryAgain,
                         style: TextStyle(
                           fontSize: 14,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                           color: colorScheme.onError,
                         ),
                       ),
@@ -581,8 +581,8 @@ class _SauceFinderViewState extends State<SauceFinderView> {
                 AnymeXText(
                   _result!.name,
                   style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w500,
                     color: colorScheme.onSurface,
                     letterSpacing: -0.3,
                     height: 1.2,
@@ -640,7 +640,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
                               context.l10n.watchAnime,
                               style: TextStyle(
                                 fontSize: 16,
-                                fontWeight: FontWeight.w600,
+                                fontWeight: FontWeight.w500,
                                 color: colorScheme.onPrimary,
                                 letterSpacing: -0.1,
                               ),
@@ -680,7 +680,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
             label,
             style: TextStyle(
               fontSize: 13,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w500,
               color: textColor,
               letterSpacing: -0.1,
             ),

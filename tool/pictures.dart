@@ -195,6 +195,7 @@ Future<bool> _tap(bool Function(Widget w) test, {int wait = 1800}) async {
 }
 
 int _finger = 100;
+String _art = '';
 
 Future<bool> _tapText(String text) =>
     _tap((w) => (w is Text && w.data == text) ||
@@ -258,6 +259,11 @@ Future<void> _walk() async {
   await _page('20_search',
       () => const SearchPage(searchTerm: 'Frieren', type: ItemType.anime),
       wait: 6000);
+  await _page('20_search_list',
+      () => const SearchPage(searchTerm: 'Frieren', type: ItemType.anime),
+      wait: 5000, then: () async {
+    await _more('20_search_list', () => _tapText('List'));
+  });
   await _page('21_search_empty',
       () => const SearchPage(searchTerm: '', type: ItemType.anime),
       then: () async {
@@ -294,13 +300,86 @@ Future<void> _walk() async {
   await _page('51_active', () => const ActiveDownloads());
   await _page('52_notifications', () => const NotificationScreen());
   await _page('53_profile', () => const ProfilePage());
-  await _page('54_user', () => const UserProfilePage(userId: 2),
+  await _page('54_user', () => const UserProfilePage(userId: 5276667),
       wait: 8000, more: 2);
   await _page('55_match', () => const CompatibilityInputPage());
   await _page('56_closet', () => const ClosetPage(), wait: 5000);
   await _page('57_watchium', () => const WatchiumPage());
   await _page('58_sauce', () => const SauceFinderView());
   await _page('59_other', () => const OtherFeaturesPage());
+  final hero = Get.find<ServiceHandler>().anilistService.trendingAnimes;
+  if (hero.isNotEmpty) {
+    _art = (hero.first.cover ?? '').startsWith('http')
+        ? hero.first.cover!
+        : hero.first.poster;
+  }
+  await _page('17_history_rows', () => _own(ListView(
+        padding: const EdgeInsets.fromLTRB(16, 60, 16, 20),
+        children: [
+          for (final style in HistoryCardStyle.values)
+            for (var i = 0; i < 2; i++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: SizedBox(
+                  height: getHistoryCardHeight(style, Get.context!),
+                  child: HistoryCardGate(
+                    cardStyle: style,
+                    data: HistoryModel(
+                      title: 'Attack on Titan',
+                      cover: _art,
+                      poster: _art,
+                      formattedEpisodeTitle: 'Episode 5',
+                      progressTitle: 'First Battle',
+                      calculatedProgress: 0.6,
+                      progressText: '09:12 left',
+                      date: 'Today',
+                      isManga: false,
+                    ),
+                  ),
+                ),
+              ),
+        ],
+      )));
+  final reader = ReaderController.preview();
+  await _page('61_manga_reader', () => Material(
+        color: Colors.black,
+        child: Stack(children: [
+          Positioned.fill(child: Image.network(_art, fit: BoxFit.cover)),
+          ReaderTopControls(controller: reader),
+          ReaderBottomControls(controller: reader),
+        ]),
+      ), then: () async {
+    await _more('62_reader_settings', () => _tapIcon(Icons.tune_rounded));
+    await _more('62_reader_settings_general', () => _tapText('General'));
+  });
+  await _page('63_novel_reader', () {
+    final novel = NovelReaderController(
+      initialChapter: Chapter(number: 3, title: 'The Golden Fairy'),
+      chapters: [
+        for (var i = 1; i < 49; i++)
+          Chapter(number: i.toDouble(), title: 'Chapter $i', link: '$i'),
+      ],
+      media: _media('0', 'Gosick', ItemType.novel),
+    );
+    novel.currentChapter.value = novel.initialChapter;
+    novel.showControls.value = true;
+    novel.progress.value = 0.38;
+    return Scaffold(
+      body: Stack(children: [
+        const Padding(
+          padding: EdgeInsets.fromLTRB(22, 130, 22, 0),
+          child: Text(
+            'The stairs went up so far that the top was lost in the dark. '
+            'He counted the steps for a while, then gave up and climbed.',
+            style: TextStyle(fontSize: 17, height: 1.65),
+          ),
+        ),
+        NovelTopControls(controller: novel),
+        NovelBottomControls(controller: novel),
+      ]),
+    );
+  });
+  await _players();
   await _page(
     '60_chapters_panel',
     () => _own(ReaderChaptersPanel(
@@ -317,7 +396,10 @@ Future<void> _walk() async {
       ),
     ),
   );
-  await _page('70_settings', () => const SettingsPage(), more: 1);
+  await _page('70_settings', () => const SettingsPage(), more: 1,
+      then: () async {
+    await _more('70_settings', () => _tapText('Maybe Later'));
+  });
   await _page('71_accounts', () => const SettingsAccounts());
   await _page('72_theme', () => const SettingsTheme(), more: 2);
   await _page('73_ui', () => const SettingsUi(), more: 1);
@@ -347,9 +429,7 @@ Future<void> _players() async {
         color: Colors.black,
         child: Stack(children: [
           Positioned.fill(
-              child: Image.network(
-                  'https://s4.anilist.co/file/anilistcdn/media/anime/banner/16498-8jpFCOcDmneX.jpg',
-                  fit: BoxFit.cover)),
+              child: Image.network(_art, fit: BoxFit.cover)),
           const Positioned.fill(child: ThemedCenterControls()),
           const Align(
               alignment: Alignment.topCenter, child: ThemedTopControls()),

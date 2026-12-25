@@ -292,8 +292,7 @@ class _LocalLibraryPageState extends State<LocalLibraryPage> {
             final isMediaTab = activeType == ItemType.anime;
             final scanProgress = _controller.scanProgress.value;
             final scanFolder = _controller.scanStatusFolder.value;
-            final effectiveTopPad =
-                (topPad - 30.0).clamp(0.0, double.infinity);
+            final effectiveTopPad = topPad + 6;
 
             return RefreshIndicator(
               onRefresh: () => _controller.scanType(activeType),

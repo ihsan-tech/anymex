@@ -911,12 +911,6 @@ Widget _buildRankingItem(ColorScheme colors, Ranking ranking) {
     decoration: BoxDecoration(
       color: colors.onSurface.opaque(0.05, iReallyMeanIt: true),
       borderRadius: BorderRadius.circular(8),
-      border: isRankOne
-          ? Border.all(
-              color: const Color(0xFFE5A93C).withValues(alpha: 0.35),
-              width: 1,
-            )
-          : null,
     ),
     child: Row(
       children: [
@@ -981,6 +975,10 @@ Widget _buildRankingItem(ColorScheme colors, Ranking ranking) {
   );
 }
 
+String _sentence(String text) => text.length < 2 || text != text.toUpperCase()
+    ? text
+    : text[0] + text.substring(1).toLowerCase();
+
 Widget _buildStatItem(ColorScheme colors, String label, String value) {
   return Container(
     width: double.infinity,
@@ -994,7 +992,7 @@ Widget _buildStatItem(ColorScheme colors, String label, String value) {
       mainAxisSize: MainAxisSize.min,
       children: [
         AnymeXText(
-          uiLabel(Get.context!.l10n, label),
+          _sentence(uiLabel(Get.context!.l10n, label)),
           size: 11,
           color: colors.onSurface.opaque(0.5, iReallyMeanIt: true),
         ),

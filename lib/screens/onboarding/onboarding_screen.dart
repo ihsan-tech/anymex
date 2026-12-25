@@ -698,6 +698,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                                   child: Image.asset(
                                     opt.asset!,
                                     fit: BoxFit.contain,
+                                    color: opt.type == ServicesType.mangabaka
+                                        ? null
+                                        : colors.onSurface,
                                     errorBuilder: (_, __, ___) => Icon(
                                       opt.fallbackIcon,
                                       size: 16,

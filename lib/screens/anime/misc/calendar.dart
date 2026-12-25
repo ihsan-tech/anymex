@@ -248,28 +248,6 @@ class _CalendarState extends State<Calendar>
     super.dispose();
   }
 
-  BorderRadius _dateTabBorder(int index, bool isSelected) {
-    if (isSelected) {
-      return BorderRadius.circular(50.multiplyRadius());
-    }
-    if (index == 0) {
-      return BorderRadius.only(
-        topLeft: Radius.circular(16.multiplyRadius()),
-        bottomLeft: Radius.circular(16.multiplyRadius()),
-        topRight: Radius.circular(5.multiplyRadius()),
-        bottomRight: Radius.circular(5.multiplyRadius()),
-      );
-    }
-    if (index == dateTabs.length - 1) {
-      return BorderRadius.only(
-        topRight: Radius.circular(16.multiplyRadius()),
-        bottomRight: Radius.circular(16.multiplyRadius()),
-        topLeft: Radius.circular(5.multiplyRadius()),
-        bottomLeft: Radius.circular(5.multiplyRadius()),
-      );
-    }
-    return BorderRadius.circular(5.multiplyRadius());
-  }
 
   Widget _buildHeaderActions(BuildContext context) {
     return Obx(
@@ -347,17 +325,13 @@ class _CalendarState extends State<Calendar>
           curve: Curves.easeOutCubic,
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: isSelected
-                ? theme.colorScheme.primary.opaque(0.18, iReallyMeanIt: true)
-                : theme.colorScheme.surfaceContainerHighest
-                    .opaque(0.3, iReallyMeanIt: true),
-            borderRadius: _dateTabBorder(index, isSelected),
+            color:
+                isSelected ? theme.colorScheme.primary : Colors.transparent,
+            borderRadius: BorderRadius.circular(21),
             border: Border.all(
               color: isSelected
-                  ? theme.colorScheme.primary.opaque(0.4, iReallyMeanIt: true)
-                  : theme.colorScheme.onSurface
-                      .opaque(0.08, iReallyMeanIt: true),
-              width: 0.5,
+                  ? theme.colorScheme.primary
+                  : context.lookOutline,
             ),
           ),
           child: Row(
@@ -368,7 +342,7 @@ class _CalendarState extends State<Calendar>
                 variant: isSelected ? TextVariant.bold : TextVariant.semiBold,
                 size: 13,
                 color: isSelected
-                    ? theme.colorScheme.primary
+                    ? theme.colorScheme.onPrimary
                     : theme.colorScheme.onSurface,
               ),
               const SizedBox(width: 4),
@@ -377,31 +351,17 @@ class _CalendarState extends State<Calendar>
                 variant: TextVariant.regular,
                 size: 11.5,
                 color: isSelected
-                    ? theme.colorScheme.primary.opaque(0.8)
+                    ? theme.colorScheme.onPrimary.opaque(0.7, iReallyMeanIt: true)
                     : theme.colorScheme.onSurface.opaque(0.5),
               ),
-              const SizedBox(width: 8),
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                decoration: BoxDecoration(
-                  color: isSelected
-                      ? theme.colorScheme.primary
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                      color: isSelected
-                          ? theme.colorScheme.primary
-                          : context.lookOutline),),
-                child: AnymeXText(
-                  count.toString(),
-                  variant: TextVariant.bold,
-                  size: 11,
-                  color: isSelected
-                      ? theme.colorScheme.onPrimary
-                      : theme.colorScheme.onSurfaceVariant.opaque(0.8),
-                ),
+              const SizedBox(width: 6),
+              AnymeXText(
+                '$count',
+                size: 11.5,
+                color: isSelected
+                    ? theme.colorScheme.onPrimary
+                        .opaque(0.7, iReallyMeanIt: true)
+                    : context.lookMuted,
               ),
             ],
           ),
@@ -422,7 +382,7 @@ class _CalendarState extends State<Calendar>
         physics: const BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: h),
         itemCount: dateTabs.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 3),
+        separatorBuilder: (_, __) => const SizedBox(width: 8),
         itemBuilder: (context, index) {
           final date = dateTabs[index];
           final isSelected = _selectedTabIndex == index;

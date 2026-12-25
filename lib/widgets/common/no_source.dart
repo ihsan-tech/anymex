@@ -65,7 +65,7 @@ class NoSourceSelectedWidget extends StatelessWidget {
                 Navigator.pop(context);
               }
             },
-            radius: 14,
+            radius: 24,
             color: colors.primary,
             enableGlow: true,
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),

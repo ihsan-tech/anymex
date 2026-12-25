@@ -30,13 +30,13 @@ class OtherFeaturesPage extends StatelessWidget {
                     Icon(
                       Icons.play_circle_outline,
                       color: colorScheme.primary,
-                      size: 28,
+                      size: 20,
                     ),
                     const SizedBox(width: 12),
                     AnymeXText(
                       context.l10n.anime,
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w600,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w500,
                         color: colorScheme.onSurface,
                       ),
                     ),
@@ -88,13 +88,13 @@ class OtherFeaturesPage extends StatelessWidget {
                     Icon(
                       Icons.menu_book_rounded,
                       color: colorScheme.tertiary,
-                      size: 28,
+                      size: 20,
                     ),
                     const SizedBox(width: 12),
                     AnymeXText(
                       context.l10n.manga,
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w600,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w500,
                         color: colorScheme.onSurface,
                       ),
                     ),

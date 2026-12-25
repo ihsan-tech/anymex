@@ -38,6 +38,13 @@ class AnymeXButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isOutline = variant == ButtonVariant.outline;
+    final fill = Color.alphaBlend(
+        backgroundColor ?? theme.colorScheme.primary, theme.colorScheme.surface);
+    final foreground = isOutline
+        ? theme.colorScheme.onSurface
+        : (ThemeData.estimateBrightnessForColor(fill) == Brightness.dark
+            ? Colors.white
+            : AppLook.background);
 
     return Stack(
       children: [
@@ -59,17 +66,19 @@ class AnymeXButton extends StatelessWidget {
           child: ElevatedButton(
             onPressed: onTap,
             style: ElevatedButton.styleFrom(
+              foregroundColor: foreground,
+              elevation: 0,
               backgroundColor: isOutline
                   ? Colors.transparent
                   : (backgroundColor ?? theme.colorScheme.primary),
               side: isOutline
                   ? BorderSide(
-                      color: borderColor ?? theme.colorScheme.primary,
-                      width: 1.5,
+                      color: borderColor ?? context.lookOutline,
+                      width: 1,
                     )
                   : null,
               shape: RoundedRectangleBorder(
-                borderRadius: borderRadius ?? BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(50),
               ),
             ),
             child: child,
