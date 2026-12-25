@@ -198,7 +198,8 @@ class _ReusableCarouselState extends State<ReusableCarousel> {
         height: compact
             ? compactWidth / custom.ratioValue +
                 custom.getExtraHeight(5, false) +
-                10
+                10 -
+                (widget.variant == DataVariant.extension ? 17 : 0)
             : getCardHeight(cardStyleIndex, getPlatform(context)) + 12,
         child: ListView.builder(
           key: PageStorageKey<String>('carousel-${widget.title}'),

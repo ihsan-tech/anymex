@@ -69,6 +69,8 @@ class _FourTabNavBar extends StatelessWidget {
     return Stack(
       children: [
         // Only a fade: taps and scrolling go through to the page below.
+        // On a turned phone the bar is narrow, so its fade would show edges.
+        if (MediaQuery.sizeOf(context).width <= 600)
         Positioned.fill(
           child: IgnorePointer(
             child: DecoratedBox(

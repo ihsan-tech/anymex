@@ -392,14 +392,13 @@ Future<void> _changed() async {
       wait: 11000,
       more: 3, then: () async {
     final p = _front();
-    p?.jumpTo(500);
+    p?.jumpTo(980);
     await _wait(900);
     await _more('25_info_wrong', () => _tapText('Wrong one?'));
     await _wait(3000);
     await _shoot('25_info_wrong');
     Navigator.of(Get.context!).pop();
     await _wait(600);
-    p?.jumpTo(0);
   });
   await _page(
       '25_info_none',
@@ -745,8 +744,12 @@ Future<void> _players() async {
         await _wait(1600);
       });
       if (e.key == 'settings') {
-        await _more('64_player_settings_controls',
-            () => _tapText('Controls and gestures'));
+        PlayerSettingsPane.openAt.value = 'controls';
+        await _wait(900);
+        await _shoot('64_player_settings_controls');
+        PlayerSettingsPane.openAt.value = 'engine';
+        await _wait(900);
+        await _shoot('64_player_settings_engine');
         PlayerSettingsPane.openAt.value = 'subtitles';
         await _wait(900);
         await _shoot('64_player_settings_subtitles');

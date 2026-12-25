@@ -839,14 +839,14 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
             title: l10n.season,
             options: seasons,
             selected: selectedSeason,
-            labelOf: (s) =>
+            labelOf: (s) => _plainName(
                 {
                   'WINTER': l10n.seasonWinter,
                   'SPRING': l10n.seasonSpring,
                   'SUMMER': l10n.seasonSummer,
                   'FALL': l10n.seasonFall,
                 }[s] ??
-                s,
+                s),
             onSelect: (v) => setState(() => selectedSeason = v),
           ),
         if (statuses.isNotEmpty)
@@ -862,6 +862,12 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
         if (more.isNotEmpty) LookGroup(children: more),
       ],
     );
+  }
+
+  /// "❄ Winter" without the small picture.
+  static String _plainName(String label) {
+    final at = label.indexOf(RegExp(r'\p{L}', unicode: true));
+    return at < 0 ? label : label.substring(at);
   }
 
   void _setMine(bool only, bool hide) => setState(() {

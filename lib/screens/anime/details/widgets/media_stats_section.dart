@@ -610,7 +610,8 @@ Widget buildStatsGrid(BuildContext context, Media media,
 
   final seasonText = [
     if (InfoFinder.isKnown(media.season))
-      uiLabel(Get.context!.l10n, media.season),
+      (uiLabel(Get.context!.l10n, media.season).toLowerCase().capitalizeFirst ??
+          media.season),
     if (yearStr.isNotEmpty) yearStr,
   ].join(' ');
 
@@ -2049,8 +2050,8 @@ Widget buildExtrasSection(
 }
 
 String _cleanHtml(String? text) {
-  if (text == null || text.isEmpty) return '';
-  return text.replaceAll(RegExp(r'<[^>]*>'), '').trim();
+  if (!InfoFinder.isKnown(text)) return '';
+  return text!.replaceAll(RegExp(r'<[^>]*>'), '').trim();
 }
 
 Widget buildGenreChip(BuildContext context, String genre, ItemType type) {

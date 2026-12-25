@@ -94,7 +94,7 @@ class _PlayerSettingsPaneState extends State<PlayerSettingsPane> {
       title: 'Picture size',
       items: modes,
       selectedItem: settings.resizeMode.obs,
-      getTitle: (m) => _sizes[m] ?? m,
+      getTitle: (m) => _sizeName(m),
       onItemSelected: (m) {
         settings.resizeMode = m;
         if (!widget.controller.isClosed) {
@@ -105,6 +105,11 @@ class _PlayerSettingsPaneState extends State<PlayerSettingsPane> {
       leadingIcon: Icons.aspect_ratio_rounded,
     );
   }
+
+  static String _sizeName(String mode) => _sizes.entries
+      .firstWhere((e) => e.key.toLowerCase() == mode.toLowerCase(),
+          orElse: () => MapEntry(mode, mode))
+      .value;
 
   static const _sizes = {
     'contain': 'Fit',
@@ -136,7 +141,7 @@ class _PlayerSettingsPaneState extends State<PlayerSettingsPane> {
           ),
           LookRow(
             title: 'Picture size',
-            value: _sizes[settings.resizeMode] ?? settings.resizeMode,
+            value: _sizeName(settings.resizeMode),
             chevron: true,
             onTap: _showResizeModeDialog,
           ),

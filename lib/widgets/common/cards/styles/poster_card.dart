@@ -71,7 +71,8 @@ class PosterCard extends CarouselCard {
     final desktop = isDesktop(context);
     final config = settingsController.customCardStyle;
     final cardWidth = config.cardWidth(desktop, _styleIndex);
-    final caption = _caption();
+    // Extensions have nothing to say under the name.
+    final caption = variant == DataVariant.extension ? '' : _caption();
     final isScore = variant != DataVariant.library &&
         getIconForVariant(itemData.extraData ?? '', variant, type) ==
             Iconsax.star5;
@@ -99,7 +100,8 @@ class PosterCard extends CarouselCard {
             ),
           ),
           SizedBox(
-            height: config.getBottomHeight(_styleIndex, desktop),
+            height: config.getBottomHeight(_styleIndex, desktop) -
+                (variant == DataVariant.extension ? 17 : 0),
             child: Padding(
               padding: const EdgeInsets.only(top: 9),
               child: Column(

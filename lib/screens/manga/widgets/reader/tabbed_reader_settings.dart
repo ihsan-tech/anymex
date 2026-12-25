@@ -536,21 +536,21 @@ class _ReadingModePage extends StatelessWidget {
               children: [
                 AnymeXTile.toggle(
                   icon: Iconsax.pharagraphspacing,
-                  title: context.l10n.spacedPages,
+                  title: 'Space between pages',
                   subtitle: context.l10n.continuousModeOnly2,
                   value: controller.spacedPages.value,
                   onChanged: (_) => controller.toggleSpacedPages(),
                 ),
                 AnymeXTile.toggle(
                   icon: Iconsax.arrow,
-                  title: context.l10n.overscroll,
+                  title: 'Pull for next chapter',
                   subtitle: context.l10n.toPrevNextChapter,
                   value: controller.overscrollToChapter.value,
                   onChanged: (_) => controller.toggleOverscrollToChapter(),
                 ),
                 AnymeXTile.toggle(
                   icon: Icons.smartphone_rounded,
-                  title: context.l10n.autoWebtoonMode,
+                  title: 'Detect webtoons',
                   subtitle:
                       context.l10n.automaticallySwitchToContinuousModeFor,
                   value: controller.autoWebtoonMode.value,
@@ -558,14 +558,14 @@ class _ReadingModePage extends StatelessWidget {
                 ),
                 AnymeXTile.toggle(
                   icon: Icons.onetwothree_rounded,
-                  title: context.l10n.navigateByNumber,
+                  title: 'Follow chapter numbers',
                   subtitle: context.l10n.alwaysChecksCurrentChapterNumberAnd,
                   value: controller.navigateByNumber.value,
                   onChanged: (_) => controller.toggleNavigateByNumber(),
                 ),
                 AnymeXTile.toggle(
                   icon: Icons.fullscreen_rounded,
-                  title: context.l10n.fitToScreenWidth,
+                  title: 'Fit to screen width',
                   subtitle: context.l10n.stretchImagesToFitScreenWidth,
                   value: controller.fitToScreen.value,
                   onChanged: (_) => controller.toggleFitToScreen(),

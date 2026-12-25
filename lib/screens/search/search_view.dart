@@ -1674,7 +1674,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
         ? const [ItemType.manga, ItemType.novel]
         : (!_searchServiceType.supportsManga
             ? const [ItemType.anime]
-            : ItemType.values);
+            : const [ItemType.anime, ItemType.manga, ItemType.novel]);
 
     final tabIcons = types
         .map((t) => switch (t) {
@@ -1722,7 +1722,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
                     scrollPadding: EdgeInsets.zero,
                     items: [
                       PillItem(
-                        label: context.l10n.allSources,
+                        label: 'All',
                         isSelected: _selectedSource == null,
                         onTap: _performSearch,
                       ),
@@ -2011,6 +2011,10 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
     );
   }
 
+  // Poster cards bring 6 points of air on each side themselves.
+  double get _gridSide => settingsController.cardStyle == 5 ? 10 : 16;
+  double get _gridGap => settingsController.cardStyle == 5 ? 0 : 10;
+
   Widget _buildLoadingState() {
     final isList = _currentViewMode == ViewMode.list;
     final crossAxisCount = getResponsiveValue(
@@ -2034,13 +2038,13 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
             )
           : SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: crossAxisCount,
-              crossAxisSpacing: 10.0,
+              crossAxisSpacing: _gridGap,
               mainAxisSpacing: 12.0,
               childAspectRatio: getGridCardAspectRatio(
                 context: context,
                 crossAxisCount: crossAxisCount,
-                spacing: 10.0,
-                padding: 32.0,
+                spacing: _gridGap,
+                padding: _gridSide * 2,
               ),
             ),
       itemCount: isList ? 6 : crossAxisCount * 3,
@@ -2225,7 +2229,8 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
           ),
         ),
         SliverPadding(
-          padding: EdgeInsets.fromLTRB(16, 8, 16, bottomPadding),
+          padding: EdgeInsets.fromLTRB(isList ? 16 : _gridSide, 8,
+              isList ? 16 : _gridSide, bottomPadding),
           sliver: SliverGrid(
             gridDelegate: isList
                 ? const SliverGridDelegateWithFixedCrossAxisCount(
@@ -2235,13 +2240,13 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
                   )
                 : SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: crossAxisCount,
-                    crossAxisSpacing: 10.0,
+                    crossAxisSpacing: _gridGap,
                     mainAxisSpacing: 12.0,
                     childAspectRatio: getGridCardAspectRatio(
                       context: context,
                       crossAxisCount: crossAxisCount,
-                      spacing: 10.0,
-                      padding: 32.0,
+                      spacing: _gridGap,
+                      padding: _gridSide * 2,
                     ),
                   ),
             delegate: SliverChildBuilderDelegate(
