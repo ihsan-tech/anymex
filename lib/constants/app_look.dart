@@ -5,11 +5,20 @@ import 'package:flutter/material.dart';
 /// Used when the app colour is "default". A custom or material colour picked
 /// in Settings still builds its own scheme.
 abstract final class AppLook {
-  static const Color background = Color(0xFF0A0A0A);
-  static const Color card = Color(0xFF141414);
-  static const Color sheet = Color(0xFF111111);
-  static const Color raised = Color(0xFF262626);
-  static const Color accent = Color(0xFF8FA6FF);
+  static const Color background = Color(0xFF000000);
+  static const Color card = Color(0xFF17171A);
+  static const Color sheet = Color(0xFF1A1A1E);
+  static const Color raised = Color(0xFF26262B);
+  static const Color accent = Color(0xFF93A6FF);
+
+  /// The one strong colour: Play, main buttons and switches.
+  static const Color action = Color(0xFF4A63F0);
+
+  /// How far along: episodes, sliders.
+  static const Color progress = Color(0xFF6F87FF);
+
+  /// Corners of floating panels.
+  static const double panelRadius = 36;
   static const Color glow = Color(0xFF4664FF);
   static const Color danger = Color(0xFFFF8A8A);
 
@@ -43,7 +52,7 @@ abstract final class AppLook {
     surfaceDim: background,
     surfaceBright: const Color(0xFF2E2E2E),
     surfaceContainerLowest: const Color(0xFF050505),
-    surfaceContainerLow: const Color(0xFF111111),
+    surfaceContainerLow: const Color(0xFF1A1A1E),
     surfaceContainer: const Color(0xFF1A1A1A),
     surfaceContainerHigh: const Color(0xFF202020),
     surfaceContainerHighest: const Color(0xFF2C2C2C),
@@ -92,26 +101,26 @@ extension AppLookContext on BuildContext {
   /// Group card on a page.
   Color get lookCard => _isDark
       ? Color.alphaBlend(
-          Theme.of(this).colorScheme.onSurface.withValues(alpha: 0.045),
+          Theme.of(this).colorScheme.onSurface.withValues(alpha: 0.09),
           Theme.of(this).colorScheme.surface)
       : Colors.white;
 
   /// Bottom sheet and dialog background.
   Color get lookSheet => _isDark
       ? Color.alphaBlend(
-          Theme.of(this).colorScheme.onSurface.withValues(alpha: 0.03),
+          Theme.of(this).colorScheme.onSurface.withValues(alpha: 0.105),
           Theme.of(this).colorScheme.surface)
       : Colors.white;
 
   /// Selected part of a segmented control, round buttons.
   Color get lookRaised => _isDark
       ? Color.alphaBlend(
-          Theme.of(this).colorScheme.onSurface.withValues(alpha: 0.14),
+          Theme.of(this).colorScheme.onSurface.withValues(alpha: 0.18),
           Theme.of(this).colorScheme.surface)
       : const Color(0xFFE3E3E6);
 
   Color get lookMuted =>
-      Theme.of(this).colorScheme.onSurface.withValues(alpha: 0.58);
+      Theme.of(this).colorScheme.onSurface.withValues(alpha: 0.64);
 
   Color get lookLine =>
       Theme.of(this).colorScheme.onSurface.withValues(alpha: 0.07);

@@ -116,7 +116,8 @@ Widget buildMediaQuickActions(
                             controller.deleteListEntry();
                           },
                         ),
-                        context);
+        context,
+        showDragHandle: true,);
                   },
                 );
               }),

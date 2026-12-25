@@ -1,3 +1,6 @@
+import 'package:anymex/widgets/common/round_button.dart';
+import 'package:anymex/widgets/common/anymex_scaffold.dart';
+import 'package:anymex/widgets/common/look_section.dart';
 import 'package:anymex/controllers/settings/methods.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/controllers/source/source_controller.dart';
@@ -34,6 +37,12 @@ class ReusableCarousel extends StatefulWidget {
   final Source? source;
   final void Function(dynamic item)? onItemTap;
 
+  /// Shows everything under each other in place of one sideways row.
+  final bool asGrid;
+
+  /// Slightly smaller posters, for pages with many rows.
+  final bool isCompact;
+
   const ReusableCarousel({
     super.key,
     required this.data,
@@ -43,6 +52,8 @@ class ReusableCarousel extends StatefulWidget {
     this.isLoading = false,
     this.source,
     this.onItemTap,
+    this.asGrid = false,
+    this.isCompact = false,
   });
 
   @override
@@ -63,8 +74,10 @@ class _ReusableCarouselState extends State<ReusableCarousel> {
       return const SizedBox.shrink();
     }
 
+    if (widget.asGrid) return _buildGrid();
+
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      padding: const EdgeInsets.symmetric(vertical: 10.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -84,15 +97,59 @@ class _ReusableCarouselState extends State<ReusableCarousel> {
       widget.data.isEmpty && widget.variant == DataVariant.offline;
 
   Widget _buildHeaderTitle() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: AnymeXText(uiLabel(context.l10n, widget.title),
-        variant: TextVariant.semiBold,
-        size: 17,
-        color: context.colors.onSurface,
-        isMarquee: true,
-      ),
+    final many = widget.data.length > 5 &&
+        !widget.isLoading &&
+        widget.variant != DataVariant.staff;
+    return LookSectionTitle(
+      title: uiLabel(context.l10n, widget.title),
+      onSeeAll: many ? _seeAll : null,
     );
+  }
+
+  void _seeAll() {
+    navigate(() => SeeAllPage(
+          title: uiLabel(context.l10n, widget.title),
+          child: ReusableCarousel(
+            data: List<dynamic>.of(widget.data),
+            title: widget.title,
+            type: widget.type,
+            variant: widget.variant,
+            source: widget.source,
+            onItemTap: widget.onItemTap,
+            asGrid: true,
+          ),
+        ));
+  }
+
+  Widget _buildGrid() {
+    return Obx(() {
+      final items = convertData(widget.data, variant: widget.variant);
+      final style = settingsController.cardStyle;
+      final custom = settingsController.customCardStyle;
+      final desktop = getPlatform(context);
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          // Three across on a phone, more on a turned one.
+          final columns = (constraints.maxWidth / (custom.isLandscape ? 185 : 125))
+              .floor()
+              .clamp(custom.isLandscape ? 2 : 3, 12);
+          final cell = (constraints.maxWidth - 20) / columns;
+          final poster = (cell - 12) / custom.ratioValue;
+          return GridView.builder(
+            padding: EdgeInsets.fromLTRB(
+                10, 4, 10, MediaQuery.paddingOf(context).bottom + 30),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: columns,
+              mainAxisSpacing: 14,
+              mainAxisExtent: poster + custom.getExtraHeight(style, desktop),
+            ),
+            itemCount: items.length,
+            itemBuilder: (context, index) =>
+                _buildCarouselItem(items[index], false, index),
+          );
+        },
+      );
+    });
   }
 
   Widget _buildOfflinePlaceholder() {
@@ -130,17 +187,33 @@ class _ReusableCarouselState extends State<ReusableCarousel> {
           convertData(widget.data, variant: widget.variant);
       final enableAnimation = settingsController.enableAnimation;
       final cardStyleIndex = settingsController.cardStyle;
-      final _ = settingsController.customCardStyle;
+      final custom = settingsController.customCardStyle;
+      final compact = widget.isCompact &&
+          cardStyleIndex == 5 &&
+          !custom.isLandscape &&
+          !getPlatform(context);
+      final compactWidth = 126.0 * custom.scale;
 
       return SizedBox(
-        height: getCardHeight(cardStyleIndex, getPlatform(context)) + 12,
+        height: compact
+            ? compactWidth / custom.ratioValue +
+                custom.getExtraHeight(5, false) +
+                10 -
+                (widget.variant == DataVariant.extension ? 17 : 0)
+            : getCardHeight(cardStyleIndex, getPlatform(context)) + 12,
         child: ListView.builder(
           key: PageStorageKey<String>('carousel-${widget.title}'),
           itemCount: processedData.length,
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(11.5, 4, 11.5, 8),
-          itemBuilder: (context, index) =>
-              _buildCarouselItem(processedData[index], enableAnimation, index),
+          padding: EdgeInsets.fromLTRB(
+              cardStyleIndex == 5 ? 10 : 11.5, 2, 11.5, 8),
+          itemBuilder: (context, index) {
+            final item = _buildCarouselItem(
+                processedData[index], enableAnimation, index);
+            return compact
+                ? SizedBox(width: compactWidth + 12, child: item)
+                : item;
+          },
         ),
       );
     });
@@ -278,5 +351,38 @@ class _ReusableCarouselState extends State<ReusableCarousel> {
         controller.getExtensionByValue(itemData.source!);
       }
     }
+  }
+}
+
+/// Everything of one row on a page of its own.
+class SeeAllPage extends StatelessWidget {
+  final String title;
+  final Widget child;
+
+  const SeeAllPage({super.key, required this.title, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return AnymeXScaffold(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(height: MediaQuery.paddingOf(context).top + 6),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+            child: Row(
+              children: [
+                const RoundBackButton(),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: AnymeXText.bold(title, size: 21, maxLines: 1),
+                ),
+              ],
+            ),
+          ),
+          Expanded(child: child),
+        ],
+      ),
+    );
   }
 }

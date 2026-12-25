@@ -37,10 +37,10 @@ class AnymeXSearchBar extends StatefulWidget {
     this.prefixIcon,
     this.suffixIcon,
     this.trailing,
-    this.height = 44,
+    this.height = 48,
     this.padding,
     this.contentPadding,
-    this.borderRadius = 10,
+    this.borderRadius = 16,
     this.backgroundColor,
     this.borderColor,
   });
@@ -129,7 +129,7 @@ class _AnymeXSearchBarState extends State<AnymeXSearchBar> {
               onChanged: widget.onChanged,
               onSubmitted: widget.onSubmitted,
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 16,
                 fontFamily: 'GoogleSans',
                 fontWeight: FontWeight.w500,
                 color: colors.onSurface,
@@ -140,15 +140,15 @@ class _AnymeXSearchBarState extends State<AnymeXSearchBar> {
                     context.lookCard,
                 hintText: widget.hintText ?? context.l10n.searchEllipsis,
                 hintStyle: TextStyle(
-                  fontSize: 13,
+                  fontSize: 15,
                   fontFamily: 'GoogleSans',
-                  color: colors.onSurface.withOpacity(0.45),
+                  color: colors.onSurface.withOpacity(0.6),
                 ),
                 prefixIcon: widget.prefixIcon ??
                     Icon(
                       IconlyLight.search,
-                      size: 18,
-                      color: colors.onSurface.withOpacity(0.5),
+                      size: 20,
+                      color: colors.onSurface.withOpacity(0.6),
                     ),
                 suffixIcon: effectiveSuffix,
                 contentPadding: widget.contentPadding ??
@@ -156,8 +156,7 @@ class _AnymeXSearchBarState extends State<AnymeXSearchBar> {
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(widget.borderRadius),
                   borderSide: BorderSide(
-                    color: widget.borderColor ??
-                        context.lookLine,
+                    color: widget.borderColor ?? Colors.transparent,
                     width: 1,
                   ),
                 ),

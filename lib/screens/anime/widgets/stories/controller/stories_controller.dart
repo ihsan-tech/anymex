@@ -224,7 +224,7 @@ class StoriesController extends GetxController {
               type
               isAdult
               title { userPreferred }
-              coverImage { large }
+              coverImage { large: extraLarge }
               bannerImage
             }
           }
@@ -276,7 +276,7 @@ class StoriesController extends GetxController {
               type
               isAdult
               title { userPreferred }
-              coverImage { large }
+              coverImage { large: extraLarge }
               bannerImage
             }
           }
@@ -408,7 +408,7 @@ class StoriesController extends GetxController {
               type
               isAdult
               title { userPreferred }
-              coverImage { large }
+              coverImage { large: extraLarge }
               bannerImage
             }
           }

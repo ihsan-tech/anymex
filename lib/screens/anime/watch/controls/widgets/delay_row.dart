@@ -1,9 +1,5 @@
-import 'package:anymex/constants/app_look.dart';
-import 'package:anymex/l10n/l10n_extension.dart';
+import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:flutter/material.dart';
-import 'package:anymex/utils/theme_extensions.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
-import 'package:anymex/widgets/helper/tv_wrapper.dart';
 
 class DelayRow extends StatelessWidget {
   final String label;
@@ -25,96 +21,18 @@ class DelayRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     final seconds = delay.inMicroseconds / 1000000.0;
-    final isOffset = delay != Duration.zero;
-
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
-        color: context.lookCard,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.timer_outlined, size: 20, color: colors.onSurface),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                AnymeXText(
-                  label,
-                  variant: TextVariant.semiBold,
-                  size: 13,
-                  color: colors.onSurface,
-                ),
-                const SizedBox(height: 2),
-                AnymeXText(
-                  _formatSeconds(seconds),
-                  size: 12,
-                  color: isOffset ? colors.tertiary : colors.onSurfaceVariant,
-                  variant:
-                      isOffset ? TextVariant.semiBold : TextVariant.regular,
-                ),
-              ],
-            ),
-          ),
-          if (isOffset)
-            AnymexOnTap(
-              onTap: () => onChange(Duration.zero),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                margin: const EdgeInsets.only(right: 6),
-                decoration: BoxDecoration(
-                  color: context.lookRaised,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: AnymeXText(
-                  context.l10n.actionReset,
-                  size: 11,
-                  color: colors.primary,
-                  variant: TextVariant.semiBold,
-                ),
-              ),
-            ),
-          _buildButton(
-            context,
-            icon: Icons.remove_rounded,
-            onTap: () {
-              final newMicros = delay.inMicroseconds - 100000;
-              onChange(Duration(microseconds: newMicros));
-            },
-          ),
-          const SizedBox(width: 6),
-          _buildButton(
-            context,
-            icon: Icons.add_rounded,
-            onTap: () {
-              final newMicros = delay.inMicroseconds + 100000;
-              onChange(Duration(microseconds: newMicros));
-            },
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildButton(BuildContext context,
-      {required IconData icon, required VoidCallback onTap}) {
-    final colors = context.colors;
-    return AnymexOnTap(
-      onTap: onTap,
-      child: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: context.lookRaised,
-          shape: BoxShape.circle,
-        ),
-        child: Icon(icon, size: 18, color: colors.onSurface),
+    void change(int by) =>
+        onChange(Duration(microseconds: delay.inMicroseconds + by));
+    return LookRow(
+      title: label,
+      trailing: LookStepper(
+        text: _formatSeconds(seconds),
+        textWidth: 66,
+        onLess: () => change(-100000),
+        onMore: () => change(100000),
+        // Back to zero with one tap on the number.
+        onTapText: () => onChange(Duration.zero),
       ),
     );
   }

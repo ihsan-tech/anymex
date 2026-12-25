@@ -136,20 +136,17 @@ ThemeData withLookControls(ThemeData theme) {
 
   return theme.copyWith(
     switchTheme: SwitchThemeData(
-      thumbColor: WidgetStateProperty.resolveWith((states) =>
-          states.contains(WidgetState.selected)
-              ? scheme.onPrimary
-              : scheme.onSurface.withValues(alpha: 0.55)),
+      thumbColor: const WidgetStatePropertyAll(Colors.white),
       trackColor: WidgetStateProperty.resolveWith((states) =>
           states.contains(WidgetState.selected)
-              ? scheme.primary
-              : scheme.surfaceContainerHighest),
+              ? AppLook.action
+              : scheme.onSurface.withValues(alpha: 0.22)),
       trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
     ),
     sliderTheme: theme.sliderTheme.copyWith(
-      activeTrackColor: scheme.primary,
-      inactiveTrackColor: scheme.onSurface.withValues(alpha: 0.18),
-      thumbColor: scheme.primary,
+      activeTrackColor: AppLook.progress,
+      inactiveTrackColor: scheme.onSurface.withValues(alpha: 0.2),
+      thumbColor: Colors.white,
       overlayColor: scheme.primary.withValues(alpha: 0.1),
       activeTickMarkColor: Colors.transparent,
       inactiveTickMarkColor: Colors.transparent,
@@ -170,11 +167,11 @@ ThemeData withLookControls(ThemeData theme) {
     dialogTheme: DialogThemeData(
       backgroundColor: raised,
       surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
       titleTextStyle: TextStyle(
         fontFamily: 'GoogleSans',
-        fontSize: 18,
-        fontWeight: FontWeight.w500,
+        fontSize: 20,
+        fontWeight: FontWeight.w700,
         color: scheme.onSurface,
       ),
       contentTextStyle: TextStyle(

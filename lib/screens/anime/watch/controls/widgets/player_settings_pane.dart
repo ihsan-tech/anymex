@@ -1,3 +1,4 @@
+import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/database/data_keys/keys.dart';
 import 'package:anymex/screens/anime/watch/controller/player_controller.dart';
@@ -9,11 +10,8 @@ import 'package:anymex/screens/settings/sub_settings/player/settings_player_engi
 import 'package:anymex/screens/settings/sub_settings/player/settings_player_shaders.dart';
 import 'package:anymex/screens/settings/sub_settings/player/settings_player_subtitles.dart';
 import 'package:anymex/widgets/non_widgets/reusable_checkmark.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_expansion_tile.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 
 class PlayerSettingsPane extends StatefulWidget {
@@ -23,6 +21,9 @@ class PlayerSettingsPane extends StatefulWidget {
     super.key,
     required this.controller,
   });
+
+  /// Opens the pane on one of its pages, such as "subtitles".
+  static final RxString openAt = ''.obs;
 
   @override
   State<PlayerSettingsPane> createState() => _PlayerSettingsPaneState();
@@ -40,6 +41,7 @@ class _PlayerSettingsPaneState extends State<PlayerSettingsPane> {
 
   void _closePane() {
     widget.controller.isSettingsPaneOpened.value = false;
+    PlayerSettingsPane.openAt.value = '';
   }
 
   void _showDefaultOrientationDialog() {
@@ -89,10 +91,10 @@ class _PlayerSettingsPaneState extends State<PlayerSettingsPane> {
   void _showResizeModeDialog() {
     const modes = ['contain', 'cover', 'fill', 'fitWidth', 'fitHeight'];
     showSelectionDialog<String>(
-      title: context.l10n.resizeMode,
+      title: 'Picture size',
       items: modes,
       selectedItem: settings.resizeMode.obs,
-      getTitle: (m) => m.capitalizeFirst ?? m,
+      getTitle: (m) => _sizeName(m),
       onItemSelected: (m) {
         settings.resizeMode = m;
         if (!widget.controller.isClosed) {
@@ -104,140 +106,121 @@ class _PlayerSettingsPaneState extends State<PlayerSettingsPane> {
     );
   }
 
-  Widget _buildQuickDefaults() {
+  static String _sizeName(String mode) => _sizes.entries
+      .firstWhere((e) => e.key.toLowerCase() == mode.toLowerCase(),
+          orElse: () => MapEntry(mode, mode))
+      .value;
+
+  static const _sizes = {
+    'contain': 'Fit',
+    'cover': 'Fill and cut',
+    'fill': 'Stretch',
+    'fitWidth': 'Full width',
+    'fitHeight': 'Full height',
+  };
+
+  Widget _main(BuildContext context) {
+    final l10n = context.l10n;
+    final speed = settings.speed;
+    void open(String page) => PlayerSettingsPane.openAt.value = page;
     return Column(
       children: [
-        AnymeXTile(
-          icon: Icons.screen_rotation_rounded,
-          onTap: _showDefaultOrientationDialog,
-          title: context.l10n.defaultOrientation,
-          subtitle: {
-                'landscape': context.l10n.orientationAutoLandscape,
-                'auto_full': context.l10n.orientationAutoFull,
-                'landscape_left': context.l10n.orientationLandscapeLeft,
-                'landscape_right': context.l10n.orientationLandscapeRight,
-                'portrait': context.l10n.orientationPortrait,
-              }[settings.defaultOrientation] ??
-              context.l10n.orientationAutoLandscape,
-        ),
-        AnymeXTile(
-          icon: Icons.speed_rounded,
-          onTap: _showPlaybackSpeedDialog,
-          title: context.l10n.playbackSpeed,
-          subtitle: context.l10n.x((settings.speed.toStringAsFixed(2)).toString()),
-        ),
-        AnymeXTile(
-          icon: Icons.aspect_ratio_rounded,
-          title: context.l10n.resizeMode,
-          subtitle: settings.resizeMode.capitalizeFirst ?? settings.resizeMode,
-          onTap: _showResizeModeDialog,
-        ),
-        AnymeXTile.toggle(
-          icon: Icons.launch_rounded,
-          title: context.l10n.useExternalPlayer,
-          subtitle: context.l10n.openVideoStreamsInAnExternal,
-          value: _useExternalPlayer,
-          onChanged: (val) {
-            setState(() {
-              _useExternalPlayer = val;
-            });
-            PlayerKeys.useExternalPlayer.set<bool>(val);
-          },
-        ),
-        Obx(() => AnymeXTile.toggle(
-              icon: Icons.blur_on_rounded,
-              title: context.l10n.ambientMode,
-              subtitle: context.l10n.ambientModeSubtitle,
-              value: settings.ambientMode.value,
-              onChanged: settings.setAmbientMode,
-            )),
+        LookGroup(children: [
+          LookRow(
+            title: 'Rotation',
+            value: {
+                  'landscape': l10n.orientationAutoLandscape,
+                  'auto_full': l10n.orientationAutoFull,
+                  'landscape_left': l10n.orientationLandscapeLeft,
+                  'landscape_right': l10n.orientationLandscapeRight,
+                  'portrait': l10n.orientationPortrait,
+                }[settings.defaultOrientation] ??
+                l10n.orientationAutoLandscape,
+            chevron: true,
+            onTap: _showDefaultOrientationDialog,
+          ),
+          LookRow(
+            title: 'Picture size',
+            value: _sizeName(settings.resizeMode),
+            chevron: true,
+            onTap: _showResizeModeDialog,
+          ),
+          LookRow(
+            title: 'Speed',
+            value: '${speed == speed.roundToDouble() ? speed.toInt() : speed}×',
+            chevron: true,
+            onTap: _showPlaybackSpeedDialog,
+          ),
+        ]),
+        LookGroup(children: [
+          Obx(() => LookRow(
+                title: 'Ambient light',
+                onTap: () =>
+                    settings.setAmbientMode(!settings.ambientMode.value),
+                trailing: Switch(
+                  value: settings.ambientMode.value,
+                  onChanged: settings.setAmbientMode,
+                ),
+              )),
+          LookRow(
+            title: 'Open in another player',
+            onTap: () => _setExternal(!_useExternalPlayer),
+            trailing:
+                Switch(value: _useExternalPlayer, onChanged: _setExternal),
+          ),
+        ]),
+        LookGroup(margin: EdgeInsets.zero, children: [
+          for (final page in _pages.entries)
+            LookRow(
+              title: page.value.$1,
+              chevron: true,
+              enabled:
+                  page.key != 'shaders' || !widget.controller.isNativePlayer,
+              subtitle: page.key == 'shaders' && widget.controller.isNativePlayer
+                  ? 'Needs the MediaKit engine'
+                  : null,
+              onTap: () => open(page.key),
+            ),
+        ]),
       ],
     );
   }
 
+  void _setExternal(bool on) {
+    setState(() => _useExternalPlayer = on);
+    PlayerKeys.useExternalPlayer.set<bool>(on);
+  }
+
+  static const _pages = <String, (String, Widget)>{
+    'controls': (
+      'Controls and gestures',
+      SettingsPlayerControls(isEmbedded: true)
+    ),
+    'subtitles': ('Subtitles', SettingsPlayerSubtitles(isEmbedded: true)),
+    'shaders': ('Sharper video', SettingsPlayerShaders(isEmbedded: true)),
+    'engine': ('Video engine', SettingsPlayerEngine(isEmbedded: true)),
+  };
+
   @override
   Widget build(BuildContext context) {
-    return Obx(() => EpisodeSidePane(
-          isVisible: widget.controller.isSettingsPaneOpened.value,
-          onOverlayTap: _closePane,
-          child: WatchSettingsPane(
-            title: context.l10n.playerSettings,
-            onClose: _closePane,
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(16.0, 0.0, 16.0, 30.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AnymeXExpansionTile(
-                    title: context.l10n.quickDefaults,
-                    subtitle: context.l10n.orientationSpeedResizeModeExternalPlayer,
-                    icon: Icons.tune_rounded,
-                    initialExpanded: true,
-                    useContentContainer: false,
-                    content: _buildQuickDefaults(),
-                  ),
-                  const SizedBox(height: 12),
-                  AnymeXExpansionTile(
-                    title: context.l10n.controlsGestures,
-                    subtitle:
-                        context.l10n.themeIndicatorsGesturesAutoSkip,
-                    icon: HugeIcons.strokeRoundedPlaySquare,
-                    initialExpanded: false,
-                    useContentContainer: false,
-                    content: const Padding(
-                      padding: EdgeInsets.only(top: 8),
-                      child: SettingsPlayerControls(isEmbedded: true),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  AnymeXExpansionTile(
-                    title: context.l10n.subtitlesTranslation,
-                    subtitle: context.l10n.languagesFontsStylingLibassTranslation,
-                    icon: Icons.subtitles_rounded,
-                    initialExpanded: false,
-                    useContentContainer: false,
-                    content: const Padding(
-                      padding: EdgeInsets.only(top: 8),
-                      child: SettingsPlayerSubtitles(isEmbedded: true),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  IgnorePointer(
-                    ignoring: widget.controller.isNativePlayer,
-                    child: Opacity(
-                      opacity: widget.controller.isNativePlayer ? 0.45 : 1.0,
-                      child: AnymeXExpansionTile(
-                        title: context.l10n.anime4kShaders,
-                        subtitle: widget.controller.isNativePlayer
-                            ? 'Requires MediaKit (mpv) engine'
-                            : context.l10n.upscalingShadersPresetsProfiles,
-                        icon: Icons.auto_awesome_rounded,
-                        initialExpanded: false,
-                        useContentContainer: false,
-                        content: const Padding(
-                          padding: EdgeInsets.only(top: 8),
-                          child: SettingsPlayerShaders(isEmbedded: true),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  AnymeXExpansionTile(
-                    title: context.l10n.engineAdvanced,
-                    subtitle:
-                        context.l10n.hardwareDecoderVideoRendererAudio,
-                    icon: Icons.memory_rounded,
-                    initialExpanded: false,
-                    useContentContainer: false,
-                    content: const Padding(
-                      padding: EdgeInsets.only(top: 8),
-                      child: SettingsPlayerEngine(isEmbedded: true),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+    return Obx(() {
+      final page = _pages[PlayerSettingsPane.openAt.value];
+      return EpisodeSidePane(
+        isVisible: widget.controller.isSettingsPaneOpened.value,
+        onOverlayTap: _closePane,
+        child: WatchSettingsPane(
+          title: page?.$1 ?? 'Player settings',
+          onClose: _closePane,
+          onBack: page == null
+              ? null
+              : () => PlayerSettingsPane.openAt.value = '',
+          child: SingleChildScrollView(
+            key: ValueKey(PlayerSettingsPane.openAt.value),
+            padding: const EdgeInsets.fromLTRB(14, 2, 14, 18),
+            child: page?.$2 ?? _main(context),
           ),
-        ));
+        ),
+      );
+    });
   }
 }

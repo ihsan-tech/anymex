@@ -80,8 +80,9 @@ class AnymeXPills extends StatelessWidget {
         PillStyle.standalone => 8.0,
       };
 
-  // Every pill is fully rounded in this look, whatever its style.
-  BorderRadius _borderFor(int index) => BorderRadius.circular(50);
+  // Chips that wrap over several lines are blocks, one line of them is round.
+  BorderRadius _borderFor(int index) =>
+      BorderRadius.circular(wrap ? 13 : 50);
 
   // ignore: unused_element
   BorderRadius _joinedBorderFor(int index) {
@@ -119,7 +120,7 @@ class AnymeXPills extends StatelessWidget {
   }
 
   BorderRadius _selectedBorderFor(int index) {
-    return BorderRadius.circular(selectedOuterRadius);
+    return _borderFor(index);
   }
 
   @override
@@ -131,7 +132,7 @@ class AnymeXPills extends StatelessWidget {
         padding: scrollPadding,
         child: Wrap(
           spacing: _effectiveGap,
-          runSpacing: 8.0,
+          runSpacing: 9.0,
           children: [
             for (int i = 0; i < items.length; i++)
               _buildPillCell(
@@ -215,18 +216,18 @@ class AnymeXPills extends StatelessWidget {
               duration: duration,
               curve: curve,
               alignment: isExpanded ? Alignment.center : null,
-              constraints: const BoxConstraints(minHeight: 34),
+              constraints: BoxConstraints(minHeight: wrap ? 40 : 36),
               padding: EdgeInsets.symmetric(
-                  horizontal: isExpanded ? 8 : 14, vertical: 7),
+                  horizontal: isExpanded ? 8 : 15, vertical: wrap ? 9 : 7),
               decoration: BoxDecoration(
                 color: item.isSelected
                     ? colors.primary
-                    : colors.onSurface.withValues(alpha: 0.02),
+                    : colors.onSurface.withValues(alpha: 0.13),
                 borderRadius: targetRadius,
                 border: Border.all(
                   color: item.isSelected
                       ? colors.primary
-                      : colors.onSurface.opaque(0.28, iReallyMeanIt: true),
+                      : Colors.transparent,
                   width: 1,
                 ),
               ),
@@ -263,7 +264,7 @@ class AnymeXPills extends StatelessWidget {
         if (item.icon != null) ...[
           Icon(
             item.icon,
-            size: 14,
+            size: 17,
             color: iconColor,
           ),
           const SizedBox(width: 4),
@@ -274,8 +275,8 @@ class AnymeXPills extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(6),
                 child: AnymeXImage(
-                  width: 17,
-                  height: 17,
+                  width: 20,
+                  height: 20,
                   imageUrl: item.iconUrl!,
                 ),
               ),
@@ -305,7 +306,7 @@ class AnymeXPills extends StatelessWidget {
         ],
         AnymeXText.semiBold(
           item.label,
-          size: 12,
+          size: 14,
           color: foregroundColor,
         ),
         if (item.countText != null || item.count != null) ...[

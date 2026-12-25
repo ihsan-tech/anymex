@@ -1,3 +1,5 @@
+import 'package:anymex/widgets/common/look_panel.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/utils/theme_extensions.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_tabbar.dart';
@@ -160,36 +162,16 @@ class AnymeXTile extends StatelessWidget {
     ValueChanged<bool>? onChanged,
   ) {
     final theme = Theme.of(context);
-    final primary = theme.colorScheme.primary;
 
     return Switch(
       value: value,
       onChanged: enabled ? onChanged : null,
-      thumbColor: WidgetStateProperty.resolveWith((states) {
-        if (states.contains(WidgetState.disabled)) {
-          if (value) {
-            return primary.opaque(0.75, iReallyMeanIt: true);
-          }
-          return theme.colorScheme.onSurface.opaque(0.2, iReallyMeanIt: true);
-        }
-        if (states.contains(WidgetState.selected)) {
-          return theme.colorScheme.onPrimary;
-        }
-        return theme.colorScheme.onSurface.opaque(0.35, iReallyMeanIt: true);
-      }),
-      trackColor: WidgetStateProperty.resolveWith((states) {
-        if (states.contains(WidgetState.disabled)) {
-          if (value) {
-            return primary.opaque(0.35, iReallyMeanIt: true);
-          }
-          return theme.colorScheme.surfaceContainerHighest
-              .opaque(0.5, iReallyMeanIt: true);
-        }
-        if (states.contains(WidgetState.selected)) {
-          return primary;
-        }
-        return theme.colorScheme.surfaceContainerHighest;
-      }),
+      thumbColor: WidgetStatePropertyAll(
+          Colors.white.withValues(alpha: enabled ? 1 : 0.6)),
+      trackColor: WidgetStatePropertyAll(value
+          ? AppLook.action.withValues(alpha: enabled ? 1 : 0.4)
+          : theme.colorScheme.onSurface
+              .withValues(alpha: enabled ? 0.22 : 0.1)),
       trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
     );
   }
@@ -326,6 +308,12 @@ class AnymeXTile extends StatelessWidget {
         builder: (context) {
           final primary = Theme.of(context).colorScheme.primary;
           final label = formatValue(value);
+          if (LookPanelScope.of(context)) {
+            return Padding(
+              padding: const EdgeInsets.only(right: 4),
+              child: AnymeXText.bold(label, size: 15, maxLines: 1),
+            );
+          }
           final size = label.length > 3 ? 44.0 : 38.0;
           return M3EShapeContainer(
             kind: M3EShapeKind.circle,
@@ -775,8 +763,121 @@ class AnymeXTile extends StatelessWidget {
     );
   }
 
+  /// How a row looks inside a floating panel.
+  Widget _buildInPanel(BuildContext context) {
+    final sub = subtitleWidget == null ? (subtitle ?? '').trim() : '';
+    final opens = onTap != null && showChevron;
+    // What is chosen is short. Anything longer explains the row; a switch or
+    // slider is clear without that.
+    final asValue = opens && sub.isNotEmpty && sub.length <= 22;
+    final below = sub.isNotEmpty && !asValue && trailing == null && !opens;
+    final color = enabled
+        ? context.colors.onSurface
+        : context.colors.onSurface.withValues(alpha: 0.4);
+
+    return HighlightDecorator(
+      title: title,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: enabled ? onTap : null,
+          onLongPress: enabled ? onLongPress : null,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 52),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 6, 12, 6),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      if (leading != null) ...[
+                        leading!,
+                        const SizedBox(width: 12),
+                      ],
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Row(
+                              children: [
+                                Flexible(
+                                  child: AnymeXText(
+                                    title,
+                                    size: 16,
+                                    maxLines: 2,
+                                    color: color,
+                                    style: titleStyle,
+                                  ),
+                                ),
+                                if (badge != null) ...[
+                                  const SizedBox(width: 8),
+                                  badge!,
+                                ],
+                              ],
+                            ),
+                            if (subtitleWidget != null) ...[
+                              const SizedBox(height: 2),
+                              subtitleWidget!,
+                            ] else if (below) ...[
+                              const SizedBox(height: 1),
+                              AnymeXText(
+                                sub,
+                                size: 13,
+                                maxLines: 3,
+                                color: context.lookMuted,
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                      if (asValue) ...[
+                        const SizedBox(width: 10),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 170),
+                          child: AnymeXText(
+                            sub,
+                            size: 15,
+                            maxLines: 1,
+                            textAlign: TextAlign.end,
+                            color: context.lookMuted,
+                          ),
+                        ),
+                      ],
+                      if (trailing != null) ...[
+                        const SizedBox(width: 10),
+                        trailing!,
+                      ] else if (opens) ...[
+                        const SizedBox(width: 4),
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          size: 22,
+                          color: context.colors.onSurface
+                              .withValues(alpha: 0.5),
+                        ),
+                      ],
+                    ],
+                  ),
+                  if (customContent != null)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 4, bottom: 4),
+                      child: customContent!,
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (LookPanelScope.of(context)) return _buildInPanel(context);
     final colors = context.colors;
     final tileScope = AnymeXTileScope.of(context);
     final effectiveStyle = style ??

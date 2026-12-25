@@ -217,12 +217,6 @@ class MediaPoster extends StatelessWidget {
         borderRadius: BorderRadius.circular(radius.multiplyRoundness()),
         child: innerImage,
       );
-      if (radius > 0) {
-        clipWidget = AnymeXBorder(
-          radius: radius.multiplyRoundness(),
-          child: clipWidget,
-        );
-      }
     }
 
     return Hero(

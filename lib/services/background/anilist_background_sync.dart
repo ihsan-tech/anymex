@@ -222,7 +222,7 @@ class AnilistBackgroundSync {
               }
               coverImage {
                 extraLarge
-                large
+                large: extraLarge
                 medium
               }
             }
@@ -433,7 +433,7 @@ class AnilistBackgroundSync {
               }
               coverImage {
                 extraLarge
-                large
+                large: extraLarge
                 medium
               }
             }
@@ -455,7 +455,7 @@ class AnilistBackgroundSync {
               }
               coverImage {
                 extraLarge
-                large
+                large: extraLarge
                 medium
               }
             }
@@ -478,7 +478,7 @@ class AnilistBackgroundSync {
               }
               coverImage {
                 extraLarge
-                large
+                large: extraLarge
                 medium
               }
             }

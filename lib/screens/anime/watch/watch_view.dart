@@ -16,7 +16,6 @@ import 'package:anymex/screens/anime/watch/controls/widgets/buffering_overlay.da
 import 'package:anymex/screens/anime/watch/controls/widgets/subtitle_text.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/tracks_popup.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/source_popup.dart';
-import 'package:anymex/screens/anime/watch/controls/widgets/audio_popup.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/speed_popup.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/watch_together_popup.dart';
 import 'package:anymex/widgets/watchium/watchium_live_overlays.dart';
@@ -261,13 +260,6 @@ class _WatchScreenState extends State<WatchScreen> {
                       bottom: 0,
                       left: 0,
                       child: TracksPopup(controller: controller),
-                    ),
-                    Positioned(
-                      right: 0,
-                      top: 0,
-                      bottom: 0,
-                      left: 0,
-                      child: AudioPopup(controller: controller),
                     ),
                     Positioned(
                       right: 0,

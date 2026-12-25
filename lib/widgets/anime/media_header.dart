@@ -84,7 +84,11 @@ class MediaHeader extends StatelessWidget {
 
   static bool _known(String? value) {
     final text = value?.trim() ?? '';
-    return text.isNotEmpty && text != '?' && text.toLowerCase() != 'unknown';
+    return text.isNotEmpty &&
+        text != '?' &&
+        text != '??' &&
+        !text.contains('probably?') &&
+        text.toLowerCase() != 'unknown';
   }
 
   Widget _buildLarge(BuildContext context) {

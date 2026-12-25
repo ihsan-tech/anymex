@@ -1,10 +1,8 @@
+import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/screens/anime/watch/controller/player_controller.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/delay_row.dart';
-import 'package:anymex/screens/anime/watch/controls/widgets/episodes_pane.dart';
-import 'package:anymex/screens/anime/watch/controls/widgets/watch_settings_pane.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_tile_builder.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_tabbar.dart';
 import 'package:anymex/screens/anime/watch/player/base_player.dart';
 import 'package:anymex/utils/language.dart';
 
@@ -14,42 +12,17 @@ import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
 
 enum _AudioTab { source, inbuilt }
 
-class AudioPopup extends StatelessWidget {
+/// Sound tracks. Shown on the second tab of "Subtitles and audio".
+class AudioPaneBody extends StatefulWidget {
   final PlayerController controller;
 
-  const AudioPopup({super.key, required this.controller});
-
-  void _closePane() {
-    controller.isAudioPaneOpened.value = false;
-  }
+  const AudioPaneBody({super.key, required this.controller});
 
   @override
-  Widget build(BuildContext context) {
-    return Obx(() => EpisodeSidePane(
-          isVisible: controller.isAudioPaneOpened.value,
-          onOverlayTap: _closePane,
-          child: _AudioPopupContent(
-            controller: controller,
-            onClose: _closePane,
-          ),
-        ));
-  }
+  State<AudioPaneBody> createState() => _AudioPaneBodyState();
 }
 
-class _AudioPopupContent extends StatefulWidget {
-  final PlayerController controller;
-  final VoidCallback onClose;
-
-  const _AudioPopupContent({
-    required this.controller,
-    required this.onClose,
-  });
-
-  @override
-  State<_AudioPopupContent> createState() => _AudioPopupContentState();
-}
-
-class _AudioPopupContentState extends State<_AudioPopupContent> {
+class _AudioPaneBodyState extends State<AudioPaneBody> {
   _AudioTab _currentTab = _AudioTab.source;
 
   @override
@@ -78,29 +51,34 @@ class _AudioPopupContentState extends State<_AudioPopupContent> {
         _currentTab = _AudioTab.source;
       }
 
-      return WatchSettingsPane(
-        title: context.l10n.audioSettings,
-        onClose: widget.onClose,
-        tabBar: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (!widget.controller.isNativePlayer)
-              Obx(() => DelayRow(
-                    label: context.l10n.audioDelay,
-                    delay: widget.controller.audioDelay.value,
-                    onChange: widget.controller.setAudioDelay,
-                  )),
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (hasSource && hasInbuilt)
             _buildTabBar(cs, theme,
                 hasSource: hasSource, hasInbuilt: hasInbuilt),
-          ],
-        ),
-        child: switch (_currentTab) {
-          _AudioTab.source => _buildSourceAudio(cs, theme, externalAudios),
-          _AudioTab.inbuilt => _buildInbuiltAudio(cs, theme, embeddedAudios),
-        },
+          Expanded(
+            child: switch (_currentTab) {
+              _AudioTab.source => _buildSourceAudio(cs, theme, externalAudios),
+              _AudioTab.inbuilt =>
+                _buildInbuiltAudio(cs, theme, embeddedAudios),
+            },
+          ),
+        ],
       );
     });
   }
+
+  /// Sound earlier or later than the picture.
+  List<Widget>? _delay() => widget.controller.isNativePlayer
+      ? null
+      : [
+          Obx(() => DelayRow(
+                label: 'Delay',
+                delay: widget.controller.audioDelay.value,
+                onChange: widget.controller.setAudioDelay,
+              )),
+        ];
 
   Widget _buildTabBar(ColorScheme cs, ThemeData theme,
       {required bool hasSource, required bool hasInbuilt}) {
@@ -108,11 +86,6 @@ class _AudioPopupContentState extends State<_AudioPopupContent> {
       if (hasSource) context.l10n.source,
       if (hasInbuilt) context.l10n.tabInbuilt,
     ];
-    final icons = [
-      if (hasSource) Icons.cloud_rounded,
-      if (hasInbuilt) Icons.high_quality_rounded
-    ];
-
     if (tabs.isEmpty) return const SizedBox.shrink();
 
     final activeIndex = switch (_currentTab) {
@@ -121,12 +94,11 @@ class _AudioPopupContentState extends State<_AudioPopupContent> {
     };
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: AnymeXTabBar(
-        selectTabs: tabs,
+      padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+      child: LookSmallTabs(
+        labels: tabs,
         selectedIndex: activeIndex.clamp(0, tabs.length - 1),
-        icons: icons,
-        onTabSelected: (index) {
+        onChanged: (index) {
           setState(() {
             final selectedTabName = tabs[index];
             _currentTab = selectedTabName == context.l10n.source
@@ -151,17 +123,15 @@ class _AudioPopupContentState extends State<_AudioPopupContent> {
         ? null
         : externalAudios.firstWhereOrNull((a) => a.file == selectedFile);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 14),
       child: AnymeXTileBuilder(
         items: items,
         selectedItem: selectedItem,
         getTitle: (track) =>
             track == null ? 'Default' : (track.label ?? 'Track'),
-        getSubtitle: (track) => track == null
-            ? context.l10n.defaultSourceAudio
-            : context.l10n.externalAudioStream,
         getIcon: (track) => Icons.audiotrack_rounded,
         onItemPressed: (track) => widget.controller.setExternalAudio(track),
+        footerChildren: _delay(),
         lazy: true,
       ),
     );
@@ -203,7 +173,7 @@ class _AudioPopupContentState extends State<_AudioPopupContent> {
     }
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 14),
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -212,7 +182,7 @@ class _AudioPopupContentState extends State<_AudioPopupContent> {
               items: audioTrackItems,
               selectedItem: selectedAudioTrackItem,
               getTitle: (t) {
-                if (t.id == 'no') return 'None';
+                if (t.id == 'no') return 'Off';
                 if (t.id == 'auto') return 'Auto';
                 if (t.language != null && t.title != null) {
                   return '${completeSubtitleLanguageName(t.language!)} ${(t.title?.isNotEmpty ?? false) ? '- ${t.title}' : ''}';
@@ -223,11 +193,6 @@ class _AudioPopupContentState extends State<_AudioPopupContent> {
                 }
                 return 'Audio Track';
               },
-              getSubtitle: (t) {
-                if (t.id == 'no') return context.l10n.muteAudio;
-                if (t.id == 'auto') return context.l10n.defaultAudio;
-                return 'Audio Track';
-              },
               getIcon: (t) => t.id == 'no'
                   ? Icons.music_off_rounded
                   : Icons.music_note_rounded,
@@ -236,18 +201,10 @@ class _AudioPopupContentState extends State<_AudioPopupContent> {
                 widget.controller.selectedAudioTrack.value = t;
               },
             ),
+            const SizedBox(height: 14),
             if (!widget.controller.isNativePlayer) ...[
-              Padding(
-                padding: const EdgeInsets.only(top: 20, bottom: 10, left: 4),
-                child: AnymeXText(
-                  context.l10n.audioChannelsLayout,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 1.2,
-                    color: cs.primary,
-                  ),
-                ),
-              ),
+              LookGroup(children: _delay()!),
+              LookGroupTitle(context.l10n.audioChannelsLayout),
               AnymeXTileBuilder<(String, String, String)>(
                 items: layouts,
                 selectedItem:

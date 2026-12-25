@@ -1,3 +1,4 @@
+import 'package:anymex/widgets/common/look_section.dart';
 import 'dart:math' as math;
 
 import 'package:anymex/controllers/service_handler/params.dart';
@@ -289,8 +290,7 @@ class MangaUpdatesService extends GetxController
               final itemWidth = isDesktop
                   ? math.min(300.0, (constraints.maxWidth - 15) / 2)
                   : (constraints.maxWidth / 2) - 20;
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              return HomeListTiles(
                 children: [
                   ImageButton(
                     width: itemWidth,

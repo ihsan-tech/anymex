@@ -1,3 +1,4 @@
+import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/utils/theme_extensions.dart';
@@ -114,6 +115,51 @@ class _AnymeXExpansionTileState extends State<AnymeXExpansionTile>
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    if (LookPanelScope.of(context)) {
+      final sub = (widget.subtitle ?? '').trim();
+      // Rows that are already in a group of their own don't get another one.
+      final body = widget.useContentContainer
+          ? Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+              child: widget.content,
+            )
+          : widget.content;
+      return LookGroup(
+        margin: const EdgeInsets.only(bottom: 10),
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              LookRow(
+                title: widget.title,
+                value: sub.length <= 22 ? sub : null,
+                onTap: _toggleExpansion,
+                trailing: widget.trailing ??
+                    RotationTransition(
+                      turns: _iconTurns,
+                      child: Icon(Icons.keyboard_arrow_down_rounded,
+                          size: 24,
+                          color: colors.onSurface.withValues(alpha: 0.6)),
+                    ),
+              ),
+              ClipRect(
+                child: AnimatedBuilder(
+                  animation: _heightFactor,
+                  builder: (context, child) => Align(
+                    alignment: Alignment.topCenter,
+                    heightFactor: _heightFactor.value,
+                    child: child,
+                  ),
+                  child: _isExpanded || _controller.value > 0
+                      ? body
+                      : const SizedBox.shrink(),
+                ),
+              ),
+            ],
+          ),
+        ],
+      );
+    }
     final effectiveShapeKind = widget.iconShape ??
         AnymeXTileScope.of(context)?.iconShape ??
         getTileIconShapeKind(settingsController.tileIconShape);

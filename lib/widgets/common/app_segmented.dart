@@ -22,7 +22,7 @@ class AppSegmented extends StatelessWidget {
     required this.selectedIndex,
     required this.onChanged,
     this.height = 44,
-    this.fontSize = 13,
+    this.fontSize = 14,
     this.iconBuilders,
     this.rounded = false,
   });
@@ -51,15 +51,15 @@ class AppSegmented extends StatelessWidget {
 
     return Container(
       height: height,
-      padding: const EdgeInsets.all(2),
+      padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         color: context.lookCard,
-        borderRadius: BorderRadius.circular(rounded ? height / 2 : 10),
+        borderRadius: BorderRadius.circular(rounded ? height / 2 : 15),
       ),
       child: fits
           ? row
           : ClipRRect(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(12),
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: row,
@@ -109,7 +109,7 @@ class AppSegmented extends StatelessWidget {
                   ? context.lookRaised
                   : context.lookRaised.withValues(alpha: 0),
               borderRadius:
-                  BorderRadius.circular(rounded ? height / 2 - 2 : 8),
+                  BorderRadius.circular(rounded ? height / 2 - 3 : 12),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,

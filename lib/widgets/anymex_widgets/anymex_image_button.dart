@@ -38,7 +38,7 @@ class ImageButton extends StatelessWidget {
   });
 
   /// "ANIME LIST" reads as "Anime list".
-  static String _name(String text) {
+  static String nameOf(String text) {
     final clean = text.trim();
     if (clean.length < 2 || clean != clean.toUpperCase()) return clean;
     return clean[0] + clean.substring(1).toLowerCase();
@@ -49,7 +49,7 @@ class ImageButton extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final card = backgroundColor ?? context.lookCard;
     final sub = subText ?? '';
-    final name = _name(buttonText);
+    final name = nameOf(buttonText);
 
     return Semantics(
       button: true,

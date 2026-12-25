@@ -1,3 +1,5 @@
+import 'package:anymex/screens/anime/details/widgets/info_match.dart';
+import 'package:anymex/controllers/info/info_finder.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
@@ -44,6 +46,8 @@ Widget buildMediaStatsSection(
       ? buildAiringCountdownCard(context, controller)
       : null;
   final statsCard = buildStatsGrid(context, media, controller: controller);
+  final infoMatchCard =
+      controller.usesInfoMatch ? InfoMatchCard(controller: controller) : null;
   final synopsisCard = _cleanHtml(media.description).isNotEmpty
       ? buildSynopsisCard(context, media)
       : null;
@@ -88,6 +92,7 @@ Widget buildMediaStatsSection(
       rightHeight += _estimateCountdownHeight();
     }
     rightCards.add(statsCard);
+    if (infoMatchCard != null) rightCards.add(infoMatchCard);
     rightHeight += _estimateStatsHeight(media, controller);
 
     final dynamicPool = <MapEntry<Widget, double>>[
@@ -145,6 +150,7 @@ Widget buildMediaStatsSection(
     progressCard,
     if (countdownCard != null) countdownCard,
     statsCard,
+    if (infoMatchCard != null) infoMatchCard,
     if (synopsisCard != null) synopsisCard,
     if (genresTagsCard != null) genresTagsCard,
     if (studiosCard != null) studiosCard,
@@ -341,7 +347,7 @@ BoxDecoration _cardDecoration(ColorScheme colors) {
     color: colors.brightness == Brightness.dark
         ? AppLook.card
         : colors.surfaceContainerLow,
-    borderRadius: BorderRadius.circular(10),
+    borderRadius: BorderRadius.circular(16),
   );
 }
 
@@ -603,8 +609,9 @@ Widget buildStatsGrid(BuildContext context, Media media,
   final yearStr = media.seasonYear?.toString() ?? '';
 
   final seasonText = [
-    if (media.season.isNotEmpty && media.season != '?')
-      uiLabel(Get.context!.l10n, media.season),
+    if (InfoFinder.isKnown(media.season))
+      (uiLabel(Get.context!.l10n, media.season).toLowerCase().capitalizeFirst ??
+          media.season),
     if (yearStr.isNotEmpty) yearStr,
   ].join(' ');
 
@@ -616,9 +623,11 @@ Widget buildStatsGrid(BuildContext context, Media media,
           ? controller.chapterList.length.toString()
           : '');
 
-  final scoreVal =
-      (media.rating.isNotEmpty && media.rating != '?') ? media.rating : '0.0';
-  final scoreDouble = double.tryParse(scoreVal) ?? 0.0;
+  final scoreDouble = double.tryParse(media.rating.trim()) ?? 0.0;
+  final scoreVal = media.rating.trim();
+  // Boxes without anything to say are left out.
+  final hasScore = scoreDouble > 0;
+  final hasStatus = InfoFinder.isKnown(media.status);
   final scoreProgress =
       (scoreDouble > 10 ? scoreDouble / 100.0 : scoreDouble / 10.0)
           .clamp(0.0, 1.0);
@@ -645,31 +654,26 @@ Widget buildStatsGrid(BuildContext context, Media media,
     return '$numVal';
   }
 
-  final popFormatted = media.popularity.isNotEmpty && media.popularity != '?'
+  final popFormatted = InfoFinder.isKnown(media.popularity)
       ? Get.context!.l10n.popularityCount(formatPop(media.popularity))
-      : uiLabel(Get.context!.l10n, 'Popular');
+      : '';
 
   final durationVal =
-      (isAnime && media.duration.isNotEmpty && media.duration != '?')
-          ? media.duration
-          : '';
-  final formatVal = media.format.isNotEmpty && media.format != '?'
+      (isAnime && InfoFinder.isKnown(media.duration)) ? media.duration : '';
+  final formatVal = InfoFinder.isKnown(media.format)
       ? uiLabel(Get.context!.l10n, media.format)
-      : (media.type.isNotEmpty && media.type != '?'
-          ? media.type
-          : media.mediaType.name.toUpperCase());
+      : '';
   final sourceVal = media.sourceMaterial != null &&
           media.sourceMaterial!.isNotEmpty &&
           media.sourceMaterial != '?'
       ? uiLabel(Get.context!.l10n, formatSourceMaterial(media.sourceMaterial))
       : '';
 
-  final epVal = (isAnime &&
-          media.totalEpisodes.isNotEmpty &&
-          media.totalEpisodes != '0' &&
-          media.totalEpisodes != '?')
+  final epVal = isAnime && (int.tryParse(media.totalEpisodes) ?? 0) > 0
       ? media.totalEpisodes
-      : '';
+      : (isAnime && (controller?.episodeList.isNotEmpty ?? false)
+          ? '${controller!.episodeList.length}'
+          : '');
   final countryVal = _formatCountry(media.countryOfOrigin);
 
   final stats = <MapEntry<String, String>>[
@@ -755,6 +759,10 @@ Widget buildStatsGrid(BuildContext context, Media media,
               media.status.substring(1).toLowerCase())
       : uiLabel(Get.context!.l10n, 'Unknown');
 
+  if (!hasScore && !hasStatus && stats.isEmpty && validRankings.isEmpty) {
+    return const SizedBox.shrink();
+  }
+
   return Container(
     width: double.infinity,
     padding: const EdgeInsets.all(16),
@@ -763,6 +771,7 @@ Widget buildStatsGrid(BuildContext context, Media media,
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (hasScore)
         Row(
           children: [
             SizedBox(
@@ -807,7 +816,8 @@ Widget buildStatsGrid(BuildContext context, Media media,
                     variant: TextVariant.bold,
                     color: colors.onSurface,
                   ),
-                  const SizedBox(height: 2),
+                  if (popFormatted.isNotEmpty) const SizedBox(height: 2),
+                  if (popFormatted.isNotEmpty)
                   AnymeXText(
                     popFormatted,
                     size: 11,
@@ -819,14 +829,16 @@ Widget buildStatsGrid(BuildContext context, Media media,
           ],
         ),
         if (validRankings.isNotEmpty) ...[
-          const SizedBox(height: 10),
+          if (hasScore) const SizedBox(height: 10),
           ...rankingRows,
         ],
         if (stats.isNotEmpty) ...[
-          const SizedBox(height: 10),
+          if (hasScore || validRankings.isNotEmpty) const SizedBox(height: 10),
           ...statRows,
         ],
-        const SizedBox(height: 10),
+        if (hasStatus && (hasScore || stats.isNotEmpty))
+          const SizedBox(height: 10),
+        if (hasStatus)
         Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -2038,8 +2050,8 @@ Widget buildExtrasSection(
 }
 
 String _cleanHtml(String? text) {
-  if (text == null || text.isEmpty) return '';
-  return text.replaceAll(RegExp(r'<[^>]*>'), '').trim();
+  if (!InfoFinder.isKnown(text)) return '';
+  return text!.replaceAll(RegExp(r'<[^>]*>'), '').trim();
 }
 
 Widget buildGenreChip(BuildContext context, String genre, ItemType type) {

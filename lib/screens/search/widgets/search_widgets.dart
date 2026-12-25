@@ -1,10 +1,9 @@
-import 'package:anymex/constants/app_look.dart';
+import 'package:anymex/widgets/common/app_segmented.dart';
+import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:anymex/controllers/services/anilist/anilist_data.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/screens/search/widgets/search_filter_kit.dart';
-import 'package:anymex/utils/theme_extensions.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_bottomsheet.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_expansion_tile.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
 import 'package:anymex/widgets/common/anymex_pills.dart';
 import 'package:flutter/material.dart';
@@ -232,11 +231,8 @@ void showFilterBottomSheet(
 
   AnymeXSheet(
     showDragHandle: true,
-    headerIcon: buildFilterHeroIcon(context),
-    heroTitle: 'Filters',
-    heroSubtitle: 'Refine your search results',
     customWidget: SizedBox(
-      height: MediaQuery.sizeOf(context).height * 0.56,
+      height: MediaQuery.sizeOf(context).height * 0.74,
       child: SearchFilterSheet(
         onApplyFilter: onApplyFilter,
         currentFilters: currentFilters,
@@ -724,150 +720,184 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final horizontalPad = widget.isInSheet ? 0.0 : 16.0;
-    final bottomPad = widget.isInSheet ? 72.0 : 88.0;
+    final l10n = context.l10n;
+    final rows = <Widget>[
+      if (sortOptions.isNotEmpty)
+        LookExpandRow(
+          title: 'Sort by',
+          value: selectedSortBy ?? 'Best match',
+          open: false,
+          child: _sortChoices(),
+        ),
+      if (cfg.supportsYear)
+        LookExpandRow(
+          title: l10n.year,
+          value: useYearRange
+              ? '${yearRange.start.toInt()} – ${yearRange.end.toInt()}'
+              : (selectedYear?.toString() ?? l10n.anyLabel),
+          child: _yearChoices(),
+        ),
+      if (formats.isNotEmpty)
+        LookExpandRow(
+          title: l10n.format,
+          value: selectedFormat == null
+              ? l10n.anyLabel
+              : SearchFilterConstants.formatFormat(selectedFormat!,
+                  isManga: isManga),
+          child: _chips(
+            formats,
+            selectedFormat,
+            (f) => SearchFilterConstants.formatFormat(f, isManga: isManga),
+            (v) => setState(() => selectedFormat = v),
+          ),
+        ),
+    ];
+    final more = <Widget>[
+      if (cfg.supportsCountry && countries.isNotEmpty)
+        LookExpandRow(
+          title: l10n.countryOfOrigin,
+          value: selectedCountry == null
+              ? l10n.anyLabel
+              : (_countryLabels[selectedCountry] ?? selectedCountry),
+          child: _chips(
+            countries,
+            selectedCountry,
+            (c) => _countryLabels[c] ?? c,
+            (v) => setState(() => selectedCountry = v),
+          ),
+        ),
+      if (cfg.supportsSource && sources.isNotEmpty)
+        LookExpandRow(
+          title: l10n.source,
+          value: selectedSource == null
+              ? l10n.anyLabel
+              : (_sourceLabels[selectedSource] ?? selectedSource),
+          child: _chips(
+            sources,
+            selectedSource,
+            (c) => _sourceLabels[c] ?? c,
+            (v) => setState(() => selectedSource = v),
+          ),
+        ),
+      if (cfg.supportsRanges)
+        LookExpandRow(
+          title: isManga ? 'Chapters and volumes' : 'Episodes and length',
+          value: (isManga
+                  ? (useChaptersRange || useVolumesRange)
+                  : (useEpisodeRange || useDurationRange))
+              ? 'Set'
+              : l10n.anyLabel,
+          child: _rangeChoices(),
+        ),
+      if (cfg.supportsTags && allTags.isNotEmpty)
+        LookExpandRow(
+          title: 'Tags',
+          value: selectedTags.isEmpty
+              ? l10n.anyLabel
+              : '${selectedTags.length} chosen',
+          child: _tagChoices(),
+        ),
+      if (cfg.supportsStreaming && _flatServiceMap.isNotEmpty)
+        LookExpandRow(
+          title: isManga ? 'Readable on' : 'Streaming on',
+          value: selectedStreamingOn.isEmpty
+              ? l10n.anyLabel
+              : '${selectedStreamingOn.length} chosen',
+          child: _streamingChoices(),
+        ),
+      if (cfg.supportsOnList) ...[
+        LookRow(
+          title: isManga ? l10n.myMangaOnly : l10n.myAnimeOnly,
+          onTap: () => _setMine(!onlyShowMine, false),
+          trailing: Switch(
+            value: onlyShowMine,
+            onChanged: (v) => _setMine(v, false),
+          ),
+        ),
+        LookRow(
+          title: isManga ? l10n.hideMyManga : l10n.hideMyAnime,
+          onTap: () => _setMine(false, !hideMine),
+          trailing: Switch(
+            value: hideMine,
+            onChanged: (v) => _setMine(false, v),
+          ),
+        ),
+      ],
+    ];
 
-    return Stack(
+    return FilterPanel(
+      isInSheet: widget.isInSheet,
+      isLoading: !_isFilterDataLoaded,
+      activeCount: _getActiveFilterCount(),
+      onReset: _resetFilters,
+      onApply: _applyFilters,
+      onClose: widget.onClose,
       children: [
-        Column(
-          children: [
-            if (!widget.isInSheet)
-              buildFilterHeader(
-                context,
-                onClose: widget.onClose,
-              ),
-            Expanded(
-              child: _isFilterDataLoaded
-                  ? SingleChildScrollView(
-                      physics: const BouncingScrollPhysics(),
-                      padding: EdgeInsets.fromLTRB(
-                        horizontalPad,
-                        2,
-                        horizontalPad,
-                        bottomPad,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          if (sortOptions.isNotEmpty) ...[
-                            _buildSortSection(),
-                            const SizedBox(height: 10),
-                          ],
-                          if (cfg.supportsSeason && seasons.isNotEmpty) ...[
-                            _buildSingleSelectPills(
-                              title: context.l10n.season,
-                              icon: Icons.calendar_today_rounded,
-                              options: seasons,
-                              selected: selectedSeason,
-                              labelOf: (s) =>
-                                  {
-                                    'WINTER': context.l10n.seasonWinter,
-                                    'SPRING': context.l10n.seasonSpring,
-                                    'SUMMER': context.l10n.seasonSummer,
-                                    'FALL': context.l10n.seasonFall,
-                                  }[s] ??
-                                  s,
-                              onSelect: (v) =>
-                                  setState(() => selectedSeason = v),
-                            ),
-                            const SizedBox(height: 10),
-                          ],
-                          if (statuses.isNotEmpty) ...[
-                            _buildSingleSelectPills(
-                              title: isManga
-                                  ? context.l10n.publishingStatus
-                                  : context.l10n.airingStatus,
-                              icon: Icons.info_outline_rounded,
-                              options: statuses,
-                              selected: selectedStatus,
-                              labelOf: (s) =>
-                                  SearchFilterConstants.formatStatus(
-                                s,
-                                isManga: isManga,
-                              ),
-                              onSelect: (v) =>
-                                  setState(() => selectedStatus = v),
-                            ),
-                            const SizedBox(height: 10),
-                          ],
-                          if (formats.isNotEmpty) ...[
-                            _buildSingleSelectPills(
-                              title: context.l10n.format,
-                              icon: isManga
-                                  ? Icons.menu_book_rounded
-                                  : Icons.video_library_rounded,
-                              options: formats,
-                              selected: selectedFormat,
-                              labelOf: (f) =>
-                                  SearchFilterConstants.formatFormat(
-                                f,
-                                isManga: isManga,
-                              ),
-                              onSelect: (v) =>
-                                  setState(() => selectedFormat = v),
-                            ),
-                            const SizedBox(height: 10),
-                          ],
-                          if (cfg.supportsCountry && countries.isNotEmpty) ...[
-                            _buildSingleSelectPills(
-                              title: context.l10n.countryOfOrigin,
-                              icon: Icons.flag_rounded,
-                              options: countries,
-                              selected: selectedCountry,
-                              labelOf: (c) => _countryLabels[c] ?? c,
-                              onSelect: (v) =>
-                                  setState(() => selectedCountry = v),
-                            ),
-                            const SizedBox(height: 10),
-                          ],
-                          if (cfg.supportsYear) ...[
-                            _buildYearSection(),
-                            const SizedBox(height: 10),
-                          ],
-                          if (cfg.supportsGenres && genres.isNotEmpty) ...[
-                            _buildGenresSection(),
-                            const SizedBox(height: 10),
-                          ],
-                          if (cfg.supportsSource && sources.isNotEmpty) ...[
-                            _buildSourceSection(),
-                            const SizedBox(height: 10),
-                          ],
-                          if (cfg.supportsRanges) ...[
-                            _buildRangesSection(),
-                            const SizedBox(height: 10),
-                          ],
-                          if (cfg.supportsTags && allTags.isNotEmpty) ...[
-                            _buildTagsSection(),
-                            const SizedBox(height: 10),
-                          ],
-                          if (cfg.supportsStreaming &&
-                              _flatServiceMap.isNotEmpty) ...[
-                            _buildStreamingSection(),
-                            const SizedBox(height: 10),
-                          ],
-                          if (cfg.supportsOnList) _buildOptionsSection(),
-                        ],
-                      ),
-                    )
-                  : const Center(child: CircularProgressIndicator()),
-            ),
-          ],
-        ),
-        FilterFloatingActions(
-          onApply: () => _applyFilters(),
-          onReset: _resetFilters,
-          activeCount: _getActiveFilterCount(),
-          margin: widget.isInSheet
-              ? EdgeInsets.zero
-              : const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        ),
+        if (rows.isNotEmpty) LookGroup(children: rows),
+        if (cfg.supportsSeason && seasons.isNotEmpty)
+          _buildSingleSelectPills(
+            title: l10n.season,
+            options: seasons,
+            selected: selectedSeason,
+            labelOf: (s) => _plainName(
+                {
+                  'WINTER': l10n.seasonWinter,
+                  'SPRING': l10n.seasonSpring,
+                  'SUMMER': l10n.seasonSummer,
+                  'FALL': l10n.seasonFall,
+                }[s] ??
+                s),
+            onSelect: (v) => setState(() => selectedSeason = v),
+          ),
+        if (statuses.isNotEmpty)
+          _buildSingleSelectPills(
+            title: 'Status',
+            options: statuses,
+            selected: selectedStatus,
+            labelOf: (s) =>
+                SearchFilterConstants.formatStatus(s, isManga: isManga),
+            onSelect: (v) => setState(() => selectedStatus = v),
+          ),
+        if (cfg.supportsGenres && genres.isNotEmpty) _buildGenresSection(),
+        if (more.isNotEmpty) LookGroup(children: more),
+      ],
+    );
+  }
+
+  /// "❄ Winter" without the small picture.
+  static String _plainName(String label) {
+    final at = label.indexOf(RegExp(r'\p{L}', unicode: true));
+    return at < 0 ? label : label.substring(at);
+  }
+
+  void _setMine(bool only, bool hide) => setState(() {
+        onlyShowMine = only;
+        hideMine = hide;
+      });
+
+  Widget _chips(
+    List<String> options,
+    String? selected,
+    String Function(String) labelOf,
+    ValueChanged<String?> onSelect,
+  ) {
+    return AnymeXPills(
+      style: PillStyle.expressive,
+      wrap: true,
+      scrollPadding: EdgeInsets.zero,
+      items: [
+        for (final option in options)
+          PillItem(
+            label: labelOf(option),
+            isSelected: selected == option,
+            onTap: () => onSelect(selected == option ? null : option),
+          ),
       ],
     );
   }
 
   Widget _buildSingleSelectPills({
     required String title,
-    required IconData icon,
     required List<String> options,
     required String? selected,
     required String Function(String) labelOf,
@@ -876,134 +906,75 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
     return buildFilterSectionCard(
       context,
       title: title,
-      icon: icon,
-      child: AnymeXPills(
-        style: PillStyle.expressive,
-        wrap: true,
-        items: options
-            .map(
-              (opt) => PillItem(
-                label: labelOf(opt),
-                isSelected: selected == opt,
-                onTap: () => onSelect(selected == opt ? null : opt),
-              ),
-            )
-            .toList(),
-      ),
+      child: _chips(options, selected, labelOf, onSelect),
     );
   }
 
-  Widget _buildSortSection() {
-    return buildFilterSectionCard(
-      context,
-      title: 'Sort',
-      icon: Icons.sort_rounded,
-      trailing: selectedSortBy != null
-          ? AnymeXPills(
-              scrollable: false,
-              scrollPadding: EdgeInsets.zero,
-              gap: 3,
-              outerRadius: 50,
-              innerRadius: 6,
-              items: [
-                PillItem(
-                  label: 'Desc',
-                  icon: Icons.arrow_downward_rounded,
-                  isSelected: selectedSortType == 'desc',
-                  onTap: () => setState(() => selectedSortType = 'desc'),
-                ),
-                PillItem(
-                  label: 'Asc',
-                  icon: Icons.arrow_upward_rounded,
-                  isSelected: selectedSortType == 'asc',
-                  onTap: () => setState(() => selectedSortType = 'asc'),
-                ),
-              ],
-            )
-          : null,
-      child: AnymeXPills(
-        style: PillStyle.expressive,
-        wrap: true,
-        items: sortOptions.keys
-            .map(
-              (key) => PillItem(
-                label: key,
-                isSelected: selectedSortBy == key,
-                onTap: () => setState(() {
-                  if (selectedSortBy == key) {
-                    selectedSortBy = null;
-                    selectedSortType = null;
-                  } else {
-                    selectedSortBy = key;
-                    selectedSortType ??= 'desc';
-                  }
-                }),
-              ),
-            )
-            .toList(),
-      ),
-    );
-  }
-
-  Widget _buildYearSection() {
-    final maxYear = DateTime.now().year + 1;
-    final years = List.generate(
-      maxYear - _minYear + 1,
-      (i) => maxYear - i,
-    );
-
-    return buildFilterSectionCard(
-      context,
-      title: context.l10n.year,
-      icon: Icons.date_range_rounded,
-      trailing: AnymeXPills(
-        scrollable: false,
-        scrollPadding: EdgeInsets.zero,
-        gap: 3,
-        outerRadius: 50,
-        innerRadius: 6,
-        items: [
-          PillItem(
-            label: 'Exact',
-            isSelected: !useYearRange,
-            onTap: () => setState(() => useYearRange = false),
-          ),
-          PillItem(
-            label: 'Range',
-            isSelected: useYearRange,
-            onTap: () => setState(() {
-              useYearRange = true;
-              selectedYear = null;
-            }),
+  Widget _sortChoices() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _chips(
+          sortOptions.keys.toList(),
+          selectedSortBy,
+          (key) => key,
+          (key) => setState(() {
+            selectedSortBy = key;
+            selectedSortType = key == null ? null : (selectedSortType ?? 'desc');
+          }),
+        ),
+        if (selectedSortBy != null) ...[
+          const SizedBox(height: 12),
+          AppSegmented(
+            labels: const ['Highest first', 'Lowest first'],
+            selectedIndex: selectedSortType == 'asc' ? 1 : 0,
+            onChanged: (i) =>
+                setState(() => selectedSortType = i == 1 ? 'asc' : 'desc'),
           ),
         ],
-      ),
-      child: !useYearRange
-          ? AnymeXPills(
-              style: PillStyle.expressive,
-              scrollable: true,
-              scrollPadding: EdgeInsets.zero,
-              items: years
-                  .map(
-                    (y) => PillItem(
-                      label: '$y',
-                      isSelected: selectedYear == y,
-                      onTap: () => setState(
-                        () => selectedYear = selectedYear == y ? null : y,
-                      ),
-                    ),
-                  )
-                  .toList(),
-            )
-          : _buildRangeSliderCard(
-              label:
-                  '${yearRange.start.toInt()} – ${yearRange.end.toInt() >= maxYear ? "$maxYear+" : yearRange.end.toInt()}',
-              values: yearRange,
-              min: _minYear.toDouble(),
-              max: maxYear.toDouble(),
-              divisions: maxYear - _minYear,
-              onChanged: (v) => setState(() => yearRange = v),
-            ),
+      ],
+    );
+  }
+
+  Widget _yearChoices() {
+    final maxYear = DateTime.now().year + 1;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AppSegmented(
+          labels: const ['One year', 'From – to'],
+          selectedIndex: useYearRange ? 1 : 0,
+          onChanged: (i) => setState(() {
+            useYearRange = i == 1;
+            if (useYearRange) selectedYear = null;
+          }),
+        ),
+        const SizedBox(height: 12),
+        if (!useYearRange)
+          AnymeXPills(
+            style: PillStyle.expressive,
+            scrollPadding: EdgeInsets.zero,
+            items: [
+              for (var y = maxYear; y >= _minYear; y--)
+                PillItem(
+                  label: '$y',
+                  isSelected: selectedYear == y,
+                  onTap: () => setState(
+                      () => selectedYear = selectedYear == y ? null : y),
+                ),
+            ],
+          )
+        else
+          _range(
+            label:
+                '${yearRange.start.toInt()} – ${yearRange.end.toInt() >= maxYear ? "$maxYear+" : yearRange.end.toInt()}',
+            values: yearRange,
+            min: _minYear.toDouble(),
+            max: maxYear.toDouble(),
+            divisions: maxYear - _minYear,
+            onChanged: (v) => setState(() => yearRange = v),
+          ),
+      ],
     );
   }
 
@@ -1011,142 +982,96 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
     return buildFilterSectionCard(
       context,
       title: 'Genres',
-      icon: Icons.category_rounded,
       trailing: selectedGenres.isNotEmpty
           ? AnymeXText.semiBold(
-              '${selectedGenres.length} selected',
-              size: 11.5,
-              color: Theme.of(context).colorScheme.tertiary,
+              '${selectedGenres.length} chosen',
+              size: 14,
+              color: Theme.of(context).colorScheme.secondary,
             )
           : null,
-      child: AnymeXPills(
-        style: PillStyle.expressive,
-        wrap: true,
-        items: genres
-            .map(
-              (genre) => PillItem(
-                label: genre,
-                isSelected: selectedGenres.contains(genre),
-                onTap: () => setState(() {
-                  if (!selectedGenres.remove(genre)) {
-                    selectedGenres.add(genre);
-                  }
-                }),
+      child: _manyChips(genres, selectedGenres),
+    );
+  }
+
+  Widget _manyChips(List<String> options, List<String> chosen) {
+    return AnymeXPills(
+      style: PillStyle.expressive,
+      wrap: true,
+      scrollPadding: EdgeInsets.zero,
+      items: [
+        for (final option in options)
+          PillItem(
+            label: option,
+            isSelected: chosen.contains(option),
+            onTap: () => setState(() {
+              if (!chosen.remove(option)) chosen.add(option);
+            }),
+          ),
+      ],
+    );
+  }
+
+  Widget _rangeChoices() {
+    String upTo(double value, double max) =>
+        value.toInt() >= max.toInt() ? '${max.toInt()}+' : '${value.toInt()}';
+    return Column(
+      children: isManga
+          ? [
+              _rangeToggle(
+                label: context.l10n.filterByChapterCount,
+                enabled: useChaptersRange,
+                onToggle: (v) => setState(() => useChaptersRange = v),
+                rangeLabel: context.l10n.rangeChapters(
+                  chaptersRange.start.toInt().toString(),
+                  upTo(chaptersRange.end, _maxChapters),
+                ),
+                values: chaptersRange,
+                max: _maxChapters,
+                onChanged: (v) => setState(() => chaptersRange = v),
               ),
-            )
-            .toList(),
-      ),
+              _rangeToggle(
+                label: context.l10n.filterByVolumeCount,
+                enabled: useVolumesRange,
+                onToggle: (v) => setState(() => useVolumesRange = v),
+                rangeLabel: context.l10n.rangeVolumes(
+                  volumesRange.start.toInt().toString(),
+                  upTo(volumesRange.end, _maxVolumes),
+                ),
+                values: volumesRange,
+                max: _maxVolumes,
+                onChanged: (v) => setState(() => volumesRange = v),
+              ),
+            ]
+          : [
+              _rangeToggle(
+                label: context.l10n.filterByEpisodeCount,
+                enabled: useEpisodeRange,
+                onToggle: (v) => setState(() => useEpisodeRange = v),
+                rangeLabel: context.l10n.rangeEps(
+                  episodeRange.start.toInt().toString(),
+                  upTo(episodeRange.end, _maxEpisodes),
+                ),
+                values: episodeRange,
+                max: _maxEpisodes,
+                onChanged: (v) => setState(() => episodeRange = v),
+              ),
+              _rangeToggle(
+                label: context.l10n.filterByDurationMin,
+                enabled: useDurationRange,
+                onToggle: (v) => setState(() => useDurationRange = v),
+                rangeLabel: context.l10n.rangeMin(
+                  durationRange.start.toInt().toString(),
+                  upTo(durationRange.end, _maxDuration),
+                ),
+                values: durationRange,
+                max: _maxDuration,
+                onChanged: (v) => setState(() => durationRange = v),
+              ),
+            ],
     );
   }
 
-  Widget _buildSourceSection() {
-    return AnymeXExpansionTile(
-      title: context.l10n.source,
-      icon: Icons.source_rounded,
-      initialExpanded: selectedSource != null,
-      subtitle: selectedSource != null
-          ? (_sourceLabels[selectedSource] ?? selectedSource)
-          : null,
-      content: Padding(
-        padding: const EdgeInsets.only(top: 6),
-        child: AnymeXPills(
-          style: PillStyle.expressive,
-          wrap: true,
-          items: sources
-              .map(
-                (src) => PillItem(
-                  label: _sourceLabels[src] ?? src,
-                  isSelected: selectedSource == src,
-                  onTap: () => setState(
-                    () => selectedSource = selectedSource == src ? null : src,
-                  ),
-                ),
-              )
-              .toList(),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildRangesSection() {
-    final hasActive = isManga
-        ? (useChaptersRange || useVolumesRange)
-        : (useEpisodeRange || useDurationRange);
-
-    return AnymeXExpansionTile(
-      title: isManga ? 'Chapters & Volumes' : 'Episodes & Duration',
-      icon:
-          isManga ? Icons.menu_book_rounded : Icons.play_circle_outline_rounded,
-      initialExpanded: hasActive,
-      content: Column(
-        children: isManga
-            ? [
-                _buildRangeToggle(
-                  label: context.l10n.filterByChapterCount,
-                  enabled: useChaptersRange,
-                  onToggle: (v) => setState(() => useChaptersRange = v),
-                  rangeLabel: context.l10n.rangeChapters(
-                    chaptersRange.start.toInt().toString(),
-                    chaptersRange.end.toInt() >= _maxChapters.toInt()
-                        ? '${_maxChapters.toInt()}+'
-                        : '${chaptersRange.end.toInt()}',
-                  ),
-                  values: chaptersRange,
-                  max: _maxChapters,
-                  onChanged: (v) => setState(() => chaptersRange = v),
-                ),
-                const SizedBox(height: 8),
-                _buildRangeToggle(
-                  label: context.l10n.filterByVolumeCount,
-                  enabled: useVolumesRange,
-                  onToggle: (v) => setState(() => useVolumesRange = v),
-                  rangeLabel: context.l10n.rangeVolumes(
-                    volumesRange.start.toInt().toString(),
-                    volumesRange.end.toInt() >= _maxVolumes.toInt()
-                        ? '${_maxVolumes.toInt()}+'
-                        : '${volumesRange.end.toInt()}',
-                  ),
-                  values: volumesRange,
-                  max: _maxVolumes,
-                  onChanged: (v) => setState(() => volumesRange = v),
-                ),
-              ]
-            : [
-                _buildRangeToggle(
-                  label: context.l10n.filterByEpisodeCount,
-                  enabled: useEpisodeRange,
-                  onToggle: (v) => setState(() => useEpisodeRange = v),
-                  rangeLabel: context.l10n.rangeEps(
-                    episodeRange.start.toInt().toString(),
-                    episodeRange.end.toInt() >= _maxEpisodes.toInt()
-                        ? '${_maxEpisodes.toInt()}+'
-                        : '${episodeRange.end.toInt()}',
-                  ),
-                  values: episodeRange,
-                  max: _maxEpisodes,
-                  onChanged: (v) => setState(() => episodeRange = v),
-                ),
-                const SizedBox(height: 8),
-                _buildRangeToggle(
-                  label: context.l10n.filterByDurationMin,
-                  enabled: useDurationRange,
-                  onToggle: (v) => setState(() => useDurationRange = v),
-                  rangeLabel: context.l10n.rangeMin(
-                    durationRange.start.toInt().toString(),
-                    durationRange.end.toInt() >= _maxDuration.toInt()
-                        ? '${_maxDuration.toInt()}+'
-                        : '${durationRange.end.toInt()}',
-                  ),
-                  values: durationRange,
-                  max: _maxDuration,
-                  onChanged: (v) => setState(() => durationRange = v),
-                ),
-              ],
-      ),
-    );
-  }
-
-  Widget _buildRangeToggle({
+  Widget _rangeToggle({
     required String label,
     required bool enabled,
     required ValueChanged<bool> onToggle,
@@ -1155,33 +1080,32 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
     required double max,
     required ValueChanged<RangeValues> onChanged,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Expanded(child: AnymeXText(label, size: 13)),
-            Switch(
-              value: enabled,
-              onChanged: onToggle,
-            ),
-          ],
-        ),
-        if (enabled)
-          _buildRangeSliderCard(
-            label: rangeLabel,
-            values: values,
-            min: 0,
-            max: max,
-            divisions: max.clamp(1, 200).toInt(),
-            onChanged: onChanged,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(child: AnymeXText(label, size: 15, maxLines: 2)),
+              Switch(value: enabled, onChanged: onToggle),
+            ],
           ),
-      ],
+          if (enabled)
+            _range(
+              label: rangeLabel,
+              values: values,
+              min: 0,
+              max: max,
+              divisions: max.clamp(1, 200).toInt(),
+              onChanged: onChanged,
+            ),
+        ],
+      ),
     );
   }
 
-  Widget _buildRangeSliderCard({
+  Widget _range({
     required String label,
     required RangeValues values,
     required double min,
@@ -1189,31 +1113,23 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
     required int divisions,
     required ValueChanged<RangeValues> onChanged,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: context.lookRaised.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Column(
-        children: [
-          AnymeXText(label, size: 12.5, color: context.lookMuted),
-          RangeSlider(
-            values: values,
-            min: min,
-            max: max,
-            divisions: divisions,
-            onChanged: onChanged,
-          ),
-        ],
-      ),
+    return Column(
+      children: [
+        AnymeXText.semiBold(label, size: 15),
+        RangeSlider(
+          values: values,
+          min: min,
+          max: max,
+          divisions: divisions,
+          onChanged: onChanged,
+        ),
+      ],
     );
   }
 
-  Widget _buildTagsSection() {
+  Widget _tagChoices() {
     final query = _tagQuery.trim().toLowerCase();
-    final filtered = query.isEmpty
+    final shown = query.isEmpty
         ? [
             ...selectedTags,
             ...allTags.where((t) => !selectedTags.contains(t)).take(35),
@@ -1223,130 +1139,46 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
             .take(50)
             .toList();
 
-    return AnymeXExpansionTile(
-      title: 'Tags',
-      icon: Icons.label_rounded,
-      initialExpanded: selectedTags.isNotEmpty,
-      subtitle:
-          selectedTags.isNotEmpty ? '${selectedTags.length} selected' : null,
-      content: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SizedBox(height: 6),
-          TextField(
-            controller: _tagSearchController,
-            onChanged: (v) => setState(() => _tagQuery = v),
-            decoration: InputDecoration(
-              hintText: context.l10n.searchTags,
-              prefixIcon: const Icon(Icons.search_rounded, size: 18),
-              isDense: true,
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide.none,
-              ),
-              filled: true,
-              fillColor: Theme.of(context)
-                  .colorScheme
-                  .surfaceContainerHighest
-                  .opaque(0.35, iReallyMeanIt: true),
-            ),
-          ),
-          const SizedBox(height: 10),
-          AnymeXPills(
-            style: PillStyle.expressive,
-            wrap: true,
-            items: filtered
-                .map(
-                  (tag) => PillItem(
-                    label: tag,
-                    isSelected: selectedTags.contains(tag),
-                    onTap: () => setState(() {
-                      if (!selectedTags.remove(tag)) {
-                        selectedTags.add(tag);
-                      }
-                    }),
-                  ),
-                )
-                .toList(),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildStreamingSection() {
-    final entries = _flatServiceMap.entries.toList();
-    return AnymeXExpansionTile(
-      title: isManga ? 'Readable On' : 'Streaming On',
-      icon: Icons.live_tv_rounded,
-      initialExpanded: selectedStreamingOn.isNotEmpty,
-      subtitle: selectedStreamingOn.isNotEmpty
-          ? '${selectedStreamingOn.length} selected'
-          : null,
-      content: Padding(
-        padding: const EdgeInsets.only(top: 6),
-        child: AnymeXPills(
-          style: PillStyle.expressive,
-          wrap: true,
-          items: entries.map((e) {
-            final ids = e.value is List
-                ? (e.value as List).cast<int>()
-                : [e.value as int];
-            final isSelected = ids.any(selectedStreamingOn.contains);
-            return PillItem(
-              label: e.key,
-              isSelected: isSelected,
-              onTap: () => setState(() {
-                if (isSelected) {
-                  selectedStreamingOn.removeWhere(ids.contains);
-                } else {
-                  for (final id in ids) {
-                    if (!selectedStreamingOn.contains(id)) {
-                      selectedStreamingOn.add(id);
-                    }
-                  }
-                }
-              }),
-            );
-          }).toList(),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          controller: _tagSearchController,
+          onChanged: (v) => setState(() => _tagQuery = v),
+          decoration: filterFieldDecoration(context,
+              hint: context.l10n.searchTags, search: true),
         ),
-      ),
+        const SizedBox(height: 12),
+        _manyChips(shown, selectedTags),
+      ],
     );
   }
 
-  Widget _buildOptionsSection() {
-    return buildFilterSectionCard(
-      context,
-      title: 'Options',
-      icon: Icons.toggle_on_rounded,
-      child: AnymeXPills(
-        style: PillStyle.expressive,
-        wrap: true,
-        items: [
-          PillItem(
-            label: isManga
-                ? context.l10n.myMangaOnlyEmoji
-                : context.l10n.myAnimeOnlyEmoji,
-            isSelected: onlyShowMine,
-            onTap: () => setState(() {
-              onlyShowMine = !onlyShowMine;
-              if (onlyShowMine) hideMine = false;
-            }),
-          ),
-          PillItem(
-            label: isManga
-                ? context.l10n.hideMyMangaEmoji
-                : context.l10n.hideMyAnimeEmoji,
-            isSelected: hideMine,
-            onTap: () => setState(() {
-              hideMine = !hideMine;
-              if (hideMine) onlyShowMine = false;
-            }),
-          ),
-        ],
-      ),
+  Widget _streamingChoices() {
+    return AnymeXPills(
+      style: PillStyle.expressive,
+      wrap: true,
+      scrollPadding: EdgeInsets.zero,
+      items: _flatServiceMap.entries.map((e) {
+        final ids =
+            e.value is List ? (e.value as List).cast<int>() : [e.value as int];
+        final isSelected = ids.any(selectedStreamingOn.contains);
+        return PillItem(
+          label: e.key,
+          isSelected: isSelected,
+          onTap: () => setState(() {
+            if (isSelected) {
+              selectedStreamingOn.removeWhere(ids.contains);
+            } else {
+              for (final id in ids) {
+                if (!selectedStreamingOn.contains(id)) {
+                  selectedStreamingOn.add(id);
+                }
+              }
+            }
+          }),
+        );
+      }).toList(),
     );
   }
 }

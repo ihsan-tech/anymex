@@ -71,14 +71,15 @@ class PosterCard extends CarouselCard {
     final desktop = isDesktop(context);
     final config = settingsController.customCardStyle;
     final cardWidth = config.cardWidth(desktop, _styleIndex);
-    final caption = _caption();
+    // Extensions have nothing to say under the name.
+    final caption = variant == DataVariant.extension ? '' : _caption();
     final isScore = variant != DataVariant.library &&
         getIconForVariant(itemData.extraData ?? '', variant, type) ==
             Iconsax.star5;
 
     return Container(
       width: cardWidth,
-      margin: const EdgeInsets.symmetric(horizontal: 4.5),
+      margin: const EdgeInsets.symmetric(horizontal: 6),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -89,7 +90,7 @@ class PosterCard extends CarouselCard {
                 MediaPoster(
                   imageUrl: itemData.poster ?? '',
                   heroTag: tag,
-                  radius: 8,
+                  radius: 10,
                   sourceId: itemData.source,
                   isAnime: type == ItemType.anime,
                   cacheWidth: (cardWidth * 3.0).round(),
@@ -99,7 +100,8 @@ class PosterCard extends CarouselCard {
             ),
           ),
           SizedBox(
-            height: config.getBottomHeight(_styleIndex, desktop),
+            height: config.getBottomHeight(_styleIndex, desktop) -
+                (variant == DataVariant.extension ? 17 : 0),
             child: Padding(
               padding: const EdgeInsets.only(top: 9),
               child: Column(
@@ -108,11 +110,15 @@ class PosterCard extends CarouselCard {
                   Flexible(
                     child: AnymeXText.semiBold(
                       itemData.title ?? '?',
-                      size: desktop ? 14 : 13,
+                      size: 14,
                       maxLines: config.titleLines,
                     ),
                   ),
-                  if (caption.isNotEmpty && caption != '?' && caption != '??') ...[
+                  if (caption.isNotEmpty &&
+                      caption != '?' &&
+                      caption != '??' &&
+                      caption != '0.0' &&
+                      caption != 'null') ...[
                     const SizedBox(height: 2),
                     Row(
                       children: [
@@ -124,7 +130,7 @@ class PosterCard extends CarouselCard {
                         Expanded(
                           child: AnymeXText(
                             caption,
-                            size: 11,
+                            size: 12,
                             maxLines: 1,
                             color: context.lookMuted,
                           ),

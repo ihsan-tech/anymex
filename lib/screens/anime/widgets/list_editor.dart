@@ -1,3 +1,4 @@
+import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/widgets/non_widgets/snackbar.dart';
@@ -8,17 +9,10 @@ import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/controllers/services/anilist/anilist_auth.dart';
 import 'package:anymex/models/Media/media.dart';
 import 'package:anymex/models/Service/online_service.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_button.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_dialog.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_hero_slider.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_image.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_linear_indicator.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_progress.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_section_builder.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_selectable_grid.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_spring_transition.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_tile.dart';
-import 'package:material_3_expressive/material_3_expressive.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -584,16 +578,29 @@ class _ListEditorModalState extends State<ListEditorModal> {
     return _statuses.where((s) => allowed.contains(s.$1)).toList();
   }
 
-  String _scoreWordLabel(double score) {
-    final pct = _maxScore > 0 ? (score / _maxScore) * 100 : 0.0;
-    if (score <= 0) return 'Not rated';
-    if (pct <= 20) return 'Appalling';
-    if (pct <= 35) return 'Very bad';
-    if (pct <= 50) return 'Bad';
-    if (pct <= 65) return 'Average';
-    if (pct <= 80) return 'Good';
-    if (pct <= 90) return 'Great';
-    return 'Masterpiece';
+  /// One tap on plus or minus.
+  double get _scoreStep => switch (_scoreFormat) {
+        'POINT_10_DECIMAL' => 0.5,
+        'POINT_100' => 5,
+        _ => 1,
+      };
+
+  void _setScore(double value) {
+    final step = (_maxScore - _minScore) / _divisions;
+    final rounded = (value / step).round() * step;
+    setState(() => _localScore =
+        double.parse(rounded.clamp(_minScore, _maxScore).toStringAsFixed(1)));
+  }
+
+  String get _scoreText {
+    if (_scoreFormat == 'POINT_3') {
+      return const ['Bad', 'Okay', 'Good'][_localScore.round().clamp(1, 3) - 1];
+    }
+    if (_localScore <= 0) return '–';
+    final number = _localScore == _localScore.roundToDouble()
+        ? _localScore.toInt().toString()
+        : _localScore.toStringAsFixed(1);
+    return _scoreFormat == 'POINT_5' ? '$number ★' : number;
   }
 
   String _formatShortDate(DateTime date) {
@@ -614,37 +621,40 @@ class _ListEditorModalState extends State<ListEditorModal> {
     return '${date.day} ${months[date.month - 1]} ${date.year}';
   }
 
-  Future<void> _showProgressInputDialog(BuildContext context) async {
-    final editController = TextEditingController(text: '$_localProgress');
-    final max = _maxTotal;
+  Future<void> _typeNumber({
+    required String title,
+    required String now,
+    required String hint,
+    required ValueChanged<double> onDone,
+    bool decimals = false,
+  }) async {
+    final editController = TextEditingController(text: now);
     await AnymeXDialog(
-      title: widget.isManga
-          ? context.l10n.listEditorChaptersRead
-          : context.l10n.listEditorEpisodesWatched,
+      title: title,
       confirmText: context.l10n.done2,
       contentWidget: TextField(
         controller: editController,
         autofocus: true,
-        keyboardType: TextInputType.number,
+        keyboardType: TextInputType.numberWithOptions(decimal: decimals),
         inputFormatters: [
-          FilteringTextInputFormatter.digitsOnly,
+          FilteringTextInputFormatter.allow(
+              RegExp(decimals ? r'[0-9.,]' : r'[0-9]')),
           LengthLimitingTextInputFormatter(6),
         ],
         decoration: InputDecoration(
           filled: true,
           fillColor: context.lookRaised,
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide.none,
           ),
-          hintText: max != null ? '0 - $max' : '0',
+          hintText: hint,
         ),
       ),
       onConfirm: () {
-        final parsed = int.tryParse(editController.text.trim());
-        if (parsed != null && parsed >= 0) {
-          _setProgress(max != null ? parsed.clamp(0, max) : parsed);
-        }
+        final parsed =
+            double.tryParse(editController.text.trim().replaceAll(',', '.'));
+        if (parsed != null && parsed >= 0) onDone(parsed);
       },
     ).show(context);
     Future.delayed(const Duration(milliseconds: 400), editController.dispose);
@@ -663,6 +673,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
         .toList();
 
     return AnymeXSelectableGrid<String>(
+      columns: 3,
       items: items,
       selectedValue: _localStatus,
       onSelected: (code) {
@@ -677,382 +688,150 @@ class _ListEditorModalState extends State<ListEditorModal> {
     );
   }
 
-  Widget _buildExpressiveProgressCard(BuildContext context) {
-    final colors = context.colors;
+  /// Episode, score, dates and so on, one row each.
+  Widget _buildMainGroup(BuildContext context) {
+    final l10n = context.l10n;
     final max = _maxTotal;
-    final pct =
-        max != null && max > 0 ? (_localProgress / max).clamp(0.0, 1.0) : 0.0;
-    final remaining = max != null ? (max - _localProgress).clamp(0, max) : null;
+    final seasons = _simklSeasons.keys.where((k) => k > 0).toList();
+    final lastSeason =
+        seasons.isEmpty ? null : seasons.reduce((a, b) => a > b ? a : b);
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: context.lookCard,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AnymeXText(
-                      widget.isManga
-                          ? context.l10n.listEditorChaptersRead
-                          : context.l10n.listEditorEpisodesWatched,
-                      size: 12.5,
-                      color: context.lookMuted,
-                    ),
-                    const SizedBox(height: 2),
-                    InkWell(
-                      onTap: () => _showProgressInputDialog(context),
-                      borderRadius: BorderRadius.circular(10),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 2, vertical: 2),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.baseline,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 240),
-                              switchInCurve:
-                                  const Cubic(0.34, 1.56, 0.64, 1.0),
-                              switchOutCurve: Curves.easeInCubic,
-                              transitionBuilder: (child, animation) =>
-                                  FadeTransition(
-                                opacity: animation,
-                                child: ScaleTransition(
-                                  scale: Tween<double>(begin: 0.78, end: 1.0)
-                                      .animate(animation),
-                                  child: child,
-                                ),
-                              ),
-                              child: AnymeXText(
-                                '$_localProgress',
-                                key: ValueKey<int>(_localProgress),
-                                style: TextStyle(
-                                  fontFamily: 'GoogleSans',
-                                  fontSize: 28,
-                                  fontWeight: FontWeight.w600,
-                                  height: 1.05,
-                                  color: colors.onSurface,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 6),
-                            AnymeXText(
-                              '/ $_displayTotal',
-                              size: 16,
-                              variant: TextVariant.semiBold,
-                              color: colors.onSurfaceVariant,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+    Widget date(String title, DateTime? value, bool isStart) => LookRow(
+          title: title,
+          value: value == null ? 'Not yet' : _formatShortDate(value),
+          chevron: true,
+          onTap: () => _pickDate(context, isStart: isStart),
+        );
+
+    return LookGroup(
+      children: [
+        if (_supportsSeason)
+          LookRow(
+            title: l10n.season,
+            trailing: LookStepper(
+              text: lastSeason == null
+                  ? '$_localSeason'
+                  : '$_localSeason of $lastSeason',
+              onLess: _localSeason > 1
+                  ? () => _setSeason(_localSeason - 1)
+                  : null,
+              onMore: lastSeason == null || _localSeason < lastSeason
+                  ? () => _setSeason(_localSeason + 1)
+                  : null,
+              onTapText: () => _typeNumber(
+                title: l10n.season,
+                now: '$_localSeason',
+                hint: '1',
+                onDone: (v) => _setSeason(v.toInt()),
               ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Material(
-                    color: context.lookRaised,
-                    borderRadius: BorderRadius.circular(24),
-                    clipBehavior: Clip.antiAlias,
-                    child: InkWell(
-                      onTap: _localProgress > 0
-                          ? () => _setProgress(_localProgress - 1)
-                          : null,
-                      child: SizedBox(
-                        width: 48,
-                        height: 48,
-                        child: Icon(
-                          Icons.remove_rounded,
-                          color: _localProgress > 0
-                              ? colors.onSurface
-                              : colors.onSurfaceVariant
-                                  .opaque(0.4, iReallyMeanIt: true),
-                          size: 22,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Material(
-                    color: colors.primary,
-                    borderRadius: BorderRadius.circular(24),
-                    clipBehavior: Clip.antiAlias,
-                    child: InkWell(
-                      onTap: (max == null || _localProgress < max)
-                          ? () => _setProgress(_localProgress + 1)
-                          : null,
-                      child: SizedBox(
-                        width: 78,
-                        height: 48,
-                        child: Center(
-                          child: AnymeXText(
-                            '+1',
-                            size: 17,
-                            variant: TextVariant.bold,
-                            color: colors.onPrimary,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
+            ),
           ),
-          if (max != null) ...[
-            const SizedBox(height: 14),
-            AnymeXLinearIndicator(
-              value: pct,
-              minHeight: 4,
-              color: colors.primary,
-              backgroundColor: context.lookRaised,
-              waveAmplitude: 2.5,
-              wavelength: 28,
+        if (_supportsProgress)
+          LookRow(
+            title: widget.isManga ? 'Chapter' : 'Episode',
+            trailing: LookStepper(
+              text: max == null ? '$_localProgress' : '$_localProgress of $max',
+              onLess: _localProgress > 0
+                  ? () => _setProgress(_localProgress - 1)
+                  : null,
+              onMore: max == null || _localProgress < max
+                  ? () => _setProgress(_localProgress + 1)
+                  : null,
+              onTapText: () => _typeNumber(
+                title: widget.isManga
+                    ? l10n.listEditorChaptersRead
+                    : l10n.listEditorEpisodesWatched,
+                now: '$_localProgress',
+                hint: max == null ? '0' : '0 - $max',
+                onDone: (v) => _setProgress(v.toInt()),
+              ),
             ),
-            const SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                AnymeXText(
-                  remaining == 0
-                      ? context.l10n.listEditorAllDone
-                      : context.l10n.listEditorRemainingLeft(remaining!),
-                  size: 13,
-                  color: colors.onSurfaceVariant,
-                ),
-                Material(
-                  color: context.lookRaised,
-                  shape: const StadiumBorder(),
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    onTap:
-                        _localProgress < max ? () => _setProgress(max) : null,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 8),
-                      child: AnymeXText(
-                        context.l10n.listEditorMarkAll,
-                        size: 12.5,
-                        variant: TextVariant.bold,
-                        color: colors.onSurface,
+          ),
+        if (_supportsProgress && max != null && _localProgress < max)
+          LookRow(
+            title: widget.isManga ? 'All chapters read' : 'All episodes watched',
+            trailing: LookTextAction(
+              label: l10n.listEditorMarkAll,
+              onTap: () => _setProgress(max),
+            ),
+          ),
+        if (_supportsScore)
+          LookRow(
+            title: 'Score',
+            trailing: LookStepper(
+              text: _scoreText,
+              onLess: _localScore > _minScore
+                  ? () => _setScore(_localScore - _scoreStep)
+                  : null,
+              onMore: _localScore < _maxScore
+                  ? () => _setScore(_localScore + _scoreStep)
+                  : null,
+              onTapText: _scoreFormat == 'POINT_3'
+                  ? null
+                  : () => _typeNumber(
+                        title: 'Score',
+                        now: _localScore <= 0 ? '' : _scoreText.split(' ').first,
+                        hint: '0 - ${_maxScore.toInt()}',
+                        decimals: _scoreFormat == 'POINT_10_DECIMAL',
+                        onDone: _setScore,
                       ),
-                    ),
-                  ),
-                ),
-              ],
             ),
-          ],
+          ),
+        if (_supportsDates) ...[
+          date(l10n.listEditorStarted, _startedAt, true),
+          date(l10n.finished, _completedAt, false),
         ],
-      ),
-    );
-  }
-
-  Widget _buildExpressiveScoreCard(BuildContext context) {
-    final badgeText = _localScore.toInt().toString();
-
-    return AnymeXHeroSlider(
-      label: context.l10n.detailsScore,
-      valueLabel: _scoreWordLabel(_localScore),
-      badgeText: badgeText,
-      value: _localScore.clamp(_minScore, _maxScore),
-      min: _minScore,
-      max: _maxScore,
-      divisions: _divisions,
-      onChanged: (v) => setState(() => _localScore = v),
-    );
-  }
-
-  Widget _buildDateCard(
-    BuildContext context, {
-    required String label,
-    required DateTime? date,
-    required VoidCallback onPick,
-    required VoidCallback onToday,
-  }) {
-    final colors = context.colors;
-    return Expanded(
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color:
-              context.lookCard,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            AnymeXText(
-              label,
-              size: 12,
-              color: context.lookMuted,
+        if (_caps.repeat)
+          LookRow(
+            title: widget.isManga
+                ? l10n.listEditorTimesReread
+                : l10n.listEditorTimesRewatched,
+            trailing: LookStepper(
+              text: '$_localRepeat',
+              textWidth: 40,
+              onLess: _localRepeat > 0
+                  ? () => setState(() => _localRepeat--)
+                  : null,
+              onMore: () => setState(() => _localRepeat++),
             ),
-            const SizedBox(height: 4),
-            AnymeXText(
-              date != null ? _formatShortDate(date) : context.l10n.notSet,
-              size: 16,
-              variant: TextVariant.bold,
-              color: colors.onSurface,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+          ),
+        if (_supportsPrivate)
+          LookRow(
+            title: 'Private',
+            onTap: () => setState(() => _isPrivate = !_isPrivate),
+            trailing: Switch(
+              value: _isPrivate,
+              onChanged: (val) => setState(() => _isPrivate = val),
             ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: Material(
-                    color: context.lookRaised,
-                    borderRadius: BorderRadius.circular(19),
-                    clipBehavior: Clip.antiAlias,
-                    child: InkWell(
-                      onTap: onToday,
-                      child: SizedBox(
-                        height: 38,
-                        child: Center(
-                          child: AnymeXText(
-                            context.l10n.todayLabel,
-                            size: 12.5,
-                            variant: TextVariant.bold,
-                            color: colors.onSurface,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Material(
-                  color: context.lookRaised,
-                  borderRadius: BorderRadius.circular(19),
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    onTap: onPick,
-                    child: SizedBox(
-                      width: 38,
-                      height: 38,
-                      child: Icon(
-                        Icons.calendar_today_outlined,
-                        size: 16,
-                        color: colors.onSurface,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildRepeatCard(BuildContext context) {
-    final colors = context.colors;
-    return AnymeXTile.stepper(
-      title: widget.isManga
-          ? context.l10n.listEditorTimesReread
-          : context.l10n.listEditorTimesRewatched,
-      value: _localRepeat,
-      min: 0,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      borderRadius: BorderRadius.circular(10),
-      backgroundColor:
-          context.lookRaised,
-      onChanged: (val) => setState(() => _localRepeat = val),
+          ),
+      ],
     );
   }
 
   Widget _buildNotesCard(BuildContext context) {
-    final colors = context.colors;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: context.lookCard,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          AnymeXText(
-            context.l10n.notesLabel,
-            size: 14.5,
-            variant: TextVariant.bold,
-            color: colors.onSurface,
-          ),
-          const SizedBox(height: 10),
-          TextField(
-            controller: _notesController,
-            minLines: 2,
-            maxLines: 4,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: colors.onSurface,
-                ),
-            decoration: InputDecoration(
-              filled: true,
-              fillColor: context.lookRaised,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: BorderSide.none,
-              ),
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              hintText: context.l10n.listEditorNotesHint,
-              hintStyle: TextStyle(color: colors.onSurfaceVariant),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        LookGroupTitle(context.l10n.notesLabel),
+        TextField(
+          controller: _notesController,
+          minLines: 2,
+          maxLines: 4,
+          style: const TextStyle(fontSize: 16),
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: LookGroup.fill(context),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(20),
+              borderSide: BorderSide.none,
             ),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            hintText: context.l10n.listEditorNotesHint,
+            hintStyle: TextStyle(color: context.lookMuted),
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPrivateCard(BuildContext context) {
-    final colors = context.colors;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: context.lookCard,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AnymeXText(
-                  context.l10n.privateEntry,
-                  size: 14.5,
-                  variant: TextVariant.bold,
-                  color: colors.onSurface,
-                ),
-                const SizedBox(height: 2),
-                AnymeXText(
-                  context.l10n.hiddenFromYourPublicProfile,
-                  size: 12,
-                  color: colors.onSurfaceVariant,
-                ),
-              ],
-            ),
-          ),
-          Switch(
-            value: _isPrivate,
-            onChanged: (val) => setState(() => _isPrivate = val),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -1060,23 +839,12 @@ class _ListEditorModalState extends State<ListEditorModal> {
     final colors = context.colors;
     const springCurve = Cubic(0.34, 1.56, 0.64, 1.0);
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: context.lookCard,
-        borderRadius: BorderRadius.circular(10),
-      ),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AnymeXText(
-            context.l10n.customLists,
-            size: 14.5,
-            variant: TextVariant.bold,
-            color: colors.onSurface,
-          ),
-          const SizedBox(height: 12),
+          LookGroupTitle(context.l10n.customLists),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -1088,9 +856,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
                   builder: (context, setChipState) {
                     final duration = Duration(milliseconds: isPressed ? 100 : 400);
                     final curve = isPressed ? Curves.easeOutCubic : springCurve;
-                    final radius = isPressed
-                        ? BorderRadius.circular(selected ? 16 : 10)
-                        : BorderRadius.circular(selected ? 999 : 14);
+                    final radius = BorderRadius.circular(13);
                     return GestureDetector(
                       onTapDown: (_) => setChipState(() => isPressed = true),
                       onTapUp: (_) => setChipState(() => isPressed = false),
@@ -1112,12 +878,11 @@ class _ListEditorModalState extends State<ListEditorModal> {
                           duration: duration,
                           curve: curve,
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 14, vertical: 9),
+                              horizontal: 15, vertical: 11),
                           decoration: BoxDecoration(
                             color: selected
                                 ? colors.primary
-                                : colors.surfaceContainerHighest
-                                    .opaque(0.6, iReallyMeanIt: true),
+                                : colors.onSurface.withValues(alpha: 0.13),
                             borderRadius: radius,
                           ),
                           child: Row(
@@ -1153,20 +918,17 @@ class _ListEditorModalState extends State<ListEditorModal> {
               }),
               Material(
                 color: Colors.transparent,
-                shape: StadiumBorder(
-                  side: BorderSide(
-                    color:
-                        colors.outlineVariant.opaque(0.45, iReallyMeanIt: true),
-                    width: 1,
-                  ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(13),
+                  side: BorderSide(color: context.lookOutline),
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
                   onTap: () => setState(
                       () => _showNewCustomListInput = !_showNewCustomListInput),
                   child: Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 15, vertical: 10),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -1222,16 +984,6 @@ class _ListEditorModalState extends State<ListEditorModal> {
     );
   }
 
-  Widget _animateSection(int index, Widget child) {
-    return AnymeXSpringTransition(
-      duration: const Duration(milliseconds: 360),
-      delay: Duration(milliseconds: 30 * index),
-      initialOffset: 16,
-      initialScale: 0.96,
-      child: child,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final maxHeight = MediaQuery.sizeOf(context).height * 0.82;
@@ -1281,88 +1033,15 @@ class _ListEditorModalState extends State<ListEditorModal> {
                               mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                _animateSection(0, _buildStatusGrid(context)),
-                                if (_supportsSeason) ...[
-                                  const SizedBox(height: 12),
-                                  _animateSection(
-                                    1,
-                                    AnymeXSectionBuilder(
-                                      margin: EdgeInsets.zero,
-                                      children: [_buildSeasonRow(context)],
-                                    ),
-                                  ),
-                                ],
-                                if (_supportsProgress) ...[
-                                  const SizedBox(height: 12),
-                                  _animateSection(
-                                      2, _buildExpressiveProgressCard(context)),
-                                ],
-                                if (_supportsScore) ...[
-                                  const SizedBox(height: 12),
-                                  _animateSection(
-                                      3, _buildExpressiveScoreCard(context)),
-                                ],
-                                if (_supportsDates) ...[
-                                  const SizedBox(height: 12),
-                                  _animateSection(
-                                    4,
-                                    Row(
-                                      children: [
-                                        _buildDateCard(
-                                          context,
-                                          label: context.l10n.listEditorStarted,
-                                          date: _startedAt,
-                                          onPick: () =>
-                                              _pickDate(context, isStart: true),
-                                          onToday: () => setState(() {
-                                            _startedAt = DateTime.now();
-                                            _userEditedStartedAt = true;
-                                          }),
-                                        ),
-                                        const SizedBox(width: 10),
-                                        _buildDateCard(
-                                          context,
-                                          label: context.l10n.finished,
-                                          date: _completedAt,
-                                          onPick: () => _pickDate(context,
-                                              isStart: false),
-                                          onToday: () => setState(() {
-                                            _completedAt = DateTime.now();
-                                            _userEditedCompletedAt = true;
-                                          }),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                                if (_caps.repeat) ...[
-                                  const SizedBox(height: 12),
-                                  _animateSection(5, _buildRepeatCard(context)),
-                                ],
-                                if (_supportsPrivate) ...[
-                                  const SizedBox(height: 12),
-                                  _animateSection(
-                                      6, _buildPrivateCard(context)),
-                                ],
-                                if (_isMal) ...[
-                                  const SizedBox(height: 12),
-                                  _animateSection(
-                                    7,
-                                    AnymeXSectionBuilder(
-                                      margin: EdgeInsets.zero,
-                                      children: [_buildMalTagsTile(context)],
-                                    ),
-                                  ),
-                                ],
-                                if (_isAnilistLogged) ...[
-                                  const SizedBox(height: 12),
-                                  _animateSection(8,
-                                      _buildExpressiveCustomListsCard(context)),
-                                ],
-                                if (_caps.notes) ...[
-                                  const SizedBox(height: 12),
-                                  _animateSection(9, _buildNotesCard(context)),
-                                ],
+                                _buildStatusGrid(context),
+                                const SizedBox(height: 16),
+                                _buildMainGroup(context),
+                                if (_isMal)
+                                  LookGroup(
+                                      children: [_buildMalTagsTile(context)]),
+                                if (_isAnilistLogged)
+                                  _buildExpressiveCustomListsCard(context),
+                                if (_caps.notes) _buildNotesCard(context),
                                 const SizedBox(height: 12),
                               ],
                             ),
@@ -1372,7 +1051,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
                           left: 0,
                           right: 0,
                           bottom: 0,
-                          child: _animateSection(2, _buildActionButtons(context)),
+                          child: _buildActionButtons(context),
                         ),
                       ],
                     ),
@@ -1384,196 +1063,21 @@ class _ListEditorModalState extends State<ListEditorModal> {
   }
 
   Widget _buildHeader(BuildContext context) {
-    final colors = context.colors;
-    final total = _maxTotal;
-    final typeLabel = widget.isManga ? 'Manga' : 'Anime';
-    final countLabel = total != null
-        ? '$total ${widget.isManga ? 'chapters' : 'episodes'}'
-        : null;
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(10),
-          child: AnymeXImage(
-            imageUrl: widget.media.poster,
-            width: 56,
-            height: 80,
-            fit: BoxFit.cover,
-            radius: 0,
-          ),
-        ),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AnymeXText(
-                widget.media.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                size: 17,
-                variant: TextVariant.semiBold,
-                color: colors.onSurface,
-              ),
-              const SizedBox(height: 3),
-              AnymeXText(
-                countLabel == null ? typeLabel : '$typeLabel • $countLabel',
-                size: 12.5,
-                color: context.lookMuted,
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: 10),
-        Material(
-          color:
-              context.lookRaised,
-          shape: const CircleBorder(),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: () => Get.back(),
-            child: SizedBox(
-              width: 38,
-              height: 38,
-              child: Icon(
-                Icons.close_rounded,
-                size: 19,
-                color: colors.onSurface,
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildSeasonRow(BuildContext context) {
-    final colors = context.colors;
-
-    final validSeasons = _simklSeasons.keys.where((k) => k > 0).toList();
-    final maxSeason = validSeasons.isNotEmpty
-        ? validSeasons.reduce((a, b) => a > b ? a : b)
-        : null;
-
-    return AnymeXTile(
-      icon: Icons.layers_rounded,
-      title: context.l10n.season,
-      subtitle: maxSeason != null
-          ? '$_localSeason / $maxSeason'
-          : _localSeason.toString(),
-      showChevron: false,
-      trailing: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-        decoration: BoxDecoration(
-          color: colors.primary.opaque(0.12, iReallyMeanIt: true),
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: AnymeXText(
-          '$_localSeason',
-          size: 12,
-          variant: TextVariant.semiBold,
-          color: colors.primary,
-        ),
+    final isListed = widget.animeStatus.value.isNotEmpty;
+    final service = widget.media.serviceType != ServicesType.extensions
+        ? widget.media.serviceType
+        : Get.find<ServiceHandler>().serviceType.value;
+    return LookPanelHeader(
+      title: widget.media.title,
+      subtitle: AnymeXText(
+        isListed
+            ? 'In your ${service.displayName}'
+            : 'Not in your ${service.displayName} yet',
+        size: 14,
+        maxLines: 1,
+        color: context.lookMuted,
       ),
-      customContent: Padding(
-        padding: const EdgeInsets.only(top: 10),
-        child: Row(
-          children: [
-            _buildStepButton(
-              context,
-              icon: Icons.remove_rounded,
-              onTap:
-                  _localSeason > 1 ? () => _setSeason(_localSeason - 1) : null,
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _buildSeasonInput(context),
-            ),
-            const SizedBox(width: 10),
-            _buildStepButton(
-              context,
-              icon: Icons.add_rounded,
-              onTap: (maxSeason == null || _localSeason < maxSeason)
-                  ? () => _setSeason(_localSeason + 1)
-                  : null,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSeasonInput(BuildContext context) {
-    final colors = context.colors;
-    return SizedBox(
-      height: 40,
-      child: TextFormField(
-        controller: _seasonController,
-        keyboardType: TextInputType.number,
-        inputFormatters: [
-          FilteringTextInputFormatter.digitsOnly,
-          LengthLimitingTextInputFormatter(6),
-        ],
-        style: Theme.of(context).textTheme.bodyMedium,
-        textAlign: TextAlign.center,
-        decoration: InputDecoration(
-          isDense: true,
-          filled: true,
-          fillColor: colors.primary.opaque(0.10, iReallyMeanIt: true),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide.none,
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide.none,
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: colors.primary, width: 1.5),
-          ),
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-          hintText: context.l10n.season,
-          hintStyle: TextStyle(color: colors.onSurfaceVariant),
-        ),
-        onChanged: (v) {
-          final n = int.tryParse(v);
-          if (n != null && n >= 1) _setSeason(n, updateController: false);
-        },
-      ),
-    );
-  }
-
-  Widget _buildStepButton(
-    BuildContext context, {
-    required IconData icon,
-    required VoidCallback? onTap,
-  }) {
-    final colors = context.colors;
-    final enabled = onTap != null;
-    return Material(
-      color: enabled
-          ? colors.primary.opaque(0.16, iReallyMeanIt: true)
-          : colors.surfaceContainerHighest.opaque(0.35, iReallyMeanIt: true),
-      shape: const CircleBorder(),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: SizedBox(
-          width: 36,
-          height: 36,
-          child: Icon(
-            icon,
-            size: 18,
-            color: enabled
-                ? colors.primary
-                : colors.onSurfaceVariant.opaque(0.45, iReallyMeanIt: true),
-          ),
-        ),
-      ),
+      onClose: () => Get.back(),
     );
   }
 
@@ -1609,8 +1113,8 @@ class _ListEditorModalState extends State<ListEditorModal> {
             height: 44,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             decoration: BoxDecoration(
-              color: context.lookRaised,
-              borderRadius: BorderRadius.circular(22),
+              color: LookGroup.fill(context),
+              borderRadius: BorderRadius.circular(14),
             ),
             alignment: Alignment.center,
             child: TextField(
@@ -1639,8 +1143,8 @@ class _ListEditorModalState extends State<ListEditorModal> {
         ),
         const SizedBox(width: 8),
         Material(
-          color: colors.primary,
-          shape: const CircleBorder(),
+          color: AppLook.action,
+          borderRadius: BorderRadius.circular(14),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: () => onSubmit(controller.text),
@@ -1649,8 +1153,8 @@ class _ListEditorModalState extends State<ListEditorModal> {
               height: 44,
               child: Icon(
                 Icons.add_rounded,
-                size: 20,
-                color: colors.onPrimary,
+                size: 22,
+                color: Colors.white,
               ),
             ),
           ),
@@ -1758,12 +1262,34 @@ class _ListEditorModalState extends State<ListEditorModal> {
     final actionsDisabled = _isLoadingSeasons || _isHydratingDates || _isSaving;
     return Row(
       children: [
+        Semantics(
+          button: true,
+          label: context.l10n.delete,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: actionsDisabled ? null : () => _confirmDelete(context),
+            child: Container(
+              width: 54,
+              height: 54,
+              decoration: BoxDecoration(
+                color: colors.errorContainer,
+                borderRadius: BorderRadius.circular(22),
+              ),
+              child: Icon(
+                Icons.delete_outline_rounded,
+                color: colors.error,
+                size: 24,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
         Expanded(
-          child: SizedBox(
-            height: 52,
-            child: AnymeXContainerButton(
-              borderRadius: BorderRadius.circular(26),
-              color: colors.primary,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+            LookMainButton(
+              label: _isSaving ? '' : 'Save',
               onTap: () async {
                 if (actionsDisabled) return;
                 setState(() => _isSaving = true);
@@ -1856,58 +1382,17 @@ class _ListEditorModalState extends State<ListEditorModal> {
                   }
                 }
               },
-              border: BorderSide.none,
-              child: SizedBox(
-                width: 102,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Opacity(
-                      opacity: _isSaving ? 0 : 1,
-                      child: AnymeXText(
-                        context.l10n.saveChanges,
-                        style: TextStyle(
-                          color: colors.onPrimary,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 14,
-                        ),
-                      ),
-                    ),
-                    if (_isSaving)
-                      SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2.2,
-                          valueColor:
-                              AlwaysStoppedAnimation<Color>(colors.onPrimary),
-                        ),
-                      ),
-                  ],
+            ),
+              if (_isSaving)
+                const IgnorePointer(
+                  child: SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                        strokeWidth: 2.2, color: Colors.white),
+                  ),
                 ),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(width: 10),
-        Material(
-          color: Colors.transparent,
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: actionsDisabled ? null : () => _confirmDelete(context),
-            child: Container(
-              width: 52,
-              height: 52,
-              decoration: BoxDecoration(
-                color: colors.errorContainer,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.delete_outline_rounded,
-                color: colors.error,
-                size: 22,
-              ),
-            ),
+            ],
           ),
         ),
       ],

@@ -277,7 +277,7 @@ class _AnymeXImageState extends State<AnymeXImage> {
       height: widget.height,
       memCacheWidth: decodeWidth,
       memCacheHeight: decodeWidth == null ? decodeHeight : null,
-      filterQuality: FilterQuality.low,
+      filterQuality: FilterQuality.medium,
       fit: widget.fit,
       alignment: widget.alignment,
       color: widget.color,
@@ -356,7 +356,7 @@ class _AnymeXImageState extends State<AnymeXImage> {
         height: widget.height,
         memCacheWidth: decodeWidth,
         memCacheHeight: decodeWidth == null ? decodeHeight : null,
-        filterQuality: FilterQuality.low,
+        filterQuality: FilterQuality.medium,
         fit: widget.fit,
         placeholder: (_, __) => _placeholder(context),
         fadeInDuration:

@@ -1,3 +1,4 @@
+import 'package:anymex/widgets/common/top_fade.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:math' as math;
 
@@ -41,7 +42,6 @@ class _HomePageState extends State<HomePage> {
   final ValueNotifier<bool> _isAppBarVisibleExternally =
       ValueNotifier<bool>(true);
   final List<Worker> _workers = [];
-  final ValueNotifier<String> _glowImage = ValueNotifier<String>('');
 
   Widget _buildNewEpisodesSection() {
     final serviceHandler = Get.find<ServiceHandler>();
@@ -295,7 +295,6 @@ class _HomePageState extends State<HomePage> {
     _workers.clear();
     _scrollController.dispose();
     _isAppBarVisibleExternally.dispose();
-    _glowImage.dispose();
     super.dispose();
   }
 
@@ -336,13 +335,6 @@ class _HomePageState extends State<HomePage> {
         extendBodyBehindAppBar: true,
         body: Stack(
           children: [
-            if (newLook)
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: HomeGlow(imageUrl: _glowImage),
-              ),
             PrimaryScrollController(
               controller: _scrollController,
               child: CustomScrollView(
@@ -352,21 +344,32 @@ class _HomePageState extends State<HomePage> {
                   parent: BouncingScrollPhysics(),
                 ),
                 slivers: [
-                  SliverToBoxAdapter(
-                    child: SizedBox(
-                      height: newLook
-                          ? statusBarHeight + 72
-                          : statusBarHeight + appBarHeight + 10,
-                    ),
-                  ),
-                  if (newLook) ...[
-                    const SliverToBoxAdapter(child: HomeSignInCard()),
+                  // The big picture starts behind the clock. Without one, the
+                  // first row starts under the header.
+                  if (newLook)
                     SliverToBoxAdapter(
-                      child: HomeHero(
-                        onActiveChanged: (media) =>
-                            _glowImage.value = media.poster,
+                      child: Obx(() {
+                        final hero =
+                            homeHeroFor(serviceHandler.serviceType.value);
+                        return SizedBox(
+                          height:
+                              hero.items.isEmpty ? statusBarHeight + 72 : 0,
+                        );
+                      }),
+                    )
+                  else
+                    SliverToBoxAdapter(
+                      child: SizedBox(
+                        height: statusBarHeight + appBarHeight + 10,
                       ),
                     ),
+                  if (newLook) ...[
+                    SliverToBoxAdapter(
+                      child: HomeHero(
+                        onActiveChanged: (_) {},
+                      ),
+                    ),
+                    const SliverToBoxAdapter(child: HomeSignInCard()),
                     const SliverToBoxAdapter(child: ContinueWatchingRow()),
                   ],
                   if (showLegacyHero) ...[
@@ -459,6 +462,7 @@ class _HomePageState extends State<HomePage> {
                 ],
               ),
             ),
+            if (newLook) TopFade(scroll: _scrollController),
             CustomAnimatedAppBar(
               isVisible: _isAppBarVisibleExternally,
               scrollController: _scrollController,

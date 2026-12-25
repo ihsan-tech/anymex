@@ -1,9 +1,4 @@
-import 'package:anymex/constants/app_look.dart';
-import 'dart:ui';
-
-import 'package:anymex/utils/theme_extensions.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_border.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
+import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:flutter/material.dart';
 
 bool isFilterDesktop(BuildContext context) =>
@@ -27,8 +22,6 @@ class FilterSidePane extends StatelessWidget {
     final paneWidth = (size.width * 0.36).clamp(340.0, 440.0);
     final topInset = MediaQuery.paddingOf(context).top + 12;
     final bottomInset = MediaQuery.paddingOf(context).bottom + 14;
-    final colors = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return IgnorePointer(
       ignoring: !isOpen,
@@ -53,26 +46,10 @@ class FilterSidePane extends StatelessWidget {
             bottom: bottomInset,
             right: isOpen ? 14 : -(paneWidth + 28),
             width: paneWidth,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(26),
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color:
-                        colors.surface.withValues(alpha: isDark ? 0.88 : 0.94),
-                    borderRadius: BorderRadius.circular(26),
-                    border: AnymeXBorder.boxBorder(
-                      context,
-                      width: 0.9,
-                      specularColor: isDark
-                          ? Colors.white.withValues(alpha: 0.22)
-                          : Colors.white.withValues(alpha: 0.65),
-                    ),
-                  ),
-                  child: child,
-                ),
-              ),
+            child: LookGlass(
+              borderRadius: BorderRadius.circular(30),
+              opacity: 0.86,
+              child: LookPanelTheme(child: child),
             ),
           ),
         ],
@@ -81,220 +58,113 @@ class FilterSidePane extends StatelessWidget {
   }
 }
 
-class FilterFloatingActions extends StatelessWidget {
-  final VoidCallback onApply;
-  final VoidCallback onReset;
-  final int activeCount;
+/// The page inside every filter panel: name, Reset, close, the choices and
+/// one button at the bottom.
+class FilterPanel extends StatelessWidget {
+  final List<Widget> children;
+  final bool isLoading;
   final bool isResetting;
-  final String applyLabel;
-  final EdgeInsets margin;
+  final bool isInSheet;
+  final int activeCount;
+  final VoidCallback onReset;
+  final VoidCallback onApply;
+  final VoidCallback? onClose;
 
-  const FilterFloatingActions({
+  const FilterPanel({
     super.key,
-    required this.onApply,
+    required this.children,
     required this.onReset,
-    this.activeCount = 0,
+    required this.onApply,
+    required this.onClose,
+    this.isLoading = false,
     this.isResetting = false,
-    this.applyLabel = 'Apply Filters',
-    this.margin = const EdgeInsets.fromLTRB(16, 0, 16, 16),
+    this.isInSheet = false,
+    this.activeCount = 0,
   });
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final label = activeCount > 0 ? '$applyLabel ($activeCount)' : applyLabel;
-
-    return Positioned(
-      left: margin.left,
-      right: margin.right,
-      bottom: margin.bottom,
-      child: Row(
-        children: [
-          Expanded(
-            child: _buildIosButton(
-              context: context,
-              height: 48,
-              onTap: onApply,
-              color: colors.primary,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.check_rounded,
-                    size: 18,
-                    color: colors.onPrimary,
-                  ),
-                  const SizedBox(width: 8),
-                  AnymeXText.semiBold(
-                    label,
-                    size: 14,
-                    color: colors.onPrimary,
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Tooltip(
-            message: 'Reset',
-            child: _buildIosButton(
-              context: context,
-              width: 48,
-              height: 48,
-              onTap: isResetting ? null : onReset,
-              color: colors.surfaceContainerHighest,
-              child: isResetting
-                  ? SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        valueColor:
-                            AlwaysStoppedAnimation<Color>(colors.primary),
-                      ),
-                    )
-                  : Icon(
-                      Icons.restart_alt_rounded,
-                      size: 20,
-                      color: colors.onSurface,
-                    ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildIosButton({
-    required BuildContext context,
-    double? width,
-    required double height,
-    required VoidCallback? onTap,
-    required Color color,
-    required Widget child,
-  }) {
-    return AnymeXBorder(
-      radius: 50,
-      child: Material(
-        color: color,
-        borderRadius: BorderRadius.circular(50),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(50),
-          child: SizedBox(
-            width: width,
-            height: height,
-            child: Center(child: child),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-Widget buildFilterHeroIcon(BuildContext context) {
-  final colors = Theme.of(context).colorScheme;
-  return Container(
-    width: 44,
-    height: 44,
-    decoration: BoxDecoration(
-      color: context.lookCard,
-      shape: BoxShape.circle,
-    ),
-    child: Center(
-      child: Icon(
-        Icons.tune_rounded,
-        size: 20,
-        color: colors.primary,
-      ),
-    ),
-  );
-}
-
-Widget buildFilterHeader(
-  BuildContext context, {
-  String title = 'Filters',
-  String subtitle = 'Refine your search results',
-  VoidCallback? onClose,
-}) {
-  final colors = Theme.of(context).colorScheme;
-  return Padding(
-    padding: const EdgeInsets.fromLTRB(16, 16, 12, 12),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final side = isInSheet ? 0.0 : 14.0;
+    return Column(
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            buildFilterHeroIcon(context),
-            const Spacer(),
-            if (onClose != null)
-              IconButton(
-                onPressed: onClose,
-                visualDensity: VisualDensity.compact,
-                icon: Icon(
-                  Icons.close_rounded,
-                  size: 20,
-                  color: colors.onSurface.opaque(0.7, iReallyMeanIt: true),
+        Padding(
+          padding: EdgeInsets.fromLTRB(side + 4, isInSheet ? 0 : 10, side, 6),
+          child: LookPanelHeader(
+            title: 'Filters',
+            size: isInSheet ? 23 : 20,
+            onClose: onClose,
+            actions: [
+              if (isResetting)
+                const Padding(
+                  padding: EdgeInsets.all(13),
+                  child: SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                )
+              else if (activeCount > 0)
+                LookTextAction(label: 'Reset', onTap: onReset),
+            ],
+          ),
+        ),
+        Expanded(
+          child: isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : ListView(
+                  physics: const BouncingScrollPhysics(),
+                  padding: EdgeInsets.fromLTRB(side, 6, side, 16),
+                  children: children,
                 ),
-              ),
-          ],
         ),
-        const SizedBox(height: 12),
-        AnymeXText(
-          title,
-          size: 24,
-          variant: TextVariant.bold,
-          color: colors.onSurface,
-        ),
-        const SizedBox(height: 3),
-        AnymeXText(
-          subtitle,
-          size: 13,
-          variant: TextVariant.regular,
-          color: colors.onSurface.opaque(0.6, iReallyMeanIt: true),
+        Padding(
+          padding: EdgeInsets.fromLTRB(side, 8, side, isInSheet ? 0 : 14),
+          child: LookMainButton(
+            label: activeCount > 0
+                ? 'Show results ($activeCount)'
+                : 'Show results',
+            onTap: onApply,
+          ),
         ),
       ],
-    ),
-  );
+    );
+  }
 }
 
+/// A heading with its chips below.
 Widget buildFilterSectionCard(
   BuildContext context, {
   required String title,
-  required IconData icon,
   Widget? trailing,
   required Widget child,
 }) {
-  final colors = Theme.of(context).colorScheme;
-  return Container(
-    width: double.infinity,
-    padding: const EdgeInsets.all(14),
-    decoration: BoxDecoration(
-      color: context.lookCard,
-      borderRadius: BorderRadius.circular(10),
-    ),
+  return Padding(
+    padding: const EdgeInsets.only(bottom: 14),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Icon(icon, size: 15, color: colors.primary),
-            const SizedBox(width: 7),
-            AnymeXText.semiBold(
-              title,
-              size: 13,
-              color: colors.onSurface.opaque(0.88, iReallyMeanIt: true),
-            ),
-            if (trailing != null) ...[
-              const Spacer(),
-              trailing,
-            ],
-          ],
-        ),
-        const SizedBox(height: 10),
+        LookGroupTitle(title, trailing: trailing),
         child,
       ],
+    ),
+  );
+}
+
+InputDecoration filterFieldDecoration(BuildContext context,
+    {String? hint, String? label, bool search = false}) {
+  return InputDecoration(
+    hintText: hint,
+    labelText: label,
+    prefixIcon:
+        search ? const Icon(Icons.search_rounded, size: 21) : null,
+    isDense: true,
+    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+    filled: true,
+    fillColor:
+        Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.09),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14),
+      borderSide: BorderSide.none,
     ),
   );
 }

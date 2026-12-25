@@ -1,3 +1,4 @@
+import 'package:anymex/widgets/common/look_section.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:convert';
 import 'dart:math' show Random;
@@ -627,10 +628,7 @@ class MalService extends GetxController implements BaseService, OnlineService {
                   return t == 'NOVEL' || t == 'LIGHT_NOVEL';
                 })
                 .toList();
-            return Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 15,
-              runSpacing: 10,
+            return HomeListTiles(
               children: [
                 if (showAnimeBtn)
                   ImageButton(
@@ -693,6 +691,7 @@ class MalService extends GetxController implements BaseService, OnlineService {
                         ? width
                         : width * 2 + 15,
                     height: !isDesktop ? 70 : 90,
+                    subText: 'Calendar, AI',
                     buttonText: context.l10n.otherUpper,
                     borderRadius: 16.multiplyRadius(),
                     backgroundImage: otherButtonMedia?.cover ?? '',

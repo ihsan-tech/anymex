@@ -42,7 +42,7 @@ class AnymeXSelectableGrid<T> extends StatelessWidget {
     this.columns,
     this.spacing = 8,
     this.runSpacing = 8,
-    this.itemHeight = 40,
+    this.itemHeight = 44,
     this.unselectedRadius = 14,
     this.selectedRadius = 999,
     this.itemPadding,
@@ -106,7 +106,7 @@ class AnymeXSelectableGrid<T> extends StatelessWidget {
         // Tall cells are cards, low ones are pills.
         final isCard = itemHeight > 52;
         final targetRadius =
-            BorderRadius.circular(isCard ? 10 : itemHeight / 2);
+            BorderRadius.circular(isCard ? 18 : 13);
         final duration = Duration(milliseconds: isPressed ? 90 : 220);
         const curve = _morphCurve;
         final fgColor =
@@ -141,12 +141,15 @@ class AnymeXSelectableGrid<T> extends StatelessWidget {
               decoration: BoxDecoration(
                 color: isCard
                     ? (selected ? context.lookRaised : context.lookCard)
-                    : (selected ? colors.primary : Colors.transparent),
+                    : (selected
+                        ? colors.primary
+                        : colors.onSurface.withValues(alpha: 0.13)),
                 borderRadius: targetRadius,
                 border: Border.all(
                   color: isCard
                       ? (selected ? colors.primary : Colors.transparent)
-                      : (selected ? colors.primary : context.lookOutline),
+                      : Colors.transparent,
+                  width: isCard ? 2 : 1,
                 ),
               ),
               child: item.childBuilder != null
@@ -187,7 +190,7 @@ class AnymeXSelectableGrid<T> extends StatelessWidget {
                             Flexible(
                               child: AnymeXText(
                                 item.label,
-                                size: 13.5,
+                                size: 14.5,
                                 variant: selected
                                     ? TextVariant.bold
                                     : TextVariant.semiBold,

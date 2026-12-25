@@ -1,3 +1,4 @@
+import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
@@ -232,25 +233,25 @@ class _AnymeXSheetState extends State<AnymeXSheet> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     final immediateBlur = UISettingsKeys.immediateBlur.get<bool>(false);
-    final sheetBlurEnabled = UISettingsKeys.sheetBlurEnabled.get<bool>(false);
-    final sheetBlurAmount = UISettingsKeys.sheetBlurAmount.get<double>(20.0);
+    final sheetBlurEnabled = UISettingsKeys.sheetBlurEnabled.get<bool>(true);
+    final sheetBlurAmount = UISettingsKeys.sheetBlurAmount.get<double>(28.0);
     final enableBlur =
         (immediateBlur || !_isMoving) && sheetBlurEnabled && sheetBlurAmount > 0;
 
     final baseBg = widget.backgroundColor ?? context.lookSheet;
-    final sheetBg = enableBlur ? baseBg.withValues(alpha: 0.72) : baseBg;
+    final sheetBg = enableBlur ? baseBg.withValues(alpha: 0.82) : baseBg;
     final primaryTextColor = colors.onSurface;
     final secondaryTextColor =
         colors.onSurface.opaque(0.6, iReallyMeanIt: true);
     final cardBg = context.lookRaised;
-    final buttonBg = widget.primaryButtonColor ?? colors.primary;
-    final buttonFg = widget.primaryButtonTextColor ?? colors.onPrimary;
+    final buttonBg = widget.primaryButtonColor ?? AppLook.action;
+    final buttonFg = widget.primaryButtonTextColor ??
+        (widget.primaryButtonColor == null ? Colors.white : colors.onPrimary);
 
     final bottomInset = (MediaQuery.viewPaddingOf(context).bottom -
             MediaQuery.viewInsetsOf(context).bottom)
         .clamp(0.0, 60.0);
-    final sheetRadius =
-        BorderRadius.vertical(top: Radius.circular(widget.borderRadius));
+    final sheetRadius = BorderRadius.circular(AppLook.panelRadius);
 
     final sheetContent = Listener(
       onPointerDown: (_) => _isPointerDown = true,
@@ -297,22 +298,15 @@ class _AnymeXSheetState extends State<AnymeXSheet> {
         child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         padding: EdgeInsets.fromLTRB(
-            16, widget.showDragHandle ? 10 : 20, 16, 16 + bottomInset),
+            16, widget.showDragHandle ? 8 : 20, 16, 10 + bottomInset * 0.7),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (widget.showDragHandle)
-            Center(
-              child: Container(
-                width: 58,
-                height: 4,
-                margin: const EdgeInsets.only(bottom: 16),
-                decoration: BoxDecoration(
-                  color: secondaryTextColor.withValues(alpha: 0.35),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
+            const Padding(
+              padding: EdgeInsets.only(bottom: 14),
+              child: LookHandle(),
             ),
                 if (widget.headerIcon != null) ...[
                   widget.headerIcon!,
@@ -322,8 +316,8 @@ class _AnymeXSheetState extends State<AnymeXSheet> {
                     widget.heroTitle!.isNotEmpty) ...[
                   AnymeXText(
                     widget.heroTitle!,
-                    size: 21,
-                    variant: TextVariant.semiBold,
+                    size: 23,
+                    variant: TextVariant.bold,
                     color: primaryTextColor,
                   ),
                 ],
@@ -340,8 +334,8 @@ class _AnymeXSheetState extends State<AnymeXSheet> {
                 if (widget.title != null && widget.heroTitle == null) ...[
                   AnymeXText(
                     widget.title!,
-                    size: 19,
-                    variant: TextVariant.semiBold,
+                    size: 22,
+                    variant: TextVariant.bold,
                     color: primaryTextColor,
                   ),
                   const SizedBox(height: 10),
@@ -511,7 +505,11 @@ class _AnymeXSheetState extends State<AnymeXSheet> {
         child: Transform.translate(
           offset: Offset(0, _dragDismissOffset),
           child: Container(
+            // The panel floats: a little air on every side, and not wider
+            // than it needs to be on a turned phone.
+            margin: const EdgeInsets.fromLTRB(8, 0, 8, 8),
             constraints: BoxConstraints(
+              maxWidth: 560,
               maxHeight: MediaQuery.sizeOf(context).height *
                   (Theme.of(context).platform == TargetPlatform.iOS
                       ? 0.90
@@ -552,7 +550,7 @@ class _AnymeXSheetState extends State<AnymeXSheet> {
               // Material instead of being hidden behind the sheet background.
               Material(
                 color: Colors.transparent,
-                child: sheetContent,
+                child: LookPanelTheme(child: sheetContent),
               ),
             ],
           ),

@@ -14,7 +14,7 @@ const detailsPrimaryQuery = '''
         description
         coverImage {
           color
-          large   
+          large: extraLarge   
         }
         bannerImage
         type
@@ -134,7 +134,7 @@ const detailsSecondaryQuery = '''
                 english
               }
               coverImage {
-                large
+                large: extraLarge
                 color
               }
               bannerImage
@@ -155,7 +155,7 @@ const detailsSecondaryQuery = '''
                   english
                 }
                 coverImage {
-                  large
+                  large: extraLarge
                   color
                 }
                 type
@@ -217,7 +217,7 @@ const characterDetailsQuery = '''
               native
             }
             coverImage {
-              large
+              large: extraLarge
               color
             }
             type
@@ -319,7 +319,7 @@ const staffDetailsQuery = '''
               native
             }
             coverImage {
-              large
+              large: extraLarge
               color
             }
             type

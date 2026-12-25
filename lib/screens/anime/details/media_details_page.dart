@@ -814,8 +814,8 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
         case 'overview':
         default:
           return NavItem(
-            selectedIcon: Iconsax.info_circle5,
-            unselectedIcon: Iconsax.info_circle,
+            selectedIcon: Icons.info_rounded,
+            unselectedIcon: Icons.info_outline_rounded,
             label: context.l10n.info,
             onTap: (index) => _onTabSelected(index),
           );

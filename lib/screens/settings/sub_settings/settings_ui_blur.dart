@@ -25,8 +25,8 @@ class _SettingsUiBlurState extends State<SettingsUiBlur> {
     super.initState();
     _dialogBlurEnabled = UISettingsKeys.dialogBlurEnabled.get<bool>(true);
     _dialogBlurAmount = UISettingsKeys.dialogBlurAmount.get<double>(20.0);
-    _sheetBlurEnabled = UISettingsKeys.sheetBlurEnabled.get<bool>(false);
-    _sheetBlurAmount = UISettingsKeys.sheetBlurAmount.get<double>(20.0);
+    _sheetBlurEnabled = UISettingsKeys.sheetBlurEnabled.get<bool>(true);
+    _sheetBlurAmount = UISettingsKeys.sheetBlurAmount.get<double>(28.0);
     _immediateBlur = UISettingsKeys.immediateBlur.get<bool>(false);
   }
 

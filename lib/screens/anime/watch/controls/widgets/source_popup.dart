@@ -1,4 +1,5 @@
-import 'package:anymex/constants/app_look.dart';
+import 'package:anymex/widgets/common/app_segmented.dart';
+import 'package:anymex/widgets/common/look_panel.dart';
 import 'dart:io';
 
 import 'package:anymex/database/isar_models/video.dart' as model;
@@ -7,14 +8,13 @@ import 'package:anymex/screens/anime/watch/controller/player_controller.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/episodes_pane.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/watch_settings_pane.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_tile_builder.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_tabbar.dart';
 import 'package:anymex/screens/anime/watch/player/base_player.dart';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
 
-enum _QualityTab { servers, inbuilt }
+enum _QualityTab { servers, sub, dub, inbuilt }
 
 enum _ServerTestState { testing, ok, failed }
 
@@ -173,51 +173,13 @@ class _SourcePopupContentState extends State<_SourcePopupContent> {
     }
   }
 
-  Widget _buildTestButton(
-    ColorScheme cs,
-    ThemeData theme,
-    List<model.Video> servers,
-  ) {
-    final isTesting = _isTestingAll.value;
-    return Material(
-      color: context.lookRaised,
-      borderRadius: BorderRadius.circular(20),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: isTesting ? null : () => _testAllServers(servers),
-        child: SizedBox(
-          height: 40,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (isTesting)
-                  SizedBox(
-                    width: 14,
-                    height: 14,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: cs.primary,
-                    ),
-                  )
-                else
-                  Icon(Icons.speed_rounded, size: 18, color: cs.primary),
-                const SizedBox(width: 6),
-                AnymeXText(
-                  isTesting ? 'Testing' : 'Test',
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: cs.onSurface,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  /// Extensions name their servers freely. When some say dub and others
+  /// don't, both kinds get a tab.
+  static bool _isDub(model.Video server) => RegExp(r'\bdub', caseSensitive: false)
+      .hasMatch(server.quality ?? '');
+
+  bool _hasBothKinds(List<model.Video> servers) =>
+      servers.any(_isDub) && servers.any((s) => !_isDub(s));
 
   Widget _buildStatusBadge(
     ColorScheme cs,
@@ -311,71 +273,76 @@ class _SourcePopupContentState extends State<_SourcePopupContent> {
       final servers = widget.controller.episodeTracks.toList();
       final hasInbuilt = qualities.isNotEmpty;
 
-      if (_currentTab == _QualityTab.inbuilt && !hasInbuilt) {
-        _currentTab = _QualityTab.servers;
+      final tabs = [
+        if (_hasBothKinds(servers)) ...[_QualityTab.sub, _QualityTab.dub]
+        else _QualityTab.servers,
+        if (hasInbuilt) _QualityTab.inbuilt,
+      ];
+      if (!tabs.contains(_currentTab)) {
+        final playing = widget.controller.selectedVideo.value;
+        _currentTab = tabs.contains(_QualityTab.dub) &&
+                playing != null &&
+                _isDub(playing)
+            ? _QualityTab.dub
+            : tabs.first;
       }
+      final onServers = _currentTab != _QualityTab.inbuilt;
 
       return WatchSettingsPane(
-        title: context.l10n.qualitySettings,
+        title: 'Quality',
         onClose: widget.onClose,
-        actions: _currentTab == _QualityTab.servers &&
-                (servers.isNotEmpty ||
-                    widget.controller.isServerStreamLoading.value)
-            ? [
-                if (widget.controller.isServerStreamLoading.value)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: SizedBox(
-                      width: 16,
-                      height: 16,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: cs.primary,
-                      ),
-                    ),
-                  ),
-                if (servers.isNotEmpty) _buildTestButton(cs, theme, servers),
-              ]
-            : null,
-        tabBar: _buildTabBar(cs, theme, hasInbuilt: hasInbuilt),
-        child: switch (_currentTab) {
-          _QualityTab.servers => _buildServersList(cs, theme),
-          _QualityTab.inbuilt => _buildInbuiltList(cs, theme),
-        },
+        actions: [
+          if (onServers &&
+              (widget.controller.isServerStreamLoading.value ||
+                  _isTestingAll.value))
+            const Padding(
+              padding: EdgeInsets.all(13),
+              child: SizedBox(
+                width: 18,
+                height: 18,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            ),
+          if (onServers && servers.isNotEmpty && !_isTestingAll.value)
+            LookTextAction(
+              icon: Icons.speed_rounded,
+              label: 'Test',
+              onTap: () => _testAllServers(servers),
+            ),
+        ],
+        tabBar: tabs.length < 2
+            ? null
+            : Padding(
+                padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+                child: AppSegmented(
+                  labels: [
+                    for (final tab in tabs)
+                      switch (tab) {
+                        _QualityTab.servers => context.l10n.servers,
+                        _QualityTab.sub => 'Sub',
+                        _QualityTab.dub => 'Dub',
+                        _QualityTab.inbuilt => context.l10n.tabInbuilt,
+                      },
+                  ],
+                  selectedIndex: tabs.indexOf(_currentTab),
+                  onChanged: (i) => setState(() => _currentTab = tabs[i]),
+                ),
+              ),
+        child: onServers
+            ? _buildServersList(cs, theme)
+            : _buildInbuiltList(cs, theme),
       );
     });
   }
 
-  Widget _buildTabBar(ColorScheme cs, ThemeData theme,
-      {required bool hasInbuilt}) {
-    final tabs = [context.l10n.servers, if (hasInbuilt) context.l10n.tabInbuilt];
-    final icons = [Icons.dns_rounded, if (hasInbuilt) Icons.high_quality_rounded];
-    final activeIndex = switch (_currentTab) {
-      _QualityTab.servers => 0,
-      _QualityTab.inbuilt => 1,
-    };
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: AnymeXTabBar(
-        selectTabs: tabs,
-        selectedIndex: activeIndex,
-        icons: icons,
-        onTabSelected: (index) {
-          setState(() {
-            _currentTab = switch (index) {
-              0 => _QualityTab.servers,
-              _ => _QualityTab.inbuilt,
-            };
-          });
-        },
-      ),
-    );
-  }
-
   Widget _buildServersList(ColorScheme cs, ThemeData theme) {
     return Obx(() {
-      final servers = widget.controller.episodeTracks;
+      final all = widget.controller.episodeTracks.toList();
+      final servers = switch (_currentTab) {
+        _QualityTab.sub => all.where((s) => !_isDub(s)).toList(),
+        _QualityTab.dub => all.where(_isDub).toList(),
+        _ => all,
+      };
       final selectedServer = widget.controller.selectedVideo.value;
       final resultsSnapshot = Map<int, _ServerTestResult>.from(_testResults);
 
@@ -385,29 +352,15 @@ class _SourcePopupContentState extends State<_SourcePopupContent> {
       }
 
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 14),
         child: AnymeXTileBuilder<model.Video>(
           items: servers,
           selectedItem: selectedServer,
           getTitle: (server) => server.quality ?? 'Auto',
           getSubtitleWidget: (server) {
-            final idx = servers.indexOf(server);
-            final result = idx >= 0 ? resultsSnapshot[idx] : null;
-            return Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                AnymeXText(
-                  'Server',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: cs.onSurfaceVariant,
-                  ),
-                ),
-                if (result != null) ...[
-                  const SizedBox(width: 8),
-                  _buildStatusBadge(cs, theme, result),
-                ],
-              ],
-            );
+            final idx = all.indexOf(server);
+            return _buildStatusBadge(
+                cs, theme, idx >= 0 ? resultsSnapshot[idx] : null);
           },
           getIcon: (server) => Icons.dns_rounded,
           onItemPressed: (server) {
@@ -432,12 +385,11 @@ class _SourcePopupContentState extends State<_SourcePopupContent> {
       }
 
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 14),
         child: AnymeXTileBuilder<VideoTrack>(
           items: qualities,
           selectedItem: selected,
           getTitle: (track) => '${track.height}p',
-          getSubtitle: (track) => context.l10n.embeddedQuality,
           getIcon: (track) => Icons.high_quality_rounded,
           onItemPressed: (track) {
             widget.controller.setVideoTrack(track);
