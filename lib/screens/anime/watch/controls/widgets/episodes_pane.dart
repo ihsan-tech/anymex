@@ -515,6 +515,9 @@ class EpisodesPane extends StatelessWidget {
                             (e) => e.link == controller.selectedVideo.value?.url);
                         return idx >= 0 ? idx : 0;
                       }
+                      final same = episodes.indexWhere((e) =>
+                          e.isSameEpisode(controller.currentEpisode.value));
+                      if (same >= 0) return same;
                       final numIdx =
                           controller.currentEpisode.value.number.toInt() - 1;
                       return numIdx.clamp(0, episodes.length - 1);

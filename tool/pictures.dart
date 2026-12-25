@@ -68,6 +68,7 @@ import 'package:anymex/screens/anime/watch/controls/widgets/tracks_popup.dart';
 import 'package:anymex/screens/library/widgets/history_model.dart';
 import 'package:anymex/screens/manga/controller/reader_controller.dart';
 import 'package:anymex/screens/manga/widgets/reader/bottom_controls.dart';
+import 'package:anymex/screens/manga/widgets/reader/tabbed_reader_settings.dart';
 import 'package:anymex/screens/manga/widgets/reader/top_controls.dart';
 import 'package:anymex/screens/novel/reader/controller/reader_controller.dart'
     hide LoadingState;
@@ -349,7 +350,11 @@ Future<void> _walk() async {
           ReaderBottomControls(controller: reader),
         ]),
       ), then: () async {
-    await _more('62_reader_settings', () => _tapIcon(Icons.tune_rounded));
+    await _more('62_reader_settings', () async {
+      unawaited(TabbedReaderSettings(controller: reader)
+          .showSettings(Get.context!));
+      await _wait(1500);
+    });
     await _more('62_reader_settings_general', () => _tapText('General'));
   });
   await _page('63_novel_reader', () {

@@ -333,6 +333,7 @@ class _UserProfileAppBarState extends State<UserProfileAppBar> {
 
                               final nameWidget = MarqueeText(
                                 name,
+                                textAlign: TextAlign.center,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(

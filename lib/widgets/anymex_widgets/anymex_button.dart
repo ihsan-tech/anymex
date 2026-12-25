@@ -47,6 +47,7 @@ class AnymeXButton extends StatelessWidget {
             : AppLook.background);
 
     return Stack(
+      fit: StackFit.passthrough,
       children: [
         if (isBlurred)
           Positioned.fill(
