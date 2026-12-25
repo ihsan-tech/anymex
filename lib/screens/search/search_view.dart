@@ -1,3 +1,5 @@
+import 'package:anymex/widgets/common/round_button.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'dart:convert';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_popup_menu.dart';
@@ -937,33 +939,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                     child: Row(
                       children: [
-                        Material(
-                          color: Colors.transparent,
-                          borderRadius: BorderRadius.circular(50),
-                          child: InkWell(
-                            onTap: () => Get.back(),
-                            borderRadius: BorderRadius.circular(50),
-                            child: Container(
-                              width: 44,
-                              height: 44,
-                              decoration: BoxDecoration(
-                                color: context.colors.surfaceContainerHighest
-                                    .opaque(0.35, iReallyMeanIt: true),
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: context.colors.onSurface
-                                      .opaque(0.08, iReallyMeanIt: true),
-                                  width: 0.5,
-                                ),
-                              ),
-                              child: Icon(
-                                Icons.arrow_back_ios_new_rounded,
-                                size: 18,
-                                color: context.colors.onSurface,
-                              ),
-                            ),
-                          ),
-                        ),
+                        const RoundBackButton(),
                         const SizedBox(width: 10),
                         Expanded(child: _buildModernSearchBar()),
                       ],
@@ -1535,13 +1511,11 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
       onTap: onRemove,
       child: Container(
         margin: const EdgeInsets.only(right: 8),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        constraints: const BoxConstraints(minHeight: 34),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
         decoration: BoxDecoration(
-          color: context.colors.primary.opaque(0.1),
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: context.colors.primary.opaque(0.3),
-          ),
+          border: Border.all(color: context.lookOutline),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -1740,7 +1714,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
               foregroundColor: context.colors.onPrimary,
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(26),
               ),
             ),
           ),
@@ -1824,28 +1798,18 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
                 Row(
                   children: [
                     Expanded(
-                      child: AnymeXText.bold(
+                      child: AnymeXText.semiBold(
                         displayQuery.isNotEmpty ? displayQuery : 'Explore',
-                        size: 26,
+                        size: 20,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     const SizedBox(width: 10),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colors.primary.opaque(0.18, iReallyMeanIt: true),
-                        borderRadius: BorderRadius.circular(50),
-                      ),
-                      child: AnymeXText.semiBold(
-                        '${results.length} results',
-                        size: 12,
-                        color: colors.primary,
-                      ),
+                    AnymeXText(
+                      '${results.length} results',
+                      size: 12.5,
+                      color: context.lookMuted,
                     ),
                   ],
                 ),
@@ -1870,8 +1834,8 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
             gridDelegate: isList
                 ? const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 1,
-                    mainAxisExtent: 120,
-                    mainAxisSpacing: 2,
+                    mainAxisExtent: 112,
+                    mainAxisSpacing: 0,
                   )
                 : SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: crossAxisCount,
@@ -1948,10 +1912,11 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
       ],
       child: Container(
         margin: const EdgeInsets.only(right: 8),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        constraints: const BoxConstraints(minHeight: 34),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
         decoration: BoxDecoration(
-          color: colors.primary.opaque(0.18, iReallyMeanIt: true),
-          borderRadius: BorderRadius.circular(50),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: context.lookOutline),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -1977,10 +1942,13 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
 
   Widget _buildListItem(Media media, bool isFirst, bool isLast) {
     final heroTag = '${media.id}-search-list';
-    final radius = BorderRadius.vertical(
-      top: isFirst ? const Radius.circular(30) : const Radius.circular(5),
-      bottom: isLast ? const Radius.circular(30) : const Radius.circular(5),
-    );
+    final facts = [
+      if (media.seasonYear != null) '${media.seasonYear}',
+      if (media.format.isNotEmpty && media.format != '?')
+        media.format.replaceAll('_', ' '),
+    ].join(' • ');
+    final score = double.tryParse(media.rating) ?? 0;
+
     return GestureDetector(
       onTap: () => _navigateToDetails(media, heroTag),
       onLongPress: () {
@@ -1989,96 +1957,61 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
         }
       },
       child: Container(
-        margin: const EdgeInsets.only(bottom: 1),
+        margin: const EdgeInsets.only(bottom: 8),
+        clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          borderRadius: radius,
-          color:
-              Theme.of(context).colorScheme.surfaceContainerHighest.opaque(0.3),
-          border: Border.all(
-            color: context.colors.outline.opaque(0.1, iReallyMeanIt: true),
-          ),
+          borderRadius: BorderRadius.circular(10),
+          color: context.lookCard,
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              Hero(
-                tag: heroTag,
-                transitionOnUserGestures: true,
-                flightShuttleBuilder: AnymeXImage.heroFlightShuttleBuilder,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: AnymeXImage(
-                    width: 60,
-                    height: 88,
-                    imageUrl: media.poster,
-                    radius: 0,
-                    fadeInDuration: Duration.zero,
-                    fadeOutDuration: Duration.zero,
-                    sourceId: media.sourceId,
-                    isAnime: media.mediaType == ItemType.anime,
-                  ),
-                ),
+        child: Row(
+          children: [
+            Hero(
+              tag: heroTag,
+              transitionOnUserGestures: true,
+              flightShuttleBuilder: AnymeXImage.heroFlightShuttleBuilder,
+              child: AnymeXImage(
+                width: 74,
+                height: double.infinity,
+                imageUrl: media.poster,
+                radius: 0,
+                fit: BoxFit.cover,
+                fadeInDuration: Duration.zero,
+                fadeOutDuration: Duration.zero,
+                sourceId: media.sourceId,
+                isAnime: media.mediaType == ItemType.anime,
               ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    AnymeXText(
-                      media.title,
-                      maxLines: 2,
-                      size: 16,
-                      variant: TextVariant.semiBold,
-                      isMarquee: true,
-                    ),
-                    if (media.rating != "??") ...[
-                      const SizedBox(height: 8),
-                      _buildRatingChip(media.rating),
-                    ],
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  AnymeXText.semiBold(media.title, maxLines: 2, size: 14.5),
+                  if (facts.isNotEmpty) ...[
+                    const SizedBox(height: 3),
+                    AnymeXText(facts,
+                        size: 12, maxLines: 1, color: context.lookMuted),
                   ],
-                ),
+                  if (score > 0) ...[
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        Icon(Icons.star_rounded,
+                            size: 14, color: context.colors.tertiary),
+                        const SizedBox(width: 5),
+                        AnymeXText.semiBold(media.rating, size: 12.5),
+                      ],
+                    ),
+                  ],
+                ],
               ),
-              Icon(
-                Iconsax.arrow_right_3,
-                color:
-                    context.colors.onSurface.opaque(0.5, iReallyMeanIt: true),
-              ),
-            ],
-          ),
+            ),
+            Icon(Icons.arrow_forward_ios_rounded,
+                size: 14, color: context.lookMuted),
+            const SizedBox(width: 14),
+          ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildRatingChip(String rating) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: context.colors.primary.opaque(0.1, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: context.colors.primary.opaque(0.3, iReallyMeanIt: true),
-        ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Iconsax.star5,
-            size: 14,
-            color: context.colors.primary,
-          ),
-          const SizedBox(width: 4),
-          AnymeXText(
-            rating,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: context.colors.primary,
-                  fontWeight: FontWeight.w600,
-                ),
-          ),
-        ],
       ),
     );
   }

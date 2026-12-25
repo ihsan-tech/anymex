@@ -1,3 +1,5 @@
+import 'package:anymex/widgets/common/app_segmented.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/screens/search/search_view.dart';
 import 'package:anymex/utils/function.dart';
@@ -203,13 +205,13 @@ class SearchFloatingBar extends StatelessWidget {
             child: AnymeXBorder(
               radius: 50,
               child: Material(
-                color: colors.primary,
+                color: context.lookRaised,
                 borderRadius: BorderRadius.circular(50),
                 child: SizedBox(
                   width: 48,
                   height: 48,
                   child: Center(
-                    child: _buildServiceIcon(serviceType, colors.onPrimary),
+                    child: _buildServiceIcon(serviceType, colors.onSurface),
                   ),
                 ),
               ),
@@ -217,12 +219,16 @@ class SearchFloatingBar extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: AnymeXTabBar(
-              selectTabs: const ['Grid', 'List'],
-              icons: const [Iconsax.grid_1, Iconsax.menu_1],
+            child: AppSegmented(
+              labels: const ['Grid', 'List'],
+              iconBuilders: [
+                (color, size) => Icon(Iconsax.grid_1, size: size, color: color),
+                (color, size) => Icon(Iconsax.menu_1, size: size, color: color),
+              ],
               selectedIndex: viewMode == ViewMode.grid ? 0 : 1,
-              height: 48,
-              onTabSelected: (index) => onViewModeChanged(
+              height: 50,
+              rounded: true,
+              onChanged: (index) => onViewModeChanged(
                 index == 0 ? ViewMode.grid : ViewMode.list,
               ),
             ),
@@ -240,7 +246,7 @@ class SearchFloatingBar extends StatelessWidget {
                         child: AnymeXBorder(
                           radius: 50,
                           child: Material(
-                            color: colors.primary,
+                            color: context.lookRaised,
                             borderRadius: BorderRadius.circular(50),
                             child: InkWell(
                               onTap: onScrollToTop,
@@ -251,7 +257,7 @@ class SearchFloatingBar extends StatelessWidget {
                                 child: Icon(
                                   Icons.arrow_upward_rounded,
                                   size: 20,
-                                  color: colors.onPrimary,
+                                  color: colors.onSurface,
                                 ),
                               ),
                             ),

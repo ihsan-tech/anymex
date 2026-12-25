@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/services/anilist/anilist_data.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/screens/search/widgets/search_filter_kit.dart';
@@ -1015,7 +1016,7 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
           ? AnymeXText.semiBold(
               '${selectedGenres.length} selected',
               size: 11.5,
-              color: Theme.of(context).colorScheme.primary,
+              color: Theme.of(context).colorScheme.tertiary,
             )
           : null,
       child: AnymeXPills(
@@ -1163,7 +1164,6 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
             Expanded(child: AnymeXText(label, size: 13)),
             Switch(
               value: enabled,
-              activeColor: colors.primary,
               onChanged: onToggle,
             ),
           ],
@@ -1193,12 +1193,12 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.28, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(14),
+        color: context.lookRaised.withValues(alpha: 0.5),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         children: [
-          AnymeXText.semiBold(label, size: 12.5, color: colors.primary),
+          AnymeXText(label, size: 12.5, color: context.lookMuted),
           RangeSlider(
             values: values,
             min: min,

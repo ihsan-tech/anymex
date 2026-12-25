@@ -129,6 +129,9 @@ class ThemeController extends GetxController {
       ),
     );
 
+    _lightTheme = withLookControls(_lightTheme);
+    _darkTheme = withLookControls(_darkTheme);
+
     _syncStatusBar();
   }
 

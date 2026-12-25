@@ -1,3 +1,6 @@
+import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
+import 'package:anymex/widgets/common/app_segmented.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'package:anymex/database/database.dart';
@@ -124,58 +127,22 @@ class _ExtensionScreenState extends State<ExtensionScreen>
         ] else ...[
           NestedHeader(
             title: context.l10n.extensions,
-            action: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                IconButton(
-                  icon: Icon(HugeIcons.strokeRoundedPlug01,
-                      color: theme.primary, size: 20),
-                  onPressed: () => navigate(() => const SettingsAddons()),
-                  tooltip: context.l10n.addOns,
-                  style: IconButton.styleFrom(
-                    padding: const EdgeInsets.all(6),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                ),
-                const SizedBox(width: 4),
-                IconButton(
-                  icon: Icon(Icons.build_outlined,
-                      color: theme.primary, size: 20),
-                  onPressed: () => navigate(() => const ExtensionTestPage()),
-                  tooltip: context.l10n.testExtensions,
-                  style: IconButton.styleFrom(
-                    padding: const EdgeInsets.all(6),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                ),
-                const SizedBox(width: 4),
-                IconButton(
-                  icon: Icon(HugeIcons.strokeRoundedGithub,
-                      color: theme.primary, size: 20),
-                  onPressed: () => navigate(() => const SettingsExtensions()),
-                  tooltip: context.l10n.repositories,
-                  style: IconButton.styleFrom(
-                    padding: const EdgeInsets.all(6),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                ),
-              ],
-            ),
           ),
         ],
         const SizedBox(height: 12),
+        _buildSearchRow(),
+        const SizedBox(height: 10),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: _buildContentTypeBar(),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 10),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: _buildStatusBar(),
         ),
-        const SizedBox(height: 10),
-        _buildSearchRow(),
         _buildSourceTypeChips(),
+        _buildShortcuts(),
         Expanded(child: _buildView()),
       ],
     );
@@ -241,15 +208,10 @@ class _ExtensionScreenState extends State<ExtensionScreen>
       final tabs = _contentTabs;
       final selectedIndex = tabs.indexWhere((t) => t.type == selected);
 
-      return AnymeXTabBar(
-        selectTabs: tabs.map((t) => t.label).toList(),
+      return AppSegmented(
+        labels: tabs.map((t) => t.label).toList(),
         selectedIndex: selectedIndex,
-        icons: tabs.map((t) => t.icon).toList(),
-        minTabWidth: 100.0,
-        activeColor: context.colors.primary,
-        activeTextColor: context.colors.onPrimary,
-        inactiveTextColor: context.colors.onSurfaceVariant,
-        onTabSelected: (index) {
+        onChanged: (index) {
           final t = tabs[index];
           _selectedContentType.value = t.type;
           _selectedSourceType.value = 'all';
@@ -264,20 +226,76 @@ class _ExtensionScreenState extends State<ExtensionScreen>
   Widget _buildStatusBar() {
     return Obx(() {
       final isInstalled = _showInstalled.value;
-      const tabs = ['Installed', 'Available'];
-      final currentIndex = isInstalled ? 0 : 1;
 
-      return AnymeXTabBar(
-        selectTabs: tabs,
-        selectedIndex: currentIndex,
-        activeColor: context.colors.secondary,
-        activeTextColor: context.colors.onSecondary,
-        inactiveTextColor: context.colors.onSurfaceVariant,
-        onTabSelected: (index) {
-          _showInstalled.value = index == 0;
-          _textEditingController.clear();
-          _searchQuery.value = '';
-        },
+      void show(bool value) {
+        _showInstalled.value = value;
+        _textEditingController.clear();
+        _searchQuery.value = '';
+      }
+
+      return Align(
+        alignment: Alignment.centerLeft,
+        child: AnymeXPills(
+          scrollPadding: EdgeInsets.zero,
+          items: [
+            PillItem(
+              label: 'Installed',
+              isSelected: isInstalled,
+              onTap: () => show(true),
+            ),
+            PillItem(
+              label: 'Available',
+              isSelected: !isInstalled,
+              onTap: () => show(false),
+            ),
+          ],
+        ),
+      );
+    });
+  }
+
+  /// Repositories, add-ons and the extension test, one tap away.
+  Widget _buildShortcuts() {
+    Widget card(IconData icon, String label, Widget Function() page) {
+      return Expanded(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => navigate(page),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(12, 12, 8, 12),
+            decoration: BoxDecoration(
+              color: context.lookCard,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(icon, size: 20, color: context.colors.onSurface),
+                const SizedBox(height: 12),
+                AnymeXText.semiBold(label, size: 12.5, maxLines: 1),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Obx(() {
+      if (!_showInstalled.value) return const SizedBox(height: 4);
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+        child: Row(
+          children: [
+            card(HugeIcons.strokeRoundedGithub, context.l10n.repositories,
+                () => const SettingsExtensions()),
+            const SizedBox(width: 9),
+            card(HugeIcons.strokeRoundedPlug01, context.l10n.addOns,
+                () => const SettingsAddons()),
+            const SizedBox(width: 9),
+            card(Icons.build_outlined, context.l10n.testExtensions,
+                () => const ExtensionTestPage()),
+          ],
+        ),
       );
     });
   }

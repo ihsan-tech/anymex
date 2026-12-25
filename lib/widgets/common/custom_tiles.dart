@@ -181,7 +181,6 @@ class CustomSwitchTile extends StatelessWidget {
               child: Switch(
                 value: switchValue,
                 onChanged: disabled ? (_) {} : onChanged,
-                activeColor: context.colors.primary,
                 inactiveTrackColor: context.colors.surfaceContainerHighest,
               ))
         ],

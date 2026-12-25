@@ -350,7 +350,6 @@ class _ListExporterPageState extends State<ListExporterPage> {
         Switch(
           value: value,
           onChanged: onChanged,
-          activeColor: colorScheme.primary,
         ),
       ],
     );

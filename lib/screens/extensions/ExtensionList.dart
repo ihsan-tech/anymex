@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/source/source_controller.dart';
 import 'package:anymex/utils/language.dart';
@@ -535,15 +536,11 @@ class _ExtensionListState extends State<ExtensionList>
 
   Widget _buildInstalledHeader() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
       child: AnymeXText(
         context.l10n.holdAndDragAnyItemTo,
-        style: TextStyle(
-          fontSize: 11,
-          color: Colors.grey.withValues(alpha: 0.55),
-          fontStyle: FontStyle.italic,
-          fontFamily: 'GoogleSans',
-        ),
+        size: 12.5,
+        color: context.lookMuted,
       ),
     );
   }
@@ -631,18 +628,15 @@ class _ExtensionListState extends State<ExtensionList>
               'Updates Pending',
               trailing: InkWell(
                 onTap: () => _updateAllExtensions(updates),
-                child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: context.colors.tertiary,
-                      borderRadius: BorderRadius.circular(30),
-                    ),
-                    child: AnymeXText(context.l10n.updateAll,
-                      size: 12,
-                      variant: TextVariant.semiBold,
-                      color: context.colors.onTertiary,
-                    )),
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+                  child: AnymeXText(
+                    context.l10n.updateAll,
+                    size: 13,
+                    color: context.colors.tertiary,
+                  ),
+                ),
               ),
             );
           }
@@ -711,13 +705,14 @@ class _ExtensionListState extends State<ExtensionList>
 
   Widget _buildSectionHeader(String title, {Widget? trailing}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           AnymeXText(
             title,
-            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+            size: 12.5,
+            color: context.lookMuted,
           ),
           if (trailing != null) trailing,
         ],

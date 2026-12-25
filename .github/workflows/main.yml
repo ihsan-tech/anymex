@@ -55,6 +55,16 @@ jobs:
           echo "APP_DIR=$APP_DIR" >> "$GITHUB_ENV"
           echo "Project: $APP_DIR"
 
+      # The background download plugin needs the iOS 26 SDK, so use the newest
+      # Xcode on this Mac and not the older default one.
+      - name: Use the newest Xcode
+        run: |
+          set -euo pipefail
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -n 1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
       - uses: dtolnay/rust-toolchain@stable
 
       - uses: subosito/flutter-action@v2

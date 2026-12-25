@@ -11,6 +11,9 @@ class AppSegmented extends StatelessWidget {
   final ValueChanged<int> onChanged;
   final double height;
   final double fontSize;
+
+  /// Pill shape, for bars that float over a page.
+  final bool rounded;
   final List<Widget Function(Color color, double size)?>? iconBuilders;
 
   const AppSegmented({
@@ -21,6 +24,7 @@ class AppSegmented extends StatelessWidget {
     this.height = 44,
     this.fontSize = 13,
     this.iconBuilders,
+    this.rounded = false,
   });
 
   @override
@@ -44,7 +48,7 @@ class AppSegmented extends StatelessWidget {
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
         color: context.lookCard,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(rounded ? height / 2 : 10),
       ),
       child: fits
           ? row
@@ -96,7 +100,8 @@ class AppSegmented extends StatelessWidget {
               color: selected
                   ? context.lookRaised
                   : context.lookRaised.withValues(alpha: 0),
-              borderRadius: BorderRadius.circular(8),
+              borderRadius:
+                  BorderRadius.circular(rounded ? height / 2 - 2 : 8),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
