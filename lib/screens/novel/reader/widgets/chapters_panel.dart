@@ -119,7 +119,7 @@ class NovelChaptersPanel extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(12, 10, 6, 10),
             decoration: BoxDecoration(
               color: context.lookCard,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Row(
               children: [

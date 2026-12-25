@@ -781,9 +781,7 @@ class _PluginReleaseSheetState extends State<_PluginReleaseSheet>
             onPressed: isBusy ? null : () => Navigator.of(context).pop(),
             style: OutlinedButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
+              shape: const StadiumBorder(),
             ),
             child: AnymeXText(
               isComplete ? 'Close' : 'Later',
@@ -800,9 +798,7 @@ class _PluginReleaseSheetState extends State<_PluginReleaseSheet>
                 : (isBusy ? null : _downloadAndInstall),
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              shape: const StadiumBorder(),
             ),
             icon: Icon(
               isComplete ? Icons.check_rounded : Icons.download_rounded,

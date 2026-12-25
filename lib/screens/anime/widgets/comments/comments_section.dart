@@ -1643,9 +1643,7 @@ class _CommentSectionState extends State<CommentSection>
                               style: FilledButton.styleFrom(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 16, vertical: 8),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
+                                shape: const StadiumBorder(),
                               ),
                               child: controller.isSubmitting.value
                                   ? const SizedBox(
@@ -2437,9 +2435,7 @@ class _CommentSectionState extends State<CommentSection>
                       }
                     },
                     style: FilledButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                      shape: const StadiumBorder(),
                     ),
                     child: AnymeXText(context.l10n.actionSave, maxLines: null),
                   ),
@@ -2516,9 +2512,7 @@ class _CommentSectionState extends State<CommentSection>
                     style: FilledButton.styleFrom(
                       backgroundColor: colorScheme.error,
                       foregroundColor: colorScheme.onError,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                      shape: const StadiumBorder(),
                     ),
                     child:
                         AnymeXText(context.l10n.actionDelete, maxLines: null),
@@ -2653,9 +2647,7 @@ class _CommentSectionState extends State<CommentSection>
                     style: FilledButton.styleFrom(
                       backgroundColor: colorScheme.error,
                       foregroundColor: colorScheme.onError,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                      shape: const StadiumBorder(),
                     ),
                     child: AnymeXText(context.l10n.report, maxLines: null),
                   ),

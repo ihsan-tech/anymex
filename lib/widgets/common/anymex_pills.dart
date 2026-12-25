@@ -216,7 +216,8 @@ class AnymeXPills extends StatelessWidget {
               curve: curve,
               alignment: isExpanded ? Alignment.center : null,
               constraints: const BoxConstraints(minHeight: 34),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+              padding: EdgeInsets.symmetric(
+                  horizontal: isExpanded ? 8 : 14, vertical: 7),
               decoration: BoxDecoration(
                 color: item.isSelected
                     ? colors.primary
@@ -229,7 +230,13 @@ class AnymeXPills extends StatelessWidget {
                   width: 1,
                 ),
               ),
-              child: item.child ?? _buildDefaultPillContent(item, colors),
+              child: item.child ??
+                  (isExpanded
+                      ? FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: _buildDefaultPillContent(item, colors),
+                        )
+                      : _buildDefaultPillContent(item, colors)),
             ),
           ),
         );

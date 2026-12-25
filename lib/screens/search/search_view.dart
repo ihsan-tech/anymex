@@ -1713,9 +1713,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
               backgroundColor: context.colors.primary,
               foregroundColor: context.colors.onPrimary,
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(26),
-              ),
+              shape: const StadiumBorder(),
             ),
           ),
         ],

@@ -51,9 +51,7 @@ Widget _buildButton(BuildContext context, String title, VoidCallback onTap) {
   return ElevatedButton(
     style: ElevatedButton.styleFrom(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
-      ),
+      shape: const StadiumBorder(),
     ),
     onPressed: () {
       Get.back();

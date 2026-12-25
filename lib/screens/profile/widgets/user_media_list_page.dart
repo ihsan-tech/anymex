@@ -502,8 +502,7 @@ class _UserMediaListPageState extends State<UserMediaListPage>
                       },
                       style: FilledButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10))),
+                          shape: const StadiumBorder()),
                       child: AnymeXText(
                         tempSelected.isEmpty
                             ? context.l10n.showAll
@@ -664,7 +663,7 @@ class _UserMediaListPageState extends State<UserMediaListPage>
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                     decoration: BoxDecoration(
                       color: context.lookCard,
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       children: [

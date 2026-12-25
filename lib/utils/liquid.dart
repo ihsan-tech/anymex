@@ -822,9 +822,7 @@ class _LiquidPreviewPageState extends State<LiquidPreviewPage> {
                                 onPressed: () => Navigator.pop(context),
                                 style: OutlinedButton.styleFrom(
                                   side: BorderSide(color: colorScheme.outline),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
+                                  shape: const StadiumBorder(),
                                 ),
                                 child: AnymeXText(Get.context!.l10n.actionCancel),
                               ),
@@ -843,9 +841,7 @@ class _LiquidPreviewPageState extends State<LiquidPreviewPage> {
                                   );
                                 },
                                 style: FilledButton.styleFrom(
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
+                                  shape: const StadiumBorder(),
                                 ),
                                 child: AnymeXText(Get.context!.l10n.actionApply),
                               ),

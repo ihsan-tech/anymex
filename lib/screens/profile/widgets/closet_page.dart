@@ -270,7 +270,7 @@ class _ClosetPageState extends State<ClosetPage> {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
           decoration: BoxDecoration(
             color: context.lookCard,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(10),
           ),
           child: SafeArea(
             top: false,
@@ -631,7 +631,7 @@ class _ClosetItemPopupState extends State<_ClosetItemPopup> {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       decoration: BoxDecoration(
         color: context.lookCard,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: SafeArea(
         top: false,

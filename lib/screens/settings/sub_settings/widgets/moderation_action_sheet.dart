@@ -541,9 +541,7 @@ class _AnymeXModerationActionSheetState
               onPressed: _isSubmitting ? null : _submit,
               style: FilledButton.styleFrom(
                 backgroundColor: actionColor,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
+                shape: const StadiumBorder(),
               ),
               child: _isSubmitting
                   ? const SizedBox(

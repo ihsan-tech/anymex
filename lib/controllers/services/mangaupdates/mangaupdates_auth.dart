@@ -170,9 +170,7 @@ class MangaUpdatesAuth {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: colors.primary,
                     foregroundColor: colors.onPrimary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(24),
-                    ),
+                    shape: const StadiumBorder(),
                   ),
                   child: isLoading
                       ? SizedBox(

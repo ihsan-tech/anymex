@@ -1262,9 +1262,7 @@ class __ListMediaEditorBottomSheetState
                             backgroundColor: _selectedItemIndices.isNotEmpty
                                 ? colors.error
                                 : colors.error.withOpacity(0.3),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
+                            shape: const StadiumBorder(),
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 16, vertical: 10),
                             elevation: 0,

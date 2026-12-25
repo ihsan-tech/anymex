@@ -388,7 +388,7 @@ class _ListExporterPageState extends State<ListExporterPage> {
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
                     color: context.lookCard,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -449,7 +449,7 @@ class _ListExporterPageState extends State<ListExporterPage> {
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
                     color: context.lookCard,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

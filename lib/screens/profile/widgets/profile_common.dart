@@ -265,9 +265,7 @@ void showActivityFilterSheet(
                         backgroundColor: context.theme.colorScheme.primary,
                         foregroundColor: context.theme.colorScheme.onPrimary,
                         padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
+                        shape: const StadiumBorder(),
                       ),
                       onPressed: () {
                         Navigator.pop(context);

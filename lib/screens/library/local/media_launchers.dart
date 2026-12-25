@@ -752,7 +752,7 @@ Widget buildLocalStructureEmptyState(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: context.lookCard,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Text(
               formatHint,

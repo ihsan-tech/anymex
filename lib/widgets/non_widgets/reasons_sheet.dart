@@ -303,9 +303,7 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
                     label: AnymeXText(context.l10n.saveChanges2),
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
+                      shape: const StadiumBorder(),
                     ),
                   ),
                 ),
@@ -760,9 +758,7 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
                 label: AnymeXText(context.l10n.addYourRecommendation),
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                  shape: const StadiumBorder(),
                 ),
               ),
             ),
@@ -778,7 +774,7 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
     return Container(
       decoration: BoxDecoration(
         color: context.lookCard,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(10),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       child: _voteLoading

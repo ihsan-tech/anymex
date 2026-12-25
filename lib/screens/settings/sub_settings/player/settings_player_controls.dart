@@ -1005,7 +1005,7 @@ class _SettingsPlayerControlsState extends State<SettingsPlayerControls> {
             child: AnymeXContainer(
               padding: const EdgeInsets.all(16),
               color: context.lookCard,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               child: const Center(
                 child: AnymeXText(
                   'No controls in this slot. Move a control here using its placement menu.',

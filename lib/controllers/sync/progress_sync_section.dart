@@ -66,7 +66,7 @@ class _GistSyncCard extends StatelessWidget {
       return Container(
         decoration: BoxDecoration(
           color: context.lookCard,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: isLogged
                 ? statusColor.withOpacity(0.45)
@@ -231,7 +231,7 @@ class _GistSyncCard extends StatelessWidget {
                           decoration: BoxDecoration(
                             color:
                                 context.lookCard,
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(10),
                           ),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,

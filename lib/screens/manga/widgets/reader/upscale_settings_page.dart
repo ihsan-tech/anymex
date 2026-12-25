@@ -207,7 +207,7 @@ class _UpscaleSettingsPageState extends State<UpscaleSettingsPage> {
                   width: w,
                   decoration: BoxDecoration(
                     color: context.lookCard,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: Stack(
                     fit: StackFit.expand,

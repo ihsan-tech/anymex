@@ -27,7 +27,7 @@ class _AnilistSpoilerWidgetState extends State<AnilistSpoilerWidget> {
       margin: const EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
         color: context.lookCard,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
       ),
       clipBehavior: Clip.hardEdge,
       child: _open ? _buildRevealed(context) : _buildHidden(context),

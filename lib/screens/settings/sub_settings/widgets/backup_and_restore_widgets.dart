@@ -55,7 +55,7 @@ class PasswordInputDialogState extends State<PasswordInputDialog> {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
             decoration: BoxDecoration(
               color: context.lookCard,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Row(
               children: [
@@ -914,9 +914,7 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
                       backgroundColor: theme.colorScheme.primary,
                       foregroundColor: theme.colorScheme.onPrimary,
                       minimumSize: const Size(double.infinity, 60),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                      shape: const StadiumBorder(),
                     ),
                     child: AnymeXText(
                       context.l10n.confirmRestore,
@@ -1429,9 +1427,7 @@ class _ExportBackupSheetState extends State<ExportBackupSheet> {
                 backgroundColor: theme.colorScheme.primary,
                 foregroundColor: theme.colorScheme.onPrimary,
                 minimumSize: const Size(double.infinity, 48),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                shape: const StadiumBorder(),
                 elevation: 0,
               ),
               child: Row(

@@ -470,9 +470,7 @@ class _GifPickerSheetState extends State<GifPickerSheet> {
                       },
                       style: FilledButton.styleFrom(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
+                        shape: const StadiumBorder(),
                       ),
                       child: AnymeXText(context.l10n.insert),
                     ),

@@ -272,7 +272,7 @@ Widget buildFilterSectionCard(
     padding: const EdgeInsets.all(14),
     decoration: BoxDecoration(
       color: context.lookCard,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(10),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,

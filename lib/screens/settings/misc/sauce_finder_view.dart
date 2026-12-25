@@ -1,3 +1,4 @@
+import 'package:anymex/screens/other_features.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
@@ -100,67 +101,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
   }
 
   Widget _buildAppBar() {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.only(top: 50, left: 20, right: 20, bottom: 20),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface.opaque(0.4),
-        border: Border(
-          bottom: BorderSide(
-            color: theme.colorScheme.outline.opaque(0.2),
-            width: 1,
-          ),
-        ),
-      ),
-      child: GestureDetector(
-        onTap: () => Navigator.pop(context),
-        behavior: HitTestBehavior.opaque,
-        child: MouseRegion(
-          cursor: SystemMouseCursors.click,
-          child: Row(
-            children: [
-              IconButton(
-                onPressed: () => Navigator.pop(context),
-                icon: Icon(
-                  Icons.arrow_back_ios_rounded,
-                  color: theme.colorScheme.onSurface,
-                ),
-                style: IconButton.styleFrom(
-                  backgroundColor:
-                      context.lookRaised,
-                  padding: const EdgeInsets.all(12),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AnymeXText(
-                      context.l10n.sauceSearcher,
-                      style: TextStyle(
-                        color: theme.colorScheme.onSurface,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 22,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    AnymeXText(
-                      context.l10n.findAnimeSauceByScreenshots,
-                      style: TextStyle(
-                        color: theme.colorScheme.onSurface.opaque(0.7),
-                        fontSize: 12,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+    return NestedHeader(title: context.l10n.sauceSearcher);
   }
 
   Widget _buildLayout(ColorScheme colorScheme) {
@@ -377,7 +318,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
           height: 48,
           decoration: BoxDecoration(
               color: context.lookCard,
-              borderRadius: BorderRadius.circular(14)),
+              borderRadius: BorderRadius.circular(10)),
           child: Material(
             color: Colors.transparent,
             child: InkWell(
@@ -443,7 +384,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
       padding: const EdgeInsets.all(40),
       decoration: BoxDecoration(
         color: context.lookCard,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         children: [

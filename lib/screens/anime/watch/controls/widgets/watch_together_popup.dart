@@ -278,9 +278,7 @@ class _WatchTogetherPopupContentState
               foregroundColor: cs.primary,
               side: BorderSide(color: cs.primary.opaque(0.4)),
               padding: const EdgeInsets.symmetric(vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              shape: const StadiumBorder(),
             ),
             icon: const Icon(Icons.copy_rounded, size: 16),
             label: const AnymeXText(
@@ -339,9 +337,7 @@ class _WatchTogetherPopupContentState
             onPressed: widget.onOpenParty,
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              shape: const StadiumBorder(),
             ),
             icon: const Icon(Icons.people_rounded, size: 18),
             label: AnymeXText(
@@ -466,9 +462,7 @@ class _WatchTogetherPopupContentState
             onPressed: (_isCreating || isLocalProxy) ? null : _createRoom,
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              shape: const StadiumBorder(),
               backgroundColor: isLocalProxy ? cs.surfaceContainerHighest : null,
             ),
             icon: _isCreating

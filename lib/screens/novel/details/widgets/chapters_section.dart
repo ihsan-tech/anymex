@@ -243,7 +243,7 @@ class _ChapterSliverSectionState extends State<ChapterSliverSection> {
               decoration: BoxDecoration(
                 color:
                     context.lookCard,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(10),
               ),
               sliver: SliverPadding(
                 padding: const EdgeInsets.all(16),

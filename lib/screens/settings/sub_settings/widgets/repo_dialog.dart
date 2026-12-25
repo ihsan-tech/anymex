@@ -292,9 +292,7 @@ class _GitHubRepoDialogState extends State<GitHubRepoDialog> {
                               : () => Navigator.of(context).pop(),
                           style: TextButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 12),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
+                            shape: const StadiumBorder(),
                           ),
                           child: AnymeXText(
                             context.l10n.cancel,
@@ -313,9 +311,7 @@ class _GitHubRepoDialogState extends State<GitHubRepoDialog> {
                             backgroundColor: colorScheme.primary,
                             foregroundColor: colorScheme.onPrimary,
                             padding: const EdgeInsets.symmetric(vertical: 12),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
+                            shape: const StadiumBorder(),
                             elevation: 0,
                           ),
                           child: _isLoading

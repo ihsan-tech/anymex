@@ -413,8 +413,7 @@ class _SettingsPlayerEngineState extends State<SettingsPlayerEngine> {
                     ),
                     FilledButton.icon(
                       style: FilledButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12)),
+                        shape: const StadiumBorder(),
                       ),
                       onPressed: () async {
                         if (!await file.parent.exists()) {
@@ -480,7 +479,7 @@ class _SettingsPlayerEngineState extends State<SettingsPlayerEngine> {
                     decoration: BoxDecoration(
                       color:
                           context.lookCard,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     padding: const EdgeInsets.all(12),
                     child: TextField(
@@ -510,8 +509,7 @@ class _SettingsPlayerEngineState extends State<SettingsPlayerEngine> {
                   children: [
                     OutlinedButton.icon(
                       style: OutlinedButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10)),
+                        shape: const StadiumBorder(),
                       ),
                       onPressed: () {
                         controller.text =
@@ -525,8 +523,7 @@ class _SettingsPlayerEngineState extends State<SettingsPlayerEngine> {
                     const SizedBox(width: 8),
                     OutlinedButton.icon(
                       style: OutlinedButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10)),
+                        shape: const StadiumBorder(),
                       ),
                       onPressed: () {
                         controller.clear();

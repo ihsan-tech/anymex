@@ -145,7 +145,7 @@ class FavoritesSection extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: context.lookCard,
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(10),
                         ),
                         child: AnymeXText(
                           studio.name ?? '',

@@ -316,10 +316,32 @@ List<Widget> _withSpacers(List<Widget> widgets, double spacing) {
   return result;
 }
 
+Widget _scoreRing({
+  required double value,
+  required double size,
+  required Color color,
+  required Color trackColor,
+  required double strokeWidth,
+  required double trackStrokeWidth,
+}) {
+  return SizedBox.square(
+    dimension: size,
+    child: CircularProgressIndicator(
+      value: value,
+      color: color,
+      backgroundColor: trackColor,
+      strokeWidth: strokeWidth,
+      strokeCap: StrokeCap.round,
+    ),
+  );
+}
+
 BoxDecoration _cardDecoration(ColorScheme colors) {
   return BoxDecoration(
-    color: colors.surfaceContainerLow,
-    borderRadius: BorderRadius.circular(28),
+    color: colors.brightness == Brightness.dark
+        ? AppLook.card
+        : colors.surfaceContainerLow,
+    borderRadius: BorderRadius.circular(10),
   );
 }
 
@@ -552,7 +574,7 @@ Widget _buildTimeSegment(BuildContext context, String value, String unit) {
     alignment: Alignment.center,
     decoration: BoxDecoration(
       color: colors.onSurface.opaque(0.05, iReallyMeanIt: true),
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(8),
     ),
     child: Column(
       mainAxisSize: MainAxisSize.min,
@@ -749,7 +771,7 @@ Widget buildStatsGrid(BuildContext context, Media media,
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  M3EProgressIndicator.circularWavy(
+                  _scoreRing(
                     value: scoreProgress,
                     size: 54,
                     color: colors.primary,
@@ -810,7 +832,7 @@ Widget buildStatsGrid(BuildContext context, Media media,
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
             color: colors.onSurface.opaque(0.05, iReallyMeanIt: true),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(8),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -856,11 +878,9 @@ Widget _buildRankingItem(ColorScheme colors, Ranking ranking) {
 
   final Color rankColor;
   if (isRankOne) {
-    rankColor = const Color(0xFFE5A93C);
-  } else if (isRated) {
-    rankColor = colors.primary;
-  } else {
     rankColor = colors.secondary;
+  } else {
+    rankColor = colors.primary;
   }
 
   final double rankProgress;
@@ -875,7 +895,7 @@ Widget _buildRankingItem(ColorScheme colors, Ranking ranking) {
   }
 
   final String typeLabel =
-      uiLabel(Get.context!.l10n, isRated ? 'HIGHEST RATED' : 'MOST POPULAR');
+      uiLabel(Get.context!.l10n, isRated ? 'Highest Rated' : 'Most Popular');
   final String title = ranking.year != null && ranking.year! > 0
       ? '${ranking.year}'
       : uiLabel(Get.context!.l10n, 'All Time');
@@ -890,7 +910,7 @@ Widget _buildRankingItem(ColorScheme colors, Ranking ranking) {
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
     decoration: BoxDecoration(
       color: colors.onSurface.opaque(0.05, iReallyMeanIt: true),
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(8),
       border: isRankOne
           ? Border.all(
               color: const Color(0xFFE5A93C).withValues(alpha: 0.35),
@@ -906,7 +926,7 @@ Widget _buildRankingItem(ColorScheme colors, Ranking ranking) {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              M3EProgressIndicator.circularWavy(
+              _scoreRing(
                 value: rankProgress,
                 size: 38,
                 color: rankColor,
@@ -918,7 +938,7 @@ Widget _buildRankingItem(ColorScheme colors, Ranking ranking) {
                 '#$rank',
                 size: rank > 99 ? 9.5 : (rank > 9 ? 11 : 12.5),
                 variant: TextVariant.bold,
-                color: isRankOne ? const Color(0xFFE5A93C) : colors.onSurface,
+                color: colors.onSurface,
               ),
             ],
           ),
@@ -931,8 +951,7 @@ Widget _buildRankingItem(ColorScheme colors, Ranking ranking) {
             children: [
               AnymeXText(
                 typeLabel,
-                size: 8.5,
-                variant: TextVariant.bold,
+                size: 10.5,
                 color: colors.onSurface.opaque(0.5, iReallyMeanIt: true),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -968,7 +987,7 @@ Widget _buildStatItem(ColorScheme colors, String label, String value) {
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
     decoration: BoxDecoration(
       color: colors.onSurface.opaque(0.05, iReallyMeanIt: true),
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(8),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -976,8 +995,7 @@ Widget _buildStatItem(ColorScheme colors, String label, String value) {
       children: [
         AnymeXText(
           uiLabel(Get.context!.l10n, label),
-          size: 9.5,
-          variant: TextVariant.bold,
+          size: 11,
           color: colors.onSurface.opaque(0.5, iReallyMeanIt: true),
         ),
         const SizedBox(height: 2),
@@ -1029,14 +1047,14 @@ Widget buildSynopsisCard(BuildContext context, Media media) {
                 if (cleanDesc.length > 200) ...[
                   const SizedBox(height: 10),
                   InkWell(
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(8),
                     onTap: () => isExpanded.value = !expanded,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 14, vertical: 6),
                       decoration: BoxDecoration(
                         color: colors.primary.opaque(0.16, iReallyMeanIt: true),
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(8),
                       ),
                       child: AnymeXText(
                         expanded ? uiLabel(Get.context!.l10n, 'Show less') : uiLabel(Get.context!.l10n, 'Read more'),

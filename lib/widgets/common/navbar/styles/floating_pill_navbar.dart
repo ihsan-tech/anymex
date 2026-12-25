@@ -298,7 +298,7 @@ class _FloatingPillNavBarState extends State<_FloatingPillNavBar>
                                 child: Container(
                                   decoration: BoxDecoration(
                                     color: context.lookCard,
-                                    borderRadius: BorderRadius.circular(26),
+                                    borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: _FloatingPillNavItem(
                                     item: widget.items[index],

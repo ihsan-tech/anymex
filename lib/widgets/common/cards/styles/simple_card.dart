@@ -87,7 +87,7 @@ class DefaultCard extends CarouselCard {
       margin: const EdgeInsets.symmetric(horizontal: 5),
       decoration: BoxDecoration(
         color: context.lookCard,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: AnymeXBorder.boxBorder(context),
       ),
       child: Column(

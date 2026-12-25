@@ -193,7 +193,7 @@ class _SettingsExtensionsState extends State<SettingsExtensions> {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: context.lookCard,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(10),
       ),
       clipBehavior: Clip.antiAlias,
       child: (iconUrl != null && iconUrl.isNotEmpty)

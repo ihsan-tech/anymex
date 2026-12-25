@@ -432,7 +432,7 @@ class _NovelReaderState extends State<NovelReader>
                   ),
                   decoration: BoxDecoration(
                     color: context.lookCard,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: progressColor.opaque(0.3),
                     ),

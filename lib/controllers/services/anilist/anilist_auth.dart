@@ -354,9 +354,7 @@ class AnilistAuth extends GetxController {
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: theme.primaryContainer,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              shape: const StadiumBorder(),
             ),
             child: AnymeXText(
               context.l10n.login,

@@ -570,9 +570,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
                 onPressed: _isSearching ? null : _performSearch,
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                  shape: const StadiumBorder(),
                 ),
                 child: _isSearching
                     ? const SizedBox(
@@ -1081,9 +1079,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                                   color: colorScheme.primary.withOpacity(0.5)),
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 10, vertical: 6),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
+                              shape: const StadiumBorder(),
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -1106,9 +1102,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                                 color: colorScheme.error.withOpacity(0.5)),
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 6),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
+                            shape: const StadiumBorder(),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -1127,9 +1121,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                             side: BorderSide(color: colorScheme.outlineVariant),
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 6),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
+                            shape: const StadiumBorder(),
                           ),
                           child: Text(context.l10n.dismiss),
                         ),
@@ -1149,9 +1141,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                             foregroundColor: colorScheme.onPrimary,
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 14, vertical: 6),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
+                            shape: const StadiumBorder(),
                           ),
                           child: Text(context.l10n.resolve),
                         ),
@@ -1224,8 +1214,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                       style: FilledButton.styleFrom(
                         backgroundColor: colorScheme.error,
                         foregroundColor: colorScheme.onError,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10)),
+                        shape: const StadiumBorder(),
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 8),
                       ),

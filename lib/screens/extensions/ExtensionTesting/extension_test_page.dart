@@ -222,7 +222,7 @@ class _ExtensionTestPageState extends State<ExtensionTestPage> {
               decoration: BoxDecoration(
                 color:
                     context.lookCard,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(10),
               ),
               child: Center(
                 child: AnymeXText.regular(
@@ -383,7 +383,7 @@ class _ExtensionTestPageState extends State<ExtensionTestPage> {
           padding: const EdgeInsets.symmetric(vertical: 36, horizontal: 20),
           decoration: BoxDecoration(
             color: context.lookCard,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(10),
           ),
           child: Column(
             children: [

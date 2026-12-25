@@ -443,9 +443,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
                           onPressed: joining ? null : submit,
                           style: FilledButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 12),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
+                            shape: const StadiumBorder(),
                           ),
                           icon: joining
                               ? SizedBox(

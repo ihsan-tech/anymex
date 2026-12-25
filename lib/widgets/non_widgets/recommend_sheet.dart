@@ -450,9 +450,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
                     label: AnymeXText(context.l10n.saveChanges2),
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
+                      shape: const StadiumBorder(),
                     ),
                   ),
                 ),
@@ -657,9 +655,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
                     label: AnymeXText(context.l10n.saveChanges2),
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
+                      shape: const StadiumBorder(),
                     ),
                   ),
                 ),
@@ -884,8 +880,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
                             label: AnymeXText(context.l10n.editReason),
                             style: OutlinedButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 10),
-                              shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10)),
+                              shape: const StadiumBorder(),
                             ),
                           ),
                         ),
@@ -900,8 +895,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
                               backgroundColor: colors.error,
                               foregroundColor: colors.onError,
                               padding: const EdgeInsets.symmetric(vertical: 10),
-                              shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10)),
+                              shape: const StadiumBorder(),
                             ),
                           ),
                         ),
@@ -1125,8 +1119,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
                   : context.l10n.addRecommendation),
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 12),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10)),
+                shape: const StadiumBorder(),
               ),
             ),
           ),
@@ -1206,8 +1199,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
                 : context.l10n.submitRecommendation),
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
+              shape: const StadiumBorder(),
             ),
           ),
         ),

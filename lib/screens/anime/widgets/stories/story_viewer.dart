@@ -764,7 +764,7 @@ class _StoryGroupViewState extends State<_StoryGroupView>
                     padding: const EdgeInsets.symmetric(horizontal: 18),
                     decoration: BoxDecoration(
                       color: context.lookCard,
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color: colors.outlineVariant,
                         width: 1.5,

@@ -248,9 +248,7 @@ class _CustomListDialogState extends State<CustomListDialog> {
             label: AnymeXText(context.l10n.newCollection),
             style: OutlinedButton.styleFrom(
               minimumSize: const Size(double.infinity, 48),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              shape: const StadiumBorder(),
               side: BorderSide(
                 color: colorScheme.outline.opaque(0.5),
               ),

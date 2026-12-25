@@ -230,7 +230,7 @@ class ContentErrorWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       decoration: BoxDecoration(
         color: context.lookCard,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: accentColor.opaque(0.25, iReallyMeanIt: true),
           width: 1,

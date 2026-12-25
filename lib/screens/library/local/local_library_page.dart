@@ -193,9 +193,7 @@ class _LocalLibraryPageState extends State<LocalLibraryPage> {
                     label: AnymeXText(context.l10n.addCustomFolder, size: 13),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(double.infinity, 46),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
+                      shape: const StadiumBorder(),
                     ),
                   ),
                 ],

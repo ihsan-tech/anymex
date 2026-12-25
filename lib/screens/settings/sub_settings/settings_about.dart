@@ -165,7 +165,7 @@ class _AboutPageState extends State<AboutPage> {
                       margin: const EdgeInsets.symmetric(horizontal: 4),
                       decoration: BoxDecoration(
                           color: context.lookCard,
-                          borderRadius: BorderRadius.circular(12)),
+                          borderRadius: BorderRadius.circular(10)),
                       child: CustomSection(
                         icon: Iconsax.link_circle,
                         title: context.l10n.social,
@@ -205,7 +205,7 @@ class _AboutPageState extends State<AboutPage> {
                       margin: const EdgeInsets.symmetric(horizontal: 4),
                       decoration: BoxDecoration(
                         color: context.lookCard,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       child: CustomSection(
                         icon: Iconsax.code_circle,
@@ -265,7 +265,7 @@ class _AboutPageState extends State<AboutPage> {
                       margin: const EdgeInsets.symmetric(horizontal: 4),
                       decoration: BoxDecoration(
                         color: context.lookCard,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       child: CustomSection(
                         icon: Iconsax.info_circle,

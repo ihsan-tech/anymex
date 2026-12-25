@@ -324,20 +324,16 @@ class _AnymeXExpansionTileState extends State<AnymeXExpansionTile>
     final Widget effectiveContent = widget.useContentContainer
         ? Container(
             margin: widget.contentMargin ??
-                const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                EdgeInsets.zero,
             decoration: isModern
                 ? null
                 : BoxDecoration(
-                    color: context.lookRaised,
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: colors.onSurface.opaque(0.06, iReallyMeanIt: true),
-                    ),
+                    border: Border(top: BorderSide(color: context.lookLine)),
                   ),
             child: isModern
                 ? formattedContent
                 : ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.zero,
                     child: AnymeXTileScope(
                       borderRadius: BorderRadius.zero,
                       backgroundColor: Colors.transparent,

@@ -249,9 +249,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                   backgroundColor: theme.primary,
                   foregroundColor: theme.onPrimary,
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
+                  shape: const StadiumBorder(),
                 ),
                 onPressed: _pickDownloadDirectory,
                 icon: const Icon(Icons.folder_open_rounded),
@@ -296,8 +294,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                   backgroundColor: theme.primary,
                   foregroundColor: theme.onPrimary,
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10)),
+                  shape: const StadiumBorder(),
                 ),
                 onPressed: _checkPermissions,
                 child: AnymeXText(context.l10n.grantPermissions,
@@ -1533,9 +1530,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                 backgroundColor: theme.primary,
                 foregroundColor: theme.onPrimary,
                 padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                shape: const StadiumBorder(),
                 elevation: 0,
               ),
               child: AnymeXText(

@@ -379,9 +379,7 @@ class _CloudSyncStatusCard extends StatelessWidget {
                     backgroundColor: colors.primary,
                     foregroundColor: colors.onPrimary,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
+                    shape: const StadiumBorder(),
                     elevation: 0,
                   ),
                   child: Row(
@@ -476,9 +474,7 @@ class _CloudSyncStatusCard extends StatelessWidget {
                     backgroundColor: colors.primary,
                     foregroundColor: colors.onPrimary,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
+                    shape: const StadiumBorder(),
                     elevation: 0,
                   ),
                   child: Row(
@@ -608,7 +604,7 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: context.lookCard,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Row(
               children: [
@@ -875,9 +871,7 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
                   backgroundColor: theme.colorScheme.primary,
                   foregroundColor: theme.colorScheme.onPrimary,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
+                  shape: const StadiumBorder(),
                   elevation: 0,
                 ),
                 child: widget.controller.isBusy.value
@@ -915,9 +909,7 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
                   backgroundColor: theme.colorScheme.primary,
                   foregroundColor: theme.colorScheme.onPrimary,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
+                  shape: const StadiumBorder(),
                   elevation: 0,
                 ),
                 child: gistCtrl.isAuthenticating.value
@@ -1133,9 +1125,7 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
                   backgroundColor: theme.colorScheme.primary,
                   foregroundColor: theme.colorScheme.onPrimary,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
+                  shape: const StadiumBorder(),
                   elevation: 0,
                 ),
                 child: widget.controller.isBusy.value

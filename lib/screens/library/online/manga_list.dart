@@ -508,8 +508,7 @@ class _AnilistMangaListState extends State<AnilistMangaList>
                   },
                   style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10))),
+                      shape: const StadiumBorder()),
                   child: AnymeXText(
                     tempSelected.isEmpty
                         ? context.l10n.showAll

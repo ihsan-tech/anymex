@@ -310,8 +310,7 @@ class _ImportActionsRow extends StatelessWidget {
             onPressed: isImporting ? null : onPickFiles,
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16)),
+              shape: const StadiumBorder(),
             ),
             icon: isImporting
                 ? SizedBox(
@@ -331,8 +330,7 @@ class _ImportActionsRow extends StatelessWidget {
             onPressed: isImporting ? null : onImportUrl,
             style: OutlinedButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16)),
+              shape: const StadiumBorder(),
             ),
             icon: const Icon(Icons.link_rounded, size: 18),
             label: AnymeXText(context.l10n.fromUrl),

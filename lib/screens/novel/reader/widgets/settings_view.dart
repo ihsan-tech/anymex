@@ -739,7 +739,7 @@ class _NovelSettingsPanelState extends State<NovelSettingsPanel>
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
                   color: context.lookCard,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Row(
                   children: [

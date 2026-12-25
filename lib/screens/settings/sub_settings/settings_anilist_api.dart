@@ -601,7 +601,7 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
                   const SizedBox(width: 10),
                   FilledButton(onPressed: addItem,
                     style: FilledButton.styleFrom(minimumSize: const Size(48, 48),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)), padding: EdgeInsets.zero),
+                      shape: const StadiumBorder(), padding: EdgeInsets.zero),
                     child: const Icon(Icons.add_rounded)),
                 ]),
                 const SizedBox(height: 12),
@@ -609,7 +609,7 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
                   constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.48),
                   child: local.isEmpty
                       ? Container(width: double.infinity, padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(color: context.lookCard, borderRadius: BorderRadius.circular(14)),
+                          decoration: BoxDecoration(color: context.lookCard, borderRadius: BorderRadius.circular(10)),
                           child: AnymeXText(context.l10n.noCustomListsYet2, style: TextStyle(color: context.colors.onSurface.opaque(0.65))))
                       : ListView.separated(
                           shrinkWrap: true, itemCount: local.length,
@@ -1146,7 +1146,7 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
             Container(
               decoration: BoxDecoration(
                 color: context.lookCard,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(10),
               ),
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,

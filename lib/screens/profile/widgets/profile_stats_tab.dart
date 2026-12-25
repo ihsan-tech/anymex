@@ -68,7 +68,7 @@ class _ProfileStatsTabState extends State<ProfileStatsTab> {
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
               color: context.lookCard,
-              borderRadius: BorderRadius.circular(25),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: Theme.of(context).dividerColor.withOpacity(0.05),
               ),

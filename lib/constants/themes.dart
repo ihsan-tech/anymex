@@ -52,9 +52,7 @@ ThemeData lightMode = ThemeData(
     style: ElevatedButton.styleFrom(
       foregroundColor: Colors.white,
       backgroundColor: seedColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(26),
-      ),
+      shape: const StadiumBorder(),
     ),
   ),
   iconTheme: const IconThemeData(
@@ -114,9 +112,7 @@ ThemeData darkMode = ThemeData(
     style: ElevatedButton.styleFrom(
       foregroundColor: Colors.white,
       backgroundColor: seedColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(26),
-      ),
+      shape: const StadiumBorder(),
     ),
   ),
   iconTheme: const IconThemeData(

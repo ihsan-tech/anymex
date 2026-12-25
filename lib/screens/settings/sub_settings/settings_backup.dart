@@ -365,9 +365,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
                       backgroundColor: theme.colorScheme.primary,
                       foregroundColor: theme.colorScheme.onPrimary,
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                      shape: const StadiumBorder(),
                       elevation: 0,
                     ),
                     child: Row(
@@ -492,9 +490,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
                           backgroundColor: theme.colorScheme.primary,
                           foregroundColor: theme.colorScheme.onPrimary,
                           padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
+                          shape: const StadiumBorder(),
                           elevation: 0,
                         ),
                         child: Row(
@@ -773,9 +769,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
                       backgroundColor: theme.colorScheme.primary,
                       foregroundColor: theme.colorScheme.onPrimary,
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                      shape: const StadiumBorder(),
                       elevation: 0,
                     ),
                     child: Row(
