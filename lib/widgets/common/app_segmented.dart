@@ -41,8 +41,8 @@ class AppSegmented extends StatelessWidget {
         for (var i = 0; i < labels.length; i++)
           if (fits)
             Expanded(
-              flex: byLength ? labels[i].length + 5 : 1,
-              child: _segment(context, i, scrolls: false),
+              flex: byLength ? labels[i].length + 2 : 1,
+              child: _segment(context, i, scrolls: false, tight: byLength),
             )
           else
             _segment(context, i, scrolls: true),
@@ -68,7 +68,8 @@ class AppSegmented extends StatelessWidget {
     );
   }
 
-  Widget _segment(BuildContext context, int index, {required bool scrolls}) {
+  Widget _segment(BuildContext context, int index,
+      {required bool scrolls, bool tight = false}) {
     final colors = Theme.of(context).colorScheme;
     final selected = index == selectedIndex;
     final foreground = selected ? colors.onSurface : context.lookMuted;
@@ -101,7 +102,8 @@ class AppSegmented extends StatelessWidget {
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOutCubic,
             alignment: Alignment.center,
-            padding: EdgeInsets.symmetric(horizontal: scrolls ? 16 : 6),
+            padding: EdgeInsets.symmetric(
+                horizontal: scrolls ? 16 : (tight ? 2 : 6)),
             decoration: BoxDecoration(
               color: selected
                   ? context.lookRaised
@@ -119,7 +121,7 @@ class AppSegmented extends StatelessWidget {
                 Flexible(
                   child: AnymeXText(
                     labels[index],
-                    size: fontSize,
+                    size: tight ? fontSize - 0.5 : fontSize,
                     maxLines: 1,
                     variant: TextVariant.semiBold,
                     color: foreground,
