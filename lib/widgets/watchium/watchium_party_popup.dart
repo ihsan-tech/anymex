@@ -419,8 +419,7 @@ class _WatchiumPartyPopupContentState
                                     children: [
                                       CircleAvatar(
                                         radius: 10,
-                                        backgroundColor: cs.surfaceContainer
-                                            .opaque(0.45, iReallyMeanIt: true),
+                                        backgroundColor: context.lookCard,
                                         backgroundImage: msg.avatarUrl != null
                                             ? NetworkImage(msg.avatarUrl!)
                                             : null,

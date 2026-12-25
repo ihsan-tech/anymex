@@ -932,14 +932,12 @@ class _LangSubPicker extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: isActive
                           ? colors.primary
-                          : colors.surfaceContainerHighest
-                              .opaque(0.5, iReallyMeanIt: true),
+                          : Colors.transparent,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: isActive
-                            ? colors.primary
-                            : colors.outline.opaque(0.2, iReallyMeanIt: true),
-                      ),
+                      color: isActive
+                          ? colors.primary
+                          : context.lookOutline),
                     ),
                     child: AnymeXText(
                       extensionLanguageName(lang.lang),

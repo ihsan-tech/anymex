@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -541,8 +542,7 @@ class ActivityComposerSheetState extends State<ActivityComposerSheet> {
               Expanded(
                 child: SegmentedButton<int>(
                   style: SegmentedButton.styleFrom(
-                    backgroundColor: context.theme.colorScheme.surfaceContainerLow
-                        .opaque(0.4, iReallyMeanIt: true),
+                    backgroundColor: context.lookCard,
                     selectedBackgroundColor: context.theme.colorScheme.primary
                         .opaque(0.18, iReallyMeanIt: true),
                     selectedForegroundColor: context.theme.colorScheme.primary,
@@ -678,8 +678,7 @@ class ActivityComposerSheetState extends State<ActivityComposerSheet> {
                           const BoxConstraints(minHeight: 50, maxHeight: 200),
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: context.theme.colorScheme.surfaceContainerLow
-                            .opaque(0.4, iReallyMeanIt: true),
+                        color: context.lookCard,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: SingleChildScrollView(
@@ -741,8 +740,7 @@ class ActivityComposerSheetState extends State<ActivityComposerSheet> {
                           ),
                         ),
                         filled: true,
-                        fillColor: context.theme.colorScheme.surfaceContainerLow
-                            .opaque(0.4, iReallyMeanIt: true),
+                        fillColor: context.lookCard,
                         contentPadding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 10),
                       ),

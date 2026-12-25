@@ -72,8 +72,7 @@ class AnymeXHeaderState extends State<AnymeXHeader> {
       padding:
           padding ?? const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainer
-            .withValues(alpha: isDark ? 0.55 : 0.80),
+        color: context.lookCard,
         borderRadius: radius,
         border: Border.all(
           color: theme.colorScheme.onSurface
@@ -232,8 +231,7 @@ class AnymeXHeaderState extends State<AnymeXHeader> {
               size: 18,
             ),
             style: IconButton.styleFrom(
-              backgroundColor: theme.colorScheme.surfaceContainerHighest
-                  .opaque(0.4, iReallyMeanIt: true),
+              backgroundColor: context.lookRaised,
             ),
           ),
           const SizedBox(width: 10),

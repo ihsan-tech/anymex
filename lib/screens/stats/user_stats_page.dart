@@ -472,7 +472,7 @@ class _UserStatsPageState extends State<UserStatsPage> {
         ImageButton(
           buttonText: favorite.title,
           backgroundColor:
-              context.colors.surfaceContainerLowest.withOpacity(0.2),
+              context.lookCard,
           subText: context.l10n.favoriteTimeSpent(timeStr),
           tagIcon: IconlyLight.bookmark,
           backgroundImage: favorite.poster ?? '',

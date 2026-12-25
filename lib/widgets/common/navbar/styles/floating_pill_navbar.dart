@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:ui';
 import 'package:anymex/controllers/settings/methods.dart';
@@ -296,8 +297,7 @@ class _FloatingPillNavBarState extends State<_FloatingPillNavBar>
                                 height: 52,
                                 child: Container(
                                   decoration: BoxDecoration(
-                                    color: theme.colorScheme.surfaceContainer
-                                        .withValues(alpha: 0.95),
+                                    color: context.lookCard,
                                     borderRadius: BorderRadius.circular(26),
                                   ),
                                   child: _FloatingPillNavItem(

@@ -79,7 +79,7 @@ class _AddLocalEntryPageState extends State<AddLocalEntryPage> {
     final colors = Theme.of(context).colorScheme;
     return InputDecoration(
       filled: true,
-      fillColor: colors.surfaceContainerHighest.withValues(alpha: 0.35),
+      fillColor: context.lookRaised,
       hintText: hintText,
       hintStyle: TextStyle(
         fontSize: 13,

@@ -756,7 +756,7 @@ class _UserCommentsSheetContentState extends State<_UserCommentsSheetContent> {
         if (p.value > 0)
           AnymeXContainer(
             radius: 10,
-            color: colorScheme.surfaceContainerHigh.withOpacity(0.5),
+            color: context.lookRaised,
             border: Border.all(
               color: colorScheme.outlineVariant.withOpacity(0.25),
             ),

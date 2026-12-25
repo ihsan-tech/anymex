@@ -195,8 +195,7 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
           child: Container(
             decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainer
-                  .opaque(0.45, iReallyMeanIt: true),
+              color: context.lookCard,
               borderRadius: BorderRadius.circular(18.multiplyRadius()),
             ),
             child: ClipRRect(
@@ -275,8 +274,7 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 10, vertical: 8),
                               decoration: BoxDecoration(
-                                color: theme.colorScheme.surfaceContainerHighest
-                                    .opaque(0.4, iReallyMeanIt: true),
+                                color: context.lookRaised,
                                 borderRadius: rightRadius,
                               ),
                               child: Icon(
@@ -292,8 +290,7 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: theme.colorScheme.surfaceContainerHighest
-                                .opaque(0.3, iReallyMeanIt: true),
+                            color: context.lookRaised,
                             borderRadius:
                                 BorderRadius.circular(10.multiplyRadius()),
                           ),
@@ -482,8 +479,7 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
       key: ValueKey('list_$index'),
       margin: const EdgeInsets.only(bottom: 3.5),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainer
-            .opaque(0.45, iReallyMeanIt: true),
+        color: context.lookCard,
         borderRadius: radius,
         border: Border.all(
           color: isHidden
@@ -616,7 +612,7 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
           Container(
             padding: const EdgeInsets.all(32),
             decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainer.withOpacity(0.5),
+              color: context.lookCard,
               shape: BoxShape.circle,
             ),
             child: Icon(
@@ -721,7 +717,7 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
             borderSide: BorderSide(color: theme.colorScheme.primary),
           ),
           filled: true,
-          fillColor: theme.colorScheme.surfaceContainer.withOpacity(0.3),
+          fillColor: context.lookCard,
         ),
       ),
       confirmText: context.l10n.rename,
@@ -785,7 +781,7 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
             borderSide: BorderSide(color: theme.colorScheme.primary),
           ),
           filled: true,
-          fillColor: theme.colorScheme.surfaceContainer.withOpacity(0.3),
+          fillColor: context.lookCard,
         ),
       ),
       confirmText: context.l10n.create,

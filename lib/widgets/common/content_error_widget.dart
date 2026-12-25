@@ -194,7 +194,7 @@ class ContentErrorWidget extends StatelessWidget {
             onTap: onWrongTitle!,
             radius: 12,
             color:
-                colors.surfaceContainerHighest.opaque(0.4, iReallyMeanIt: true),
+                context.lookRaised,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             child: Row(
               mainAxisSize: MainAxisSize.min,

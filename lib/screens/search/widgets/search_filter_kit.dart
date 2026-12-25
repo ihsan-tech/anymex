@@ -198,7 +198,7 @@ Widget buildFilterHeroIcon(BuildContext context) {
     width: 44,
     height: 44,
     decoration: BoxDecoration(
-      color: colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
+      color: context.lookCard,
       shape: BoxShape.circle,
     ),
     child: Center(

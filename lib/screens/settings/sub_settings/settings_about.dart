@@ -93,8 +93,7 @@ class _AboutPageState extends State<AboutPage> {
                               margin:
                                   const EdgeInsets.symmetric(horizontal: 10),
                               decoration: BoxDecoration(
-                                color: theme.colorScheme.surfaceContainer
-                                    .opaque(0.5),
+                                color: context.lookCard,
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Column(

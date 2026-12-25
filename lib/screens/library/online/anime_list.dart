@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:math';
 import 'dart:ui';
@@ -623,10 +624,12 @@ class _AnimeListState extends State<AnimeList> with TickerProviderStateMixin {
                   decoration: BoxDecoration(
                     color: isSelected
                         ? theme.colorScheme.primary
-                        : theme.colorScheme.surfaceContainerHighest
-                            .opaque(0.5, iReallyMeanIt: true),
+                        : Colors.transparent,
                     borderRadius: BorderRadius.circular(10),
-                  ),
+                  border: Border.all(
+                      color: isSelected
+                          ? theme.colorScheme.primary
+                          : context.lookOutline),),
                   child: AnymeXText(
                     count.toString(),
                     variant: TextVariant.bold,

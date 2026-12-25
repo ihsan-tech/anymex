@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/settings/methods.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/utils/theme_extensions.dart';
@@ -210,7 +211,7 @@ class AnymeXButton2 extends StatelessWidget {
         border: Border.all(
           color: context.colors.outline.opaque(0.2, iReallyMeanIt: true),
         ),
-        color: context.colors.surfaceContainer.opaque(0.5, iReallyMeanIt: true),
+        color: context.lookCard,
       ),
       child: Material(
         color: Colors.transparent,

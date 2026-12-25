@@ -479,14 +479,14 @@ class _FullscreenUpscalePreviewState extends State<FullscreenUpscalePreview> {
                             Icon(
                               icon,
                               size: 14,
-                              color: isSelected ? Colors.white : Colors.white70,
+                              color: isSelected ? colors.onPrimary : Colors.white70,
                             ),
                             const SizedBox(width: 6),
                             AnymeXText(
                               preset.title,
                               size: 12,
                               variant: TextVariant.bold,
-                              color: isSelected ? Colors.white : Colors.white70,
+                              color: isSelected ? colors.onPrimary : Colors.white70,
                             ),
                           ],
                         ),

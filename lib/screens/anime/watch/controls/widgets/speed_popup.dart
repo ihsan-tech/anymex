@@ -202,8 +202,7 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
                       vertical: 10,
                     ),
                     decoration: BoxDecoration(
-                      color: colors.surfaceContainerHighest
-                          .withValues(alpha: 0.5),
+                      color: context.lookRaised,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: AnymeXText.semiBold(
@@ -251,15 +250,12 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
                           decoration: BoxDecoration(
                             color: isSel
                                 ? colors.primary
-                                : colors.surfaceContainerLowest
-                                    .withValues(alpha: 0.5),
+                                : Colors.transparent,
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(
-                              color: isSel
-                                  ? colors.primary
-                                  : colors.outlineVariant
-                                      .withValues(alpha: 0.2),
-                            ),
+                      color: isSel
+                          ? colors.primary
+                          : context.lookOutline),
                           ),
                           child: AnymeXText.semiBold(
                             _fmt(qp),

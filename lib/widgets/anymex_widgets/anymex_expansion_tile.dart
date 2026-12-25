@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/utils/theme_extensions.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
@@ -327,8 +328,7 @@ class _AnymeXExpansionTileState extends State<AnymeXExpansionTile>
             decoration: isModern
                 ? null
                 : BoxDecoration(
-                    color: colors.surfaceContainerHighest
-                        .opaque(0.25, iReallyMeanIt: true),
+                    color: context.lookRaised,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: colors.onSurface.opaque(0.06, iReallyMeanIt: true),

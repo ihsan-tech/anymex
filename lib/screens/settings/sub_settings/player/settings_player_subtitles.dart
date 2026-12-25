@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 import 'package:anymex/constants/contants.dart';
 import 'package:anymex/controllers/settings/settings.dart';
@@ -252,7 +253,7 @@ class _SettingsPlayerSubtitlesState extends State<SettingsPlayerSubtitles> {
     return AnymeXContainer(
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(14),
-      color: colors.surfaceContainer.opaque(0.45),
+      color: context.lookCard,
       borderRadius: BorderRadius.circular(10),
       border: Border.all(color: colors.outline.opaque(0.16)),
       child: Column(

@@ -135,8 +135,7 @@ class DesktopStatsGrid extends StatelessWidget {
                       duration: const Duration(milliseconds: 200),
                       clipBehavior: Clip.antiAlias,
                       decoration: BoxDecoration(
-                        color: context.theme.colorScheme.surfaceContainerHigh
-                            .withOpacity(0.3),
+                        color: context.lookRaised,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                           color: isHovered
@@ -439,7 +438,7 @@ class _PressableHighlightCardState extends State<_PressableHighlightCard> {
         duration: const Duration(milliseconds: 120),
         curve: Curves.easeOut,
         child: Material(
-          color: colors.surfaceContainer.withOpacity(0.35),
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(radius),
           elevation: 0,
           shadowColor: Colors.transparent,

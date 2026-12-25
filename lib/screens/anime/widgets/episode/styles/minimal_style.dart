@@ -57,9 +57,12 @@ class MinimalEpisodeWidget extends StatelessWidget {
                 height: 46,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: isSelected ? colors.primary : context.lookRaised,
+                  color: isSelected ? colors.primary : Colors.transparent,
                   borderRadius: BorderRadius.circular(8),
-                ),
+                border: Border.all(
+                      color: isSelected
+                          ? colors.primary
+                          : context.lookOutline),),
                 child: AnymeXText.semiBold(
                   epNum,
                   size: 14,

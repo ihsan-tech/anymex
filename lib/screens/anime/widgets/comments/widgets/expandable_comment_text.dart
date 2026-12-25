@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/screens/anime/widgets/comments/discord_markdown.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_container.dart';
@@ -51,7 +52,7 @@ class _ExpandableCommentTextState extends State<ExpandableCommentText> {
         child: AnymeXContainer(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          color: colors.surfaceContainerHighest.withValues(alpha: 0.4),
+          color: context.lookRaised,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: colors.outlineVariant.withValues(alpha: 0.25),

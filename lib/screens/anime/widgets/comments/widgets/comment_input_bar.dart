@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/database/comments/model/comment.dart';
 import 'package:anymex/screens/anime/widgets/comments/controller/comments_controller.dart';
@@ -144,8 +145,7 @@ class _CommentInputBarState extends State<CommentInputBar> {
       return Container(
         margin: const EdgeInsets.fromLTRB(16, 6, 16, 10),
         decoration: BoxDecoration(
-          color: colorScheme.surfaceContainerHighest
-              .opaque(0.2, iReallyMeanIt: true),
+          color: context.lookRaised,
           borderRadius: BorderRadius.circular(10),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -215,8 +215,7 @@ class _CommentInputBarState extends State<CommentInputBar> {
                                 padding: const EdgeInsets.all(2),
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: colorScheme.surfaceContainerHighest
-                                      .withValues(alpha: 0.7),
+                                  color: context.lookRaised,
                                 ),
                                 child: Icon(
                                   Icons.close_rounded,
@@ -272,8 +271,7 @@ class _CommentInputBarState extends State<CommentInputBar> {
                                 padding: const EdgeInsets.all(2),
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: colorScheme.surfaceContainerHighest
-                                      .withValues(alpha: 0.7),
+                                  color: context.lookRaised,
                                 ),
                                 child: Icon(
                                   Icons.close_rounded,

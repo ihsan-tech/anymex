@@ -545,8 +545,7 @@ class _SettingsUiState extends State<SettingsUi> {
                             return Container(
                               margin: const EdgeInsets.symmetric(vertical: 4),
                               decoration: BoxDecoration(
-                                color: theme.colorScheme.surfaceContainerHigh
-                                    .withOpacity(0.5),
+                                color: context.lookRaised,
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: ListTile(

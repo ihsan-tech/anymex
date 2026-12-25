@@ -160,7 +160,7 @@ class _SettingsDonationState extends State<SettingsDonation> {
     final colors = context.colors;
     return AnymeXContainer(
       width: double.infinity,
-      color: colors.surfaceContainerHighest.opaque(0.5),
+      color: context.lookRaised,
       radius: 12,
       border: Border.all(color: colors.outlineVariant.opaque(0.2)),
       child: ListTile(
@@ -295,8 +295,7 @@ class _SettingsDonationState extends State<SettingsDonation> {
                         vertical: 8,
                       ),
                       decoration: BoxDecoration(
-                        color: colors.surfaceContainerHighest
-                            .opaque(0.6, iReallyMeanIt: true),
+                        color: context.lookRaised,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Row(

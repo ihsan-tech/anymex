@@ -127,7 +127,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
                 ),
                 style: IconButton.styleFrom(
                   backgroundColor:
-                      theme.colorScheme.surfaceContainerHighest.opaque(0.3),
+                      context.lookRaised,
                   padding: const EdgeInsets.all(12),
                 ),
               ),

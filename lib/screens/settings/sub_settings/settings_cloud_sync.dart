@@ -420,8 +420,7 @@ class _CloudSyncStatusCard extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         decoration: BoxDecoration(
-                          color: colors.surfaceContainerHighest
-                              .opaque(0.4, iReallyMeanIt: true),
+                          color: context.lookRaised,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Row(
@@ -1003,8 +1002,7 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
                         }
                       },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: theme.colorScheme.surfaceContainerHighest
-                      .opaque(0.5, iReallyMeanIt: true),
+                  backgroundColor: context.lookRaised,
                   foregroundColor: theme.colorScheme.onSurface,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(

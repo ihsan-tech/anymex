@@ -461,8 +461,7 @@ class _SettingsNetworkState extends State<SettingsNetwork> {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                     decoration: BoxDecoration(
-                      color: colors.surfaceContainerLow
-                          .opaque(0.5, iReallyMeanIt: true),
+                      color: context.lookCard,
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Row(
@@ -766,8 +765,7 @@ class _SettingsNetworkState extends State<SettingsNetwork> {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                     decoration: BoxDecoration(
-                      color: colors.surfaceContainerLow
-                          .opaque(0.5, iReallyMeanIt: true),
+                      color: context.lookCard,
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Row(

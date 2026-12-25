@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:convert';
 
 import 'package:anymex/controllers/network/network_manager.dart';
@@ -97,7 +98,7 @@ class MangaUpdatesAuth {
                   hintText: 'Username',
                   prefixIcon: const Icon(Icons.person_outline_rounded),
                   filled: true,
-                  fillColor: colors.surfaceContainer.opaque(0.5),
+                  fillColor: context.lookCard,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
                     borderSide: BorderSide.none,
@@ -121,7 +122,7 @@ class MangaUpdatesAuth {
                     onPressed: () => setSheetState(() => obscure = !obscure),
                   ),
                   filled: true,
-                  fillColor: colors.surfaceContainer.opaque(0.5),
+                  fillColor: context.lookCard,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
                     borderSide: BorderSide.none,

@@ -406,10 +406,12 @@ class _RateAndCompleteDialogState extends State<RateAndCompleteDialog> {
                       decoration: BoxDecoration(
                         color: selected
                             ? colorScheme.primary
-                            : colorScheme.surfaceContainerHighest
-                                .withValues(alpha: 0.6),
+                            : Colors.transparent,
                         borderRadius: BorderRadius.circular(12),
-                      ),
+                      border: Border.all(
+                      color: selected
+                          ? colorScheme.primary
+                          : context.lookOutline),),
                       child: AnymeXText(
                         opt.$2,
                         size: 14,

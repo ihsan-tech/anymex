@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
@@ -184,8 +185,7 @@ class _OauthWebViewPageState extends State<OauthWebViewPage> {
           height: height,
           padding: padding,
           decoration: BoxDecoration(
-            color: colors.surfaceContainerHighest
-                .opaque(0.55, iReallyMeanIt: true),
+            color: context.lookRaised,
             borderRadius: borderRadius,
             border: AnymeXBorder.boxBorder(context),
           ),

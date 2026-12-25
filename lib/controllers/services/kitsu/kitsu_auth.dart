@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -103,7 +104,7 @@ class KitsuAuth {
                   hintText: 'Email',
                   prefixIcon: const Icon(Icons.email_outlined),
                   filled: true,
-                  fillColor: colors.surfaceContainer.opaque(0.5),
+                  fillColor: context.lookCard,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
                     borderSide: BorderSide.none,
@@ -127,7 +128,7 @@ class KitsuAuth {
                     onPressed: () => setSheetState(() => obscure = !obscure),
                   ),
                   filled: true,
-                  fillColor: colors.surfaceContainer.opaque(0.5),
+                  fillColor: context.lookCard,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
                     borderSide: BorderSide.none,

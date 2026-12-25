@@ -372,8 +372,7 @@ class _CommentSectionState extends State<CommentSection>
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   decoration: BoxDecoration(
-                    color: colorScheme.surfaceContainerHighest
-                        .opaque(0.2, iReallyMeanIt: true),
+                    color: context.lookRaised,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: AnymeXText(
@@ -405,8 +404,7 @@ class _CommentSectionState extends State<CommentSection>
     return Obx(() => Container(
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
           decoration: BoxDecoration(
-            color: colorScheme.surfaceContainerHighest
-                .opaque(0.2, iReallyMeanIt: true),
+            color: context.lookRaised,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
             border: Border(
               bottom: BorderSide(
@@ -561,7 +559,7 @@ class _CommentSectionState extends State<CommentSection>
       child: AnymeXContainer(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         margin: const EdgeInsets.only(left: 4),
-        color: colorScheme.surfaceContainer.opaque(0.5),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colorScheme.outlineVariant.opaque(0.3),
@@ -722,7 +720,7 @@ class _CommentSectionState extends State<CommentSection>
                 fontSize: 14,
               ),
               filled: true,
-              fillColor: colorScheme.surfaceContainerHighest.opaque(0.15),
+              fillColor: context.lookRaised,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide(
@@ -1192,7 +1190,7 @@ class _CommentSectionState extends State<CommentSection>
           borderRadius: BorderRadius.circular(8),
           child: AnymeXContainer(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            color: colorScheme.surfaceContainerLow.opaque(0.5),
+            color: context.lookCard,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
               color: colorScheme.outlineVariant.opaque(0.2),
@@ -1278,7 +1276,7 @@ class _CommentSectionState extends State<CommentSection>
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 10, vertical: 5),
                               color:
-                                  colorScheme.surfaceContainerLow.opaque(0.4),
+                                  context.lookCard,
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
                                 color: colorScheme.outlineVariant.opaque(0.2),
@@ -1604,7 +1602,7 @@ class _CommentSectionState extends State<CommentSection>
               child: AnymeXContainer(
                 margin: const EdgeInsets.only(left: 16, right: 16),
                 padding: const EdgeInsets.all(12),
-                color: colorScheme.surfaceContainerLowest.opaque(0.5),
+                color: context.lookCard,
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
                   color: colorScheme.primary.opaque(0.3, iReallyMeanIt: true),
@@ -2093,7 +2091,7 @@ class _CommentSectionState extends State<CommentSection>
             width: avatarSize,
             height: avatarSize,
             shape: BoxShape.circle,
-            color: colorScheme.surfaceContainerHighest.opaque(0.4),
+            color: context.lookRaised,
             border: Border.all(
               color: colorScheme.outlineVariant.opaque(0.2),
               width: 0.8,

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'package:anymex/database/comments/model/commentum_role.dart';
@@ -672,8 +673,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
                           borderRadius: BorderRadius.circular(10),
                           child: AnymeXContainer(
                             padding: const EdgeInsets.all(12),
-                            color: colorScheme.surfaceContainer
-                                .withValues(alpha: 0.3),
+                            color: context.lookCard,
                             radius: 12,
                             child: Row(
                               children: [
@@ -959,7 +959,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
             child: AnymeXContainer(
               width: double.infinity,
               padding: const EdgeInsets.all(12),
-              color: colorScheme.surfaceContainer.withValues(alpha: 0.3),
+              color: context.lookCard,
               radius: 10,
               child: AnymeXText(
                 content,
@@ -985,7 +985,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                     color:
-                        colorScheme.surfaceContainer.withValues(alpha: 0.3),
+                        context.lookCard,
                     radius: 8,
                     child: Row(
                       children: [
@@ -2203,7 +2203,7 @@ class _UserManagementPageState extends State<UserManagementPage> {
           Expanded(
             child: AnymeXContainer(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              color: colorScheme.surfaceContainer.withValues(alpha: 0.3),
+              color: context.lookCard,
               radius: 8,
               child: AnymeXText(
                 value,

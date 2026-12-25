@@ -1090,7 +1090,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
               hintStyle:
                   TextStyle(color: colors.onSurfaceVariant, fontSize: 12),
               filled: true,
-              fillColor: colors.surfaceContainerHighest.withOpacity(0.3),
+              fillColor: context.lookRaised,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide(color: colors.outlineVariant),

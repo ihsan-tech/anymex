@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/services/anilist/anilist_auth.dart';
 import 'package:anymex/models/Anilist/social_user.dart';
@@ -405,8 +406,7 @@ class SocialTabState extends State<SocialTab> {
                         padding: const EdgeInsets.symmetric(
                             vertical: 10, horizontal: 6),
                         decoration: BoxDecoration(
-                          color: context.theme.colorScheme.surfaceContainerHigh
-                              .withOpacity(0.45),
+                          color: context.lookRaised,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Column(

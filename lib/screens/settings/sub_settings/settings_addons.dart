@@ -179,7 +179,7 @@ class _SettingsAddonsState extends State<SettingsAddons> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           M3EShapeContainer(
-            kind: M3EShapeKind.cookie9Sided,
+            kind: M3EShapeKind.circle,
             width: 44,
             height: 44,
             color: colors.primary.opaque(0.18, iReallyMeanIt: true),
@@ -277,7 +277,7 @@ class _SettingsAddonsState extends State<SettingsAddons> {
           customBorder: const CircleBorder(),
           onTap: () => _uninstallAddon(addon),
           child: M3EShapeContainer(
-            kind: M3EShapeKind.cookie9Sided,
+            kind: M3EShapeKind.circle,
             width: 44,
             height: 44,
             color: colors.tertiary,
@@ -452,8 +452,7 @@ class _SettingsAddonsState extends State<SettingsAddons> {
                 value: progress > 0 ? progress : null,
                 minHeight: 4,
                 color: colors.primary,
-                backgroundColor: colors.surfaceContainerHighest
-                    .opaque(0.6, iReallyMeanIt: true),
+                backgroundColor: context.lookRaised,
                 waveAmplitude: 2.5,
                 wavelength: 28,
               ),

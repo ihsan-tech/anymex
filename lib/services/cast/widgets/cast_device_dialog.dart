@@ -207,7 +207,7 @@ class _CastDevicePaneState extends State<CastDevicePane> {
               ),
             ),
             child: Material(
-              color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
+              color: context.lookRaised,
               borderRadius: BorderRadius.circular(14),
               clipBehavior: Clip.antiAlias,
               child: ListTile(

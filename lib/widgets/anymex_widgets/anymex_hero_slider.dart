@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/utils/theme_extensions.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
 import 'package:anymex/widgets/common/anymex_slider_m3.dart';
@@ -29,9 +30,9 @@ class AnymeXHeroSlider extends StatefulWidget {
     this.divisions,
     this.onChanged,
     this.backgroundColor,
-    this.borderRadius = 24,
-    this.padding = const EdgeInsets.all(18),
-    this.badgeShape = M3EShapeKind.cookie9Sided,
+    this.borderRadius = 10,
+    this.padding = const EdgeInsets.fromLTRB(16, 14, 16, 10),
+    this.badgeShape = M3EShapeKind.circle,
   });
 
   @override
@@ -46,7 +47,7 @@ class _AnymeXHeroSliderState extends State<AnymeXHeroSlider> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final bg = widget.backgroundColor ??
-        colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true);
+        context.lookCard;
 
     return Container(
       width: double.infinity,
@@ -68,8 +69,7 @@ class _AnymeXHeroSliderState extends State<AnymeXHeroSlider> {
                     AnymeXText(
                       widget.label,
                       size: 12.5,
-                      variant: TextVariant.semiBold,
-                      color: colors.primary,
+                      color: context.lookMuted,
                     ),
                     const SizedBox(height: 4),
                     AnimatedSwitcher(
@@ -96,8 +96,8 @@ class _AnymeXHeroSliderState extends State<AnymeXHeroSlider> {
                       child: AnymeXText(
                         widget.valueLabel,
                         key: ValueKey<String>(widget.valueLabel),
-                        size: 20,
-                        variant: TextVariant.bold,
+                        size: 17,
+                        variant: TextVariant.semiBold,
                         color: colors.onSurface,
                       ),
                     ),
@@ -110,8 +110,8 @@ class _AnymeXHeroSliderState extends State<AnymeXHeroSlider> {
                 curve: _isDragging ? Curves.easeOutCubic : _springCurve,
                 child: M3EShapeContainer(
                   kind: widget.badgeShape,
-                  width: 48,
-                  height: 48,
+                  width: 44,
+                  height: 44,
                   color: colors.primary,
                   child: Center(
                     child: AnimatedSwitcher(
@@ -139,7 +139,7 @@ class _AnymeXHeroSliderState extends State<AnymeXHeroSlider> {
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 6),
           AnymeXSliderM3(
             value: widget.value.clamp(widget.min, widget.max),
             min: widget.min,

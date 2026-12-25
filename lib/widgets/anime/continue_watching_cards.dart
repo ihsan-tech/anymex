@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/settings/methods.dart';
 import 'package:anymex/screens/library/widgets/history_model.dart';
 import 'package:anymex/utils/theme_extensions.dart';
@@ -26,7 +27,7 @@ class ContinueWatchingCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12.multiplyRadius()),
       ),
       clipBehavior: Clip.antiAlias,
-      color: colorScheme.surfaceContainer.opaque(0.4),
+      color: context.lookCard,
       child: AnymexOnTap(
         onTap: media.onTap,
         child: Column(

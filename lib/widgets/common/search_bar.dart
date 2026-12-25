@@ -119,7 +119,7 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
             fontFamily: 'GoogleSans',
           ),
           filled: true,
-          fillColor: theme.colorScheme.surfaceContainerHighest.opaque(0.35),
+          fillColor: context.lookRaised,
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           prefixIcon: IconButton(

@@ -598,7 +598,7 @@ Future<String?> showLoginMethodSheet({
       width: 44,
       height: 44,
       decoration: BoxDecoration(
-        color: colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
+        color: context.lookCard,
         shape: BoxShape.circle,
       ),
       child: Center(
@@ -629,7 +629,7 @@ Future<String?> showLoginMethodSheet({
             style: TileStyle.modern,
             borderRadius: radius,
             backgroundColor:
-                colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
+                context.lookCard,
             icon: option.icon,
             title: option.title,
             subtitle: option.subtitle,

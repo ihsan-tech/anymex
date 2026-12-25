@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/utils/theme_extensions.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
 import 'package:flutter/material.dart';
@@ -39,9 +40,9 @@ class AnymeXSelectableGrid<T> extends StatelessWidget {
     required this.selectedValue,
     required this.onSelected,
     this.columns,
-    this.spacing = 6,
-    this.runSpacing = 6,
-    this.itemHeight = 46,
+    this.spacing = 8,
+    this.runSpacing = 8,
+    this.itemHeight = 40,
     this.unselectedRadius = 14,
     this.selectedRadius = 999,
     this.itemPadding,
@@ -53,6 +54,15 @@ class AnymeXSelectableGrid<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (items.isEmpty) return const SizedBox.shrink();
+    // Plain words with no fixed number per row read best as wrapping pills.
+    if (columns == null &&
+        items.every((i) => i.subtitle == null && i.childBuilder == null)) {
+      return Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [for (final item in items) _buildCell(context, item)],
+      );
+    }
     final cols = columns ?? (items.length <= 2 ? items.length : 3);
     final rows = <Widget>[];
 
@@ -90,14 +100,18 @@ class AnymeXSelectableGrid<T> extends StatelessWidget {
 
     return StatefulBuilder(
       builder: (context, setCellState) {
-        final targetRadius = isPressed
-            ? BorderRadius.circular(selected ? 18 : 10)
-            : BorderRadius.circular(
-                selected ? selectedRadius : unselectedRadius);
+        final isWrapped = columns == null &&
+            item.subtitle == null &&
+            item.childBuilder == null;
+        // Tall cells are cards, low ones are pills.
+        final isCard = itemHeight > 52;
+        final targetRadius =
+            BorderRadius.circular(isCard ? 10 : itemHeight / 2);
         final duration = Duration(milliseconds: isPressed ? 90 : 220);
         const curve = _morphCurve;
-        final fgColor = selected ? colors.onPrimary : colors.onSurface;
-        final subColor = selected
+        final fgColor =
+            selected && !isCard ? colors.onPrimary : colors.onSurface;
+        final subColor = selected && !isCard
             ? colors.onPrimary.opaque(0.8, iReallyMeanIt: true)
             : colors.onSurfaceVariant;
 
@@ -121,15 +135,19 @@ class AnymeXSelectableGrid<T> extends StatelessWidget {
               height: itemHeight,
               padding: itemPadding ??
                   EdgeInsets.symmetric(
-                    horizontal: item.subtitle != null ? 16 : 8,
+                    horizontal: item.subtitle != null || isWrapped ? 16 : 8,
                   ),
-              alignment: contentAlignment,
+              alignment: isWrapped ? null : contentAlignment,
               decoration: BoxDecoration(
-                color: selected
-                    ? colors.primary
-                    : colors.surfaceContainerHighest
-                        .opaque(0.5, iReallyMeanIt: true),
+                color: isCard
+                    ? (selected ? context.lookRaised : context.lookCard)
+                    : (selected ? colors.primary : Colors.transparent),
                 borderRadius: targetRadius,
+                border: Border.all(
+                  color: isCard
+                      ? (selected ? colors.primary : Colors.transparent)
+                      : (selected ? colors.primary : context.lookOutline),
+                ),
               ),
               child: item.childBuilder != null
                   ? item.childBuilder!(context, selected)

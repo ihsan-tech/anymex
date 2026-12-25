@@ -1,5 +1,6 @@
 // ignore_for_file: depend_on_referenced_packages, use_build_context_synchronously
 
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/database/database.dart';
 import 'package:anymex/utils/function.dart';
 import 'package:anymex/utils/logger.dart';
@@ -665,10 +666,12 @@ class _LiquidPreviewPageState extends State<LiquidPreviewPage> {
                                   decoration: BoxDecoration(
                                     color: blurStyle == 0
                                         ? colorScheme.primary
-                                        : colorScheme.surfaceContainerHighest
-                                            .withValues(alpha: 0.5),
+                                        : Colors.transparent,
                                     borderRadius: BorderRadius.circular(12),
-                                  ),
+                                  border: Border.all(
+                      color: blurStyle == 0
+                          ? colorScheme.primary
+                          : context.lookOutline),),
                                   alignment: Alignment.center,
                                   child: AnymeXText(
                                     Get.context!.l10n.gaussianBlur,
@@ -697,10 +700,12 @@ class _LiquidPreviewPageState extends State<LiquidPreviewPage> {
                                   decoration: BoxDecoration(
                                     color: blurStyle == 1
                                         ? colorScheme.primary
-                                        : colorScheme.surfaceContainerHighest
-                                            .withValues(alpha: 0.5),
+                                        : Colors.transparent,
                                     borderRadius: BorderRadius.circular(12),
-                                  ),
+                                  border: Border.all(
+                      color: blurStyle == 1
+                          ? colorScheme.primary
+                          : context.lookOutline),),
                                   alignment: Alignment.center,
                                   child: AnymeXText(
                                     Get.context!.l10n.fluidMesh,

@@ -350,7 +350,7 @@ class _HistoryEditorState extends State<HistoryEditor> {
             child: LinearProgressIndicator(
               value: progress,
               backgroundColor:
-                  context.colors.surfaceContainerHighest.withOpacity(0.4),
+                  context.lookRaised,
               valueColor: AlwaysStoppedAnimation<Color>(
                 context.colors.primary,
               ),
@@ -443,7 +443,7 @@ class _HistoryEditorState extends State<HistoryEditor> {
             child: LinearProgressIndicator(
               value: progress,
               backgroundColor:
-                  context.colors.surfaceContainerHighest.withOpacity(0.4),
+                  context.lookRaised,
               valueColor: AlwaysStoppedAnimation<Color>(
                 context.colors.primary,
               ),

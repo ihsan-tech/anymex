@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/database/comments/model/commentum_role.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_bottomsheet.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
@@ -587,8 +588,7 @@ class _CommentsRepliesSheetState extends State<CommentsRepliesSheet> {
                         // Pinned Original Comment Header Card
                         AnymeXContainer(
                           padding: const EdgeInsets.all(12),
-                          color: colorScheme.surfaceContainerHighest
-                              .withValues(alpha: 0.2),
+                          color: context.lookRaised,
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: colorScheme.outlineVariant
@@ -692,8 +692,7 @@ class _CommentsRepliesSheetState extends State<CommentsRepliesSheet> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 12),
                         decoration: BoxDecoration(
-                          color: colorScheme.surfaceContainerHighest
-                              .opaque(0.2, iReallyMeanIt: true),
+                          color: context.lookRaised,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: AnymeXText(

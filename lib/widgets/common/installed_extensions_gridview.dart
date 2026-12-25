@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/source/source_controller.dart';
 import 'package:anymex/screens/search/source_search_page.dart';
 import 'package:anymex/utils/function.dart';
@@ -236,8 +237,7 @@ class _ExtensionCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(12.0),
         decoration: BoxDecoration(
-          color: theme.colorScheme.surfaceContainerHighest
-              .opaque(0.35, iReallyMeanIt: true),
+          color: context.lookRaised,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Row(

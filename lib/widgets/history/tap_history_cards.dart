@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:get/get.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/settings/methods.dart';
@@ -181,7 +182,7 @@ class NewEpisodeReleaseCard extends StatelessWidget {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: colorScheme.surfaceContainerHighest.opaque(0.6, iReallyMeanIt: true),
+                                  color: context.lookRaised,
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: AnymeXText(

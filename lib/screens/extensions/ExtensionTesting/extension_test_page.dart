@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/source/source_controller.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/screens/other_features.dart';
@@ -220,7 +221,7 @@ class _ExtensionTestPageState extends State<ExtensionTestPage> {
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
                 color:
-                    colors.surfaceContainer.opaque(0.42, iReallyMeanIt: true),
+                    context.lookCard,
                 borderRadius: BorderRadius.circular(18),
               ),
               child: Center(
@@ -381,7 +382,7 @@ class _ExtensionTestPageState extends State<ExtensionTestPage> {
           width: double.infinity,
           padding: const EdgeInsets.symmetric(vertical: 36, horizontal: 20),
           decoration: BoxDecoration(
-            color: colors.surfaceContainer.opaque(0.42, iReallyMeanIt: true),
+            color: context.lookCard,
             borderRadius: BorderRadius.circular(18),
           ),
           child: Column(

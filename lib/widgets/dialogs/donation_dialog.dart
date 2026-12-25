@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/database/data_keys/keys.dart';
 import 'package:anymex/screens/settings/sub_settings/settings_donation.dart';
@@ -123,8 +124,7 @@ class DonationDialog extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: context.colors.surfaceContainerHighest
-            .opaque(0.5, iReallyMeanIt: true),
+        color: context.lookRaised,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(

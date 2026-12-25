@@ -351,8 +351,7 @@ class AnimeStats extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                 decoration: BoxDecoration(
-                  color: colorScheme.surfaceContainerHighest
-                      .opaque(0.4, iReallyMeanIt: true),
+                  color: context.lookRaised,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Row(

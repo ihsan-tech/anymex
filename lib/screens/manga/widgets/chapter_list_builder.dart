@@ -925,9 +925,12 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
                   height: 46,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: data.isSelected ? colors.primary : context.lookRaised,
+                    color: data.isSelected ? colors.primary : Colors.transparent,
                     borderRadius: BorderRadius.circular(8),
-                  ),
+                  border: Border.all(
+                      color: data.isSelected
+                          ? colors.primary
+                          : context.lookOutline),),
                   child: AnymeXText.semiBold(
                     chNum,
                     size: 14,
@@ -1009,9 +1012,12 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
           decoration: BoxDecoration(
             color: data.isSelected
                 ? colors.primary
-                : context.lookCard,
+                : Colors.transparent,
             borderRadius: BorderRadius.circular(10),
-          ),
+          border: Border.all(
+                      color: data.isSelected
+                          ? colors.primary
+                          : context.lookOutline),),
           child: Stack(
             alignment: Alignment.center,
             children: [
@@ -1073,9 +1079,12 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
                   height: 46,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: data.isSelected ? colors.primary : context.lookRaised,
+                    color: data.isSelected ? colors.primary : Colors.transparent,
                     borderRadius: BorderRadius.circular(8),
-                  ),
+                  border: Border.all(
+                      color: data.isSelected
+                          ? colors.primary
+                          : context.lookOutline),),
                   child: AnymeXText.semiBold(
                     chapter.formattedNumber,
                     size: 14,

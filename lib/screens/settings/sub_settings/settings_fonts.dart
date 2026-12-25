@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/controllers/theme.dart';
 import 'package:anymex/utils/external_font_loader.dart';
@@ -112,7 +113,7 @@ class _SettingsFontsState extends State<SettingsFonts> {
 
     return AnymeXContainer(
       useIosBorder: true,
-      color: colors.surfaceContainerHighest.withValues(alpha: 0.35),
+      color: context.lookRaised,
       borderRadius: BorderRadius.circular(10),
       padding: const EdgeInsets.all(18),
       child: Column(
@@ -235,9 +236,12 @@ class _SettingsFontsState extends State<SettingsFonts> {
                       decoration: BoxDecoration(
                         color: isSelected
                             ? colors.primary
-                            : colors.surfaceContainerHighest.withValues(alpha: 0.4),
+                            : Colors.transparent,
                         borderRadius: BorderRadius.circular(10),
-                      ),
+                      border: Border.all(
+                      color: isSelected
+                          ? colors.primary
+                          : context.lookOutline),),
                       child: AnymeXText.semiBold(
                         p.label,
                         size: 12,

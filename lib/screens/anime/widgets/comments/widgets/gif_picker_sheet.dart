@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -355,8 +356,7 @@ class _GifPickerSheetState extends State<GifPickerSheet> {
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
                 child: AnymeXContainer(
                   height: 42,
-                  color: colorScheme.surfaceContainerHighest
-                      .withValues(alpha: 0.4),
+                  color: context.lookRaised,
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
                     color: colorScheme.outlineVariant.withValues(alpha: 0.3),
@@ -443,8 +443,7 @@ class _GifPickerSheetState extends State<GifPickerSheet> {
                     Expanded(
                       child: AnymeXContainer(
                         height: 42,
-                        color: colorScheme.surfaceContainerHighest
-                            .withValues(alpha: 0.4),
+                        color: context.lookRaised,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                           color: colorScheme.outlineVariant

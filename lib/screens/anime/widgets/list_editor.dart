@@ -632,8 +632,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
         ],
         decoration: InputDecoration(
           filled: true,
-          fillColor: context.colors.surfaceContainerHighest
-              .opaque(0.55, iReallyMeanIt: true),
+          fillColor: context.lookRaised,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide.none,
@@ -707,8 +706,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
                           ? context.l10n.listEditorChaptersRead
                           : context.l10n.listEditorEpisodesWatched,
                       size: 12.5,
-                      variant: TextVariant.semiBold,
-                      color: colors.primary,
+                      color: context.lookMuted,
                     ),
                     const SizedBox(height: 2),
                     InkWell(
@@ -741,7 +739,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
                                 key: ValueKey<int>(_localProgress),
                                 style: TextStyle(
                                   fontFamily: 'GoogleSans',
-                                  fontSize: 36,
+                                  fontSize: 28,
                                   fontWeight: FontWeight.w600,
                                   height: 1.05,
                                   color: colors.onSurface,
@@ -766,12 +764,8 @@ class _ListEditorModalState extends State<ListEditorModal> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Material(
-                    color: colors.surfaceContainerHighest
-                        .opaque(0.65, iReallyMeanIt: true),
-                    borderRadius: const BorderRadius.horizontal(
-                      left: Radius.circular(10),
-                      right: Radius.circular(8),
-                    ),
+                    color: context.lookRaised,
+                    borderRadius: BorderRadius.circular(24),
                     clipBehavior: Clip.antiAlias,
                     child: InkWell(
                       onTap: _localProgress > 0
@@ -794,10 +788,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
                   const SizedBox(width: 4),
                   Material(
                     color: colors.primary,
-                    borderRadius: const BorderRadius.horizontal(
-                      left: Radius.circular(8),
-                      right: Radius.circular(10),
-                    ),
+                    borderRadius: BorderRadius.circular(24),
                     clipBehavior: Clip.antiAlias,
                     child: InkWell(
                       onTap: (max == null || _localProgress < max)
@@ -827,8 +818,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
               value: pct,
               minHeight: 4,
               color: colors.primary,
-              backgroundColor: colors.surfaceContainerHighest
-                  .opaque(0.6, iReallyMeanIt: true),
+              backgroundColor: context.lookRaised,
               waveAmplitude: 2.5,
               wavelength: 28,
             ),
@@ -844,8 +834,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
                   color: colors.onSurfaceVariant,
                 ),
                 Material(
-                  color: colors.surfaceContainerHighest
-                      .opaque(0.65, iReallyMeanIt: true),
+                  color: context.lookRaised,
                   shape: const StadiumBorder(),
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
@@ -900,7 +889,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
         decoration: BoxDecoration(
           color:
               context.lookCard,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -908,8 +897,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
             AnymeXText(
               label,
               size: 12,
-              variant: TextVariant.semiBold,
-              color: colors.primary,
+              color: context.lookMuted,
             ),
             const SizedBox(height: 4),
             AnymeXText(
@@ -925,9 +913,8 @@ class _ListEditorModalState extends State<ListEditorModal> {
               children: [
                 Expanded(
                   child: Material(
-                    color: colors.surfaceContainerHighest
-                        .opaque(0.65, iReallyMeanIt: true),
-                    borderRadius: BorderRadius.circular(14),
+                    color: context.lookRaised,
+                    borderRadius: BorderRadius.circular(19),
                     clipBehavior: Clip.antiAlias,
                     child: InkWell(
                       onTap: onToday,
@@ -947,9 +934,8 @@ class _ListEditorModalState extends State<ListEditorModal> {
                 ),
                 const SizedBox(width: 6),
                 Material(
-                  color: colors.surfaceContainerHighest
-                      .opaque(0.65, iReallyMeanIt: true),
-                  borderRadius: BorderRadius.circular(10),
+                  color: context.lookRaised,
+                  borderRadius: BorderRadius.circular(19),
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
                     onTap: onPick,
@@ -981,9 +967,9 @@ class _ListEditorModalState extends State<ListEditorModal> {
       value: _localRepeat,
       min: 0,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(10),
       backgroundColor:
-          colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
+          context.lookRaised,
       onChanged: (val) => setState(() => _localRepeat = val),
     );
   }
@@ -995,7 +981,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: context.lookCard,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1016,8 +1002,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
                 ),
             decoration: InputDecoration(
               filled: true,
-              fillColor: colors.surfaceContainerHighest
-                  .opaque(0.45, iReallyMeanIt: true),
+              fillColor: context.lookRaised,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide.none,
@@ -1039,7 +1024,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: context.lookCard,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         children: [
@@ -1080,7 +1065,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: context.lookCard,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1413,10 +1398,10 @@ class _ListEditorModalState extends State<ListEditorModal> {
           borderRadius: BorderRadius.circular(10),
           child: AnymeXImage(
             imageUrl: widget.media.poster,
-            width: 48,
-            height: 64,
+            width: 56,
+            height: 80,
             fit: BoxFit.cover,
-            radius: 12,
+            radius: 0,
           ),
         ),
         const SizedBox(width: 14),
@@ -1429,54 +1414,14 @@ class _ListEditorModalState extends State<ListEditorModal> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 size: 17,
-                variant: TextVariant.bold,
+                variant: TextVariant.semiBold,
                 color: colors.onSurface,
               ),
-              const SizedBox(height: 6),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: colors.primary.opaque(0.18, iReallyMeanIt: true),
-                      borderRadius: countLabel != null
-                          ? const BorderRadius.horizontal(
-                              left: Radius.circular(12),
-                              right: Radius.circular(4),
-                            )
-                          : BorderRadius.circular(12),
-                    ),
-                    child: AnymeXText(
-                      typeLabel,
-                      size: 11.5,
-                      variant: TextVariant.bold,
-                      color: colors.primary,
-                    ),
-                  ),
-                  if (countLabel != null) ...[
-                    const SizedBox(width: 2),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: colors.surfaceContainerHighest
-                            .opaque(0.7, iReallyMeanIt: true),
-                        borderRadius: const BorderRadius.horizontal(
-                          left: Radius.circular(4),
-                          right: Radius.circular(12),
-                        ),
-                      ),
-                      child: AnymeXText(
-                        countLabel,
-                        size: 11.5,
-                        variant: TextVariant.semiBold,
-                        color: colors.onSurface,
-                      ),
-                    ),
-                  ],
-                ],
+              const SizedBox(height: 3),
+              AnymeXText(
+                countLabel == null ? typeLabel : '$typeLabel • $countLabel',
+                size: 12.5,
+                color: context.lookMuted,
               ),
             ],
           ),
@@ -1484,7 +1429,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
         const SizedBox(width: 10),
         Material(
           color:
-              colors.surfaceContainerHighest.opaque(0.6, iReallyMeanIt: true),
+              context.lookRaised,
           shape: const CircleBorder(),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
@@ -1664,8 +1609,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
             height: 44,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             decoration: BoxDecoration(
-              color: colors.surfaceContainerHighest
-                  .opaque(0.65, iReallyMeanIt: true),
+              color: context.lookRaised,
               borderRadius: BorderRadius.circular(22),
             ),
             alignment: Alignment.center,
@@ -1951,17 +1895,17 @@ class _ListEditorModalState extends State<ListEditorModal> {
           child: InkWell(
             customBorder: const CircleBorder(),
             onTap: actionsDisabled ? null : () => _confirmDelete(context),
-            child: M3EShapeContainer(
-              kind: M3EShapeKind.cookie9Sided,
+            child: Container(
               width: 52,
               height: 52,
-              color: colors.tertiary,
-              child: Center(
-                child: Icon(
-                  Icons.delete_outline_rounded,
-                  color: colors.onTertiary,
-                  size: 22,
-                ),
+              decoration: BoxDecoration(
+                color: colors.errorContainer,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.delete_outline_rounded,
+                color: colors.error,
+                size: 22,
               ),
             ),
           ),

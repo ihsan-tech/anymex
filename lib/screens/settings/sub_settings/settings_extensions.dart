@@ -239,8 +239,7 @@ class _SettingsExtensionsState extends State<SettingsExtensions> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
-            color: colors.surfaceContainerHighest
-                .opaque(0.7, iReallyMeanIt: true),
+            color: context.lookRaised,
             borderRadius: const BorderRadius.horizontal(
               left: Radius.circular(4),
               right: Radius.circular(12),

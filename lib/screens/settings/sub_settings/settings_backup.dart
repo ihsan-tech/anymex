@@ -338,8 +338,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
           ),
         ),
         AnymeXContainer(
-          color: theme.colorScheme.surfaceContainer
-              .opaque(0.45, iReallyMeanIt: true),
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(18.0),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -461,8 +460,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
         ),
         if (info == null)
           AnymeXContainer(
-            color: theme.colorScheme.surfaceContainer
-                .opaque(0.45, iReallyMeanIt: true),
+            color: context.lookCard,
             borderRadius: BorderRadius.circular(18.0),
             child: Column(
               mainAxisSize: MainAxisSize.min,

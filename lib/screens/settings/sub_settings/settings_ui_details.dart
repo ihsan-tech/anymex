@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'dart:ui';
@@ -414,8 +415,7 @@ class _SettingsUiDetailsState extends State<SettingsUiDetails> {
                     key: ValueKey(item.id),
                     margin: const EdgeInsets.symmetric(vertical: 4),
                     decoration: BoxDecoration(
-                      color: theme.colorScheme.surfaceContainerHigh
-                          .withValues(alpha: 0.5),
+                      color: context.lookRaised,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: ListTile(
@@ -734,8 +734,7 @@ class _SettingsUiDetailsState extends State<SettingsUiDetails> {
                               height: 50,
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
-                                color: colors.surfaceContainerHighest
-                                    .opaque(0.4, iReallyMeanIt: true),
+                                color: context.lookRaised,
                                 borderRadius: const BorderRadius.horizontal(
                                   left: Radius.circular(5),
                                   right: Radius.circular(10),
@@ -777,8 +776,7 @@ class _SettingsUiDetailsState extends State<SettingsUiDetails> {
                           width: double.infinity,
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: colors.surfaceContainerHighest
-                                .opaque(0.3, iReallyMeanIt: true),
+                            color: context.lookRaised,
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Column(

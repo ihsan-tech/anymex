@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 
@@ -92,7 +93,7 @@ class SettingsSheet extends StatelessWidget {
         width: 44,
         height: 44,
         decoration: BoxDecoration(
-          color: colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
+          color: context.lookCard,
           shape: BoxShape.circle,
         ),
         child: Center(
@@ -231,7 +232,7 @@ class SettingsSheet extends StatelessWidget {
         isLoggedIn && currentService == ServicesType.anilist;
 
     return Material(
-      color: colors.surfaceContainer.opaque(0.55, iReallyMeanIt: true),
+      color: context.lookCard,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
         side: BorderSide(
@@ -274,8 +275,7 @@ class SettingsSheet extends StatelessWidget {
                           imageUrl: avatar,
                         )
                       : ColoredBox(
-                          color: colors.surfaceContainerHighest
-                              .opaque(0.7, iReallyMeanIt: true),
+                          color: context.lookRaised,
                           child: Center(
                             child: Icon(
                               Icons.person_rounded,
@@ -349,8 +349,7 @@ class SettingsSheet extends StatelessWidget {
                   clipBehavior: Clip.none,
                   children: [
                     Material(
-                      color: colors.surfaceContainerHighest
-                          .opaque(0.7, iReallyMeanIt: true),
+                      color: context.lookRaised,
                       borderRadius: notifRadius,
                       clipBehavior: Clip.antiAlias,
                       child: InkWell(

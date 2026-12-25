@@ -718,8 +718,7 @@ class _DownloadedMediaViewState extends State<DownloadedMediaView> {
           height: height,
           padding: padding,
           decoration: BoxDecoration(
-            color: colors.surfaceContainerHighest
-                .opaque(0.45, iReallyMeanIt: true),
+            color: context.lookRaised,
             borderRadius: borderRadius,
             border: AnymeXBorder.boxBorder(context),
           ),

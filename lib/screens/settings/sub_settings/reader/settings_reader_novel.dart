@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 
 import 'package:anymex/database/data_keys/keys.dart';
@@ -178,7 +179,7 @@ class _SettingsReaderNovelState extends State<SettingsReaderNovel> {
     return AnymeXContainer(
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(14),
-      color: colors.surfaceContainer.opaque(0.45),
+      color: context.lookCard,
       borderRadius: BorderRadius.circular(10),
       border: Border.all(color: colors.outline.opaque(0.16)),
       child: Column(

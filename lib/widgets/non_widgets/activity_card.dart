@@ -1067,8 +1067,7 @@ class _ActivityAnilistCardState extends State<_ActivityAnilistCard> {
             height: 92,
             width: 260,
             decoration: BoxDecoration(
-              color: context.theme.colorScheme.surfaceContainerHighest
-                  .withOpacity(0.42),
+              color: context.lookRaised,
               borderRadius: BorderRadius.circular(10),
             ),
           );
@@ -1102,8 +1101,7 @@ class _ActivityAnilistCardState extends State<_ActivityAnilistCard> {
             width: 260,
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: context.theme.colorScheme.surfaceContainerHighest
-                  .withOpacity(0.52),
+              color: context.lookRaised,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Row(

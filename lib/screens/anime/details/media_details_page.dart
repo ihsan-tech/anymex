@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:ui';
 import 'package:anymex/database/isar_models/episode.dart';
@@ -1117,8 +1118,7 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
-                color: colorScheme.surfaceContainerHighest
-                    .opaque(0.25, iReallyMeanIt: true),
+                color: context.lookRaised,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Row(
@@ -1310,7 +1310,7 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 12),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       color:
-          colorScheme.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
+          context.lookRaised,
       borderRadius: BorderRadius.circular(10),
       border: Border.all(
         color: colorScheme.onSurface.opaque(0.08, iReallyMeanIt: true),

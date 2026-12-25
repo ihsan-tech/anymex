@@ -1004,7 +1004,7 @@ class _SettingsPlayerControlsState extends State<SettingsPlayerControls> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             child: AnymeXContainer(
               padding: const EdgeInsets.all(16),
-              color: colors.surfaceContainer.opaque(0.35),
+              color: context.lookCard,
               borderRadius: BorderRadius.circular(14),
               child: const Center(
                 child: AnymeXText(

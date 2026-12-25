@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:anymex/database/kv_helper.dart';
@@ -170,8 +171,7 @@ class _FpsMeterState extends State<FpsMeter> {
                   right: 3.5,
                 ),
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.surfaceContainerHighest
-                      .withValues(alpha: isDark ? 0.88 : 0.94),
+                  color: context.lookRaised,
                   borderRadius: BorderRadius.circular(999),
                   border: Border.all(
                     color: theme.colorScheme.outlineVariant

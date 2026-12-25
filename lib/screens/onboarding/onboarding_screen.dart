@@ -1,3 +1,5 @@
+import 'package:anymex/widgets/anymex_widgets/anymex_image.dart';
+import 'package:anymex/widgets/common/round_button.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 
@@ -73,7 +75,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   bool _autoComplete = true;
 
   bool get _hasPermissionsStep => Platform.isAndroid;
-  int get _totalSteps => _hasPermissionsStep ? 4 : 3;
+  int get _totalSteps => _hasPermissionsStep ? 5 : 4;
 
   static const List<
       ({
@@ -353,35 +355,119 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   }
 
   Widget _buildStepHeader({
-    required String eyebrow,
     required String title,
     required String subtitle,
   }) {
-    final colors = context.colors;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return SizedBox(
+      width: double.infinity,
+      child: Column(
+        children: [
+          AnymeXText.semiBold(
+            title,
+            size: 26,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+          ),
+          const SizedBox(height: 8),
+          AnymeXText(
+            subtitle,
+            size: 13.5,
+            color: context.lookMuted,
+            textAlign: TextAlign.center,
+            maxLines: 3,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildGroupTitle(String text) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: AnymeXText(text, size: 13, color: context.lookMuted),
+      );
+
+  /// First page: posters behind the logo, or a soft glow until they load.
+  Widget _buildWelcomeStep() {
+    final background = Theme.of(context).colorScheme.surface;
+    return Stack(
+      fit: StackFit.expand,
       children: [
-        AnymeXText(
-          eyebrow,
-          size: 12.5,
-          variant: TextVariant.bold,
-          color: colors.primary,
+        const _WelcomePosters(),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                background.withValues(alpha: 0.1),
+                background.withValues(alpha: 0.55),
+                background,
+              ],
+              stops: const [0, 0.4, 0.64],
+            ),
+          ),
         ),
-        const SizedBox(height: 6),
-        AnymeXText(
-          title,
-          size: 26,
-          variant: TextVariant.bold,
-          color: colors.onSurface,
-        ),
-        const SizedBox(height: 6),
-        AnymeXText(
-          subtitle,
-          size: 13.5,
-          color: colors.onSurfaceVariant,
-          maxLines: 3,
+        SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                AnymeXAnimatedLogo(size: 76, color: context.colors.onSurface),
+                const SizedBox(height: 14),
+                AnymeXText.semiBold(
+                  context.l10n.welcomeToAnymex,
+                  size: 28,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 8),
+                AnymeXText(
+                  context.l10n.onboardingTagline,
+                  size: 14,
+                  color: context.lookMuted,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                ),
+                const SizedBox(height: 26),
+                _buildMainButton(context.l10n.getStarted, _goNext),
+                const SizedBox(height: 6),
+                TextButton.icon(
+                  onPressed: () => navigate(() => const BackupRestorePage()),
+                  style: TextButton.styleFrom(
+                    foregroundColor: context.colors.onSurface,
+                    minimumSize: const Size(120, 48),
+                  ),
+                  icon: const Icon(Icons.folder_outlined, size: 18),
+                  label: AnymeXText.semiBold(
+                    context.l10n.onboardingRestoreBackup,
+                    size: 14,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ],
+    );
+  }
+
+  Widget _buildMainButton(String label, VoidCallback onTap) {
+    return SizedBox(
+      width: double.infinity,
+      height: 54,
+      child: FilledButton(
+        onPressed: onTap,
+        style: FilledButton.styleFrom(
+          backgroundColor: context.colors.primary,
+          foregroundColor: context.colors.onPrimary,
+          shape: const StadiumBorder(),
+        ),
+        child: AnymeXText.semiBold(
+          label,
+          size: 15,
+          color: context.colors.onPrimary,
+        ),
+      ),
     );
   }
 
@@ -400,60 +486,16 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Center(
-            child: SizedBox(
-              width: 88,
-              height: 88,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  RotationTransition(
-                    turns: _logoSpinController,
-                    child: M3EShapeContainer(
-                      kind: M3EShapeKind.cookie9Sided,
-                      width: 88,
-                      height: 88,
-                      color: colors.primary.opaque(0.18, iReallyMeanIt: true),
-                      child: const SizedBox.shrink(),
-                    ),
-                  ),
-                  const AnymeXAnimatedLogo(size: 46),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 18),
-          Center(
-            child: AnymeXText(
-              context.l10n.welcomeToAnymex,
-              size: 28,
-              variant: TextVariant.bold,
-              color: colors.onSurface,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Center(
-            child: AnymeXText(
-              context.l10n.onboardingTagline,
-              size: 13.5,
-              color: colors.onSurfaceVariant,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-            ),
+          _buildStepHeader(
+            title: context.l10n.appearance,
+            subtitle: context.l10n.onboardingTagline,
           ),
           const SizedBox(height: 22),
           _buildCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AnymeXText(
-                  context.l10n.appearance,
-                  size: 13,
-                  variant: TextVariant.bold,
-                  color: colors.primary,
-                ),
-                const SizedBox(height: 10),
+                _buildGroupTitle(context.l10n.appearance),
                 AnymeXSelectableGrid<String>(
                   columns: 3,
                   itemHeight: 44,
@@ -487,13 +529,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   },
                 ),
                 const SizedBox(height: 14),
-                AnymeXText(
-                  context.l10n.onboardingColorTheme,
-                  size: 13,
-                  variant: TextVariant.bold,
-                  color: colors.primary,
-                ),
-                const SizedBox(height: 10),
+                _buildGroupTitle(context.l10n.onboardingColorTheme),
                 AnymeXSelectableGrid<String>(
                   columns: 2,
                   itemHeight: 42,
@@ -622,19 +658,17 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildStepHeader(
-            eyebrow: context.l10n.onboardingTrackerEyebrow,
             title: context.l10n.onboardingChooseServiceTitle,
             subtitle: context.l10n.onboardingChooseServiceSubtitle,
           ),
           const SizedBox(height: 20),
           _buildCard(
+            padding: EdgeInsets.zero,
             child: AnymeXSelectableGrid<ServicesType>(
               columns: 2,
-              spacing: 8,
-              runSpacing: 8,
-              itemHeight: 58,
-              unselectedRadius: 16,
-              selectedRadius: 999,
+              spacing: 10,
+              runSpacing: 10,
+              itemHeight: 60,
               itemPadding: const EdgeInsets.symmetric(horizontal: 12),
               selectedValue: _selectedService,
               onSelected: (type) {
@@ -649,17 +683,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         ? context.l10n.onboardingLocalOnly
                         : opt.label,
                     childBuilder: (context, selected) => Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Container(
                           width: 30,
                           height: 30,
                           decoration: BoxDecoration(
-                            color: selected
-                                ? colors.onPrimary
-                                    .opaque(0.2, iReallyMeanIt: true)
-                                : colors.surfaceContainerHighest
-                                    .opaque(0.65, iReallyMeanIt: true),
+                            color: context.lookRaised,
                             borderRadius: BorderRadius.circular(10),
                           ),
                           clipBehavior: Clip.antiAlias,
@@ -672,18 +701,14 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                                     errorBuilder: (_, __, ___) => Icon(
                                       opt.fallbackIcon,
                                       size: 16,
-                                      color: selected
-                                          ? colors.onPrimary
-                                          : colors.onSurface,
+                                      color: colors.onSurface,
                                     ),
                                   ),
                                 )
                               : Icon(
                                   opt.fallbackIcon,
                                   size: 17,
-                                  color: selected
-                                      ? colors.onPrimary
-                                      : colors.onSurface,
+                                  color: colors.onSurface,
                                 ),
                         ),
                         const SizedBox(width: 8),
@@ -693,11 +718,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                                 ? context.l10n.onboardingLocalOnly
                                 : opt.label,
                             size: 13,
-                            variant: selected
-                                ? TextVariant.bold
-                                : TextVariant.semiBold,
-                            color:
-                                selected ? colors.onPrimary : colors.onSurface,
+                            variant: TextVariant.semiBold,
+                            color: colors.onSurface,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -823,7 +845,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildStepHeader(
-            eyebrow: context.l10n.onboardingPersonalizeEyebrow,
             title: context.l10n.onboardingWhatDoYouTrackTitle,
             subtitle: context.l10n.onboardingWhatDoYouTrackSubtitle,
           ),
@@ -839,8 +860,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
             items: mediaChoices,
             isRadio: false,
             isSelection: true,
-            selectedBackgroundColor: colors.primary,
-            selectedForegroundColor: colors.onPrimary,
             isSelected: (item) => item.selected,
             getTitle: (item) => item.label,
             getSubtitle: (item) => item.subtitle,
@@ -869,13 +888,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AnymeXText(
-                  context.l10n.navigationLayout,
-                  size: 13,
-                  variant: TextVariant.bold,
-                  color: colors.primary,
-                ),
-                const SizedBox(height: 10),
+                _buildGroupTitle(context.l10n.navigationLayout),
                 AnymeXSelectableGrid<bool>(
                   columns: 2,
                   itemHeight: 42,
@@ -898,13 +911,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   },
                 ),
                 const SizedBox(height: 14),
-                AnymeXText(
-                  context.l10n.onboardingTileStyle,
-                  size: 13,
-                  variant: TextVariant.bold,
-                  color: colors.primary,
-                ),
-                const SizedBox(height: 10),
+                _buildGroupTitle(context.l10n.onboardingTileStyle),
                 AnymeXSelectableGrid<int>(
                   columns: 2,
                   itemHeight: 42,
@@ -964,7 +971,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildStepHeader(
-            eyebrow: context.l10n.onboardingFinalStep,
             title: context.l10n.onboardingPermissionsTitle,
             subtitle: context.l10n.onboardingPermissionsSubtitle,
           ),
@@ -1006,8 +1012,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
             children: [
               Expanded(
                 child: Material(
-                  color: colors.surfaceContainerHighest
-                      .opaque(0.35, iReallyMeanIt: true),
+                  color: context.lookRaised,
                   shape: const StadiumBorder(),
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
@@ -1044,8 +1049,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               const SizedBox(width: 10),
               Expanded(
                 child: Material(
-                  color: colors.surfaceContainerHighest
-                      .opaque(0.35, iReallyMeanIt: true),
+                  color: context.lookRaised,
                   shape: const StadiumBorder(),
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
@@ -1085,117 +1089,72 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     );
   }
 
-  Widget _buildBottomBar() {
+  Widget _buildTopBar() {
     final colors = context.colors;
-    final isLast = _currentPage == _totalSteps - 1;
-
-    return Row(
-      children: [
-        if (_currentPage > 0)
-          Material(
-            color: Colors.transparent,
-            child: InkWell(
-              customBorder: const CircleBorder(),
-              onTap: _goBack,
-              child: M3EShapeContainer(
-                kind: M3EShapeKind.cookie9Sided,
-                width: 52,
-                height: 52,
-                color: colors.surfaceContainerHighest
-                    .opaque(0.55, iReallyMeanIt: true),
-                child: Center(
-                  child: Icon(
-                    Icons.arrow_back_rounded,
-                    color: colors.onSurface,
+    return SizedBox(
+      height: 44,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var i = 1; i < _totalSteps; i++)
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOutCubic,
+                  margin: const EdgeInsets.symmetric(horizontal: 3),
+                  width: i == _currentPage ? 24 : 6,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: i == _currentPage
+                        ? colors.primary
+                        : context.lookOutline,
+                    borderRadius: BorderRadius.circular(3),
                   ),
                 ),
-              ),
-            ),
-          )
-        else
-          Material(
-            color: colors.surfaceContainerHighest
-                .opaque(0.4, iReallyMeanIt: true),
-            shape: const StadiumBorder(),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: _completeOnboarding,
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-                child: AnymeXText(
-                  context.l10n.actionSkip,
-                  size: 14,
-                  variant: TextVariant.semiBold,
-                  color: colors.onSurfaceVariant,
-                ),
-              ),
-            ),
+            ],
           ),
-        const Spacer(),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (var i = 0; i < _totalSteps; i++)
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                curve: Curves.easeOutCubic,
-                margin: const EdgeInsets.symmetric(horizontal: 3),
-                width: i == _currentPage ? 20 : 6,
-                height: 6,
-                decoration: BoxDecoration(
-                  color: i == _currentPage
-                      ? colors.primary
-                      : colors.surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(3),
+          Row(
+            children: [
+              RoundButton(
+                icon: Icons.arrow_back_ios_new_rounded,
+                iconSize: 17,
+                label: MaterialLocalizations.of(context).backButtonTooltip,
+                onTap: _goBack,
+              ),
+              const Spacer(),
+              TextButton(
+                onPressed: _completeOnboarding,
+                style: TextButton.styleFrom(
+                  foregroundColor: colors.onSurface,
+                  minimumSize: const Size(56, 44),
                 ),
+                child: AnymeXText(context.l10n.actionSkip, size: 14),
               ),
-          ],
-        ),
-        const Spacer(),
-        Material(
-          color: colors.primary,
-          shape: const StadiumBorder(),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: _goNext,
-            child: Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 24, vertical: 15),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  AnymeXText(
-                    isLast ? context.l10n.getStarted : context.l10n.actionNext,
-                    size: 14.5,
-                    variant: TextVariant.bold,
-                    color: colors.onPrimary,
-                  ),
-                  const SizedBox(width: 6),
-                  Icon(
-                    isLast
-                        ? Icons.check_rounded
-                        : Icons.arrow_forward_rounded,
-                    size: 18,
-                    color: colors.onPrimary,
-                  ),
-                ],
-              ),
-            ),
+            ],
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final isDesktop = MediaQuery.sizeOf(context).width > 600;
+    final isFirst = _currentPage == 0;
+    final isLast = _currentPage == _totalSteps - 1;
+    Widget step(Widget child) => Padding(
+          padding: EdgeInsets.fromLTRB(
+              isDesktop ? 24 : 16, 16, isDesktop ? 24 : 16, 0),
+          child: child,
+        );
     final pages = <Widget>[
-      _buildAppearanceStep(),
-      _buildTrackerStep(),
-      _buildMediaStep(),
-      if (_hasPermissionsStep) _buildPermissionsStep(),
+      _buildWelcomeStep(),
+      step(_buildAppearanceStep()),
+      step(_buildTrackerStep()),
+      step(_buildMediaStep()),
+      if (_hasPermissionsStep) step(_buildPermissionsStep()),
     ];
 
     return PopScope(
@@ -1208,37 +1167,119 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       },
       child: AnymeXScaffold(
         showHeader: false,
-        body: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: isDesktop ? 560 : double.infinity,
-              ),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: isDesktop ? 24 : 20,
-                  vertical: 20,
+        body: Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: isDesktop ? 560 : double.infinity,
+            ),
+            child: Column(
+              children: [
+                if (!isFirst)
+                  SafeArea(
+                    bottom: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 8, 0),
+                      child: _buildTopBar(),
+                    ),
+                  ),
+                Expanded(
+                  child: PageView(
+                    controller: _pageController,
+                    physics: const NeverScrollableScrollPhysics(),
+                    onPageChanged: (index) =>
+                        setState(() => _currentPage = index),
+                    children: pages,
+                  ),
                 ),
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: PageView(
-                        controller: _pageController,
-                        physics: const NeverScrollableScrollPhysics(),
-                        onPageChanged: (index) =>
-                            setState(() => _currentPage = index),
-                        children: pages,
+                if (!isFirst)
+                  SafeArea(
+                    top: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                      child: _buildMainButton(
+                        isLast
+                            ? context.l10n.getStarted
+                            : context.l10n.actionNext,
+                        _goNext,
                       ),
                     ),
-                    const SizedBox(height: 18),
-                    _buildBottomBar(),
-                  ],
-                ),
-              ),
+                  ),
+              ],
             ),
           ),
         ),
       ),
     );
+  }
+}
+
+/// A tilted wall of trending posters.
+class _WelcomePosters extends StatelessWidget {
+  const _WelcomePosters();
+
+  @override
+  Widget build(BuildContext context) {
+    final data = Get.find<ServiceHandler>().anilistService;
+    return Obx(() {
+      final posters = [
+        ...data.trendingAnimes,
+        ...data.popularAnimes,
+      ].map((m) => m.poster).where((p) => p.startsWith('http')).toSet().toList();
+      if (posters.length < 8) {
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: RadialGradient(
+              center: const Alignment(0, -0.5),
+              radius: 0.9,
+              colors: [
+                AppLook.glow.withValues(alpha: 0.38),
+                AppLook.glow.withValues(alpha: 0),
+              ],
+            ),
+          ),
+        );
+      }
+
+      return ClipRect(
+        child: OverflowBox(
+          alignment: Alignment.topCenter,
+          maxWidth: MediaQuery.sizeOf(context).width * 1.45,
+          maxHeight: double.infinity,
+          child: Transform.rotate(
+            angle: -0.14,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (var column = 0; column < 4; column++)
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                          left: 5, right: 5, top: column.isEven ? 0 : 46),
+                      child: Column(
+                        children: [
+                          for (var row = 0; row < 4; row++)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: AspectRatio(
+                                aspectRatio: 0.7,
+                                child: AnymeXImage(
+                                  imageUrl: posters[
+                                      (row * 4 + column) % posters.length],
+                                  width: double.infinity,
+                                  height: double.infinity,
+                                  radius: 10,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
+    });
   }
 }

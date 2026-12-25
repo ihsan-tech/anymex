@@ -2250,8 +2250,7 @@ Widget? buildExternalLinksCard(BuildContext context, Media media) {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
-                  color: colors.surfaceContainerHighest
-                      .opaque(0.55, iReallyMeanIt: true),
+                  color: context.lookRaised,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(

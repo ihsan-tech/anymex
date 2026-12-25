@@ -591,7 +591,7 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
                     controller: inputController, onSubmitted: (_) => addItem(),
                     decoration: InputDecoration(
                       hintText: context.l10n.newCustomListName, filled: true,
-                      fillColor: context.colors.surfaceContainer.opaque(0.72),
+                      fillColor: context.lookCard,
                       enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14),
                         borderSide: BorderSide(color: context.colors.outline.opaque(0.25))),
                       focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14),
@@ -615,7 +615,7 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
                           shrinkWrap: true, itemCount: local.length,
                           separatorBuilder: (_, __) => const SizedBox(height: 8),
                           itemBuilder: (_, index) => Material(
-                            color: context.colors.surfaceContainer.opaque(0.72),
+                            color: context.lookCard,
                             borderRadius: BorderRadius.circular(10),
                             child: ListTile(dense: true, title: AnymeXText(local[index]),
                               trailing: IconButton(
@@ -1166,7 +1166,7 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
               style: TextStyle(fontSize: 15, color: context.colors.onSurface, height: 1.35),
               decoration: InputDecoration(
                 hintText: context.l10n.writeYourAnilistBio,
-                filled: true, fillColor: context.colors.surfaceContainer.opaque(0.72),
+                filled: true, fillColor: context.lookCard,
                 enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16),
                   borderSide: BorderSide(color: context.colors.outline.opaque(0.25))),
                 focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10),

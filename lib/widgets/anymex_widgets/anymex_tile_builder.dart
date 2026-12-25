@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/utils/theme_extensions.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_section_builder.dart';
@@ -459,7 +460,7 @@ class AnymeXTileBuilder<T> extends StatelessWidget {
       }
 
       return Material(
-        color: colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
+        color: context.lookCard,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
           side: BorderSide(

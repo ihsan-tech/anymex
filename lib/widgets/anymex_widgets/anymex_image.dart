@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -421,7 +422,7 @@ class _AnymeXImageState extends State<AnymeXImage> {
     return Container(
       width: widget.width,
       height: widget.height,
-      color: Theme.of(context).colorScheme.surfaceContainerHighest.opaque(0.2),
+      color: context.lookRaised,
     );
   }
 

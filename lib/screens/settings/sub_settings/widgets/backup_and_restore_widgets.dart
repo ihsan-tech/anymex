@@ -1313,8 +1313,7 @@ class _ExportBackupSheetState extends State<ExportBackupSheet> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 14, vertical: 4),
                             decoration: BoxDecoration(
-                              color: theme.colorScheme.surfaceContainerHighest
-                                  .opaque(0.35),
+                              color: context.lookRaised,
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: Row(
@@ -1373,8 +1372,7 @@ class _ExportBackupSheetState extends State<ExportBackupSheet> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 14, vertical: 4),
                             decoration: BoxDecoration(
-                              color: theme.colorScheme.surfaceContainerHighest
-                                  .opaque(0.35),
+                              color: context.lookRaised,
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: Row(

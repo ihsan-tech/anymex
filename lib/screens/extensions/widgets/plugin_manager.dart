@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -623,7 +624,7 @@ class _PluginReleaseSheetState extends State<_PluginReleaseSheet>
                 width: double.infinity,
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: colors.surfaceContainerHigh.withOpacity(0.5),
+                  color: context.lookRaised,
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
                     color: colors.outlineVariant.withOpacity(0.3),
@@ -720,7 +721,7 @@ class _PluginReleaseSheetState extends State<_PluginReleaseSheet>
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: colors.surfaceContainer.withOpacity(0.3),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colors.outlineVariant.withOpacity(0.3),
@@ -856,7 +857,7 @@ class _PluginReleaseSheetState extends State<_PluginReleaseSheet>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.withOpacity(0.7),
+        color: context.lookRaised,
         borderRadius: BorderRadius.circular(999),
       ),
       child: AnymeXText(

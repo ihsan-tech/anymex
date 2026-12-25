@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 
@@ -360,7 +361,7 @@ class _SettingsReaderState extends State<SettingsReader> {
     return AnymeXContainer(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(14),
-      color: colors.surfaceContainer.opaque(0.45),
+      color: context.lookCard,
       borderRadius: BorderRadius.circular(10),
       border: Border.all(color: colors.outline.opaque(0.16)),
       child: Column(

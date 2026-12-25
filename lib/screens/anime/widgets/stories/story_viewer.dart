@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
@@ -514,7 +515,7 @@ class _StoryGroupViewState extends State<_StoryGroupView>
         child: Container(
           width: double.infinity,
           decoration: BoxDecoration(
-            color: colors.surfaceContainer.opaque(0.55, iReallyMeanIt: true),
+            color: context.lookCard,
             borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(36),
               topRight: Radius.circular(10),
@@ -762,7 +763,7 @@ class _StoryGroupViewState extends State<_StoryGroupView>
                     height: 48,
                     padding: const EdgeInsets.symmetric(horizontal: 18),
                     decoration: BoxDecoration(
-                      color: colors.surfaceContainer.withValues(alpha: 0.55),
+                      color: context.lookCard,
                       borderRadius: BorderRadius.circular(24),
                       border: Border.all(
                         color: colors.outlineVariant,
