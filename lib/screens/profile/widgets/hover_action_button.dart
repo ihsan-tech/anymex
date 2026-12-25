@@ -42,15 +42,6 @@ class _HoverActionButtonState extends State<HoverActionButton> {
                     color: context.theme.colorScheme.primary.withOpacity(0.5),
                   )
                 : null,
-            boxShadow: _isHovered
-                ? [
-                    BoxShadow(
-                      color: context.theme.colorScheme.primary.withOpacity(0.3),
-                      blurRadius: 10,
-                      spreadRadius: 1,
-                    )
-                  ]
-                : [],
           ),
           child: widget.child ??
               Icon(

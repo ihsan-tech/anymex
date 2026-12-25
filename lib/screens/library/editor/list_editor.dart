@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:ui';
 
@@ -78,7 +79,7 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
         style: IconButton.styleFrom(
           backgroundColor: Colors.transparent,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
           ),
           padding: const EdgeInsets.all(12),
         ),
@@ -194,14 +195,8 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
           child: Container(
             decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainer
-                  .opaque(0.45, iReallyMeanIt: true),
+              color: context.lookCard,
               borderRadius: BorderRadius.circular(18.multiplyRadius()),
-              border: Border.all(
-                color: theme.colorScheme.onSurface
-                    .opaque(0.08, iReallyMeanIt: true),
-                width: 0.8,
-              ),
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(18.multiplyRadius()),
@@ -279,14 +274,8 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 10, vertical: 8),
                               decoration: BoxDecoration(
-                                color: theme.colorScheme.surfaceContainerHighest
-                                    .opaque(0.4, iReallyMeanIt: true),
+                                color: context.lookRaised,
                                 borderRadius: rightRadius,
-                                border: Border.all(
-                                  color: theme.colorScheme.onSurface
-                                      .opaque(0.06, iReallyMeanIt: true),
-                                  width: 0.8,
-                                ),
                               ),
                               child: Icon(
                                 Icons.arrow_forward_ios_rounded,
@@ -301,8 +290,7 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: theme.colorScheme.surfaceContainerHighest
-                                .opaque(0.3, iReallyMeanIt: true),
+                            color: context.lookRaised,
                             borderRadius:
                                 BorderRadius.circular(10.multiplyRadius()),
                           ),
@@ -331,45 +319,22 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
     final isHidden = offlineStorage.isCustomListHidden(
         listData.listName, widget.type.index);
 
-    final leftRadius = BorderRadius.only(
-      topLeft: Radius.circular(18.multiplyRadius()),
-      bottomLeft: Radius.circular(18.multiplyRadius()),
-      topRight: Radius.circular(5.multiplyRadius()),
-      bottomRight: Radius.circular(5.multiplyRadius()),
-    );
-    final middleRadius = BorderRadius.circular(5.multiplyRadius());
-    final rightRadius = BorderRadius.only(
-      topRight: Radius.circular(18.multiplyRadius()),
-      bottomRight: Radius.circular(18.multiplyRadius()),
-      topLeft: Radius.circular(5.multiplyRadius()),
-      bottomLeft: Radius.circular(5.multiplyRadius()),
-    );
-
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         AnymexOnTap(
           scale: 0.92,
           onTap: () => _showRenameDialog(index),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primary.opaque(0.12, iReallyMeanIt: true),
-              borderRadius: leftRadius,
-              border: Border.all(
-                color:
-                    theme.colorScheme.primary.opaque(0.2, iReallyMeanIt: true),
-                width: 0.8,
-              ),
-            ),
+          child: SizedBox(
+            width: 40,
+            height: 40,
             child: Icon(
               Iconsax.edit,
-              color: theme.colorScheme.primary,
-              size: 16,
+              color: theme.colorScheme.onSurface,
+              size: 19,
             ),
           ),
         ),
-        const SizedBox(width: 3),
         AnymexOnTap(
           scale: 0.92,
           onTap: () async {
@@ -385,50 +350,29 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
                   : '"${listData.listName}" is now hidden from Library',
             );
           },
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            decoration: BoxDecoration(
-              color: isHidden
-                  ? Colors.amber.opaque(0.14, iReallyMeanIt: true)
-                  : theme.colorScheme.surfaceContainerHighest
-                      .opaque(0.4, iReallyMeanIt: true),
-              borderRadius: middleRadius,
-              border: Border.all(
-                color: isHidden
-                    ? Colors.amber.opaque(0.35, iReallyMeanIt: true)
-                    : theme.colorScheme.onSurface
-                        .opaque(0.08, iReallyMeanIt: true),
-                width: 0.8,
-              ),
-            ),
+          child: SizedBox(
+            width: 40,
+            height: 40,
             child: Icon(
               isHidden ? Iconsax.eye_slash : Iconsax.eye,
               color: isHidden
                   ? Colors.amber
                   : theme.colorScheme.onSurface
                       .opaque(0.65, iReallyMeanIt: true),
-              size: 16,
+              size: 19,
             ),
           ),
         ),
-        const SizedBox(width: 3),
         AnymexOnTap(
           scale: 0.92,
           onTap: () => _showDeleteDialog(index),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.error.opaque(0.12, iReallyMeanIt: true),
-              borderRadius: rightRadius,
-              border: Border.all(
-                color: theme.colorScheme.error.opaque(0.2, iReallyMeanIt: true),
-                width: 0.8,
-              ),
-            ),
+          child: SizedBox(
+            width: 40,
+            height: 40,
             child: Icon(
               Iconsax.trash,
               color: theme.colorScheme.error,
-              size: 16,
+              size: 19,
             ),
           ),
         ),
@@ -443,7 +387,7 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
       children: [
         _buildHistoryCard(theme),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -473,7 +417,7 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
               : ReorderableListView.builder(
                   onReorder: _isReordering ? _onReorder : (a, b) {},
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                   itemCount: _lists.length,
                   buildDefaultDragHandles: false,
                   itemBuilder: (context, index) {
@@ -496,8 +440,7 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
       key: ValueKey('list_$index'),
       margin: const EdgeInsets.only(bottom: 3.5),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainer
-            .opaque(0.45, iReallyMeanIt: true),
+        color: context.lookCard,
         borderRadius: radius,
         border: Border.all(
           color: isHidden
@@ -630,7 +573,7 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
           Container(
             padding: const EdgeInsets.all(32),
             decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainer.withOpacity(0.5),
+              color: context.lookCard,
               shape: BoxShape.circle,
             ),
             child: Icon(
@@ -668,10 +611,8 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
       onPressed: _showCreateListDialog,
       backgroundColor: theme.colorScheme.primary,
       foregroundColor: theme.colorScheme.onPrimary,
-      elevation: 4,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      elevation: 0,
+      shape: const StadiumBorder(),
       icon: const Icon(Icons.add_rounded),
       label: AnymeXText(
         context.l10n.newList,
@@ -725,17 +666,17 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
             color: theme.colorScheme.onSurface.opaque(0.5),
           ),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(
               color: theme.colorScheme.outline.opaque(0.3),
             ),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(color: theme.colorScheme.primary),
           ),
           filled: true,
-          fillColor: theme.colorScheme.surfaceContainer.withOpacity(0.3),
+          fillColor: context.lookCard,
         ),
       ),
       confirmText: context.l10n.rename,
@@ -789,17 +730,17 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
             color: theme.colorScheme.onSurface.opaque(0.5),
           ),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(
               color: theme.colorScheme.outline.opaque(0.3),
             ),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(color: theme.colorScheme.primary),
           ),
           filled: true,
-          fillColor: theme.colorScheme.surfaceContainer.withOpacity(0.3),
+          fillColor: context.lookCard,
         ),
       ),
       confirmText: context.l10n.create,
@@ -953,7 +894,7 @@ class __ListMediaEditorBottomSheetState
                           widget.listData.listName,
                           style: TextStyle(
                             color: colors.onSurface,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w600,
                             fontSize: 20,
                             letterSpacing: -0.4,
                           ),
@@ -991,12 +932,10 @@ class __ListMediaEditorBottomSheetState
                     child: Container(
                       height: 46,
                       decoration: BoxDecoration(
-                        color: colors.surfaceContainer.withOpacity(0.4),
+                        color: context.lookCard,
                         borderRadius: const BorderRadius.horizontal(
                             left: Radius.circular(12),
                             right: Radius.circular(5)),
-                        border:
-                            Border.all(color: colors.outline.withOpacity(0.1)),
                       ),
                       padding: const EdgeInsets.symmetric(horizontal: 14),
                       child: Row(
@@ -1048,11 +987,9 @@ class __ListMediaEditorBottomSheetState
                           width: 46,
                           height: 46,
                           decoration: BoxDecoration(
-                            border: Border.all(
-                                color: colors.outline.withOpacity(0.1)),
-                            color: colors.surfaceContainer.withOpacity(0.4),
+                            color: context.lookCard,
                             borderRadius: const BorderRadius.horizontal(
-                                right: Radius.circular(12),
+                                right: Radius.circular(10),
                                 left: Radius.circular(5)),
                           ),
                           child: Center(
@@ -1181,7 +1118,7 @@ class __ListMediaEditorBottomSheetState
                                                 style: TextStyle(
                                                   color: colors.primary,
                                                   fontSize: 10,
-                                                  fontWeight: FontWeight.w700,
+                                                  fontWeight: FontWeight.w600,
                                                 ),
                                               ),
                                             ),
@@ -1220,17 +1157,15 @@ class __ListMediaEditorBottomSheetState
               left: 0,
               right: 0,
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(10),
                 child: BackdropFilter(
                   filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 20, vertical: 12),
                     decoration: BoxDecoration(
-                      color: colors.surfaceContainer.withOpacity(0.85),
-                      border:
-                          Border.all(color: colors.outline.withOpacity(0.15)),
-                      borderRadius: BorderRadius.circular(24),
+                      color: context.lookCard,
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       children: [
@@ -1239,7 +1174,7 @@ class __ListMediaEditorBottomSheetState
                             '${_selectedItemIndices.length} selected',
                             style: TextStyle(
                               color: colors.onSurface,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w600,
                               fontSize: 14,
                             ),
                           ),
@@ -1286,9 +1221,7 @@ class __ListMediaEditorBottomSheetState
                             backgroundColor: _selectedItemIndices.isNotEmpty
                                 ? colors.error
                                 : colors.error.withOpacity(0.3),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
-                            ),
+                            shape: const StadiumBorder(),
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 16, vertical: 10),
                             elevation: 0,

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/database/data_keys/keys.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
@@ -249,12 +250,8 @@ class ChipTabs extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
           color:
-              colors.surfaceContainerHighest.opaque(0.3, iReallyMeanIt: true),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: colors.onSurface.opaque(0.08, iReallyMeanIt: true),
-            width: 0.5,
-          ),
+              context.lookCard,
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Icon(
           Iconsax.setting,

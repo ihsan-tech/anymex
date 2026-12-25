@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'package:anymex/controllers/source/source_controller.dart';
@@ -80,27 +81,10 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
 
         Widget? headerAction;
         if (totalActiveSpeed > 0) {
-          headerAction = Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
-              color: theme.primary.opaque(0.15),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: theme.primary.opaque(0.2)),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(HugeIcons.strokeRoundedFlash,
-                    size: 13, color: theme.primary),
-                const SizedBox(width: 5),
-                AnymeXText(
-                  DownloadController.formatSpeed(totalActiveSpeed),
-                  size: 11,
-                  variant: TextVariant.bold,
-                  color: theme.primary,
-                ),
-              ],
-            ),
+          headerAction = AnymeXText(
+            DownloadController.formatSpeed(totalActiveSpeed),
+            size: 13,
+            color: context.lookMuted,
           );
         }
 
@@ -193,13 +177,8 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       decoration: BoxDecoration(
-        color: theme.surfaceContainer.opaque(0.35),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: isGroupDownloading
-              ? theme.primary.opaque(0.25)
-              : theme.outline.opaque(0.12),
-        ),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -209,8 +188,8 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
             child: InkWell(
               onTap: onToggleExpand,
               borderRadius: BorderRadius.vertical(
-                top: const Radius.circular(20),
-                bottom: Radius.circular(isExpanded ? 0 : 20),
+                top: const Radius.circular(10),
+                bottom: Radius.circular(isExpanded ? 0 : 10),
               ),
               child: Padding(
                 padding: const EdgeInsets.all(14),
@@ -221,7 +200,7 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           child: group.poster != null &&
                                   group.poster!.trim().isNotEmpty
                               ? AnymeXImage(
@@ -254,128 +233,42 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
                             children: [
                               AnymeXText(
                                 group.mediaTitle,
-                                variant: TextVariant.bold,
+                                variant: TextVariant.semiBold,
                                 size: 15,
                                 maxLines: 2,
                               ),
-                              const SizedBox(height: 6),
-                              Wrap(
-                                spacing: 6,
-                                runSpacing: 4,
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 7, vertical: 2.5),
-                                    decoration: BoxDecoration(
-                                      color: group.isManga
-                                          ? theme.secondaryContainer.opaque(0.35)
-                                          : theme.primaryContainer.opaque(0.35),
-                                      borderRadius: BorderRadius.circular(7),
-                                    ),
-                                    child: AnymeXText(
-                                      group.isManga ? 'Manga' : 'Anime',
-                                      size: 10.5,
-                                      variant: TextVariant.bold,
-                                      color: group.isManga
-                                          ? theme.secondary
-                                          : theme.primary,
-                                    ),
-                                  ),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 7, vertical: 2.5),
-                                    decoration: BoxDecoration(
-                                      color: theme.surfaceContainerHighest
-                                          .opaque(0.4),
-                                      borderRadius: BorderRadius.circular(7),
-                                    ),
-                                    child: AnymeXText(
-                                      group.extensionName,
-                                      size: 10.5,
-                                      color: theme.onSurface.opaque(0.7),
-                                    ),
-                                  ),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 7, vertical: 2.5),
-                                    decoration: BoxDecoration(
-                                      color: theme.surfaceContainerHighest
-                                          .opaque(0.3),
-                                      borderRadius: BorderRadius.circular(7),
-                                    ),
-                                    child: AnymeXText(
-                                      '${group.tasks.length} ${group.isManga ? (group.tasks.length == 1 ? 'ch' : 'chs') : (group.tasks.length == 1 ? 'ep' : 'eps')}',
-                                      size: 10.5,
-                                      color: theme.onSurface.opaque(0.55),
-                                    ),
-                                  ),
-                                ],
+                              const SizedBox(height: 4),
+                              AnymeXText(
+                                [
+                                  group.extensionName,
+                                  '${group.tasks.length} ${group.isManga ? (group.tasks.length == 1 ? 'chapter' : 'chapters') : (group.tasks.length == 1 ? 'episode' : 'episodes')}',
+                                ].where((t) => t.trim().isNotEmpty).join(' • '),
+                                size: 12,
+                                maxLines: 1,
+                                color: context.lookMuted,
                               ),
-                              const SizedBox(height: 6),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 8, vertical: 3),
-                                decoration: BoxDecoration(
-                                  color: isGroupDownloading
-                                      ? theme.primary.opaque(0.12)
-                                      : (hasPausedOnly
-                                          ? theme.tertiary.opaque(0.12)
-                                          : theme.surfaceContainerHighest
-                                              .opaque(0.3)),
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      isGroupDownloading
-                                          ? HugeIcons.strokeRoundedFlash
-                                          : (hasPausedOnly
-                                              ? Icons.pause_circle_rounded
-                                              : (group.tasks
-                                                      .every((t) => t.isQueued)
-                                                  ? Icons.schedule_rounded
-                                                  : (group.tasks.every(
-                                                          (t) => t.isCompleted)
-                                                      ? Icons
-                                                          .check_circle_rounded
-                                                      : Icons.sync_rounded))),
-                                      size: 12,
-                                      color: isGroupDownloading
-                                          ? theme.primary
-                                          : (hasPausedOnly
-                                              ? theme.tertiary
-                                              : theme.onSurface.opaque(0.6)),
-                                    ),
-                                    const SizedBox(width: 4),
-                                    AnymeXText(
-                                      isGroupDownloading
-                                          ? '${DownloadController.formatSpeed(groupAvgSpeed)} avg'
-                                          : (hasPausedOnly
-                                              ? 'Paused'
-                                              : (group.tasks
-                                                      .every((t) => t.isQueued)
-                                                  ? context.l10n.queuedStatus
-                                                  : (group.tasks.every((t) =>
-                                                          t.isCompleted)
-                                                      ? 'Completed'
-                                                      : (group.tasks.any((t) =>
-                                                              t.status ==
-                                                              DownloadStatus
-                                                                  .fetchingServer)
-                                                          ? context.l10n
-                                                              .fetchingServer
-                                                          : 'Active')))),
-                                      size: 11,
-                                      variant: TextVariant.bold,
-                                      color: isGroupDownloading
-                                          ? theme.primary
-                                          : (hasPausedOnly
-                                              ? theme.tertiary
-                                              : theme.onSurface.opaque(0.7)),
-                                    ),
-                                  ],
-                                ),
+                              const SizedBox(height: 2),
+                              AnymeXText(
+                                isGroupDownloading
+                                    ? '${DownloadController.formatSpeed(groupAvgSpeed)} avg'
+                                    : (hasPausedOnly
+                                        ? 'Paused'
+                                        : (group.tasks.every((t) => t.isQueued)
+                                            ? context.l10n.queuedStatus
+                                            : (group.tasks
+                                                    .every((t) => t.isCompleted)
+                                                ? 'Completed'
+                                                : (group.tasks.any((t) =>
+                                                        t.status ==
+                                                        DownloadStatus
+                                                            .fetchingServer)
+                                                    ? context
+                                                        .l10n.fetchingServer
+                                                    : 'Active')))),
+                                size: 12,
+                                color: isGroupDownloading
+                                    ? theme.tertiary
+                                    : context.lookMuted,
                               ),
                             ],
                           ),
@@ -392,47 +285,32 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
                                     behavior: HitTestBehavior.opaque,
                                     onTap: () =>
                                         _toggleGroupPause(group, controller),
-                                    child: Container(
-                                      padding: const EdgeInsets.all(8),
-                                      decoration: BoxDecoration(
-                                        color:
-                                            theme.primaryContainer.opaque(0.3),
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: Icon(Icons.pause_rounded,
-                                          size: 16, color: theme.primary),
-                                    ),
+                                    child: SizedBox(
+                      width: 38,
+                      height: 40,
+                      child: Icon(Icons.pause_rounded, size: 20, color: theme.onSurface),
+                    ),
                                   )
                                 else if (group.canResumeAny)
                                   GestureDetector(
                                     behavior: HitTestBehavior.opaque,
                                     onTap: () =>
                                         _toggleGroupPause(group, controller),
-                                    child: Container(
-                                      padding: const EdgeInsets.all(8),
-                                      decoration: BoxDecoration(
-                                        color:
-                                            theme.primaryContainer.opaque(0.3),
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: Icon(Icons.play_arrow_rounded,
-                                          size: 16, color: theme.primary),
-                                    ),
+                                    child: SizedBox(
+                      width: 38,
+                      height: 40,
+                      child: Icon(Icons.play_arrow_rounded, size: 20, color: theme.onSurface),
+                    ),
                                   ),
-                                const SizedBox(width: 6),
                                 GestureDetector(
                                   behavior: HitTestBehavior.opaque,
                                   onTap: () =>
                                       _cancelGroup(group, controller),
-                                  child: Container(
-                                    padding: const EdgeInsets.all(8),
-                                    decoration: BoxDecoration(
-                                      color: theme.errorContainer.opaque(0.3),
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: Icon(Icons.close_rounded,
-                                        size: 16, color: theme.error),
-                                  ),
+                                  child: SizedBox(
+                      width: 38,
+                      height: 40,
+                      child: Icon(Icons.close_rounded, size: 20, color: theme.onSurface),
+                    ),
                                 ),
                               ],
                             ),
@@ -458,14 +336,13 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
                         value: group.averageProgress > 0
                             ? group.averageProgress
                             : null,
-                        backgroundColor:
-                            theme.surfaceContainerHighest.opaque(0.4),
+                        backgroundColor: context.lookOutline,
                         valueColor: AlwaysStoppedAnimation(
                           hasPausedOnly
                               ? theme.primary.opaque(0.4)
                               : theme.primary,
                         ),
-                        minHeight: 4.5,
+                        minHeight: 3,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -494,9 +371,8 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
             ),
           ),
           if (isExpanded) ...[
-            Divider(color: theme.outline.opaque(0.08), height: 1),
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+              padding: EdgeInsets.zero,
               child: Column(
                 children: group.tasks
                     .map((t) => _buildChildTaskCard(
@@ -524,12 +400,11 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
   }) {
     final theme = context.colors;
 
-    Color statusColor = theme.primary;
+    Color statusColor = context.lookMuted;
     String statusLabel = context.l10n.queuedStatus;
     IconData statusIcon = Icons.schedule_rounded;
 
     if (task.status == DownloadStatus.fetchingServer) {
-      statusColor = theme.primary;
       statusLabel = context.l10n.fetchingServerEllipsis;
       statusIcon = Icons.cloud_sync_rounded;
     } else if (task.status == DownloadStatus.awaitingServerSelection) {
@@ -542,12 +417,11 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
           : '${(task.progress * 100).toStringAsFixed(0)}%';
       statusIcon = Icons.downloading_rounded;
     } else if (task.isPaused) {
-      statusColor = theme.tertiary;
       statusLabel = context.l10n
           .pausedPercent((task.progress * 100).toStringAsFixed(0));
       statusIcon = Icons.pause_circle_rounded;
     } else if (task.isCompleted) {
-      statusColor = Colors.green.shade400;
+      statusColor = theme.tertiary;
       statusLabel = 'Completed';
       statusIcon = Icons.check_circle_rounded;
     } else if (task.isFailed) {
@@ -568,12 +442,9 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
     final taskSpeed = controller.getTaskSpeed(task.taskId);
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: const EdgeInsets.fromLTRB(14, 8, 8, 12),
       decoration: BoxDecoration(
-        color: theme.surfaceContainerHighest.opaque(0.28),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: theme.outline.opaque(0.08)),
+        border: Border(top: BorderSide(color: context.lookLine)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -597,7 +468,7 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: theme.primaryContainer.opaque(0.25),
+                          color: context.lookRaised,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: AnymeXText(
@@ -616,57 +487,40 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => controller.pauseDownload(task.taskId),
-                    child: Container(
-                      padding: const EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        color: theme.primaryContainer.opaque(0.3),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(Icons.pause_rounded,
-                          size: 14, color: theme.primary),
+                    child: SizedBox(
+                      width: 38,
+                      height: 40,
+                      child: Icon(Icons.pause_rounded, size: 20, color: theme.onSurface),
                     ),
                   )
                 else if (task.isPaused)
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => controller.resumeDownload(task.taskId),
-                    child: Container(
-                      padding: const EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        color: theme.primaryContainer.opaque(0.3),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(Icons.play_arrow_rounded,
-                          size: 14, color: theme.primary),
+                    child: SizedBox(
+                      width: 38,
+                      height: 40,
+                      child: Icon(Icons.play_arrow_rounded, size: 20, color: theme.onSurface),
                     ),
                   ),
-                const SizedBox(width: 6),
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: onCancel,
-                  child: Container(
-                    padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                      color: theme.errorContainer.opaque(0.3),
-                      shape: BoxShape.circle,
+                  child: SizedBox(
+                      width: 38,
+                      height: 40,
+                      child: Icon(Icons.close_rounded, size: 20, color: theme.onSurface),
                     ),
-                    child: Icon(Icons.close_rounded,
-                        size: 14, color: theme.error),
-                  ),
                 ),
               ] else
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: onRemove,
-                  child: Container(
-                    padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                      color: theme.surfaceContainerHighest.opaque(0.4),
-                      shape: BoxShape.circle,
+                  child: SizedBox(
+                      width: 38,
+                      height: 40,
+                      child: Icon(Icons.close_rounded, size: 20, color: theme.onSurface),
                     ),
-                    child: Icon(Icons.close_rounded,
-                        size: 14, color: theme.onSurface.opaque(0.5)),
-                  ),
                 ),
             ],
           ),
@@ -675,9 +529,9 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
             ClipRRect(
               borderRadius: BorderRadius.circular(3),
               child: LinearProgressIndicator(
-                backgroundColor: theme.surfaceContainerHighest.opaque(0.4),
+                backgroundColor: context.lookOutline,
                 valueColor: AlwaysStoppedAnimation(theme.primary),
-                minHeight: 4,
+                minHeight: 3,
               ),
             ),
             const SizedBox(height: 6),
@@ -686,13 +540,13 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
               borderRadius: BorderRadius.circular(3),
               child: LinearProgressIndicator(
                 value: task.progress,
-                backgroundColor: theme.surfaceContainerHighest.opaque(0.4),
+                backgroundColor: context.lookOutline,
                 valueColor: AlwaysStoppedAnimation(
                   task.isPaused
                       ? theme.primary.opaque(0.4)
                       : theme.primary,
                 ),
-                minHeight: 4,
+                minHeight: 3,
               ),
             ),
             const SizedBox(height: 6),
@@ -700,45 +554,28 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
             ClipRRect(
               borderRadius: BorderRadius.circular(3),
               child: LinearProgressIndicator(
-                backgroundColor: theme.surfaceContainerHighest.opaque(0.4),
+                backgroundColor: context.lookOutline,
                 valueColor: AlwaysStoppedAnimation(theme.primary.opaque(0.3)),
-                minHeight: 4,
+                minHeight: 3,
               ),
             ),
             const SizedBox(height: 6),
           ],
           Row(
             children: [
-              Icon(statusIcon, size: 13, color: statusColor),
-              const SizedBox(width: 5),
-              AnymeXText(
-                statusLabel,
-                size: 11.5,
-                color: statusColor,
-                variant: TextVariant.semiBold,
-              ),
+              if (task.isCompleted || task.isFailed) ...[
+                Icon(statusIcon, size: 14, color: statusColor),
+                const SizedBox(width: 5),
+              ],
+              AnymeXText(statusLabel, size: 12, color: statusColor),
               const Spacer(),
               if (task.isDownloading)
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
-                  decoration: BoxDecoration(
-                    color: theme.primaryContainer.opaque(0.25),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(HugeIcons.strokeRoundedFlash,
-                          size: 11, color: theme.primary),
-                      const SizedBox(width: 4),
-                      AnymeXText(
-                        DownloadController.formatSpeed(taskSpeed),
-                        size: 10.5,
-                        variant: TextVariant.bold,
-                        color: theme.primary,
-                      ),
-                    ],
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: AnymeXText(
+                    DownloadController.formatSpeed(taskSpeed),
+                    size: 12,
+                    color: context.lookMuted,
                   ),
                 ),
               if (!task.isManga &&
@@ -751,14 +588,14 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
                           task.originalTask!.availableServers),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 8, vertical: 4),
+                        horizontal: 14, vertical: 9),
                     decoration: BoxDecoration(
-                      color: theme.tertiaryContainer,
-                      borderRadius: BorderRadius.circular(6),
+                      color: theme.primary,
+                      borderRadius: BorderRadius.circular(18),
                     ),
                     child: AnymeXText(context.l10n.selectServer,
-                        size: 10.5,
-                        color: theme.onTertiaryContainer,
+                        size: 12.5,
+                        color: theme.onPrimary,
                         variant: TextVariant.bold),
                   ),
                 ),
@@ -772,13 +609,13 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
                       context, task.originalTask!),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 8, vertical: 4),
+                        horizontal: 14, vertical: 9),
                     decoration: BoxDecoration(
                       color: theme.primary,
-                      borderRadius: BorderRadius.circular(6),
+                      borderRadius: BorderRadius.circular(18),
                     ),
                     child: AnymeXText(context.l10n.selectServer,
-                        size: 10.5,
+                        size: 12.5,
                         color: theme.onPrimary,
                         variant: TextVariant.bold),
                   ),

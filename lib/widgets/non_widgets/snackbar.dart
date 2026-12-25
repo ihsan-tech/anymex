@@ -327,22 +327,6 @@ class _SnackBarWidgetState extends State<_SnackBarWidget>
           decoration: BoxDecoration(
             color: _bgColor,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: cs.outline.withOpacity(0.1),
-              width: 1,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.12),
-                blurRadius: 24,
-                offset: const Offset(0, 8),
-              ),
-              BoxShadow(
-                color: _accentColor.withOpacity(0.06),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
-              ),
-            ],
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(20),
@@ -384,7 +368,7 @@ class _SnackBarWidgetState extends State<_SnackBarWidget>
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: widget.theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       color: cs.onSurface,
                       height: 1.2,
                     ),

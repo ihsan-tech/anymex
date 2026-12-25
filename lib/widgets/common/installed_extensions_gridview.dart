@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/source/source_controller.dart';
 import 'package:anymex/screens/search/source_search_page.dart';
 import 'package:anymex/utils/function.dart';
@@ -106,11 +107,6 @@ class _InstalledExtensionsGridViewState
                   color:
                       context.colors.primary.opaque(0.12, iReallyMeanIt: true),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color:
-                        context.colors.primary.opaque(0.2, iReallyMeanIt: true),
-                    width: 0.5,
-                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -241,20 +237,14 @@ class _ExtensionCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(12.0),
         decoration: BoxDecoration(
-          color: theme.colorScheme.surfaceContainerHighest
-              .opaque(0.35, iReallyMeanIt: true),
+          color: context.lookRaised,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color:
-                theme.colorScheme.onSurface.opaque(0.08, iReallyMeanIt: true),
-            width: 0.5,
-          ),
         ),
         child: Row(
           children: [
             Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(10),
                 border: Border.all(
                   color: theme.colorScheme.onSurface
                       .opaque(0.08, iReallyMeanIt: true),

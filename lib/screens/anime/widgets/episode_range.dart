@@ -69,7 +69,7 @@ class EpisodeSortKeySelector extends StatelessWidget {
             title,
             style: TextStyle(
               fontFamily: 'GoogleSans',
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
               color: Theme.of(context).colorScheme.onSurface,
             ),
           ),

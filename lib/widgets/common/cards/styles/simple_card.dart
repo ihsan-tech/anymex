@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:get/get.dart';
 import 'package:anymex/controllers/settings/settings.dart';
@@ -85,8 +86,8 @@ class DefaultCard extends CarouselCard {
       width: cardW,
       margin: const EdgeInsets.symmetric(horizontal: 5),
       decoration: BoxDecoration(
-        color: theme.surfaceContainer.opaque(0.3, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(16),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
         border: AnymeXBorder.boxBorder(context),
       ),
       child: Column(

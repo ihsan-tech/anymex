@@ -328,7 +328,7 @@ class AnymeXTile extends StatelessWidget {
           final label = formatValue(value);
           final size = label.length > 3 ? 44.0 : 38.0;
           return M3EShapeContainer(
-            kind: M3EShapeKind.cookie9Sided,
+            kind: M3EShapeKind.circle,
             width: size,
             height: size,
             color: primary.opaque(0.14, iReallyMeanIt: true),

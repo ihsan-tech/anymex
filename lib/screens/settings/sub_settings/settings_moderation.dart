@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'package:anymex/database/comments/model/commentum_role.dart';
@@ -317,7 +318,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
         mainAxisSize: MainAxisSize.min,
         children: [
           AnymeXContainer(
-            width: 40,
+            width: 58,
             height: 4,
             margin: const EdgeInsets.only(bottom: 16),
             color: colorScheme.onSurfaceVariant.withValues(alpha: 0.3),
@@ -342,7 +343,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
                         _searchResults = [];
                       });
                     },
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 150),
                       padding: const EdgeInsets.symmetric(vertical: 12),
@@ -350,7 +351,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
                         color: _searchMode == 0
                             ? colorScheme.primary
                             : colorScheme.surface,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                           color: _searchMode == 0
                               ? colorScheme.primary
@@ -386,7 +387,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
                         _searchResults = [];
                       });
                     },
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 150),
                       padding: const EdgeInsets.symmetric(vertical: 12),
@@ -394,7 +395,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
                         color: _searchMode == 1
                             ? colorScheme.primary
                             : colorScheme.surface,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                           color: _searchMode == 1
                               ? colorScheme.primary
@@ -435,7 +436,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
                   child: Material(
                     color: Colors.transparent,
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       onTap: () {
                         setState(() => _selectedClientType = ct.$1);
                         if (_searchMode == 1 &&
@@ -452,7 +453,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
                               ? colorScheme.primary.withValues(alpha: 0.1)
                               : colorScheme.surfaceContainer
                                   .withValues(alpha: 0.5),
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: isSelected
                                 ? colorScheme.primary
@@ -544,15 +545,15 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
               filled: true,
               fillColor: colorScheme.surfaceContainerLow,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide(color: colorScheme.outlineVariant),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide(color: colorScheme.outlineVariant),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
               ),
               contentPadding:
@@ -569,9 +570,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
                 onPressed: _isSearching ? null : _performSearch,
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                  shape: const StadiumBorder(),
                 ),
                 child: _isSearching
                     ? const SizedBox(
@@ -669,11 +668,10 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
                               ),
                             );
                           },
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           child: AnymeXContainer(
                             padding: const EdgeInsets.all(12),
-                            color: colorScheme.surfaceContainer
-                                .withValues(alpha: 0.3),
+                            color: context.lookCard,
                             radius: 12,
                             child: Row(
                               children: [
@@ -825,7 +823,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                       Text(
                         context.l10n.noPendingReports,
                         style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -897,7 +895,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                     );
                   }
                 : null,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
               child: Row(
@@ -915,7 +913,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                         Text(
                           authorName,
                           style: theme.textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                         if (mediaTitle.isNotEmpty)
@@ -959,7 +957,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
             child: AnymeXContainer(
               width: double.infinity,
               padding: const EdgeInsets.all(12),
-              color: colorScheme.surfaceContainer.withValues(alpha: 0.3),
+              color: context.lookCard,
               radius: 10,
               child: AnymeXText(
                 content,
@@ -985,7 +983,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                     color:
-                        colorScheme.surfaceContainer.withValues(alpha: 0.3),
+                        context.lookCard,
                     radius: 8,
                     child: Row(
                       children: [
@@ -1081,9 +1079,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                                   color: colorScheme.primary.withOpacity(0.5)),
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 10, vertical: 6),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
+                              shape: const StadiumBorder(),
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -1106,9 +1102,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                                 color: colorScheme.error.withOpacity(0.5)),
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 6),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
+                            shape: const StadiumBorder(),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -1127,9 +1121,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                             side: BorderSide(color: colorScheme.outlineVariant),
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 6),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
+                            shape: const StadiumBorder(),
                           ),
                           child: Text(context.l10n.dismiss),
                         ),
@@ -1149,9 +1141,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                             foregroundColor: colorScheme.onPrimary,
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 14, vertical: 6),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
+                            shape: const StadiumBorder(),
                           ),
                           child: Text(context.l10n.resolve),
                         ),
@@ -1224,8 +1214,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                       style: FilledButton.styleFrom(
                         backgroundColor: colorScheme.error,
                         foregroundColor: colorScheme.onError,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10)),
+                        shape: const StadiumBorder(),
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 8),
                       ),
@@ -1468,7 +1457,7 @@ class _UserListPageState extends State<UserListPage> {
                       Text(
                         context.l10n.noUsersFound,
                         style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -1654,7 +1643,7 @@ class _UserListPageState extends State<UserListPage> {
             ),
           );
         },
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         child: AnymeXCard(
           padding: const EdgeInsets.all(12),
           child: Row(
@@ -1675,7 +1664,7 @@ class _UserListPageState extends State<UserListPage> {
                           child: Text(
                             username,
                             style: theme.textTheme.bodyMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w600,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -1891,7 +1880,7 @@ class _UserManagementPageState extends State<UserManagementPage> {
                                     userInfo?['username']?.toString() ??
                                         'Unknown',
                                     style: theme.textTheme.titleLarge?.copyWith(
-                                      fontWeight: FontWeight.bold,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                   ),
                                   const SizedBox(height: 6),
@@ -1909,10 +1898,6 @@ class _UserManagementPageState extends State<UserManagementPage> {
                                           color: colorScheme.primary
                                               .withValues(alpha: 0.15),
                                           radius: 6,
-                                          border: Border.all(
-                                            color: colorScheme.primary
-                                                .withValues(alpha: 0.3),
-                                          ),
                                           child: Row(
                                             mainAxisSize: MainAxisSize.min,
                                             children: [
@@ -1929,7 +1914,7 @@ class _UserManagementPageState extends State<UserManagementPage> {
                                                     .toUpperCase(),
                                                 style: TextStyle(
                                                   color: colorScheme.primary,
-                                                  fontWeight: FontWeight.bold,
+                                                  fontWeight: FontWeight.w600,
                                                   fontSize: 12,
                                                 ),
                                               ),
@@ -1978,7 +1963,7 @@ class _UserManagementPageState extends State<UserManagementPage> {
                             Text(
                               context.l10n.changeRole,
                               style: theme.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w600,
                                 color: colorScheme.onSurfaceVariant,
                               ),
                             ),
@@ -2045,7 +2030,7 @@ class _UserManagementPageState extends State<UserManagementPage> {
                             Text(
                               context.l10n.moderationActions,
                               style: theme.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w600,
                                 color: colorScheme.onSurfaceVariant,
                               ),
                             ),
@@ -2203,7 +2188,7 @@ class _UserManagementPageState extends State<UserManagementPage> {
           Expanded(
             child: AnymeXContainer(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              color: colorScheme.surfaceContainer.withValues(alpha: 0.3),
+              color: context.lookCard,
               radius: 8,
               child: AnymeXText(
                 value,
@@ -2237,7 +2222,7 @@ class _UserManagementPageState extends State<UserManagementPage> {
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(10),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Row(

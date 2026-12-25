@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/controllers/services/community_service.dart';
@@ -531,19 +532,8 @@ class _AuthorBadge extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 100),
         padding: const EdgeInsets.only(left: 3, right: 10, top: 3, bottom: 3),
         decoration: BoxDecoration(
-          color: theme.colorScheme.secondaryContainer.withOpacity(0.85),
+          color: context.lookRaised,
           borderRadius: BorderRadius.circular(50),
-          border: Border.all(
-            color: theme.colorScheme.outline.withOpacity(0.15),
-            width: 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.1),
-              blurRadius: 6,
-              offset: const Offset(0, 2),
-            ),
-          ],
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -600,7 +590,7 @@ class _VoteBar extends StatelessWidget {
     return Container(
       height: 34,
       decoration: BoxDecoration(
-        color: colors.surfaceContainerLowest.opaque(0.6),
+        color: context.lookCard,
         border: Border(
           top: BorderSide(color: colors.outline.withOpacity(0.08)),
         ),
@@ -737,7 +727,7 @@ class _AuthorAvatar extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: Theme.of(context).colorScheme.primaryContainer,
+        color: context.lookRaised,
       ),
       clipBehavior: Clip.antiAlias,
       child: hasAvatar
@@ -755,7 +745,7 @@ class _AuthorAvatar extends StatelessWidget {
                     .toUpperCase(),
                 style: TextStyle(
                   fontSize: size * 0.52,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: Theme.of(context).colorScheme.onPrimaryContainer,
                 ),
               ),
@@ -774,19 +764,8 @@ class _ReasonCountBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.only(left: 4, right: 8, top: 4, bottom: 4),
       decoration: BoxDecoration(
-        color: theme.colorScheme.tertiaryContainer.withOpacity(0.9),
+        color: context.lookRaised,
         borderRadius: BorderRadius.circular(50),
-        border: Border.all(
-          color: theme.colorScheme.outline.withOpacity(0.15),
-          width: 1,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -896,8 +875,8 @@ class _SeeAllListTile extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         decoration: BoxDecoration(
-          color: colors.surfaceContainer.opaque(0.4),
-          borderRadius: BorderRadius.circular(12),
+          color: context.lookCard,
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
           children: [
@@ -907,8 +886,8 @@ class _SeeAllListTile extends StatelessWidget {
               flightShuttleBuilder: AnymeXImage.heroFlightShuttleBuilder,
               child: ClipRRect(
                 borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(12),
-                  bottomLeft: Radius.circular(12),
+                  topLeft: Radius.circular(10),
+                  bottomLeft: Radius.circular(10),
                 ),
                 child: AnymeXImage(
                   imageUrl: item.media.poster,
@@ -985,7 +964,7 @@ class _SeeAllListTile extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
-                            color: colors.secondaryContainer.withOpacity(0.7),
+                            color: context.lookRaised,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(

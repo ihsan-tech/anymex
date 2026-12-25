@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -78,7 +79,7 @@ class _AddLocalEntryPageState extends State<AddLocalEntryPage> {
     final colors = Theme.of(context).colorScheme;
     return InputDecoration(
       filled: true,
-      fillColor: colors.surfaceContainerHighest.withValues(alpha: 0.35),
+      fillColor: context.lookRaised,
       hintText: hintText,
       hintStyle: TextStyle(
         fontSize: 13,
@@ -100,7 +101,7 @@ class _AddLocalEntryPageState extends State<AddLocalEntryPage> {
         ),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide(
           color: colors.primary.withValues(alpha: 0.45),
           width: 1.2,
@@ -318,8 +319,8 @@ class _AddLocalEntryPageState extends State<AddLocalEntryPage> {
         width: 118,
         height: 172,
         decoration: BoxDecoration(
-          color: colors.surfaceContainerHighest.withValues(alpha: 0.35),
-          borderRadius: BorderRadius.circular(16),
+          color: context.lookCard,
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: hasCover
                 ? colors.primary.withValues(alpha: 0.45)

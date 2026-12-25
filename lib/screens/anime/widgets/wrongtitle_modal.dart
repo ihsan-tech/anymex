@@ -90,7 +90,7 @@ class _WrongTitleModalState extends State<WrongTitleModal> {
     return Container(
       width: MediaQuery.sizeOf(context).width,
       height: MediaQuery.sizeOf(context).height * 0.6,
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
       child: Padding(
         padding: const EdgeInsets.all(4),
         child: Column(
@@ -130,13 +130,6 @@ class _WrongTitleModalState extends State<WrongTitleModal> {
                       bottomLeft: Radius.circular(5),
                       topRight: Radius.circular(22),
                       bottomRight: Radius.circular(22),
-                    ),
-                    border: Border.all(
-                      color: Theme.of(context)
-                          .colorScheme
-                          .onSurface
-                          .opaque(0.08, iReallyMeanIt: true),
-                      width: 0.5,
                     ),
                   ),
                   child: IconButton(

@@ -106,7 +106,7 @@ class PlaceholderTab extends StatelessWidget {
               title,
               style: TextStyle(
                 fontSize: 18,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
                 color: context.theme.colorScheme.onSurface,
               ),
             ),
@@ -172,7 +172,7 @@ class StatRow extends StatelessWidget {
           value,
           style: TextStyle(
             fontSize: compact ? 14 : 15,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
             color: context.theme.colorScheme.onSurface,
           ),
         ),
@@ -213,7 +213,7 @@ void showActivityFilterSheet(
                     context.l10n.filterActivity,
                     style: TextStyle(
                       fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                       color: context.theme.colorScheme.onSurface,
                     ),
                   ),
@@ -265,9 +265,7 @@ void showActivityFilterSheet(
                         backgroundColor: context.theme.colorScheme.primary,
                         foregroundColor: context.theme.colorScheme.onPrimary,
                         padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
+                        shape: const StadiumBorder(),
                       ),
                       onPressed: () {
                         Navigator.pop(context);
@@ -277,7 +275,7 @@ void showActivityFilterSheet(
                         context.l10n.applyFilters,
                         style: const TextStyle(
                           fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
@@ -350,7 +348,7 @@ class ProfileDesktopTabs extends StatelessWidget {
                       fontFamily: 'GoogleSans',
                       fontSize: 14,
                       fontWeight:
-                          isSelected ? FontWeight.w700 : FontWeight.w600,
+                          isSelected ? FontWeight.w600 : FontWeight.w600,
                       color: isSelected
                           ? context.theme.colorScheme.primary
                           : context.theme.colorScheme.onSurfaceVariant,

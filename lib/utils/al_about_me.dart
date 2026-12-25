@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 
@@ -551,13 +552,8 @@ class _AnilistMediaCardState extends State<_AnilistMediaCard> {
                 child: Container(
                   height: isDesktop ? 120 : 100,
                   decoration: BoxDecoration(
-                    color: context.theme.colorScheme.surfaceContainerHighest
-                        .withOpacity(0.5),
+                    color: context.lookRaised,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: context.theme.colorScheme.outlineVariant
-                          .withOpacity(0.3),
-                    ),
                   ),
                   child: Row(
                     children: [

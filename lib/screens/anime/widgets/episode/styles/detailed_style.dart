@@ -37,7 +37,7 @@ class DetailedEpisodeWidget extends StatelessWidget {
       isFiller: isFiller,
       normalOpacity: 0.5,
     );
-    final metaRow = buildEpisodeMetaRow(context, episode, fontSize: 11);
+    final metaRow = buildEpisodeMetaRow(context, episode, fontSize: 11.5);
     final description = episode.desc?.trim();
     final displayText = (description == null || description.isEmpty)
         ? 'No Description Available'
@@ -51,8 +51,8 @@ class DetailedEpisodeWidget extends StatelessWidget {
         child: buildEpisodeCardContainer(
           context,
           color: bgColor,
-          radius: 18,
-          padding: const EdgeInsets.all(10),
+          radius: 10,
+          padding: const EdgeInsets.symmetric(vertical: 4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -64,8 +64,8 @@ class DetailedEpisodeWidget extends StatelessWidget {
                     episode: episode,
                     progress: progress,
                     media: media,
-                    width: 164,
-                    height: 98,
+                    width: 146,
+                    height: 82,
                     progressBarHeight: 3,
                   ),
                   const SizedBox(width: 12),
@@ -76,14 +76,14 @@ class DetailedEpisodeWidget extends StatelessWidget {
                       children: [
                         AnymeXText(
                           resolveEpisodeTitle(episode, media),
-                          variant: TextVariant.bold,
+                          variant: TextVariant.semiBold,
                           size: 14,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           isMarquee: true,
                         ),
                         if (metaRow is! SizedBox) ...[
-                          const SizedBox(height: 6),
+                          const SizedBox(height: 3),
                           metaRow,
                         ],
                       ],
@@ -95,13 +95,13 @@ class DetailedEpisodeWidget extends StatelessWidget {
                   ],
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 9),
               AnymeXText(
                 displayText,
                 variant: TextVariant.regular,
                 size: 12.5,
-                maxLines: 3,
-                color: colors.onSurface.opaque(0.78, iReallyMeanIt: true),
+                maxLines: 2,
+                color: colors.onSurface.opaque(0.6, iReallyMeanIt: true),
                 overflow: TextOverflow.ellipsis,
               ),
             ],

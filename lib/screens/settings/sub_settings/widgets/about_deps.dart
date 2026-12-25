@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/screens/settings/sub_settings/settings_about.dart';
 import 'package:anymex/utils/theme_extensions.dart';
@@ -29,7 +30,7 @@ class ProfileInfo extends StatelessWidget {
           username,
           style: theme.textTheme.headlineSmall?.copyWith(
             color: theme.colorScheme.onSurface,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
         const SizedBox(height: 4),
@@ -96,8 +97,8 @@ class ProfileSection extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(12),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         children: [
@@ -114,7 +115,7 @@ class ProfileSection extends StatelessWidget {
             username,
             style: theme.textTheme.headlineSmall?.copyWith(
               color: theme.colorScheme.onSurface,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(height: 4),
@@ -183,12 +184,12 @@ class InfoCard extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap ?? () {},
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         child: Container(
           padding: const EdgeInsets.all(16),
           margin: const EdgeInsets.fromLTRB(10, 0, 10, 10),
           decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainerHigh,
+            color: context.lookRaised,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(
@@ -241,7 +242,7 @@ class CustomSection extends StatelessWidget {
     final theme = Theme.of(context);
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -249,7 +250,7 @@ class CustomSection extends StatelessWidget {
           Container(
             padding: const EdgeInsets.fromLTRB(15, 10, 15, 10),
             decoration: BoxDecoration(
-                color: context.colors.surfaceContainerHigh.opaque(0.6),
+                color: context.lookCard,
                 borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(12),
                     topRight: Radius.circular(12))),
@@ -310,7 +311,7 @@ class CustomListTile extends StatelessWidget {
       title: title,
       child: InkWell(
         onTap: onTap ?? () {},
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
           child: Row(

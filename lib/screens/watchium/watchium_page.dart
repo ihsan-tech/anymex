@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/settings/methods.dart';
 import 'package:anymex/controllers/watchium/watchium_models.dart';
@@ -310,12 +311,8 @@ class _WatchiumPageState extends State<WatchiumPage> {
                       Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          color: cs.primaryContainer.opaque(0.35,
-                              iReallyMeanIt: true),
+                          color: context.lookRaised,
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: cs.primary.opaque(0.15, iReallyMeanIt: true),
-                          ),
                         ),
                         child: Icon(Icons.lock_rounded,
                             size: 20, color: cs.primary),
@@ -391,11 +388,11 @@ class _WatchiumPageState extends State<WatchiumPage> {
                       contentPadding: const EdgeInsets.symmetric(
                           horizontal: 14, vertical: 14),
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide.none,
                       ),
                       enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide(color: cs.outlineVariant),
                       ),
                       focusedBorder: OutlineInputBorder(
@@ -446,9 +443,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
                           onPressed: joining ? null : submit,
                           style: FilledButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 12),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
+                            shape: const StadiumBorder(),
                           ),
                           icon: joining
                               ? SizedBox(
@@ -525,10 +520,6 @@ class _WatchiumPageState extends State<WatchiumPage> {
                                       .opaque(0.35, iReallyMeanIt: true),
                                   borderRadius: BorderRadius.circular(
                                       10.multiplyRadius()),
-                                  border: Border.all(
-                                    color: theme.colorScheme.primary
-                                        .opaque(0.15, iReallyMeanIt: true),
-                                  ),
                                 ),
                                 child: Icon(Iconsax.people,
                                     size: 18,
@@ -547,7 +538,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
                                       horizontal: 8, vertical: 2),
                                   decoration: BoxDecoration(
                                     color:
-                                        theme.colorScheme.primaryContainer,
+                                        context.lookRaised,
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: AnymeXText('$count',
@@ -593,11 +584,8 @@ class _WatchiumPageState extends State<WatchiumPage> {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: cs.primaryContainer.opaque(0.35, iReallyMeanIt: true),
+                  color: context.lookRaised,
                   borderRadius: BorderRadius.circular(12.multiplyRadius()),
-                  border: Border.all(
-                    color: cs.primary.opaque(0.15, iReallyMeanIt: true),
-                  ),
                 ),
                 child: Icon(Icons.vpn_key_rounded, size: 20, color: cs.primary),
               ),
@@ -808,7 +796,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: theme.colorScheme.errorContainer.opaque(0.3),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: theme.colorScheme.error.opaque(0.3),
             ),
@@ -866,11 +854,8 @@ class _WatchiumPageState extends State<WatchiumPage> {
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: theme.colorScheme.primaryContainer.opaque(0.3),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: theme.colorScheme.primary.opaque(0.3),
-          ),
+          color: context.lookRaised,
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -945,7 +930,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
                               style: TextStyle(
                                   fontSize: 9,
                                   color: theme.colorScheme.onPrimary,
-                                  fontWeight: FontWeight.bold)),
+                                  fontWeight: FontWeight.w600)),
                         ),
                       if (canKick)
                         IconButton(
@@ -1166,9 +1151,8 @@ class _WatchiumPageState extends State<WatchiumPage> {
 
     return Container(
       decoration: BoxDecoration(
-        color: cs.surfaceContainer,
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(16.multiplyRadius()),
-        border: Border.all(color: cs.outline.opaque(0.1)),
       ),
       clipBehavior: Clip.antiAlias,
       child: AnymexOnTap(
@@ -1301,13 +1285,6 @@ class _WatchiumPageState extends State<WatchiumPage> {
                                 10.multiplyRadius()),
                             border:
                                 Border.all(color: Colors.white24, width: 1.5),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.opaque(0.5),
-                                blurRadius: 8,
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
                           ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(
@@ -1326,11 +1303,9 @@ class _WatchiumPageState extends State<WatchiumPage> {
                           width: 64,
                           height: 88,
                           decoration: BoxDecoration(
-                            color: cs.surfaceContainerHighest,
+                            color: context.lookRaised,
                             borderRadius:
                                 BorderRadius.circular(10.multiplyRadius()),
-                            border:
-                                Border.all(color: Colors.white24, width: 1.5),
                           ),
                           child: const Icon(Icons.tv,
                               color: Colors.white54, size: 24),
@@ -1351,7 +1326,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 16,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w600,
                                   height: 1.3,
                                 ),
                               )
@@ -1361,7 +1336,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
                                 style: TextStyle(
                                   color: Colors.white.opaque(0.8),
                                   fontSize: 16,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             if (content != null) ...[
@@ -1404,7 +1379,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
                                     hostMember.username[0].toUpperCase(),
                                     style: const TextStyle(
                                         fontSize: 12,
-                                        fontWeight: FontWeight.w700),
+                                        fontWeight: FontWeight.w600),
                                   )
                                 : null,
                           )
@@ -1465,7 +1440,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
                                             .toUpperCase(),
                                         style: const TextStyle(
                                             fontSize: 9,
-                                            fontWeight: FontWeight.w700),
+                                            fontWeight: FontWeight.w600),
                                       )
                                     : null,
                               ),
@@ -1477,7 +1452,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
                                 width: 22,
                                 height: 22,
                                 decoration: BoxDecoration(
-                                  color: cs.surfaceContainerHighest,
+                                  color: context.lookRaised,
                                   borderRadius: BorderRadius.circular(11),
                                 ),
                                 alignment: Alignment.center,
@@ -1485,7 +1460,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
                                   '+$remainingCount',
                                   style: TextStyle(
                                     fontSize: 9,
-                                    fontWeight: FontWeight.w700,
+                                    fontWeight: FontWeight.w600,
                                     color: cs.onSurface,
                                   ),
                                 ),
@@ -1509,7 +1484,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: cs.surfaceContainerHighest,
+                        color: context.lookRaised,
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: AnymeXText(context.l10n.full,

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'package:anymex/database/kv_helper.dart';
@@ -201,8 +202,7 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
                       vertical: 10,
                     ),
                     decoration: BoxDecoration(
-                      color: colors.surfaceContainerHighest
-                          .withValues(alpha: 0.5),
+                      color: context.lookRaised,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: AnymeXText.semiBold(
@@ -231,15 +231,6 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
                         }
                       });
                     },
-                    theme: AnymeXSliderM3Theme(
-                      activeColor: colors.primary,
-                      inactiveColor: colors.surfaceContainerHighest,
-                      trackHeight: 16,
-                      thumbHeight: 36,
-                      thumbWidth: 6,
-                      outerRadius: 8,
-                      thumbCornerRadius: 3,
-                    ),
                   ),
                   const SizedBox(height: 16),
                   Wrap(
@@ -259,15 +250,12 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
                           decoration: BoxDecoration(
                             color: isSel
                                 ? colors.primary
-                                : colors.surfaceContainerLowest
-                                    .withValues(alpha: 0.5),
-                            borderRadius: BorderRadius.circular(14),
+                                : Colors.transparent,
+                            borderRadius: BorderRadius.circular(10),
                             border: Border.all(
-                              color: isSel
-                                  ? colors.primary
-                                  : colors.outlineVariant
-                                      .withValues(alpha: 0.2),
-                            ),
+                      color: isSel
+                          ? colors.primary
+                          : context.lookOutline),
                           ),
                           child: AnymeXText.semiBold(
                             _fmt(qp),
@@ -302,7 +290,7 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
       title: context.l10n.playbackSpeed,
       subtitle: AnymeXText(
         '${_fmt(_currentSpeed)} · $_speedLabel',
-        style: TextStyle(fontSize: 12, color: cs.primary),
+        style: TextStyle(fontSize: 12, color: context.lookMuted),
       ),
       onClose: widget.onClose,
       child: Column(
@@ -335,18 +323,15 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
           children: [
             InkWell(
               onTap: _restoreChips,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
               child: Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: cs.surfaceContainerHighest.withValues(alpha: 0.45),
+                  color: context.lookRaised,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: cs.outlineVariant.withValues(alpha: 0.18),
-                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -371,14 +356,14 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
             const SizedBox(width: 8),
             InkWell(
               onTap: _addChip,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
               child: Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: cs.primaryContainer,
+                  color: context.lookRaised,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Row(
@@ -485,18 +470,9 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
   }
 
   Widget _buildBottomBar(ColorScheme cs, ThemeData theme) {
-    return Container(
-      height: 76,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      decoration: BoxDecoration(
-        color: cs.surfaceContainerLow.withValues(alpha: 0.35),
-        border: Border(
-          top: BorderSide(
-            color: cs.outlineVariant.withValues(alpha: 0.2),
-            width: 1,
-          ),
-        ),
-      ),
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+          20, 6, 20, MediaQuery.paddingOf(context).bottom + 10),
       child: Row(
         children: [
           Expanded(
@@ -504,14 +480,10 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
               onTap: _restoreSpeed,
               borderRadius: BorderRadius.circular(24),
               child: Container(
-                height: 52,
+                height: 48,
                 decoration: BoxDecoration(
-                  color: cs.surfaceContainerHighest.withValues(alpha: 0.45),
+                  color: context.lookRaised,
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(
-                    color: cs.outlineVariant.withValues(alpha: 0.2),
-                    width: 1,
-                  ),
                 ),
                 alignment: Alignment.center,
                 child: Row(
@@ -545,7 +517,7 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
               onTap: widget.onClose,
               borderRadius: BorderRadius.circular(24),
               child: Container(
-                height: 52,
+                height: 48,
                 decoration: BoxDecoration(
                   color: cs.primary,
                   borderRadius: BorderRadius.circular(24),

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/services/anilist/anilist_auth.dart';
 import 'package:anymex/models/Anilist/anilist_profile.dart';
@@ -46,11 +47,8 @@ class ListStatusCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: context.theme.colorScheme.surfaceContainerLow.withOpacity(0.35),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(isDesktop ? 16 : 12),
-        border: Border.all(
-          color: context.theme.colorScheme.outlineVariant.withOpacity(0.3),
-        ),
       ),
       padding: EdgeInsets.all(isDesktop ? 20 : 12),
       child: Column(
@@ -61,7 +59,7 @@ class ListStatusCard extends StatelessWidget {
             style: TextStyle(
               fontSize: isDesktop ? 12 : 10.5,
               fontFamily: 'GoogleSans',
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
               letterSpacing: 1.5,
               color: context.theme.colorScheme.onSurfaceVariant,
             ),
@@ -138,7 +136,7 @@ class ListStatusCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: isDesktop ? 15 : 13,
                             fontFamily: 'GoogleSans',
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: count > 0 ? color : color.withOpacity(0.5),
                           ),
                         ),

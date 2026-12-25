@@ -1,5 +1,6 @@
 library;
 
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 
 import 'dart:io';
@@ -129,7 +130,7 @@ class _LogoAnimationPreviewDialogState
                   children: [
                     if (selectedFile == null)
                       InkWell(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                         onTap: isPicking
                             ? null
                             : () async {
@@ -353,7 +354,7 @@ class _LogoAnimationPreviewDialogState
                                   '${(customScale * 100).toInt()}% (${(customScale * 200).toInt()}px)',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w600,
                                     color: dialogContext.colors.primary,
                                   ),
                                 ),
@@ -582,7 +583,7 @@ class _LogoAnimationPreviewDialogState
                                   '${(customScale * 100).toInt()}% (${(customScale * 200).toInt()}px)',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w600,
                                     color: dialogContext.colors.primary,
                                   ),
                                 ),
@@ -710,7 +711,7 @@ class _LogoAnimationPreviewDialogState
       height: 40,
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: context.colors.surfaceContainerHighest.withOpacity(0.5),
+        color: context.lookCard,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
@@ -791,7 +792,7 @@ class _LogoAnimationPreviewDialogState
           height: 160,
           radius: 16,
           clipBehavior: Clip.antiAlias,
-          color: context.colors.surfaceContainer,
+          color: context.lookCard,
           child: Center(
             child: _buildPreviewLogo(120, activeCustomPath, activeCustomLogo),
           ),
@@ -844,10 +845,6 @@ class _LogoAnimationPreviewDialogState
           AnymeXContainer(
             radius: 12,
             color: context.colors.primary.withOpacity(0.12),
-            border: Border.all(
-              color: context.colors.primary.withOpacity(0.35),
-              width: 1.5,
-            ),
             child: InkWell(
               onTap: _showAddCustomLogoDialog,
               borderRadius: BorderRadius.circular(12.multiplyRadius()),
@@ -863,7 +860,7 @@ class _LogoAnimationPreviewDialogState
                     AnymeXText(
                       context.l10n.addCustomLogoGifWebp,
                       style: TextStyle(
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: context.colors.primary,
                         fontSize: 14,
                       ),
@@ -877,7 +874,7 @@ class _LogoAnimationPreviewDialogState
             const SizedBox(height: 16),
             AnymeXText(
               context.l10n.customLogos,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
             ),
             const SizedBox(height: 8),
             ...List.generate(_customLogos.length, (index) {
@@ -914,7 +911,7 @@ class _LogoAnimationPreviewDialogState
                     logo.name,
                     style: TextStyle(
                       fontWeight:
-                          isSelected ? FontWeight.bold : FontWeight.w600,
+                          isSelected ? FontWeight.w600 : FontWeight.w600,
                     ),
                   ),
                   subtitle: Padding(
@@ -1017,7 +1014,7 @@ class _LogoAnimationPreviewDialogState
             const SizedBox(height: 8),
             AnymeXText(
               context.l10n.builtInStyles,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
             ),
             const SizedBox(height: 8),
           ],

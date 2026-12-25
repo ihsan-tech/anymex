@@ -209,7 +209,7 @@ class _UserProfileHeaderState extends State<UserProfileHeader> {
                                       style: TextStyle(
                                         fontSize: 28,
                                         fontFamily: 'GoogleSans',
-                                        fontWeight: FontWeight.w800,
+                                        fontWeight: FontWeight.w600,
                                         letterSpacing: -0.5,
                                         color:
                                             context.theme.colorScheme.onSurface,
@@ -410,7 +410,7 @@ class _UserProfileHeaderState extends State<UserProfileHeader> {
                                         children: [
                                           Center(
                                             child: Container(
-                                              width: 40,
+                                              width: 58,
                                               height: 4,
                                               decoration: BoxDecoration(
                                                 color: context.theme.colorScheme
@@ -427,7 +427,7 @@ class _UserProfileHeaderState extends State<UserProfileHeader> {
                                             style: TextStyle(
                                               fontSize: 18,
                                               fontFamily: 'GoogleSans',
-                                              fontWeight: FontWeight.bold,
+                                              fontWeight: FontWeight.w600,
                                               color: context
                                                   .theme.colorScheme.onSurface,
                                             ),
@@ -550,21 +550,6 @@ class _UserProfileHeaderState extends State<UserProfileHeader> {
                                                           .withOpacity(0.5),
                                             )
                                           : null,
-                                      boxShadow: _isFollowHovered
-                                          ? [
-                                              BoxShadow(
-                                                color: widget.isFollowingUser ==
-                                                        true
-                                                    ? const Color(0xFFE85D75)
-                                                        .withOpacity(0.3)
-                                                    : context.theme.colorScheme
-                                                        .primary
-                                                        .withOpacity(0.3),
-                                                blurRadius: 10,
-                                                spreadRadius: 1,
-                                              ),
-                                            ]
-                                          : [],
                                     ),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
@@ -631,7 +616,7 @@ class _UserProfileHeaderState extends State<UserProfileHeader> {
                                           style: TextStyle(
                                             fontSize: 13,
                                             fontFamily: 'GoogleSans',
-                                            fontWeight: FontWeight.bold,
+                                            fontWeight: FontWeight.w600,
                                             color: _isFollowHovered
                                                 ? (widget.isFollowingUser ==
                                                         true

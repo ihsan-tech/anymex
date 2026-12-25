@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/controllers/services/community_service.dart';
@@ -223,7 +224,7 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
               children: [
                 Center(
                   child: Container(
-                    width: 40,
+                    width: 58,
                     height: 4,
                     margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
@@ -256,11 +257,11 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
                     filled: true,
                     fillColor: colors.surfaceContainerLow,
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(color: colors.outlineVariant),
                     ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(color: colors.outlineVariant),
                     ),
                     focusedBorder: OutlineInputBorder(
@@ -302,9 +303,7 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
                     label: AnymeXText(context.l10n.saveChanges2),
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
+                      shape: const StadiumBorder(),
                     ),
                   ),
                 ),
@@ -387,8 +386,8 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
       builder: (context, scrollController) {
         return Container(
           decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            color: context.lookSheet,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -437,7 +436,7 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
         children: [
           const SizedBox(width: 48),
           Container(
-            width: 40,
+            width: 58,
             height: 4,
             decoration: BoxDecoration(
               color: colors.onSurfaceVariant.withOpacity(0.4),
@@ -550,7 +549,7 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
         color: isMine
             ? colors.primaryContainer.withOpacity(0.25)
             : colors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         border:
             isMine ? Border.all(color: colors.primary.withOpacity(0.2)) : null,
       ),
@@ -628,7 +627,7 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 5, vertical: 1),
                             decoration: BoxDecoration(
-                              color: colors.primaryContainer.withOpacity(0.4),
+                              color: context.lookRaised,
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: AnymeXText(context.l10n.you,
@@ -759,9 +758,7 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
                 label: AnymeXText(context.l10n.addYourRecommendation),
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                  shape: const StadiumBorder(),
                 ),
               ),
             ),
@@ -776,9 +773,8 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
 
     return Container(
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.35),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.outline.withOpacity(0.12)),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       child: _voteLoading
@@ -859,7 +855,7 @@ class _ReasonAvatar extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: colors.primaryContainer,
+        color: context.lookRaised,
       ),
       clipBehavior: Clip.antiAlias,
       child: hasAvatar
@@ -874,7 +870,7 @@ class _ReasonAvatar extends StatelessWidget {
                 fallbackLetter.toUpperCase(),
                 style: TextStyle(
                   fontSize: size * 0.44,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: colors.onPrimaryContainer,
                 ),
               ),

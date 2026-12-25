@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/models/Media/character.dart';
 import 'package:anymex/models/Media/media.dart';
@@ -68,11 +69,8 @@ Widget buildCharacterCard(BuildContext context, Character character) {
       margin: const EdgeInsets.only(right: 12),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.3, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: colors.onSurface.opaque(0.08, iReallyMeanIt: true),
-        ),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         children: [

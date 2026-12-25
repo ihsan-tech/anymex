@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -276,7 +277,7 @@ void showPlayUrlHeadersSheet(
                 decoration: InputDecoration(
                   hintText: '{"Referer": "https://..."}',
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                 ),
               ),
@@ -418,7 +419,7 @@ void showPlayUrlHeadersSheet(
                               hintText: sheetCtx.l10n.headerKey,
                               isDense: true,
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(10),
                               ),
                             ),
                           ),
@@ -432,7 +433,7 @@ void showPlayUrlHeadersSheet(
                               hintText: sheetCtx.l10n.headerValue,
                               isDense: true,
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(10),
                               ),
                             ),
                           ),
@@ -750,11 +751,8 @@ Widget buildLocalStructureEmptyState(
             width: double.infinity,
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: colors.surfaceContainer.opaque(0.55, iReallyMeanIt: true),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: colors.outlineVariant.opaque(0.2, iReallyMeanIt: true),
-              ),
+              color: context.lookCard,
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Text(
               formatHint,

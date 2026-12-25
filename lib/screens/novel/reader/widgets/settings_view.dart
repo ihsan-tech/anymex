@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 
 import 'package:anymex/l10n/l10n_extension.dart';
@@ -78,7 +79,7 @@ class _NovelSettingsPanelState extends State<NovelSettingsPanel>
         : (screenWidth * 0.85).clamp(280.0, 380.0);
     final paneRadius = isDesktop
         ? BorderRadius.circular(28)
-        : const BorderRadius.horizontal(left: Radius.circular(36));
+        : const BorderRadius.horizontal(left: Radius.circular(28));
     final topInset = isDesktop ? (hasDesktopTitleBar ? 52.0 : 12.0) : 0.0;
 
     return Obx(() {
@@ -109,18 +110,8 @@ class _NovelSettingsPanelState extends State<NovelSettingsPanel>
               borderRadius: paneRadius,
               child: Container(
                 decoration: BoxDecoration(
-                  color: context.colors.surfaceContainerLow,
+                  color: context.lookSheet,
                   borderRadius: paneRadius,
-                  border: Border.all(
-                    color: context.colors.outlineVariant.opaque(0.4),
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: context.colors.shadow.opaque(0.18),
-                      blurRadius: 20,
-                      offset: const Offset(0, 8),
-                    ),
-                  ],
                 ),
                 child: SafeArea(
                   top: !isDesktop,
@@ -177,14 +168,14 @@ class _NovelSettingsPanelState extends State<NovelSettingsPanel>
 
   Widget _buildSettingsHeader(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 12, 10),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
       child: Row(
         children: [
           Expanded(
             child: AnymeXText(
               context.l10n.readingSettings,
-              size: 16,
-              variant: TextVariant.bold,
+              size: 18,
+              variant: TextVariant.semiBold,
               color: context.colors.onSurface,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -202,7 +193,7 @@ class _NovelSettingsPanelState extends State<NovelSettingsPanel>
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: context.colors.surfaceContainerHigh,
+                  color: context.lookRaised,
                   borderRadius: BorderRadius.circular(18),
                 ),
                 child: Icon(
@@ -223,9 +214,8 @@ class _NovelSettingsPanelState extends State<NovelSettingsPanel>
       padding: const EdgeInsets.only(left: 4, bottom: 10),
       child: AnymeXText(
         title,
-        size: 16,
-        variant: TextVariant.semiBold,
-        color: context.colors.primary,
+        size: 13,
+        color: context.lookMuted,
       ),
     );
   }
@@ -700,7 +690,7 @@ class _NovelSettingsPanelState extends State<NovelSettingsPanel>
                     padding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 10),
                     decoration: BoxDecoration(
-                      color: context.colors.secondaryContainer,
+                      color: context.lookRaised,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
@@ -748,8 +738,8 @@ class _NovelSettingsPanelState extends State<NovelSettingsPanel>
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
-                  color: context.colors.surfaceContainer,
-                  borderRadius: BorderRadius.circular(14),
+                  color: context.lookCard,
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Row(
                   children: [
@@ -783,7 +773,7 @@ class _NovelSettingsPanelState extends State<NovelSettingsPanel>
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
-                  color: context.colors.secondaryContainer,
+                  color: context.lookRaised,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Row(

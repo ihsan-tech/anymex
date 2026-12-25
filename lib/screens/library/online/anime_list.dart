@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:math';
 import 'dart:ui';
@@ -361,7 +362,7 @@ class _AnimeListState extends State<AnimeList> with TickerProviderStateMixin {
                         style: TextStyle(
                           fontSize: 16,
                           fontFamily: 'GoogleSans',
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: colors.onSurface,
                         )),
                     const Spacer(),
@@ -408,7 +409,7 @@ class _AnimeListState extends State<AnimeList> with TickerProviderStateMixin {
                   title: AnymeXText(label,
                       style: TextStyle(
                         fontWeight:
-                            selected ? FontWeight.w700 : FontWeight.w500,
+                            selected ? FontWeight.w600 : FontWeight.w500,
                         color: selected ? colors.primary : colors.onSurface,
                       )),
                   trailing: selected
@@ -453,7 +454,7 @@ class _AnimeListState extends State<AnimeList> with TickerProviderStateMixin {
                       style: TextStyle(
                         fontSize: 16,
                         fontFamily: 'GoogleSans',
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: colors.onSurface,
                       )),
                   const Spacer(),
@@ -523,8 +524,7 @@ class _AnimeListState extends State<AnimeList> with TickerProviderStateMixin {
                   },
                   style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14))),
+                      shape: const StadiumBorder()),
                   child: AnymeXText(
                     tempSelected.isEmpty
                         ? context.l10n.showAll
@@ -603,14 +603,6 @@ class _AnimeListState extends State<AnimeList> with TickerProviderStateMixin {
                         .opaque(0.08, iReallyMeanIt: true),
                 width: 0.5,
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.opaque(0.08, iReallyMeanIt: true),
-                  blurRadius: 24,
-                  spreadRadius: 0,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -631,10 +623,12 @@ class _AnimeListState extends State<AnimeList> with TickerProviderStateMixin {
                   decoration: BoxDecoration(
                     color: isSelected
                         ? theme.colorScheme.primary
-                        : theme.colorScheme.surfaceContainerHighest
-                            .opaque(0.5, iReallyMeanIt: true),
+                        : Colors.transparent,
                     borderRadius: BorderRadius.circular(10),
-                  ),
+                  border: Border.all(
+                      color: isSelected
+                          ? theme.colorScheme.primary
+                          : context.lookOutline),),
                   child: AnymeXText(
                     count.toString(),
                     variant: TextVariant.bold,

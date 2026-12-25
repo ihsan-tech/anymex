@@ -72,18 +72,8 @@ class ReaderChapterTransition extends StatelessWidget {
                     const EdgeInsets.symmetric(horizontal: 22, vertical: 30),
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(24),
+                    borderRadius: BorderRadius.circular(10),
                     color: scheme.surface.withOpacity(0.72),
-                    border: Border.all(
-                      color: Colors.white.withOpacity(0.14),
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.35),
-                        blurRadius: 26,
-                        offset: const Offset(0, 14),
-                      ),
-                    ],
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(16),
@@ -229,9 +219,8 @@ class ReaderChapterTransition extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(10),
         color: context.colors.outline.withOpacity(0.08),
-        border: Border.all(color: Colors.white.withOpacity(0.12)),
       ),
       child: Row(
         children: [
@@ -256,7 +245,7 @@ class ReaderChapterTransition extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(10),
         color: context.colors.error.withOpacity(0.08),
         border: Border.all(color: context.colors.error.withOpacity(0.3)),
       ),

@@ -111,7 +111,7 @@ class _HighlightDecoratorState extends State<HighlightDecorator> {
         return Container(
           decoration: BoxDecoration(
             color: color,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
           ),
           child: child,
         );
@@ -175,13 +175,10 @@ class CustomSwitchTile extends StatelessWidget {
           const SizedBox(width: 6),
           Container(
               decoration: BoxDecoration(
-                boxShadow:
-                    switchValue && !disabled ? [glowingShadow(context)] : [],
               ),
               child: Switch(
                 value: switchValue,
                 onChanged: disabled ? (_) {} : onChanged,
-                activeColor: context.colors.primary,
                 inactiveTrackColor: context.colors.surfaceContainerHighest,
               ))
         ],
@@ -232,7 +229,7 @@ class CustomTile extends StatelessWidget {
           onTap: onTap,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
             child: Padding(
               padding: EdgeInsets.symmetric(
                   horizontal: padding ?? 20.0, vertical: 10.0),

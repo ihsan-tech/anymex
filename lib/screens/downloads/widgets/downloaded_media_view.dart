@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 import 'dart:ui';
 import 'package:anymex/l10n/l10n_extension.dart';
@@ -611,13 +612,6 @@ class _DownloadedMediaViewState extends State<DownloadedMediaView> {
                       height: posterHeight,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(posterRadius),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.35),
-                            blurRadius: 16,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(posterRadius),
@@ -724,8 +718,7 @@ class _DownloadedMediaViewState extends State<DownloadedMediaView> {
           height: height,
           padding: padding,
           decoration: BoxDecoration(
-            color: colors.surfaceContainerHighest
-                .opaque(0.45, iReallyMeanIt: true),
+            color: context.lookRaised,
             borderRadius: borderRadius,
             border: AnymeXBorder.boxBorder(context),
           ),
@@ -1021,7 +1014,7 @@ class _DownloadedMediaViewState extends State<DownloadedMediaView> {
     return Material(
       color: theme.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         side: BorderSide(
           color: theme.outlineVariant.opaque(0.22, iReallyMeanIt: true),
           width: 0.8,
@@ -1076,7 +1069,7 @@ class _DownloadedMediaViewState extends State<DownloadedMediaView> {
                                           color:
                                               theme.onSurface.withOpacity(0.3),
                                           fontSize: 16,
-                                          fontWeight: FontWeight.w800,
+                                          fontWeight: FontWeight.w600,
                                         ),
                                       ),
                                     ),
@@ -1119,7 +1112,7 @@ class _DownloadedMediaViewState extends State<DownloadedMediaView> {
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 8.5,
-                                  fontWeight: FontWeight.w900,
+                                  fontWeight: FontWeight.w600,
                                   letterSpacing: 0.5,
                                 ),
                               ),
@@ -1325,7 +1318,7 @@ class _DownloadedMediaViewState extends State<DownloadedMediaView> {
     return Material(
       color: theme.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         side: BorderSide(
           color: theme.outlineVariant.opaque(0.22, iReallyMeanIt: true),
           width: 0.8,
@@ -1351,7 +1344,7 @@ class _DownloadedMediaViewState extends State<DownloadedMediaView> {
                         width: 52,
                         height: 76,
                         decoration: BoxDecoration(
-                          color: theme.surfaceContainer.withOpacity(0.5),
+                          color: context.lookCard,
                           borderRadius: BorderRadius.circular(10),
                           image: firstImageFile != null
                               ? DecorationImage(

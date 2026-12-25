@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/services/anilist/anilist_auth.dart';
 import 'package:anymex/models/Anilist/social_user.dart';
@@ -280,7 +281,7 @@ class SocialTabState extends State<SocialTab> {
                       }
                     },
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(10),
                       child: SizedBox(
                         height: 90,
                         width: double.infinity,
@@ -405,9 +406,8 @@ class SocialTabState extends State<SocialTab> {
                         padding: const EdgeInsets.symmetric(
                             vertical: 10, horizontal: 6),
                         decoration: BoxDecoration(
-                          color: context.theme.colorScheme.surfaceContainerHigh
-                              .withOpacity(0.45),
-                          borderRadius: BorderRadius.circular(16),
+                          color: context.lookRaised,
+                          borderRadius: BorderRadius.circular(10),
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,

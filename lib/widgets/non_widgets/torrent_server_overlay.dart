@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'package:anymex/utils/theme_extensions.dart';
@@ -276,18 +277,8 @@ class _TorrentServerOverlayWidgetState
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 12),
                         decoration: BoxDecoration(
-                          color: theme.surfaceContainer,
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(
-                            color: theme.outlineVariant.opaque(0.28),
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.opaque(0.3),
-                              blurRadius: 20,
-                              offset: const Offset(0, 6),
-                            ),
-                          ],
+                          color: context.lookCard,
+                          borderRadius: BorderRadius.circular(10),
                         ),
                         child: Obx(() {
                           final isDownloading =

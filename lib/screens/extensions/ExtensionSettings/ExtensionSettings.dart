@@ -409,7 +409,7 @@ class _SourcePreferenceScreenState extends State<SourcePreferenceScreen> {
                         fillColor:
                             theme.surfaceContainerHighest.opaque(0.3),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           borderSide: BorderSide(color: theme.outline),
                         ),
                       ),

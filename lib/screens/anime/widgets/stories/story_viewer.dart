@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
@@ -514,12 +515,12 @@ class _StoryGroupViewState extends State<_StoryGroupView>
         child: Container(
           width: double.infinity,
           decoration: BoxDecoration(
-            color: colors.surfaceContainer.opaque(0.55, iReallyMeanIt: true),
+            color: context.lookCard,
             borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(36),
-              topRight: Radius.circular(16),
+              topRight: Radius.circular(10),
               bottomRight: Radius.circular(36),
-              bottomLeft: Radius.circular(16),
+              bottomLeft: Radius.circular(10),
             ),
             border: Border.all(
               color: colors.outline.withValues(alpha: 0.14),
@@ -560,7 +561,7 @@ class _StoryGroupViewState extends State<_StoryGroupView>
                         style: TextStyle(
                           color: colors.onPrimaryContainer,
                           fontSize: 11,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ],
@@ -589,9 +590,9 @@ class _StoryGroupViewState extends State<_StoryGroupView>
                   child: ClipRRect(
                     borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(28),
-                      topRight: Radius.circular(12),
+                      topRight: Radius.circular(10),
                       bottomRight: Radius.circular(28),
-                      bottomLeft: Radius.circular(12),
+                      bottomLeft: Radius.circular(10),
                     ),
                     child: AspectRatio(
                       aspectRatio: 206 / 290,
@@ -639,7 +640,7 @@ class _StoryGroupViewState extends State<_StoryGroupView>
                           style: TextStyle(
                             color: colors.onSecondaryContainer,
                             fontSize: 11,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),
@@ -672,7 +673,7 @@ class _StoryGroupViewState extends State<_StoryGroupView>
                             style: TextStyle(
                               color: colors.onTertiaryContainer,
                               fontSize: 11,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ],
@@ -742,7 +743,7 @@ class _StoryGroupViewState extends State<_StoryGroupView>
                 isMedia ? context.l10n.viewInAnymex : context.l10n.viewDiscussion,
                 style: TextStyle(
                   fontSize: 14,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w600,
                   color: colors.onPrimary,
                 ),
               ),
@@ -762,8 +763,8 @@ class _StoryGroupViewState extends State<_StoryGroupView>
                     height: 48,
                     padding: const EdgeInsets.symmetric(horizontal: 18),
                     decoration: BoxDecoration(
-                      color: colors.surfaceContainer.withValues(alpha: 0.55),
-                      borderRadius: BorderRadius.circular(24),
+                      color: context.lookCard,
+                      borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color: colors.outlineVariant,
                         width: 1.5,

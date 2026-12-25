@@ -108,7 +108,6 @@ class _AnnouncementSheetState extends State<AnnouncementSheet> {
           height: MediaQuery.sizeOf(context).height * 0.85,
           color: colors.surface,
           radius: 24,
-          border: Border.all(color: colors.outline.withOpacity(0.1)),
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

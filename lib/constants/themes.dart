@@ -52,9 +52,7 @@ ThemeData lightMode = ThemeData(
     style: ElevatedButton.styleFrom(
       foregroundColor: Colors.white,
       backgroundColor: seedColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(26),
-      ),
+      shape: const StadiumBorder(),
     ),
   ),
   iconTheme: const IconThemeData(
@@ -114,9 +112,7 @@ ThemeData darkMode = ThemeData(
     style: ElevatedButton.styleFrom(
       foregroundColor: Colors.white,
       backgroundColor: seedColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(26),
-      ),
+      shape: const StadiumBorder(),
     ),
   ),
   iconTheme: const IconThemeData(
@@ -128,3 +124,83 @@ ThemeData darkMode = ThemeData(
     foregroundColor: Colors.white,
   ),
 );
+
+/// Controls that Flutter draws itself, matched to the scheme in use.
+ThemeData withLookControls(ThemeData theme) {
+  final scheme = theme.colorScheme;
+  final isDark = scheme.brightness == Brightness.dark;
+  final raised = isDark
+      ? Color.alphaBlend(
+          scheme.onSurface.withValues(alpha: 0.07), scheme.surface)
+      : Colors.white;
+
+  return theme.copyWith(
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith((states) =>
+          states.contains(WidgetState.selected)
+              ? scheme.onPrimary
+              : scheme.onSurface.withValues(alpha: 0.55)),
+      trackColor: WidgetStateProperty.resolveWith((states) =>
+          states.contains(WidgetState.selected)
+              ? scheme.primary
+              : scheme.surfaceContainerHighest),
+      trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+    ),
+    sliderTheme: theme.sliderTheme.copyWith(
+      activeTrackColor: scheme.primary,
+      inactiveTrackColor: scheme.onSurface.withValues(alpha: 0.18),
+      thumbColor: scheme.primary,
+      overlayColor: scheme.primary.withValues(alpha: 0.1),
+      activeTickMarkColor: Colors.transparent,
+      inactiveTickMarkColor: Colors.transparent,
+      trackHeight: 4,
+    ),
+    checkboxTheme: CheckboxThemeData(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+      side: BorderSide(color: scheme.onSurface.withValues(alpha: 0.35)),
+    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      color: scheme.primary,
+      linearTrackColor: scheme.onSurface.withValues(alpha: 0.18),
+    ),
+    dividerTheme: DividerThemeData(
+      color: scheme.onSurface.withValues(alpha: 0.07),
+      thickness: 1,
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: raised,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      titleTextStyle: TextStyle(
+        fontFamily: 'GoogleSans',
+        fontSize: 18,
+        fontWeight: FontWeight.w500,
+        color: scheme.onSurface,
+      ),
+      contentTextStyle: TextStyle(
+        fontFamily: 'GoogleSans',
+        fontSize: 14,
+        height: 1.4,
+        color: scheme.onSurfaceVariant,
+      ),
+    ),
+    popupMenuTheme: PopupMenuThemeData(
+      color: raised,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: raised,
+      surfaceTintColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+    ),
+    tabBarTheme: TabBarThemeData(
+      indicatorColor: scheme.primary,
+      labelColor: scheme.onSurface,
+      unselectedLabelColor: scheme.onSurface.withValues(alpha: 0.55),
+      dividerColor: Colors.transparent,
+    ),
+  );
+}

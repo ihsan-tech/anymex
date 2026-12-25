@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/watchium/watchium_models.dart';
 import 'package:anymex/controllers/watchium/watchium_service.dart';
@@ -87,7 +88,7 @@ class _WatchiumCreateSheetState extends State<WatchiumCreateSheet> {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: cs.primaryContainer.opaque(0.3),
+              color: context.lookRaised,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(Icons.live_tv_rounded, size: 20, color: cs.primary),
@@ -168,9 +169,7 @@ class _WatchiumCreateSheetState extends State<WatchiumCreateSheet> {
             onPressed: _isCreating ? null : _joinRoom,
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
+              shape: const StadiumBorder(),
             ),
             icon: _isCreating
                 ? SizedBox(
@@ -305,13 +304,12 @@ class _WatchiumCreateSheetState extends State<WatchiumCreateSheet> {
             _isPrivate = !_isPrivate;
             if (!_isPrivate) _password = '';
           }),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
-              color: cs.surfaceContainerLow,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: cs.outline.opaque(0.2)),
+              color: context.lookCard,
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Row(
               children: [
@@ -368,7 +366,6 @@ class _WatchiumCreateSheetState extends State<WatchiumCreateSheet> {
             decoration: BoxDecoration(
               color: cs.primary.opaque(0.08),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: cs.primary.opaque(0.15)),
             ),
             child: Row(
               children: [
@@ -391,9 +388,7 @@ class _WatchiumCreateSheetState extends State<WatchiumCreateSheet> {
             onPressed: (_isCreating || isLocalProxy) ? null : _createRoom,
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
+              shape: const StadiumBorder(),
               backgroundColor: isLocalProxy ? cs.surfaceContainerHighest : null,
             ),
             icon: _isCreating
@@ -480,11 +475,11 @@ class _WatchiumCreateSheetState extends State<WatchiumCreateSheet> {
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: cs.outlineVariant),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: cs.primary, width: 1.5),
         ),
       ),
@@ -731,9 +726,8 @@ class _WatchiumCreateSheetState extends State<WatchiumCreateSheet> {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 16),
               decoration: BoxDecoration(
-                color: cs.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: cs.outline.opaque(0.15)),
+                color: context.lookCard,
+                borderRadius: BorderRadius.circular(10),
               ),
               child: SelectableText(
                 code,
@@ -759,9 +753,7 @@ class _WatchiumCreateSheetState extends State<WatchiumCreateSheet> {
                       foregroundColor: cs.primary,
                       side: BorderSide(color: cs.primary.opaque(0.4)),
                       padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
+                      shape: const StadiumBorder(),
                     ),
                     icon: const Icon(Icons.copy_rounded, size: 16),
                     label: AnymeXText(context.l10n.copyCode,
@@ -779,9 +771,7 @@ class _WatchiumCreateSheetState extends State<WatchiumCreateSheet> {
                     },
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
+                      shape: const StadiumBorder(),
                     ),
                     icon: const Icon(Icons.link_rounded, size: 16),
                     label: AnymeXText(context.l10n.copyLink,

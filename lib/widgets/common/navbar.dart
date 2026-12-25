@@ -167,7 +167,7 @@ class _NavBarItemState extends State<NavBarItem>
                       ? theme.colorScheme.primary
                           .opaque(0.1, iReallyMeanIt: true)
                       : Colors.transparent,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: widget.altIcon ??
                     ScaleTransition(
@@ -267,24 +267,15 @@ class BlurredContainer extends StatelessWidget {
         padding: padding ?? const EdgeInsets.all(16),
         margin: margin ?? const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          borderRadius: borderRadius ?? BorderRadius.circular(24),
+          borderRadius: borderRadius ?? BorderRadius.circular(10),
           border: Border.all(
             color: borderColor ??
                 theme.colorScheme.onSurface.opaque(0.2, iReallyMeanIt: true),
             width: borderWidth,
           ),
-          boxShadow: elevation != null
-              ? [
-                  BoxShadow(
-                    color: Colors.black.opaque(0.1, iReallyMeanIt: true),
-                    blurRadius: elevation!,
-                    offset: const Offset(0, 2),
-                  )
-                ]
-              : null,
         ),
         child: ClipRRect(
-          borderRadius: borderRadius ?? BorderRadius.circular(24),
+          borderRadius: borderRadius ?? BorderRadius.circular(10),
           child: Stack(
             fit: StackFit.expand,
             children: [

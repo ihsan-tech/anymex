@@ -232,7 +232,7 @@ class DesktopProfileHeader extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 28,
                                   fontFamily: 'GoogleSans',
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w600,
                                   letterSpacing: -0.5,
                                   color: context.theme.colorScheme.onSurface,
                                   shadows: [
@@ -442,7 +442,7 @@ class DesktopProfileHeader extends StatelessWidget {
                                         children: [
                                           Center(
                                             child: Container(
-                                              width: 40,
+                                              width: 58,
                                               height: 4,
                                               decoration: BoxDecoration(
                                                 color: context.theme.colorScheme
@@ -459,7 +459,7 @@ class DesktopProfileHeader extends StatelessWidget {
                                             style: TextStyle(
                                               fontSize: 18,
                                               fontFamily: 'GoogleSans',
-                                              fontWeight: FontWeight.bold,
+                                              fontWeight: FontWeight.w600,
                                               color: context
                                                   .theme.colorScheme.onSurface,
                                             ),
@@ -654,7 +654,7 @@ class MobileProfileHeaderSliver extends StatelessWidget {
           shape: BoxShape.circle,
         ),
         child: IconButton(
-          icon: const Icon(IconlyLight.arrowLeft),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -723,7 +723,7 @@ class MobileProfileHeaderSliver extends StatelessWidget {
                       children: [
                         Center(
                           child: Container(
-                            width: 40,
+                            width: 58,
                             height: 4,
                             decoration: BoxDecoration(
                               color: context.theme.colorScheme.onSurfaceVariant
@@ -738,7 +738,7 @@ class MobileProfileHeaderSliver extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 18,
                             fontFamily: 'GoogleSans',
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: context.theme.colorScheme.onSurface,
                           ),
                         ),
@@ -877,8 +877,8 @@ class MobileProfileHeaderSliver extends StatelessWidget {
               bottom: 0,
               child: SafeArea(
                 top: false,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     GestureDetector(
                       onTap: () {
@@ -896,29 +896,29 @@ class MobileProfileHeaderSliver extends StatelessWidget {
                       child: AnymeXDecoratedAvatar(
                         avatarUrl: avatarUrl,
                         decorationUrl: equippedDeco,
-                        size: 110,
+                        size: 104,
                         decorationScale: 1.25,
-                        borderRadius: BorderRadius.circular(14),
-                        shape: BoxShape.rectangle,
+                        shape: BoxShape.circle,
                         heroTag: 'profile_avatar_$name',
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      width: double.infinity,
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           FittedBox(
                             fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
+                            alignment: Alignment.center,
                             child: AnymeXText(
                               name,
                               maxLines: 1,
                               style: const TextStyle(
-                                fontSize: 15,
+                                fontSize: 22,
                                 fontFamily: 'GoogleSans',
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w600,
                                 color: Colors.white,
                                 shadows: [
                                   Shadow(
@@ -932,6 +932,7 @@ class MobileProfileHeaderSliver extends StatelessWidget {
                           ),
                           const SizedBox(height: 7),
                           Wrap(
+                            alignment: WrapAlignment.center,
                             spacing: 8,
                             runSpacing: 6,
                             children: [

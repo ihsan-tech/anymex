@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/utils/theme_extensions.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
@@ -185,7 +186,7 @@ class _AnymeXExpansionTileState extends State<AnymeXExpansionTile>
       color: Colors.transparent,
       child: InkWell(
         onTap: _toggleExpansion,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         child: Padding(
           padding: widget.padding ??
               const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -272,16 +273,16 @@ class _AnymeXExpansionTileState extends State<AnymeXExpansionTile>
           if (isModern) {
             BorderRadius radius;
             if (totalCount == 1) {
-              radius = BorderRadius.circular(14.0);
+              radius = BorderRadius.circular(10);
             } else if (i == 0) {
               radius = const BorderRadius.vertical(
-                top: Radius.circular(14.0),
+                top: Radius.circular(10),
                 bottom: Radius.circular(4.0),
               );
             } else if (i == totalCount - 1) {
               radius = const BorderRadius.vertical(
                 top: Radius.circular(4.0),
-                bottom: Radius.circular(14.0),
+                bottom: Radius.circular(10),
               );
             } else {
               radius = BorderRadius.circular(4.0);
@@ -323,21 +324,16 @@ class _AnymeXExpansionTileState extends State<AnymeXExpansionTile>
     final Widget effectiveContent = widget.useContentContainer
         ? Container(
             margin: widget.contentMargin ??
-                const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                EdgeInsets.zero,
             decoration: isModern
                 ? null
                 : BoxDecoration(
-                    color: colors.surfaceContainerHighest
-                        .opaque(0.25, iReallyMeanIt: true),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: colors.onSurface.opaque(0.06, iReallyMeanIt: true),
-                    ),
+                    border: Border(top: BorderSide(color: context.lookLine)),
                   ),
             child: isModern
                 ? formattedContent
                 : ClipRRect(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.zero,
                     child: AnymeXTileScope(
                       borderRadius: BorderRadius.zero,
                       backgroundColor: Colors.transparent,
@@ -434,7 +430,7 @@ class AnymeXCard extends StatelessWidget {
       elevation: 0,
       shape: shape ??
           RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             side: BorderSide(
               color: context.colors.outline.opaque(0.08),
             ),

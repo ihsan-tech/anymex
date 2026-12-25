@@ -297,7 +297,7 @@ class TopControls extends StatelessWidget {
                                 color: isDark
                                     ? theme.colorScheme.primary.opaque(0.15)
                                     : theme.colorScheme.primaryContainer,
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(10),
                               ),
                               child: AnymeXText(
                                 (controller.anilistData.title == "?"
@@ -366,7 +366,7 @@ class TopControls extends StatelessWidget {
             color: isDark
                 ? theme.colorScheme.surfaceVariant.opaque(0.2)
                 : theme.colorScheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: isDark
                   ? theme.colorScheme.outline.opaque(0.15)
@@ -628,7 +628,7 @@ class _UnlockButtonState extends State<_UnlockButton> {
             color: isDark
                 ? Colors.black.opaque(0.55)
                 : theme.colorScheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: isDark
                   ? theme.colorScheme.primary.opaque(0.4)

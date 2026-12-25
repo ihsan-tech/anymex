@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/watchium/watchium_models.dart';
 import 'package:anymex/controllers/watchium/watchium_service.dart';
@@ -250,12 +251,8 @@ class _WatchTogetherPopupContentState
           width: double.infinity,
           padding: const EdgeInsets.symmetric(vertical: 16),
           decoration: BoxDecoration(
-            color: cs.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: cs.onSurface.opaque(0.08, iReallyMeanIt: true),
-              width: 0.8,
-            ),
+            color: context.lookCard,
+            borderRadius: BorderRadius.circular(10),
           ),
           child: SelectableText(
             code,
@@ -281,9 +278,7 @@ class _WatchTogetherPopupContentState
               foregroundColor: cs.primary,
               side: BorderSide(color: cs.primary.opaque(0.4)),
               padding: const EdgeInsets.symmetric(vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              shape: const StadiumBorder(),
             ),
             icon: const Icon(Icons.copy_rounded, size: 16),
             label: const AnymeXText(
@@ -317,7 +312,7 @@ class _WatchTogetherPopupContentState
                 child: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: cs.surfaceContainerHigh,
+                    color: context.lookRaised,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(
@@ -342,9 +337,7 @@ class _WatchTogetherPopupContentState
             onPressed: widget.onOpenParty,
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              shape: const StadiumBorder(),
             ),
             icon: const Icon(Icons.people_rounded, size: 18),
             label: AnymeXText(
@@ -469,9 +462,7 @@ class _WatchTogetherPopupContentState
             onPressed: (_isCreating || isLocalProxy) ? null : _createRoom,
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              shape: const StadiumBorder(),
               backgroundColor: isLocalProxy ? cs.surfaceContainerHighest : null,
             ),
             icon: _isCreating
@@ -558,11 +549,11 @@ class _WatchTogetherPopupContentState
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: cs.outlineVariant),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: cs.primary, width: 1.5),
         ),
       ),

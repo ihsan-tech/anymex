@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/screens/profile/widgets/stats_overview_cards.dart';
 import 'package:anymex/utils/al_about_me.dart';
@@ -68,12 +69,8 @@ class AboutSection extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: context.theme.colorScheme.surfaceContainerLow.withOpacity(0.35),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color:
-                    context.theme.colorScheme.outlineVariant.withOpacity(0.3),
-              ),
+              color: context.lookCard,
+              borderRadius: BorderRadius.circular(10),
             ),
             child: AnimatedSize(
               duration: const Duration(milliseconds: 220),

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -552,9 +553,8 @@ class _UpdateBottomSheetState extends State<UpdateBottomSheet>
                 child: Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: colorScheme.primaryContainer.opaque(0.6),
+                    color: context.lookRaised,
                     shape: BoxShape.circle,
-                    border: Border.all(color: colorScheme.primary.opaque(0.3)),
                   ),
                   child: Icon(
                     Icons.system_update_rounded,
@@ -580,7 +580,7 @@ class _UpdateBottomSheetState extends State<UpdateBottomSheet>
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: colorScheme.surfaceContainerHighest,
+                          color: context.lookRaised,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: AnymeXText(
@@ -604,8 +604,6 @@ class _UpdateBottomSheetState extends State<UpdateBottomSheet>
                         decoration: BoxDecoration(
                           color: colorScheme.primary.opaque(0.15),
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(
-                              color: colorScheme.primary.opaque(0.3)),
                         ),
                         child: AnymeXText(
                           widget.newVersion.startsWith('v')
@@ -644,10 +642,7 @@ class _UpdateBottomSheetState extends State<UpdateBottomSheet>
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            color: colorScheme.surfaceContainerHigh.opaque(0.5),
-            border: Border.all(
-              color: colorScheme.outline.opaque(0.15),
-            ),
+            color: context.lookCard,
           ),
           child: SingleChildScrollView(
             child: MarkdownBody(
@@ -668,11 +663,8 @@ class _UpdateBottomSheetState extends State<UpdateBottomSheet>
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: colorScheme.primaryContainer.opaque(0.25),
+              color: context.lookRaised,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: colorScheme.primary.opaque(0.3),
-              ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

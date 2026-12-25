@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/database/comments/model/leaderboard_entry.dart';
@@ -130,7 +131,7 @@ class _LeaderboardSheetState extends State<LeaderboardSheet> {
                         context.l10n.communityLeaderboard,
                         style: TextStyle(
                           fontSize: 18,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                           color: colorScheme.onSurface,
                         ),
                       ),
@@ -208,20 +209,13 @@ class _LeaderboardSheetState extends State<LeaderboardSheet> {
 
               return AnymeXContainer(
                 decoration: BoxDecoration(
-                  color: colorScheme.surfaceContainerHigh,
+                  color: context.lookRaised,
                   image: nameplateImg != null
                       ? DecorationImage(
                           image: CachedNetworkImageProvider(nameplateImg),
                           fit: BoxFit.cover,
                         )
                       : null,
-                  boxShadow: [
-                    BoxShadow(
-                      color: colorScheme.shadow.withValues(alpha: 0.15),
-                      blurRadius: 8,
-                      offset: const Offset(0, -2),
-                    ),
-                  ],
                 ),
                 child: AnymeXContainer(
                   padding: const EdgeInsets.symmetric(
@@ -361,10 +355,10 @@ class _LeaderboardSheetState extends State<LeaderboardSheet> {
       return Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           onTap: () => _onUserTapped(entry),
           child: AnymeXContainer(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               color: isMyEntry
@@ -376,7 +370,7 @@ class _LeaderboardSheetState extends State<LeaderboardSheet> {
                       fit: BoxFit.cover,
                     )
                   : null,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: isMyEntry
                     ? colorScheme.primary.withValues(alpha: 0.4)

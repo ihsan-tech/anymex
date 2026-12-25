@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 
@@ -112,14 +113,7 @@ class _GitHubRepoDialogState extends State<GitHubRepoDialog> {
       child: Container(
         decoration: BoxDecoration(
           color: colorScheme.surface,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: colorScheme.shadow.opaque(0.15),
-              blurRadius: 24,
-              offset: const Offset(0, 8),
-            ),
-          ],
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -129,10 +123,10 @@ class _GitHubRepoDialogState extends State<GitHubRepoDialog> {
             Container(
               padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
               decoration: BoxDecoration(
-                color: colorScheme.surfaceContainer.opaque(0.3),
+                color: context.lookCard,
                 borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(16),
-                  topRight: Radius.circular(16),
+                  topLeft: Radius.circular(10),
+                  topRight: Radius.circular(10),
                 ),
               ),
               child: Row(
@@ -140,7 +134,7 @@ class _GitHubRepoDialogState extends State<GitHubRepoDialog> {
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: colorScheme.primaryContainer,
+                      color: context.lookRaised,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Icon(
@@ -191,17 +185,17 @@ class _GitHubRepoDialogState extends State<GitHubRepoDialog> {
                   const SizedBox(height: 8),
                   Container(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color: _errorMessage != null
                             ? colorScheme.error
                             : colorScheme.outline.opaque(0.3),
                         width: 1,
                       ),
-                      color: colorScheme.surfaceContainerLowest,
+                      color: context.lookCard,
                     ),
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       child: TextField(
                         controller: _controller,
                         focusNode: _focusNode,
@@ -298,9 +292,7 @@ class _GitHubRepoDialogState extends State<GitHubRepoDialog> {
                               : () => Navigator.of(context).pop(),
                           style: TextButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 12),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
+                            shape: const StadiumBorder(),
                           ),
                           child: AnymeXText(
                             context.l10n.cancel,
@@ -319,9 +311,7 @@ class _GitHubRepoDialogState extends State<GitHubRepoDialog> {
                             backgroundColor: colorScheme.primary,
                             foregroundColor: colorScheme.onPrimary,
                             padding: const EdgeInsets.symmetric(vertical: 12),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
+                            shape: const StadiumBorder(),
                             elevation: 0,
                           ),
                           child: _isLoading

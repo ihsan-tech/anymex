@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:async';
 
 import 'package:anymex/controllers/service_handler/params.dart';
@@ -405,10 +406,12 @@ class _RateAndCompleteDialogState extends State<RateAndCompleteDialog> {
                       decoration: BoxDecoration(
                         color: selected
                             ? colorScheme.primary
-                            : colorScheme.surfaceContainerHighest
-                                .withValues(alpha: 0.6),
+                            : Colors.transparent,
                         borderRadius: BorderRadius.circular(12),
-                      ),
+                      border: Border.all(
+                      color: selected
+                          ? colorScheme.primary
+                          : context.lookOutline),),
                       child: AnymeXText(
                         opt.$2,
                         size: 14,
@@ -531,8 +534,8 @@ class _RateAndCompleteDialogState extends State<RateAndCompleteDialog> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
               decoration: BoxDecoration(
-                color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
-                borderRadius: BorderRadius.circular(12),
+                color: context.lookCard,
+                borderRadius: BorderRadius.circular(10),
               ),
               child: Row(
                 children: [

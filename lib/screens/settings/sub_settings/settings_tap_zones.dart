@@ -1,3 +1,5 @@
+import 'package:anymex/widgets/common/app_segmented.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/models/reader/tap_zones.dart';
 import 'package:anymex/repositories/tap_zone_repository.dart';
@@ -115,12 +117,9 @@ class _TapZoneSettingsScreenState extends State<TapZoneSettingsScreen> {
                   children: [
                     SizedBox(height: AnymeXHeaderScope.of(ctx)),
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                      child: _ElegantSegmentedControl(
-                        options: [
-                          (title: context.l10n.paged, icon: Transform.rotate(angle: 1.5708, child: const Icon(Icons.view_day_rounded, size: 18))),
-                          (title: context.l10n.webtoon, icon: const Icon(Icons.view_day_rounded, size: 18)),
-                        ],
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                      child: AppSegmented(
+                        labels: [context.l10n.paged, context.l10n.webtoon],
                         selectedIndex: _isWebtoon ? 1 : 0,
                         onChanged: (index) {
                           final val = index == 1;
@@ -131,12 +130,9 @@ class _TapZoneSettingsScreenState extends State<TapZoneSettingsScreen> {
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-                      child: _ElegantSegmentedControl(
-                        options: [
-                          (title: context.l10n.horizontal, icon: const Icon(Icons.swap_horiz_rounded, size: 18)),
-                          (title: context.l10n.vertical, icon: const Icon(Icons.swap_vert_rounded, size: 18)),
-                        ],
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                      child: AppSegmented(
+                        labels: [context.l10n.horizontal, context.l10n.vertical],
                         selectedIndex: _isVertical ? 1 : 0,
                         onChanged: (index) {
                           final val = index == 1;
@@ -201,10 +197,10 @@ class _TapZoneSettingsScreenState extends State<TapZoneSettingsScreen> {
               child: Container(
                 decoration: BoxDecoration(
                   border: Border.all(color: Colors.grey.withOpacity(0.3)),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   child: VisualZoneEditor(
                     layout: layout,
                     onUpdate: onSave,
@@ -242,12 +238,8 @@ class VisualZoneEditor extends StatelessWidget {
         return Container(
           margin: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainer,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(
-              color: theme.colorScheme.primary.withOpacity(0.2),
-              width: 1,
-            ),
+            color: context.lookCard,
+            borderRadius: BorderRadius.circular(10),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -255,7 +247,7 @@ class VisualZoneEditor extends StatelessWidget {
              
               Container(
                 margin: const EdgeInsets.only(top: 12),
-                width: 40,
+                width: 58,
                 height: 4,
                 decoration: BoxDecoration(
                   color: theme.colorScheme.onSurfaceVariant.withOpacity(0.4),
@@ -272,7 +264,7 @@ class VisualZoneEditor extends StatelessWidget {
                     AnymeXText(
                       context.l10n.tapAction,
                       style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: theme.colorScheme.onSurface,
                       ),
                     ),
@@ -398,10 +390,6 @@ class VisualZoneEditor extends StatelessWidget {
                     margin: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
                       color: Theme.of(context).colorScheme.primary.withOpacity(0.08),
-                      border: Border.all(
-                        color: Theme.of(context).colorScheme.primary.withOpacity(0.2),
-                        width: 1,
-                      ),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Center(
@@ -457,105 +445,3 @@ class _GridPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
-
-class _ElegantSegmentedControl extends StatelessWidget {
-  final List<({String title, Widget icon})> options;
-  final int selectedIndex;
-  final ValueChanged<int> onChanged;
-
-  const _ElegantSegmentedControl({
-    required this.options,
-    required this.selectedIndex,
-    required this.onChanged,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 50,
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(0.2),
-        borderRadius: BorderRadius.circular(25),
-        border: Border.all(
-          color: Theme.of(context).dividerColor.withOpacity(0.05),
-        ),
-      ),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final width = constraints.maxWidth / options.length;
-          
-          return Stack(
-            children: [
-              AnimatedPositioned(
-                duration: const Duration(milliseconds: 300),
-                curve: Curves.easeOutExpo,
-                left: width * selectedIndex,
-                top: 0,
-                bottom: 0,
-                width: width,
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.primary,
-                    borderRadius: BorderRadius.circular(21),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Theme.of(context).colorScheme.primary.withOpacity(0.3),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
-                      )
-                    ],
-                  ),
-                ),
-              ),
-              Row(
-                children: options.asMap().entries.map((entry) {
-                  final index = entry.key;
-                  final item = entry.value;
-                  final isSelected = index == selectedIndex;
-                  return Expanded(
-                    child: GestureDetector(
-                      onTap: () => onChanged(index),
-                      behavior: HitTestBehavior.opaque,
-                      child: Center(
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            IconTheme(
-                              data: IconThemeData(
-                                size: 18,
-                                color: isSelected 
-                                  ? Theme.of(context).colorScheme.onPrimary 
-                                  : Theme.of(context).colorScheme.onSurfaceVariant.withOpacity(0.7),
-                              ),
-                              child: item.icon,
-                            ),
-                            const SizedBox(width: 8),
-                            AnimatedDefaultTextStyle(
-                              duration: const Duration(milliseconds: 200),
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                                fontFamily: 'GoogleSans',
-                                color: isSelected 
-                                    ? Theme.of(context).colorScheme.onPrimary 
-                                    : Theme.of(context).colorScheme.onSurfaceVariant.withOpacity(0.7),
-                              ),
-                              child: AnymeXText(item.title),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-}
-
-

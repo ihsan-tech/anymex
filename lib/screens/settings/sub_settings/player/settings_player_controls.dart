@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:convert';
 
 import 'package:anymex/constants/contants.dart';
@@ -350,7 +351,7 @@ class _SettingsPlayerControlsState extends State<SettingsPlayerControls> {
               AspectRatio(
                 aspectRatio: 16 / 9,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(10),
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
@@ -860,10 +861,6 @@ class _SettingsPlayerControlsState extends State<SettingsPlayerControls> {
       width: width,
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.32),
-        border: Border.all(
-          color: Colors.white.withValues(alpha: 0.35),
-          width: 0.8,
-        ),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -931,11 +928,8 @@ class _SettingsPlayerControlsState extends State<SettingsPlayerControls> {
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 10),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: colorScheme.primaryContainer.opaque(0.18, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: colorScheme.primary.opaque(0.4, iReallyMeanIt: true),
-        ),
+        color: context.lookRaised,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1010,8 +1004,8 @@ class _SettingsPlayerControlsState extends State<SettingsPlayerControls> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             child: AnymeXContainer(
               padding: const EdgeInsets.all(16),
-              color: colors.surfaceContainer.opaque(0.35),
-              borderRadius: BorderRadius.circular(14),
+              color: context.lookCard,
+              borderRadius: BorderRadius.circular(10),
               child: const Center(
                 child: AnymeXText(
                   'No controls in this slot. Move a control here using its placement menu.',
@@ -1121,7 +1115,7 @@ class _SettingsPlayerControlsState extends State<SettingsPlayerControls> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
-                    color: colors.primaryContainer.opaque(0.4),
+                    color: context.lookRaised,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Row(

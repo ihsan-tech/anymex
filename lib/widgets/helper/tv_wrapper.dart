@@ -76,7 +76,7 @@ class AnymexOnTap extends StatelessWidget {
                     vertical: isFocused ? (margin ?? 5) : 0),
                 margin: EdgeInsets.only(left: isFocused ? (margin ?? 5) : 0),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   color: isFocused
                       ? (bgColor ?? context.colors.secondaryContainer)
                       : Colors.transparent,
@@ -174,7 +174,7 @@ class AnymexOnTapAdv extends StatelessWidget {
                   EdgeInsets.symmetric(vertical: isFocused ? (margin ?? 5) : 0),
               margin: EdgeInsets.only(left: isFocused ? (margin ?? 5) : 0),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
                 color: isFocused
                     ? context.colors.secondaryContainer
                     : Colors.transparent,

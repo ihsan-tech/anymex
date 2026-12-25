@@ -99,7 +99,7 @@ class _UserProfileAppBarState extends State<UserProfileAppBar> {
           shape: BoxShape.circle,
         ),
         child: IconButton(
-          icon: const Icon(IconlyLight.arrowLeft),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -158,7 +158,7 @@ class _UserProfileAppBarState extends State<UserProfileAppBar> {
                       children: [
                         Center(
                           child: Container(
-                            width: 40,
+                            width: 58,
                             height: 4,
                             decoration: BoxDecoration(
                               color: context.theme.colorScheme.onSurfaceVariant
@@ -173,7 +173,7 @@ class _UserProfileAppBarState extends State<UserProfileAppBar> {
                           style: TextStyle(
                             fontSize: 18,
                             fontFamily: 'GoogleSans',
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: context.theme.colorScheme.onSurface,
                           ),
                         ),
@@ -292,8 +292,8 @@ class _UserProfileAppBarState extends State<UserProfileAppBar> {
               bottom: 12,
               child: SafeArea(
                 top: false,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     GestureDetector(
                       onTap: () {
@@ -311,17 +311,17 @@ class _UserProfileAppBarState extends State<UserProfileAppBar> {
                       child: AnymeXDecoratedAvatar(
                         avatarUrl: avatarUrl,
                         decorationUrl: widget.avatarDecoration,
-                        size: 92,
+                        size: 104,
                         decorationScale: 1.25,
-                        borderRadius: BorderRadius.circular(14),
-                        shape: BoxShape.rectangle,
+                        shape: BoxShape.circle,
                         heroTag: 'profile_avatar_$name',
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      width: double.infinity,
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           LayoutBuilder(
@@ -329,17 +329,17 @@ class _UserProfileAppBarState extends State<UserProfileAppBar> {
                               final hasFollowState =
                                   widget.isFollowingUser != null ||
                                       widget.isFollowerOfUser != null;
-                              final shouldStackFollow =
-                                  hasFollowState && constraints.maxWidth < 250;
+                              final shouldStackFollow = hasFollowState;
 
                               final nameWidget = MarqueeText(
                                 name,
+                                textAlign: TextAlign.center,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
-                                  fontSize: 15,
+                                  fontSize: 22,
                                   fontFamily: 'GoogleSans',
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w600,
                                   color: Colors.white,
                                   shadows: [
                                     Shadow(
@@ -407,7 +407,7 @@ class _UserProfileAppBarState extends State<UserProfileAppBar> {
                                         style: TextStyle(
                                           fontSize: 9.5,
                                           fontFamily: 'GoogleSans',
-                                          fontWeight: FontWeight.w700,
+                                          fontWeight: FontWeight.w600,
                                           color: widget.isFollowingUser == true
                                               ? context
                                                   .theme.colorScheme.onPrimary
@@ -421,14 +421,13 @@ class _UserProfileAppBarState extends State<UserProfileAppBar> {
 
                               if (!hasFollowState) {
                                 return Align(
-                                  alignment: Alignment.centerLeft,
+                                  alignment: Alignment.center,
                                   child: nameWidget,
                                 );
                               }
 
                               if (shouldStackFollow) {
                                 return Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     nameWidget,
                                     const SizedBox(height: 6),
@@ -448,6 +447,7 @@ class _UserProfileAppBarState extends State<UserProfileAppBar> {
                           ),
                           const SizedBox(height: 7),
                           Wrap(
+                            alignment: WrapAlignment.center,
                             spacing: 8,
                             runSpacing: 6,
                             children: [

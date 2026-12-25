@@ -1,5 +1,7 @@
 // ignore_for_file: invalid_use_of_protected_member
 
+import 'package:anymex/widgets/common/source_selector.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 
@@ -217,18 +219,18 @@ class _ExtensionListTileWidgetState extends State<ExtensionListTileWidget> {
       final iconUrl = widget.source.iconUrl ?? '';
       if (iconUrl.isEmpty) {
         return Container(
-          height: 50,
-          width: 50,
+          height: 40,
+          width: 40,
           alignment: Alignment.center,
-          child: Icon(Icons.extension_rounded, color: theme.primary, size: 24),
+          child: Icon(Icons.extension_rounded, color: theme.onSurface, size: 20),
         );
       }
 
       return AnymeXImage(
         imageUrl: iconUrl,
         fit: BoxFit.cover,
-        width: 50,
-        height: 50,
+        width: 40,
+        height: 40,
         radius: 0,
       );
     }
@@ -280,48 +282,47 @@ class _ExtensionListTileWidgetState extends State<ExtensionListTileWidget> {
 
       final tileRadius = widget.borderRadius ??
           BorderRadius.vertical(
-            top: Radius.circular(widget.isFirst ? 18 : 4),
-            bottom: Radius.circular(widget.isLast ? 18 : 4),
+            top: Radius.circular(widget.isFirst ? 10 : 0),
+            bottom: Radius.circular(widget.isLast ? 10 : 0),
           );
+      final language =
+          completeLanguageName(widget.source.lang?.toLowerCase() ?? '');
+      final caption = [
+        sourceTypeName(widget.source),
+        if (language.isNotEmpty) language,
+        version,
+        if (repoCreator.isNotEmpty) 'by $repoCreator',
+      ].join(' • ');
 
       return Container(
-        margin: EdgeInsets.fromLTRB(2, 0, 2, widget.isLast ? 4 : 2),
+        margin: EdgeInsets.fromLTRB(16, 0, 16, widget.isLast ? 14 : 0),
         decoration: BoxDecoration(
-          color: theme.surfaceContainerHighest.withOpacity(0.35),
+          color: context.lookCard,
           borderRadius: tileRadius,
+          border: widget.isLast
+              ? null
+              : Border(bottom: BorderSide(color: context.lookLine)),
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(
-              height: 50,
-              width: 50,
+              height: 40,
+              width: 40,
               child: Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.10),
-                          blurRadius: 10,
-                          offset: const Offset(0, 3),
-                        ),
-                      ],
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(16),
-                      child: Container(
-                        color: theme.surfaceContainerHighest.withOpacity(0.55),
-                        child: buildMainIcon(),
-                      ),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: ColoredBox(
+                      color: context.lookRaised,
+                      child: buildMainIcon(),
                     ),
                   ),
                   Positioned(
-                    bottom: -3,
-                    right: -3,
+                    bottom: -5,
+                    right: -6,
                     child: buildManagerBadge(),
                   ),
                 ],
@@ -333,128 +334,49 @@ class _ExtensionListTileWidgetState extends State<ExtensionListTileWidget> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  AnymeXText(
-                    widget.source.name!,
-                    style: TextStyle(
-                      color: theme.onSurface,
-                      fontFamily: 'GoogleSans',
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14.5,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: 5),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 4,
-                    crossAxisAlignment: WrapCrossAlignment.center,
+                  Row(
                     children: [
-                      Wrap(
-                        spacing: 2,
-                        runSpacing: 2,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 8, vertical: 3),
-                            decoration: BoxDecoration(
-                              color: theme.secondary,
-                              borderRadius: const BorderRadius.horizontal(
-                                left: Radius.circular(8),
-                                right: Radius.circular(5),
-                              ),
-                            ),
-                            child: AnymeXText(
-                              completeLanguageName(
-                                      widget.source.lang?.toLowerCase() ?? '')
-                                  .toUpperCase(),
-                              style: TextStyle(
-                                fontFamily: 'GoogleSans',
-                                fontSize: 10.0,
-                                color: theme.secondary.computeLuminance() > 0.5
-                                    ? Colors.black
-                                    : Colors.white,
-                              ),
-                            ),
-                          ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 8, vertical: 3),
-                            decoration: BoxDecoration(
-                              color: theme.tertiary,
-                              borderRadius: const BorderRadius.horizontal(
-                                left: Radius.circular(5),
-                                right: Radius.circular(8),
-                              ),
-                            ),
-                            child: AnymeXText(
-                              version.toUpperCase(),
-                              style: TextStyle(
-                                fontFamily: 'GoogleSans',
-                                fontSize: 10.0,
-                                color: theme.tertiary.computeLuminance() > 0.5
-                                    ? Colors.black
-                                    : Colors.white,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      if (repoCreator.isNotEmpty)
-                        Tooltip(
-                          message: repoUrl,
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(8),
-                            onTap: () {
-                              Clipboard.setData(ClipboardData(text: repoUrl));
-                              snackBar(context.l10n.copiedRepoUrl(repoCreator));
-                            },
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 3),
-                              decoration: BoxDecoration(
-                                color: theme.primaryContainer,
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: AnymeXText(
-                                repoCreator,
-                                style: TextStyle(
-                                  fontFamily: 'GoogleSans',
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 10.0,
-                                  color: theme.onPrimaryContainer,
-                                ),
-                              ),
-                            ),
-                          ),
+                      Flexible(
+                        child: AnymeXText(
+                          widget.source.name ?? '',
+                          size: 14,
+                          maxLines: 1,
                         ),
-                      if (widget.source.isNsfw == true)
+                      ),
+                      if (widget.source.isNsfw == true) ...[
+                        const SizedBox(width: 7),
                         Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 3),
+                              horizontal: 5, vertical: 1),
                           decoration: BoxDecoration(
-                            color: theme.error,
-                            borderRadius: BorderRadius.circular(8),
+                            color: theme.errorContainer,
+                            borderRadius: BorderRadius.circular(4),
                           ),
-                          child: AnymeXText(
-                            '18+',
-                            style: TextStyle(
-                              fontFamily: 'GoogleSans',
-                              fontWeight: FontWeight.w600,
-                              fontSize: 10.0,
-                              color: theme.error.computeLuminance() > 0.5
-                                  ? Colors.black
-                                  : Colors.white,
-                            ),
-                          ),
+                          child: AnymeXText('18+',
+                              size: 10, color: theme.onErrorContainer),
                         ),
+                      ],
                     ],
+                  ),
+                  const SizedBox(height: 3),
+                  GestureDetector(
+                    onTap: repoCreator.isEmpty
+                        ? null
+                        : () {
+                            Clipboard.setData(ClipboardData(text: repoUrl));
+                            snackBar(context.l10n.copiedRepoUrl(repoCreator));
+                          },
+                    child: AnymeXText(
+                      caption,
+                      size: 11.5,
+                      maxLines: 1,
+                      color: context.lookMuted,
+                    ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(width: 16),
+            const SizedBox(width: 8),
             (_isLoading ||
                     sourceController.updatingSourceIds
                         .contains(widget.source.id?.toString()))
@@ -476,85 +398,54 @@ class _ExtensionListTileWidgetState extends State<ExtensionListTileWidget> {
       bool isInstalled, bool updateAvailable, ColorScheme theme) {
     if (!isInstalled) {
       return _actionButton(
-        icon: Icons.download_rounded,
-        color: theme.primary,
+        icon: Icons.file_download_outlined,
+        color: theme.onSurface,
         tooltip: context.l10n.download,
         onTap: _handleInstall,
-        borderRadius: BorderRadius.circular(30),
-      );
-    }
-
-    if (updateAvailable) {
-      return Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _actionButton(
-            icon: Icons.refresh_rounded,
-            color: theme.tertiary,
-            tooltip: context.l10n.update,
-            onTap: _handleUpdate,
-            borderRadius: const BorderRadius.horizontal(
-              left: Radius.circular(20),
-              right: Radius.circular(8),
-            ),
-          ),
-          const SizedBox(width: 2),
-          _actionButton(
-            icon: Iconsax.trash,
-            color: theme.error,
-            tooltip: context.l10n.delete,
-            iconSize: 17,
-            onTap: () => _onActionTap(false),
-            borderRadius: BorderRadius.circular(5),
-          ),
-          const SizedBox(width: 2),
-          _actionButton(
-            icon: Iconsax.setting,
-            color: theme.secondary,
-            tooltip: context.l10n.settings,
-            iconSize: 17,
-            onTap: _handleOpenSettings,
-            borderRadius: const BorderRadius.horizontal(
-              left: Radius.circular(8),
-              right: Radius.circular(20),
-            ),
-          ),
-        ],
       );
     }
 
     final hasSettings =
         (widget.source is CloudStreamSource && Platform.isAndroid) ||
-            widget.source is CloudStreamSource == false;
+            widget.source is! CloudStreamSource;
 
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _actionButton(
-          icon: Iconsax.trash,
-          color: theme.error,
-          tooltip: context.l10n.delete,
-          iconSize: 17,
-          onTap: () => _onActionTap(false),
-          borderRadius: BorderRadius.horizontal(
-            left: const Radius.circular(16),
-            right: Radius.circular(hasSettings ? 5 : 16),
-          ),
-        ),
-        if (hasSettings) ...[
-          const SizedBox(width: 2),
-          _actionButton(
-            icon: Iconsax.setting,
-            color: theme.secondary,
-            tooltip: context.l10n.settings,
-            iconSize: 17,
-            onTap: _handleOpenSettings,
-            borderRadius: const BorderRadius.horizontal(
-              left: Radius.circular(5),
-              right: Radius.circular(16),
+        if (updateAvailable) ...[
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: _handleUpdate,
+            child: Container(
+              height: 36,
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              decoration: BoxDecoration(
+                color: theme.primary,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: AnymeXText.semiBold(
+                context.l10n.update,
+                size: 13,
+                maxLines: 1,
+                color: theme.onPrimary,
+              ),
             ),
           ),
         ],
+        if (hasSettings)
+          _actionButton(
+            icon: Iconsax.setting,
+            color: theme.onSurface,
+            tooltip: context.l10n.settings,
+            onTap: _handleOpenSettings,
+          ),
+        _actionButton(
+          icon: Iconsax.trash,
+          color: theme.onSurface,
+          tooltip: context.l10n.delete,
+          onTap: () => _onActionTap(false),
+        ),
       ],
     );
   }
@@ -581,23 +472,16 @@ Widget _actionButton({
   required Color color,
   required String tooltip,
   required VoidCallback onTap,
-  double iconSize = 19,
-  required BorderRadius borderRadius,
 }) {
   return Tooltip(
     message: tooltip,
-    child: Material(
-      color: color.withValues(alpha: 0.7),
-      borderRadius: borderRadius,
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: borderRadius,
-        child: SizedBox(
-          height: 38,
-          width: 38,
-          child: Icon(icon, size: iconSize, color: Colors.black),
-        ),
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: SizedBox(
+        height: 44,
+        width: 40,
+        child: Icon(icon, size: 20, color: color.withValues(alpha: 0.85)),
       ),
     ),
   );

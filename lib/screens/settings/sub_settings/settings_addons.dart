@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/utils/theme_extensions.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_dialog.dart';
@@ -171,14 +172,14 @@ class _SettingsAddonsState extends State<SettingsAddons> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(24),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           M3EShapeContainer(
-            kind: M3EShapeKind.cookie9Sided,
+            kind: M3EShapeKind.circle,
             width: 44,
             height: 44,
             color: colors.primary.opaque(0.18, iReallyMeanIt: true),
@@ -276,7 +277,7 @@ class _SettingsAddonsState extends State<SettingsAddons> {
           customBorder: const CircleBorder(),
           onTap: () => _uninstallAddon(addon),
           child: M3EShapeContainer(
-            kind: M3EShapeKind.cookie9Sided,
+            kind: M3EShapeKind.circle,
             width: 44,
             height: 44,
             color: colors.tertiary,
@@ -372,8 +373,8 @@ class _SettingsAddonsState extends State<SettingsAddons> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color:
-              colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
-          borderRadius: BorderRadius.circular(24),
+              context.lookCard,
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -451,8 +452,7 @@ class _SettingsAddonsState extends State<SettingsAddons> {
                 value: progress > 0 ? progress : null,
                 minHeight: 4,
                 color: colors.primary,
-                backgroundColor: colors.surfaceContainerHighest
-                    .opaque(0.6, iReallyMeanIt: true),
+                backgroundColor: context.lookRaised,
                 waveAmplitude: 2.5,
                 wavelength: 28,
               ),
@@ -493,8 +493,8 @@ class _SettingsAddonsState extends State<SettingsAddons> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color:
-              colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
-          borderRadius: BorderRadius.circular(24),
+              context.lookCard,
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -559,8 +559,8 @@ class _SettingsAddonsState extends State<SettingsAddons> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(24),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

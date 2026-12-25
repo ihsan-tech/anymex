@@ -1,3 +1,5 @@
+import 'package:anymex/widgets/common/app_segmented.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'dart:math';
@@ -112,24 +114,8 @@ class EpisodeListBuilder extends StatefulWidget {
       return;
     }
 
-    final colors = context.colors;
     await AnymeXSheet(
       showDragHandle: true,
-      headerIcon: Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(
-          color: colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
-          shape: BoxShape.circle,
-        ),
-        child: Center(
-          child: Icon(
-            Icons.play_arrow_rounded,
-            size: 22,
-            color: colors.primary,
-          ),
-        ),
-      ),
       heroTitle: 'Episode ${episode.number}',
       heroSubtitle: (episode.title != null && episode.title!.isNotEmpty)
           ? episode.title!
@@ -893,18 +879,12 @@ class _EpisodeListBuilderState extends State<EpisodeListBuilder>
     Widget? leading,
   }) {
     final colors = context.colors;
-    final containerBg = Color.lerp(
-            colors.surfaceContainerHighest, colors.primaryContainer, 0.1)!
-        .opaque(0.3, iReallyMeanIt: true);
     return Container(
       height: 36,
-      padding: EdgeInsets.only(left: leading != null ? 8 : 14, right: 14),
+      padding: EdgeInsets.only(left: leading != null ? 8 : 14, right: 11),
       decoration: BoxDecoration(
-        color: containerBg,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: colors.outline.opaque(0.12, iReallyMeanIt: true),
-        ),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: context.lookOutline),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -936,76 +916,10 @@ class _EpisodeListBuilderState extends State<EpisodeListBuilder>
     required int downloadedCount,
     required bool isDownloadedTab,
   }) {
-    final colors = context.colors;
-    final containerBg = Color.lerp(
-            colors.surfaceContainerHighest, colors.primaryContainer, 0.1)!
-        .opaque(0.3, iReallyMeanIt: true);
-    final activeTabBg = Color.lerp(
-            colors.surfaceContainerHighest, colors.primaryContainer, 0.15)!
-        .opaque(0.65, iReallyMeanIt: true);
-
-    return Container(
-      height: 38,
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: containerBg,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: colors.outline.opaque(0.12, iReallyMeanIt: true),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => selectedViewTab.value = 0,
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                curve: Curves.easeInOut,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: !isDownloadedTab ? activeTabBg : Colors.transparent,
-                  borderRadius: BorderRadius.circular(11),
-                ),
-                child: AnymeXText(
-                  context.l10n.onlineCount(onlineCount),
-                  size: 12,
-                  variant:
-                      !isDownloadedTab ? TextVariant.bold : TextVariant.regular,
-                  color: !isDownloadedTab
-                      ? colors.onSurface
-                      : colors.onSurface.opaque(0.5, iReallyMeanIt: true),
-                ),
-              ),
-            ),
-          ),
-          Expanded(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => selectedViewTab.value = 1,
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                curve: Curves.easeInOut,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: isDownloadedTab ? activeTabBg : Colors.transparent,
-                  borderRadius: BorderRadius.circular(11),
-                ),
-                child: AnymeXText(
-                  context.l10n.downloadedCount(downloadedCount),
-                  size: 12,
-                  variant:
-                      isDownloadedTab ? TextVariant.bold : TextVariant.regular,
-                  color: isDownloadedTab
-                      ? colors.onSurface
-                      : colors.onSurface.opaque(0.5, iReallyMeanIt: true),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+    return AppSegmented(
+      labels: [context.l10n.onlineCount(onlineCount), context.l10n.downloadedCount(downloadedCount)],
+      selectedIndex: isDownloadedTab ? 1 : 0,
+      onChanged: (index) => selectedViewTab.value = index,
     );
   }
 
@@ -1014,31 +928,13 @@ class _EpisodeListBuilderState extends State<EpisodeListBuilder>
     required IconData icon,
     required VoidCallback onTap,
   }) {
-    final colors = context.colors;
-    final containerBg = Color.lerp(
-            colors.surfaceContainerHighest, colors.primaryContainer, 0.1)!
-        .opaque(0.3, iReallyMeanIt: true);
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          height: 38,
-          width: 38,
-          decoration: BoxDecoration(
-            color: containerBg,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: colors.outline.opaque(0.12, iReallyMeanIt: true),
-            ),
-          ),
-          child: Icon(
-            icon,
-            size: 18,
-            color: colors.onSurface.opaque(0.85, iReallyMeanIt: true),
-          ),
-        ),
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: SizedBox(
+        width: 40,
+        height: 44,
+        child: Icon(icon, size: 22, color: context.colors.onSurface),
       ),
     );
   }
@@ -1312,8 +1208,7 @@ class _EpisodeListBuilderState extends State<EpisodeListBuilder>
                   '${_cachedEpisodesToShow.length} episodes',
                   size: 12,
                   variant: TextVariant.regular,
-                  color:
-                      context.colors.primary.opaque(0.85, iReallyMeanIt: true),
+                  color: context.lookMuted,
                 ),
               ],
             ),
@@ -1345,7 +1240,7 @@ class _EpisodeListBuilderState extends State<EpisodeListBuilder>
             const SizedBox(height: 16),
             AnymeXContainerButton(
               onTap: () => selectedViewTab.value = 0,
-              radius: 12,
+              radius: 22,
               color: context.colors.primary,
               child: Padding(
                 padding:
@@ -1398,18 +1293,12 @@ class _EpisodeListBuilderState extends State<EpisodeListBuilder>
                   snackBar(context.l10n.episodeIsDownloaded(episode.number.toString()));
                 },
                 child: Container(
-                  clipBehavior: Clip.antiAlias,
-                  width: 32,
-                  height: 32,
-                  decoration: AnymeXBorder.decoration(
-                    context,
-                    color: colors.primary.opaque(0.15, iReallyMeanIt: true),
-                    radius: 10,
-                  ),
+                  width: 40,
+                  height: 44,
                   child: Icon(
                     Icons.check_rounded,
-                    color: colors.primary,
-                    size: 16,
+                    color: colors.tertiary,
+                    size: 21,
                   ),
                 ),
               ),
@@ -1428,14 +1317,8 @@ class _EpisodeListBuilderState extends State<EpisodeListBuilder>
                   }
                 },
                 child: Container(
-                  clipBehavior: Clip.antiAlias,
-                  width: 32,
-                  height: 32,
-                  decoration: AnymeXBorder.decoration(
-                    context,
-                    color: colors.primary.opaque(0.1, iReallyMeanIt: true),
-                    radius: 10,
-                  ),
+                  width: 40,
+                  height: 44,
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
@@ -1463,15 +1346,8 @@ class _EpisodeListBuilderState extends State<EpisodeListBuilder>
           return Tooltip(
             message: context.l10n.queuedForDownload,
             child: Container(
-              clipBehavior: Clip.antiAlias,
-              width: 32,
-              height: 32,
-              decoration: AnymeXBorder.decoration(
-                context,
-                color: colors.surfaceContainerHighest
-                    .opaque(0.3, iReallyMeanIt: true),
-                radius: 10,
-              ),
+              width: 40,
+              height: 44,
               child: Stack(
                 alignment: Alignment.center,
                 children: [
@@ -1511,18 +1387,12 @@ class _EpisodeListBuilderState extends State<EpisodeListBuilder>
                   }
                 },
                 child: Container(
-                  clipBehavior: Clip.antiAlias,
-                  width: 32,
-                  height: 32,
-                  decoration: AnymeXBorder.decoration(
-                    context,
-                    color: colors.error.opaque(0.15, iReallyMeanIt: true),
-                    radius: 10,
-                  ),
+                  width: 40,
+                  height: 44,
                   child: Icon(
                     Icons.refresh_rounded,
                     color: colors.error,
-                    size: 16,
+                    size: 21,
                   ),
                 ),
               ),
@@ -1547,19 +1417,12 @@ class _EpisodeListBuilderState extends State<EpisodeListBuilder>
                   }
                 },
                 child: Container(
-                  clipBehavior: Clip.antiAlias,
-                  width: 32,
-                  height: 32,
-                  decoration: AnymeXBorder.decoration(
-                    context,
-                    color: colors.surfaceContainerHighest
-                        .opaque(0.3, iReallyMeanIt: true),
-                    radius: 10,
-                  ),
+                  width: 40,
+                  height: 44,
                   child: Icon(
-                    Icons.download_rounded,
-                    color: colors.onSurface.opaque(0.7),
-                    size: 16,
+                    Icons.file_download_outlined,
+                    color: colors.onSurface.opaque(0.8),
+                    size: 21,
                   ),
                 ),
               ),
@@ -1769,7 +1632,7 @@ class ContinueEpisodeButton extends StatelessWidget {
     required this.onPressed,
     required this.backgroundImage,
     this.height = 60,
-    this.borderRadius = 18,
+    this.borderRadius = 30,
     this.textColor = Colors.white,
     this.textStyle,
     required this.episode,
@@ -1851,7 +1714,7 @@ class ContinueEpisodeButton extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           AnymeXText(
-                            episodeLabel.toUpperCase(),
+                            episodeLabel,
                             variant: TextVariant.semiBold,
                             color: textColor,
                             textAlign: TextAlign.center,
@@ -2163,7 +2026,7 @@ class _ServerSheetContentState extends State<ServerSheetContent> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           decoration: BoxDecoration(
-            color: Colors.red.opaque(0.1, iReallyMeanIt: true),
+            color: context.colors.errorContainer,
             borderRadius: BorderRadius.circular(8),
           ),
           child: AnymeXText(
@@ -2171,7 +2034,7 @@ class _ServerSheetContentState extends State<ServerSheetContent> {
             variant: TextVariant.regular,
             size: 14,
             textAlign: TextAlign.center,
-            color: Colors.red.opaque(0.8, iReallyMeanIt: true),
+            color: context.colors.error,
           ),
         ),
       ],
@@ -2210,30 +2073,18 @@ class _ServerSheetContentState extends State<ServerSheetContent> {
           getTitle: (video) => video.quality?.toUpperCase() ?? "UNKNOWN",
           getSubtitleWidget: (video) {
             final subsCount = video.subtitles?.length ?? 0;
-            return Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-              decoration: BoxDecoration(
-                color: theme.secondary,
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.closed_caption_rounded,
-                    color: theme.onSecondary,
-                    size: 16,
-                  ),
-                  2.width(),
-                  AnymeXText(
-                    subsCount.toString(),
-                    size: 10,
-                    variant: TextVariant.semiBold,
-                    color: theme.onSecondary,
-                  ),
-                ],
-              ),
+            return Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.subtitles_outlined,
+                    size: 14, color: context.lookMuted),
+                const SizedBox(width: 5),
+                AnymeXText(
+                  subsCount.toString(),
+                  size: 11.5,
+                  color: context.lookMuted,
+                ),
+              ],
             );
           },
           maxLines: 9999,
@@ -2241,8 +2092,8 @@ class _ServerSheetContentState extends State<ServerSheetContent> {
             width: 38,
             height: 38,
             decoration: BoxDecoration(
-              color: theme.primaryContainer.opaque(0.3, iReallyMeanIt: true),
-              borderRadius: BorderRadius.circular(12),
+              color: context.lookRaised,
+              shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.play_arrow_rounded,
@@ -2263,15 +2114,16 @@ class _ServerSheetContentState extends State<ServerSheetContent> {
                 children: [
                   Container(
                     padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     decoration: BoxDecoration(
-                      color: theme.primary.opaque(0.15, iReallyMeanIt: true),
-                      borderRadius: BorderRadius.circular(8),
+                      color: theme.primary,
+                      borderRadius: BorderRadius.circular(20),
                     ),
                     child: AnymeXText(
                       context.l10n.defaultLabel,
                       size: 11,
-                      variant: TextVariant.bold,
+                      color: theme.onPrimary,
+                      variant: TextVariant.semiBold,
                     ),
                   ),
                   const SizedBox(width: 6),
@@ -2289,7 +2141,7 @@ class _ServerSheetContentState extends State<ServerSheetContent> {
           },
           headerChildren: [
             Obx(
-              () => AnymeXTile.checkbox(
+              () => AnymeXTile.toggle(
                 style: TileStyle.modern,
                 icon: Icons.bookmark_outline_rounded,
                 title: context.l10n.rememberServer,

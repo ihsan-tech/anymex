@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/controllers/services/anilist/anilist_data.dart';
 import 'package:anymex/models/Media/media.dart';
@@ -298,12 +299,8 @@ List<Widget> _withSpacers(List<Widget> widgets, double spacing) {
 
 BoxDecoration _cardDecoration(ColorScheme colors) {
   return BoxDecoration(
-    color: colors.surfaceContainerHighest.opaque(0.4, iReallyMeanIt: true),
+    color: colors.surfaceContainerLow,
     borderRadius: BorderRadius.circular(28),
-    border: Border.all(
-      color: colors.onSurface.opaque(0.07, iReallyMeanIt: true),
-      width: 1,
-    ),
   );
 }
 
@@ -814,12 +811,6 @@ Widget buildStatsGrid(BuildContext context, Media media,
                     decoration: BoxDecoration(
                       color: statusDotColor,
                       shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: statusDotColor.withValues(alpha: 0.5),
-                          blurRadius: 4,
-                        ),
-                      ],
                     ),
                   ),
                   const SizedBox(width: 6),
@@ -878,7 +869,7 @@ Widget _buildRankingItem(ColorScheme colors, Ranking ranking) {
           height: 46,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(color: rankColor, width: 2),
           ),
           child: AnymeXText(
@@ -1676,7 +1667,7 @@ Widget? buildSeasonsSection(BuildContext context, Media mediaData) {
                 filteredRelations[0],
                 const BorderRadius.horizontal(
                   left: Radius.circular(28),
-                  right: Radius.circular(12),
+                  right: Radius.circular(10),
                 ),
               ),
             ),
@@ -1685,7 +1676,7 @@ Widget? buildSeasonsSection(BuildContext context, Media mediaData) {
               child: buildRelationCard(
                 filteredRelations[1],
                 const BorderRadius.horizontal(
-                  left: Radius.circular(12),
+                  left: Radius.circular(10),
                   right: Radius.circular(28),
                 ),
               ),
@@ -1696,7 +1687,7 @@ Widget? buildSeasonsSection(BuildContext context, Media mediaData) {
           width: 40,
           height: 40,
           decoration: BoxDecoration(
-            color: colors.surfaceContainerHighest,
+            color: context.lookRaised,
             shape: BoxShape.circle,
             border: Border.all(color: colors.surfaceContainer, width: 4),
           ),

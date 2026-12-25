@@ -50,11 +50,7 @@ class CustomSliderState extends State<CustomSlider> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
-          boxShadow:
-              widget.glowBlurMultiplier == 0 || widget.glowSpreadMultiplier == 0
-                  ? []
-                  : [glowingShadow(context)]),
+      decoration: BoxDecoration(),
       child: widget.disableMinMax
           ? Slider(
               focusNode: widget.focusNode,

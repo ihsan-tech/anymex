@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:get/get.dart';
 import 'package:anymex/models/Media/media.dart';
@@ -186,8 +187,8 @@ Widget buildCarouselCard({
         child: Container(
           margin: const EdgeInsets.symmetric(horizontal: 10),
           decoration: BoxDecoration(
-            color: colors.surfaceContainerLow.withValues(alpha: 0.2),
-            borderRadius: BorderRadius.circular(30),
+            color: context.lookCard,
+            borderRadius: BorderRadius.circular(10),
           ),
           clipBehavior: Clip.antiAlias,
           child: Material(

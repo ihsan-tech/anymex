@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/models/Media/media.dart';
 import 'package:anymex/screens/anime/widgets/wrongtitle_modal.dart';
@@ -102,18 +103,16 @@ class UnifiedSourceSection extends StatelessWidget {
           if (prefix.isNotEmpty) ...[
             AnymeXText(
               prefix,
-              variant: TextVariant.semiBold,
               size: 12.5,
-              color: colors.primary,
+              color: context.lookMuted,
             ),
             const SizedBox(width: 4),
           ],
           Expanded(
             child: AnymeXText(
               titleText,
-              variant: TextVariant.semiBold,
               size: 12.5,
-              color: isError ? colors.error : colors.primary,
+              color: isError ? colors.error : context.lookMuted,
               isMarquee: isTitleMarquee,
               maxLines: 1,
             ),
@@ -139,13 +138,13 @@ class UnifiedSourceSection extends StatelessWidget {
                   Icon(
                     Icons.swap_horiz_rounded,
                     size: 16,
-                    color: colors.primary,
+                    color: colors.tertiary,
                   ),
                   const SizedBox(width: 5),
                   AnymeXText(
                     context.l10n.wrongTitle,
                     size: 12,
-                    color: colors.primary,
+                    color: colors.tertiary,
                     variant: TextVariant.semiBold,
                   ),
                 ],

@@ -1,4 +1,5 @@
 
+import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 
 import 'package:anymex/l10n/l10n_extension.dart';
@@ -192,12 +193,8 @@ class _SettingsNetworkState extends State<SettingsNetwork> {
 
     return Container(
       decoration: BoxDecoration(
-        color: colors.surfaceContainer.opaque(0.55),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: colors.onSurface.opaque(0.08, iReallyMeanIt: true),
-          width: 0.8,
-        ),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
       child: Row(
@@ -464,13 +461,8 @@ class _SettingsNetworkState extends State<SettingsNetwork> {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                     decoration: BoxDecoration(
-                      color: colors.surfaceContainerLow
-                          .opaque(0.5, iReallyMeanIt: true),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color:
-                            colors.onSurface.opaque(0.06, iReallyMeanIt: true),
-                      ),
+                      color: context.lookCard,
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       children: [
@@ -499,10 +491,6 @@ class _SettingsNetworkState extends State<SettingsNetwork> {
                               color: colors.primary
                                   .opaque(0.12, iReallyMeanIt: true),
                               borderRadius: BorderRadius.circular(10),
-                              border: Border.all(
-                                color: colors.primary
-                                    .opaque(0.25, iReallyMeanIt: true),
-                              ),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -777,13 +765,8 @@ class _SettingsNetworkState extends State<SettingsNetwork> {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                     decoration: BoxDecoration(
-                      color: colors.surfaceContainerLow
-                          .opaque(0.5, iReallyMeanIt: true),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color:
-                            colors.onSurface.opaque(0.06, iReallyMeanIt: true),
-                      ),
+                      color: context.lookCard,
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       children: [
@@ -821,10 +804,6 @@ class _SettingsNetworkState extends State<SettingsNetwork> {
                               color: colors.primary
                                   .opaque(0.12, iReallyMeanIt: true),
                               borderRadius: BorderRadius.circular(10),
-                              border: Border.all(
-                                color: colors.primary
-                                    .opaque(0.25, iReallyMeanIt: true),
-                              ),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,

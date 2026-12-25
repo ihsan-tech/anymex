@@ -1,3 +1,6 @@
+import 'package:anymex/widgets/common/round_button.dart';
+import 'package:anymex/widgets/common/app_segmented.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex_extension_runtime_bridge/anymex_extension_runtime_bridge.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
@@ -40,28 +43,16 @@ class NotificationScreen extends GetView<NotificationController> {
                 ? anilistAuth.unreadAnilistCount.value > 0
                 : controller.unreadCount.value > 0;
             if (!hasUnread) return const SizedBox.shrink();
-            return TextButton.icon(
-              onPressed: () {
+            return RoundButton(
+              icon: Icons.done_all_rounded,
+              label: context.l10n.markAllRead,
+              onTap: () {
                 if (isAnilist) {
                   controller.markAnilistAllRead();
                 } else {
                   controller.markAllAsRead();
                 }
               },
-              icon: Icon(
-                Icons.done_all_rounded,
-                size: 18,
-                color: colorScheme.primary,
-              ),
-              label: AnymeXText(
-                context.l10n.markAllRead,
-                variant: TextVariant.semiBold,
-                size: 12,
-                color: colorScheme.primary,
-              ),
-              style: TextButton.styleFrom(
-                foregroundColor: colorScheme.primary,
-              ),
             );
           }),
         ),
@@ -87,111 +78,20 @@ class NotificationScreen extends GetView<NotificationController> {
 
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: Container(
-          height: 44,
-          padding: const EdgeInsets.all(4),
-          decoration: BoxDecoration(
-            color: colorScheme.surfaceContainerHighest.opaque(0.35),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: colorScheme.outlineVariant.opaque(0.15),
-            ),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: _buildTabItem(
-                  context,
-                  colorScheme: colorScheme,
-                  label: 'AniList',
-                  icon: Icons.notifications_active_outlined,
-                  isSelected: selected == 0,
-                  badgeCount: anilistUnread,
-                  onTap: () => controller.selectedTab.value = 0,
-                ),
-              ),
-              const SizedBox(width: 4),
-              Expanded(
-                child: _buildTabItem(
-                  context,
-                  colorScheme: colorScheme,
-                  label: context.l10n.community,
-                  icon: Icons.forum_outlined,
-                  isSelected: selected == 1,
-                  badgeCount: communityUnread,
-                  onTap: () => controller.selectedTab.value = 1,
-                ),
-              ),
-            ],
-          ),
+        child: AppSegmented(
+          labels: [
+            'AniList${_badge(anilistUnread)}',
+            '${context.l10n.community}${_badge(communityUnread)}',
+          ],
+          selectedIndex: selected,
+          onChanged: (index) => controller.selectedTab.value = index,
         ),
       );
     });
   }
 
-  Widget _buildTabItem(
-    BuildContext context, {
-    required ColorScheme colorScheme,
-    required String label,
-    required IconData icon,
-    required bool isSelected,
-    required int badgeCount,
-    required VoidCallback onTap,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeOutCubic,
-        decoration: BoxDecoration(
-          color: isSelected ? colorScheme.primary : Colors.transparent,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        alignment: Alignment.center,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              icon,
-              size: 16,
-              color: isSelected
-                  ? colorScheme.onPrimary
-                  : colorScheme.onSurfaceVariant,
-            ),
-            const SizedBox(width: 8),
-            AnymeXText(
-              label,
-              variant: TextVariant.semiBold,
-              size: 13,
-              color: isSelected
-                  ? colorScheme.onPrimary
-                  : colorScheme.onSurfaceVariant,
-            ),
-            if (badgeCount > 0) ...[
-              const SizedBox(width: 6),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: BoxDecoration(
-                  color: isSelected
-                      ? colorScheme.onPrimary.withOpacity(0.25)
-                      : colorScheme.primary,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: AnymeXText(
-                  badgeCount > 99 ? '99+' : badgeCount.toString(),
-                  size: 10,
-                  variant: TextVariant.bold,
-                  color: colorScheme.onPrimary,
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
+  String _badge(int count) =>
+      count == 0 ? '' : '  ${count > 99 ? '99+' : count}';
 
   Widget _buildAnilistTab(BuildContext context, ColorScheme colorScheme) {
     final anilistAuth = Get.find<AnilistAuth>();
@@ -231,9 +131,7 @@ class NotificationScreen extends GetView<NotificationController> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: colorScheme.primary,
                     foregroundColor: colorScheme.onPrimary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
+                    shape: const StadiumBorder(),
                   ),
                 ),
               ],
@@ -444,13 +342,12 @@ class NotificationScreen extends GetView<NotificationController> {
                     decoration: BoxDecoration(
                       color: isSelected
                           ? colorScheme.primary
-                          : colorScheme.surfaceContainerHighest.opaque(0.3),
+                          : Colors.transparent,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: isSelected
-                            ? colorScheme.primary
-                            : colorScheme.outlineVariant.opaque(0.2),
-                      ),
+                      color: isSelected
+                          ? colorScheme.primary
+                          : context.lookOutline),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -619,14 +516,12 @@ class NotificationScreen extends GetView<NotificationController> {
                     decoration: BoxDecoration(
                       color: isSelected
                           ? colorScheme.primary
-                          : colorScheme.surfaceContainerHighest.opaque(0.3),
+                          : Colors.transparent,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: isSelected
-                            ? colorScheme.primary
-                            : colorScheme.outlineVariant.opaque(0.2),
-                        width: 1,
-                      ),
+                      color: isSelected
+                          ? colorScheme.primary
+                          : context.lookOutline),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -970,13 +865,13 @@ class _NotificationCard extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         child: AnymeXCard(
           color: notification.isRead
               ? null
               : colorScheme.surfaceContainerHigh.opaque(0.45),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             side: BorderSide(
               color: notification.isRead
                   ? colorScheme.outline.opaque(0.08)
@@ -1347,15 +1242,12 @@ class _AnilistNotificationCard extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: colorScheme.surfaceContainerHighest.opaque(0.2),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: colorScheme.outlineVariant.opaque(0.12),
-            ),
+            color: context.lookCard,
+            borderRadius: BorderRadius.circular(10),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1415,7 +1307,7 @@ class _AnilistNotificationCard extends StatelessWidget {
                           child: AnymeXText(
                             notification.displayTitle,
                             variant: TextVariant.semiBold,
-                            size: 13,
+                            size: 14,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -1433,25 +1325,10 @@ class _AnilistNotificationCard extends StatelessWidget {
                     AnymeXText(
                       notification.displayBody,
                       variant: TextVariant.regular,
-                      size: 12,
+                      size: 13,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       color: colorScheme.onSurfaceVariant,
-                    ),
-                    const SizedBox(height: 6),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: badgeColor.withOpacity(0.12),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: AnymeXText(
-                        _getKindLabel(notification.kind),
-                        size: 10,
-                        variant: TextVariant.semiBold,
-                        color: badgeColor,
-                      ),
                     ),
                   ],
                 ),
@@ -1467,7 +1344,7 @@ class _AnilistNotificationCard extends StatelessWidget {
       AnilistNotificationItem item, ColorScheme colorScheme) {
     switch (item.kind) {
       case AnilistNotificationKind.airing:
-        return (Icons.play_arrow_rounded, colorScheme.primary);
+        return (Icons.play_arrow_rounded, AppLook.glow);
       case AnilistNotificationKind.social:
         return (Icons.person_add_rounded, Colors.teal);
       case AnilistNotificationKind.activity:
@@ -1477,7 +1354,7 @@ class _AnilistNotificationCard extends StatelessWidget {
         if (item.type.contains('REPLY') || item.type.contains('COMMENT')) {
           return (Icons.chat_bubble_rounded, Colors.blueAccent);
         }
-        return (Icons.notifications_rounded, colorScheme.primary);
+        return (Icons.notifications_rounded, AppLook.glow);
       case AnilistNotificationKind.system:
         return (Icons.info_outline_rounded, Colors.amber);
     }

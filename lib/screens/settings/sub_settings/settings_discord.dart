@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/discord/discord_login.dart';
 import 'package:anymex/controllers/discord/discord_rpc.dart';
@@ -260,8 +261,8 @@ class _SettingsDiscordState extends State<SettingsDiscord> {
       return Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: colors.surfaceContainer.opaque(0.4),
-          borderRadius: BorderRadius.circular(24),
+          color: context.lookCard,
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: isLoggedIn
                 ? colors.primary.withOpacity(0.3)

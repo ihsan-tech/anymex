@@ -50,7 +50,7 @@ class AnymeXTextSpans extends StatelessWidget {
         );
       }
       final weight = switch (variant) {
-        TextVariant.bold => FontWeight.w700,
+        TextVariant.bold => FontWeight.w600,
         TextVariant.semiBold => FontWeight.w600,
         _ => FontWeight.w400,
       };
@@ -63,7 +63,7 @@ class AnymeXTextSpans extends StatelessWidget {
     }
 
     final weight = switch (variant) {
-      TextVariant.bold => FontWeight.w700,
+      TextVariant.bold => FontWeight.w600,
       TextVariant.semiBold => FontWeight.w600,
       _ => FontWeight.w400,
     };

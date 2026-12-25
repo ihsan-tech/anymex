@@ -281,10 +281,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
       radius: 20,
       enableGlow: true,
       color: c.surfaceContainerHighest.opaque(0.4),
-      border: Border.all(
-        color: c.outline.opaque(0.15),
-        width: 1.5,
-      ),
       child: Column(
         children: [
           Row(
@@ -409,7 +405,7 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
   }) {
     final c = context.colors;
     return InkWell(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(10),
       onTap: () {
         if (userId != null && userId > 0) {
           navigate(() => UserProfilePage(userId: userId));
@@ -429,13 +425,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                   color: borderColor.opaque(0.85),
                   width: 2.5,
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: borderColor.withOpacity(0.2),
-                    blurRadius: 12,
-                    spreadRadius: 2,
-                  ),
-                ],
               ),
               child: ClipOval(
                 child: avatar.isNotEmpty
@@ -453,7 +442,7 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                         child: Text(
                           name.isNotEmpty ? name[0].toUpperCase() : '?',
                           style: const TextStyle(
-                              fontSize: 26, fontWeight: FontWeight.bold),
+                              fontSize: 26, fontWeight: FontWeight.w600),
                         ),
                       ),
               ),
@@ -468,7 +457,7 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                     name,
                     style: TextStyle(
                       fontSize: 14,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                       color: c.onSurface,
                     ),
                     textAlign: TextAlign.center,
@@ -561,7 +550,7 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
             curve: Curves.easeOutCubic,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
               color: isSelected
                   ? c.surfaceContainerHighest.opaque(0.45)
                   : c.surfaceContainerHighest.opaque(0.2),
@@ -587,7 +576,7 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                         '$title (${percentage.toStringAsFixed(0)}% · ${rank.name})',
                         style: TextStyle(
                           fontSize: 13,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: isSelected ? c.onSurface : c.onSurfaceVariant,
                         ),
                         maxLines: 1,
@@ -885,10 +874,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
       radius: 20,
       enableGlow: true,
       color: c.surfaceContainerHighest.opaque(0.38),
-      border: Border.all(
-        color: c.outline.opaque(0.12),
-        width: 1.2,
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -954,10 +939,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
       radius: 20,
       enableGlow: true,
       color: c.surfaceContainerHighest.opaque(0.38),
-      border: Border.all(
-        color: c.outline.opaque(0.12),
-        width: 1.2,
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1149,10 +1130,7 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
             color: c.surfaceContainerHigh.opaque(0.35),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: c.outline.opaque(0.08),
-            ),
+            borderRadius: BorderRadius.circular(10),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1164,7 +1142,7 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                       card.title,
                       style: TextStyle(
                         fontSize: 13,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: c.onSurface,
                       ),
                       maxLines: 1,
@@ -1262,13 +1240,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                 borderRadius: BorderRadius.circular(6),
                 border:
                     Border.all(color: Colors.black.withOpacity(0.5), width: 1),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.35),
-                    blurRadius: 4,
-                    offset: const Offset(1, 1),
-                  ),
-                ],
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(5),
@@ -1309,7 +1280,7 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
           children: [
             Center(
               child: Container(
-                width: 40,
+                width: 58,
                 height: 4,
                 margin: const EdgeInsets.only(bottom: 14),
                 decoration: BoxDecoration(
@@ -1344,7 +1315,7 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                               title,
                               style: TextStyle(
                                 fontSize: 16,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w600,
                                 color: c.onSurface,
                               ),
                               maxLines: 1,
@@ -1489,7 +1460,7 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                           children: [
                             Expanded(
                               child: ClipRRect(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(10),
                                 child: (cover.isNotEmpty)
                                     ? AnymeXImage(
                                         imageUrl: cover,
@@ -1693,7 +1664,7 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
               Hero(
                 tag: tag,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   child: (cover.isNotEmpty)
                       ? AnymeXImage(
                           imageUrl: cover,
@@ -1806,13 +1777,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               border: Border.all(color: c.primary, width: 1.5),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: c.primary.withOpacity(0.2),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
                             ),
                             child: ClipOval(
                               child: (card.imageUrl != null &&
@@ -1942,9 +1906,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                   decoration: BoxDecoration(
                     color: c.surfaceContainerHigh.opaque(0.45),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: c.outlineVariant.opaque(0.3),
-                    ),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -2127,13 +2088,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                       color: c.primary.opaque(0.6),
                       width: 1.5,
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: c.primary.withOpacity(0.12),
-                        blurRadius: 8,
-                        spreadRadius: 1,
-                      ),
-                    ],
                   ),
                   child: ClipOval(
                     child: (imageUrl != null && imageUrl.isNotEmpty)
@@ -2193,10 +2147,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
       radius: 20,
       enableGlow: true,
       color: c.surfaceContainerHighest.opaque(0.38),
-      border: Border.all(
-        color: c.outline.opaque(0.12),
-        width: 1.2,
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -2244,7 +2194,7 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                 title,
                 style: TextStyle(
                   fontSize: compact ? 13 : 15,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   color: c.onSurface,
                 ),
                 maxLines: 1,
@@ -2344,10 +2294,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
       radius: 20,
       enableGlow: true,
       color: c.surfaceContainerHighest.opaque(0.38),
-      border: Border.all(
-        color: c.outline.opaque(0.12),
-        width: 1.2,
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -2466,11 +2412,7 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           decoration: BoxDecoration(
             color: c.surface.opaque(0.4),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: c.outline.opaque(0.1),
-              width: 1,
-            ),
+            borderRadius: BorderRadius.circular(10),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -2506,10 +2448,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
       radius: 20,
       enableGlow: true,
       color: c.surfaceContainerHighest.opaque(0.38),
-      border: Border.all(
-        color: c.outline.opaque(0.12),
-        width: 1.2,
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -2660,10 +2598,6 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
                       decoration: BoxDecoration(
                         color: c.surfaceContainerHigh.opaque(0.25),
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                          color: c.outline.opaque(0.08),
-                          width: 1,
-                        ),
                       ),
                       child: Row(
                         children: [

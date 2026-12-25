@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 
@@ -126,12 +127,8 @@ Widget _buildStepRow(
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
     decoration: BoxDecoration(
-      color: colors.surfaceContainerHighest.opaque(0.35, iReallyMeanIt: true),
-      borderRadius: BorderRadius.circular(14),
-      border: Border.all(
-        color: colors.outline.opaque(0.1, iReallyMeanIt: true),
-        width: 0.8,
-      ),
+      color: context.lookCard,
+      borderRadius: BorderRadius.circular(10),
     ),
     child: Row(
       children: [

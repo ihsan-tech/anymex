@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -333,7 +334,7 @@ class _NovelContentWidgetState extends State<NovelContentWidget> {
             style: block.headingLevel > 0
                 ? baseStyle.copyWith(
                     fontSize: baseStyle.fontSize! + (7 - block.headingLevel) * 2,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                   )
                 : baseStyle,
           ),
@@ -390,7 +391,7 @@ class _NovelContentWidgetState extends State<NovelContentWidget> {
     final effectiveStyle = isHeading
         ? baseStyle.copyWith(
             fontSize: (baseStyle.fontSize ?? 16) + (7 - textBlock.headingLevel) * 2,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           )
         : (textBlock.isBlockquote
             ? baseStyle.copyWith(fontStyle: FontStyle.italic)
@@ -436,7 +437,7 @@ class _NovelContentWidgetState extends State<NovelContentWidget> {
         );
       } else if (span is NovelTextSpan) {
         var style = effectiveStyle;
-        if (span.bold) style = style.copyWith(fontWeight: FontWeight.bold);
+        if (span.bold) style = style.copyWith(fontWeight: FontWeight.w600);
         if (span.italic) style = style.copyWith(fontStyle: FontStyle.italic);
         if (span.underline) {
           style = style.copyWith(decoration: TextDecoration.underline);
@@ -632,8 +633,8 @@ class _DictionarySheetState extends State<_DictionarySheet> {
     final colors = Theme.of(context).colorScheme;
     return Container(
       decoration: BoxDecoration(
-          color: colors.surface,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(20))),
+          color: context.lookSheet,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28))),
       padding: EdgeInsets.fromLTRB(
           20, 16, 20, MediaQuery.viewInsetsOf(context).bottom + 24),
       child: Column(
@@ -642,7 +643,7 @@ class _DictionarySheetState extends State<_DictionarySheet> {
         children: [
           Center(
               child: Container(
-                  width: 40,
+                  width: 58,
                   height: 4,
                   decoration: BoxDecoration(
                       color: colors.onSurface.withOpacity(0.2),
@@ -651,7 +652,7 @@ class _DictionarySheetState extends State<_DictionarySheet> {
           AnymeXText(widget.word,
               style: TextStyle(
                   fontSize: 22,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   color: colors.primary)),
           const SizedBox(height: 12),
           if (_loading)

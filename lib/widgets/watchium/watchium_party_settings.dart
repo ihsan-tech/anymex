@@ -269,7 +269,7 @@ class _WatchiumPartySettingsState extends State<WatchiumPartySettings> {
             color: isSelected
                 ? cs.primary.opaque(0.15, iReallyMeanIt: true)
                 : cs.surfaceContainerHighest.opaque(0.5, iReallyMeanIt: true),
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: isSelected
                   ? cs.primary.opaque(0.5, iReallyMeanIt: true)

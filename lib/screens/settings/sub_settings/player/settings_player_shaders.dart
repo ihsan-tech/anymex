@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 
 import 'package:anymex/controllers/settings/settings.dart';
@@ -289,17 +290,14 @@ class _SettingsPlayerShadersState extends State<SettingsPlayerShaders> {
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
       decoration: BoxDecoration(
         color: cardBg,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: colors.outlineVariant.withValues(alpha: 0.2),
-        ),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
-              color: colors.primaryContainer,
+              color: context.lookRaised,
               borderRadius: BorderRadius.circular(8),
             ),
             child: AnymeXText.semiBold(
@@ -343,10 +341,7 @@ class _SettingsPlayerShadersState extends State<SettingsPlayerShaders> {
                       return Container(
                         decoration: BoxDecoration(
                           color: cardBg,
-                          borderRadius: BorderRadius.circular(24),
-                          border: Border.all(
-                            color: colors.outlineVariant.withValues(alpha: 0.2),
-                          ),
+                          borderRadius: BorderRadius.circular(10),
                         ),
                         padding: const EdgeInsets.all(18),
                         child: Column(
@@ -359,7 +354,7 @@ class _SettingsPlayerShadersState extends State<SettingsPlayerShaders> {
                                   width: 48,
                                   height: 48,
                                   decoration: BoxDecoration(
-                                    color: colors.primaryContainer,
+                                    color: context.lookRaised,
                                     shape: BoxShape.circle,
                                   ),
                                   alignment: Alignment.center,
@@ -509,9 +504,6 @@ class _SettingsPlayerShadersState extends State<SettingsPlayerShaders> {
                     decoration: BoxDecoration(
                       color: cardBg,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                        color: colors.outlineVariant.withValues(alpha: 0.2),
-                      ),
                     ),
                     child: AnymeXText(
                       context.l10n.midRangeOptimizedForMobile,
@@ -720,7 +712,7 @@ class _SettingsPlayerShadersState extends State<SettingsPlayerShaders> {
                                         decoration: BoxDecoration(
                                           color: p.c1,
                                           borderRadius:
-                                              BorderRadius.circular(12),
+                                              BorderRadius.circular(10),
                                         ),
                                       ),
                                     ),
@@ -731,7 +723,7 @@ class _SettingsPlayerShadersState extends State<SettingsPlayerShaders> {
                                         decoration: BoxDecoration(
                                           color: p.c2,
                                           borderRadius:
-                                              BorderRadius.circular(12),
+                                              BorderRadius.circular(10),
                                         ),
                                       ),
                                     ),

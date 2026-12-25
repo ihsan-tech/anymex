@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/offline/offline_storage_controller.dart';
 import 'package:anymex/controllers/settings/methods.dart';
@@ -305,10 +306,6 @@ class _HistoryEditorState extends State<HistoryEditor> {
               decoration: BoxDecoration(
                 color: context.colors.primary.withOpacity(0.12),
                 borderRadius: leftRadius,
-                border: Border.all(
-                  color: context.colors.primary.withOpacity(0.25),
-                  width: 0.6,
-                ),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -332,12 +329,8 @@ class _HistoryEditorState extends State<HistoryEditor> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: context.colors.surfaceContainerHighest.withOpacity(0.45),
+                color: context.lookCard,
                 borderRadius: rightRadius,
-                border: Border.all(
-                  color: context.colors.onSurface.withOpacity(0.06),
-                  width: 0.6,
-                ),
               ),
               child: AnymeXText(
                 hasTrack
@@ -357,7 +350,7 @@ class _HistoryEditorState extends State<HistoryEditor> {
             child: LinearProgressIndicator(
               value: progress,
               backgroundColor:
-                  context.colors.surfaceContainerHighest.withOpacity(0.4),
+                  context.lookRaised,
               valueColor: AlwaysStoppedAnimation<Color>(
                 context.colors.primary,
               ),
@@ -405,10 +398,6 @@ class _HistoryEditorState extends State<HistoryEditor> {
               decoration: BoxDecoration(
                 color: context.colors.primary.withOpacity(0.12),
                 borderRadius: leftRadius,
-                border: Border.all(
-                  color: context.colors.primary.withOpacity(0.25),
-                  width: 0.6,
-                ),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -432,12 +421,8 @@ class _HistoryEditorState extends State<HistoryEditor> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: context.colors.surfaceContainerHighest.withOpacity(0.45),
+                color: context.lookCard,
                 borderRadius: rightRadius,
-                border: Border.all(
-                  color: context.colors.onSurface.withOpacity(0.06),
-                  width: 0.6,
-                ),
               ),
               child: AnymeXText(
                 hasPages
@@ -458,7 +443,7 @@ class _HistoryEditorState extends State<HistoryEditor> {
             child: LinearProgressIndicator(
               value: progress,
               backgroundColor:
-                  context.colors.surfaceContainerHighest.withOpacity(0.4),
+                  context.lookRaised,
               valueColor: AlwaysStoppedAnimation<Color>(
                 context.colors.primary,
               ),
@@ -525,15 +510,6 @@ class _HistoryEditorState extends State<HistoryEditor> {
                   .opaque(0.08, iReallyMeanIt: true),
           width: 0.8,
         ),
-        boxShadow: isSelected
-            ? [
-                BoxShadow(
-                  color: context.colors.primary.withOpacity(0.12),
-                  blurRadius: 10,
-                  offset: const Offset(0, 3),
-                ),
-              ]
-            : null,
       ),
       child: ClipRRect(
         borderRadius: radius,
@@ -667,11 +643,8 @@ class _HistoryEditorState extends State<HistoryEditor> {
             Container(
               padding: const EdgeInsets.all(28),
               decoration: BoxDecoration(
-                color: context.colors.surfaceContainerHighest.withOpacity(0.5),
+                color: context.lookRaised,
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: context.colors.outline.withOpacity(0.1),
-                ),
               ),
               child: Icon(
                 Icons.history_rounded,
@@ -733,13 +706,6 @@ class _HistoryEditorState extends State<HistoryEditor> {
                 decoration: BoxDecoration(
                   color: context.colors.error,
                   borderRadius: BorderRadius.circular(30.multiplyRadius()),
-                  boxShadow: [
-                    BoxShadow(
-                      color: context.colors.error.withOpacity(0.4),
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -770,19 +736,12 @@ class _HistoryEditorState extends State<HistoryEditor> {
                     const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
                 decoration: BoxDecoration(
                   color:
-                      context.colors.surfaceContainerHighest.withOpacity(0.9),
+                      context.lookRaised,
                   borderRadius: BorderRadius.circular(30.multiplyRadius()),
                   border: Border.all(
                     color: context.colors.error.withOpacity(0.3),
                     width: 1.2,
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.25),
-                      blurRadius: 18,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -833,12 +792,8 @@ class _HistoryEditorState extends State<HistoryEditor> {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
                 color:
-                    context.colors.surfaceContainerHighest.withOpacity(0.5),
+                    context.lookCard,
                 borderRadius: leftRadius,
-                border: Border.all(
-                  color: context.colors.onSurface.withOpacity(0.08),
-                  width: 0.8,
-                ),
               ),
               child: Icon(
                 _selectedMediaIds.length == historyItems.length
@@ -858,10 +813,6 @@ class _HistoryEditorState extends State<HistoryEditor> {
               decoration: BoxDecoration(
                 color: context.colors.primary.withOpacity(0.15),
                 borderRadius: rightRadius,
-                border: Border.all(
-                  color: context.colors.primary.withOpacity(0.3),
-                  width: 0.8,
-                ),
               ),
               child: Icon(
                 Icons.check_rounded,
@@ -878,12 +829,8 @@ class _HistoryEditorState extends State<HistoryEditor> {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
                 color:
-                    context.colors.surfaceContainerHighest.withOpacity(0.5),
+                    context.lookCard,
                 borderRadius: BorderRadius.circular(18.multiplyRadius()),
-                border: Border.all(
-                  color: context.colors.onSurface.withOpacity(0.08),
-                  width: 0.8,
-                ),
               ),
               child: Icon(
                 Icons.checklist_rounded,

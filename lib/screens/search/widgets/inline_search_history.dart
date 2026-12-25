@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/database/data_keys/keys.dart';
@@ -72,23 +73,16 @@ class InlineSearchHistory extends StatelessWidget {
             ),
             GestureDetector(
               onTap: _clearAllHistory,
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                decoration: BoxDecoration(
-                  color: colors.primary.opaque(0.18, iReallyMeanIt: true),
-                  borderRadius: BorderRadius.circular(50),
-                ),
-                child: AnymeXText.semiBold(
-                  'Clear all',
-                  size: 12,
-                  color: colors.primary,
-                ),
+              behavior: HitTestBehavior.opaque,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: AnymeXText('Clear all',
+                    size: 13, color: context.lookMuted),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 6),
         for (int i = 0; i < displayedTerms.length; i++) ...[
           _buildHistoryTile(
             context,
@@ -96,7 +90,8 @@ class InlineSearchHistory extends StatelessWidget {
             isFirst: i == 0,
             isLast: i == displayedTerms.length - 1,
           ),
-          if (i < displayedTerms.length - 1) const SizedBox(height: 2),
+          if (i < displayedTerms.length - 1)
+            Divider(height: 1, color: context.lookLine),
         ],
       ],
     );
@@ -108,32 +103,35 @@ class InlineSearchHistory extends StatelessWidget {
     required bool isFirst,
     required bool isLast,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    final radius = BorderRadius.vertical(
-      top: Radius.circular(isFirst ? 18 : 4),
-      bottom: Radius.circular(isLast ? 18 : 4),
-    );
-
     return AnymeXTile(
-      style: TileStyle.modern,
-      borderRadius: radius,
+      style: TileStyle.classic,
+      padding: const EdgeInsets.symmetric(vertical: 8),
       icon: Iconsax.clock,
       title: term,
       maxLines: 1,
       showChevron: false,
       onTap: () => onTermSelected(term),
       onLongPress: () => _deleteTerm(term),
-      trailing: GestureDetector(
-        onTap: () => _deleteTerm(term),
-        behavior: HitTestBehavior.opaque,
-        child: Padding(
-          padding: const EdgeInsets.all(4),
-          child: Icon(
-            Icons.close_rounded,
-            size: 17,
-            color: colors.onSurface.opaque(0.6, iReallyMeanIt: true),
-          ),
-        ),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _action(context, Icons.south_west_rounded, 
+              () => (onTermFill ?? onTermSelected)(term)),
+          _action(context, Icons.close_rounded, () => _deleteTerm(term)),
+        ],
+      ),
+    );
+  }
+
+  Widget _action(BuildContext context, IconData icon, VoidCallback onTap) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: SizedBox(
+        width: 40,
+        height: 40,
+        child: Icon(icon,
+            size: 18, color: Theme.of(context).colorScheme.onSurface),
       ),
     );
   }

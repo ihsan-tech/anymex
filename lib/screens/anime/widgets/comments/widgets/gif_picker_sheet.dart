@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -299,15 +300,8 @@ class _GifPickerSheetState extends State<GifPickerSheet> {
     return AnymeXContainer(
       height: MediaQuery.of(context).size.height * 0.72 + keyboardHeight,
       decoration: BoxDecoration(
-        color: colorScheme.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.3),
-            blurRadius: 20,
-            offset: const Offset(0, -6),
-          ),
-        ],
+        color: context.lookSheet,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
       ),
       child: SafeArea(
         top: false,
@@ -316,7 +310,7 @@ class _GifPickerSheetState extends State<GifPickerSheet> {
             Center(
               child: AnymeXContainer(
                 margin: const EdgeInsets.only(top: 10, bottom: 8),
-                width: 38,
+                width: 58,
                 height: 4,
                 color: colorScheme.outlineVariant.withValues(alpha: 0.4),
                 borderRadius: BorderRadius.circular(2),
@@ -362,12 +356,8 @@ class _GifPickerSheetState extends State<GifPickerSheet> {
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
                 child: AnymeXContainer(
                   height: 42,
-                  color: colorScheme.surfaceContainerHighest
-                      .withValues(alpha: 0.4),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: colorScheme.outlineVariant.withValues(alpha: 0.3),
-                  ),
+                  color: context.lookRaised,
+                  borderRadius: BorderRadius.circular(10),
                   child: TextField(
                     controller: _searchController,
                     onChanged: _onSearchChanged,
@@ -450,13 +440,8 @@ class _GifPickerSheetState extends State<GifPickerSheet> {
                     Expanded(
                       child: AnymeXContainer(
                         height: 42,
-                        color: colorScheme.surfaceContainerHighest
-                            .withValues(alpha: 0.4),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: colorScheme.outlineVariant
-                              .withValues(alpha: 0.3),
-                        ),
+                        color: context.lookRaised,
+                        borderRadius: BorderRadius.circular(10),
                         child: TextField(
                           controller: _urlController,
                           style: TextStyle(
@@ -485,9 +470,7 @@ class _GifPickerSheetState extends State<GifPickerSheet> {
                       },
                       style: FilledButton.styleFrom(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
+                        shape: const StadiumBorder(),
                       ),
                       child: AnymeXText(context.l10n.insert),
                     ),

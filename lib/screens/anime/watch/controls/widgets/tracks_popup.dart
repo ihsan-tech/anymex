@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/screens/anime/watch/controller/player_controller.dart';
 import 'package:anymex/database/isar_models/track.dart' as model;
@@ -296,7 +297,7 @@ class _TracksPopupContentState extends State<_TracksPopupContent> {
                   height: 44,
                   width: 44,
                   decoration: BoxDecoration(
-                    color: cs.primaryContainer,
+                    color: context.lookRaised,
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Icon(

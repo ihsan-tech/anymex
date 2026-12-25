@@ -217,7 +217,7 @@ class _SettingsLogsState extends State<SettingsLogs> {
             children: [
               Center(
                 child: Container(
-                  width: 40,
+                  width: 58,
                   height: 4,
                   decoration: BoxDecoration(
                     color: theme.colorScheme.onSurfaceVariant.withOpacity(0.3),
@@ -231,7 +231,7 @@ class _SettingsLogsState extends State<SettingsLogs> {
                 child: AnymeXText(
                   context.l10n.logCapture,
                   style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
@@ -296,7 +296,7 @@ class _SettingsLogsState extends State<SettingsLogs> {
           color: isSelected
               ? color.withOpacity(0.2)
               : theme.colorScheme.surfaceVariant.opaque(0.2),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: isSelected
                 ? color
@@ -311,7 +311,7 @@ class _SettingsLogsState extends State<SettingsLogs> {
               label,
               style: TextStyle(
                 fontSize: 11,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
                 color: isSelected ? color : theme.colorScheme.onSurface,
               ),
             ),
@@ -328,7 +328,7 @@ class _SettingsLogsState extends State<SettingsLogs> {
                 '$count',
                 style: TextStyle(
                   fontSize: 10,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   color: isSelected
                       ? color
                       : theme.colorScheme.onSurfaceVariant,
@@ -502,10 +502,6 @@ class _SettingsLogsState extends State<SettingsLogs> {
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceVariant.opaque(0.18),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: theme.colorScheme.outline.withOpacity(0.08),
-          width: 0.5,
-        ),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
@@ -551,7 +547,7 @@ class _SettingsLogsState extends State<SettingsLogs> {
                       entry.levelPrefix,
                       style: TextStyle(
                         fontSize: 10,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: color,
                       ),
                     ),
@@ -562,7 +558,7 @@ class _SettingsLogsState extends State<SettingsLogs> {
                       entry.tag,
                       style: TextStyle(
                         fontSize: 11,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: theme.colorScheme.primary,
                       ),
                       maxLines: 1,
@@ -651,7 +647,7 @@ class _SettingsLogsState extends State<SettingsLogs> {
                             context.l10n.errorDetails,
                             style: TextStyle(
                               fontSize: 11,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w600,
                               color: Colors.redAccent.shade100,
                             ),
                           ),

@@ -113,7 +113,7 @@ class _CustomListDialogState extends State<CustomListDialog> {
               decoration: InputDecoration(
                 labelText: context.l10n.collectionName,
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 16,
@@ -248,9 +248,7 @@ class _CustomListDialogState extends State<CustomListDialog> {
             label: AnymeXText(context.l10n.newCollection),
             style: OutlinedButton.styleFrom(
               minimumSize: const Size(double.infinity, 48),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              shape: const StadiumBorder(),
               side: BorderSide(
                 color: colorScheme.outline.opaque(0.5),
               ),

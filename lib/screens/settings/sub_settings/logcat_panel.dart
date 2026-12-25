@@ -322,7 +322,7 @@ class LogcatPanelState extends State<LogcatPanel> {
           AnymeXText(
             'Recent crashes',
             style: theme.textTheme.titleSmall
-                ?.copyWith(fontWeight: FontWeight.bold),
+                ?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 4),
           FutureBuilder<List<ProcessExitInfo>>(
@@ -385,10 +385,6 @@ class LogcatPanelState extends State<LogcatPanel> {
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceVariant.opaque(0.18),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: theme.colorScheme.outline.withOpacity(0.08),
-          width: 0.5,
-        ),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
@@ -432,7 +428,7 @@ class LogcatPanelState extends State<LogcatPanel> {
                       entry.level,
                       style: TextStyle(
                         fontSize: 10,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: color,
                       ),
                     ),
@@ -443,7 +439,7 @@ class LogcatPanelState extends State<LogcatPanel> {
                       entry.tag,
                       style: TextStyle(
                         fontSize: 11,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: theme.colorScheme.primary,
                       ),
                       maxLines: 1,

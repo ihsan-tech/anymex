@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/services/background/anilist_background_sync.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/services/image_upload_service.dart';
@@ -456,7 +457,7 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
       context: context,
       isScrollControlled: true,
       backgroundColor: context.colors.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(10))),
       builder: (sheetCtx) {
         final maxH = MediaQuery.of(sheetCtx).size.height * 0.72;
         return SafeArea(
@@ -464,10 +465,10 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Container(width: 44, height: 4, margin: const EdgeInsets.only(bottom: 12),
+              Container(width: 58, height: 4, margin: const EdgeInsets.only(bottom: 12),
                 decoration: BoxDecoration(color: context.colors.outline.opaque(0.45), borderRadius: BorderRadius.circular(999))),
               Align(alignment: Alignment.centerLeft,
-                child: AnymeXText(title, style: TextStyle(color: context.colors.onSurface, fontSize: 17, fontWeight: FontWeight.w700))),
+                child: AnymeXText(title, style: TextStyle(color: context.colors.onSurface, fontSize: 17, fontWeight: FontWeight.w600))),
               const SizedBox(height: 12),
               ConstrainedBox(
                 constraints: BoxConstraints(maxHeight: (maxH - 90).clamp(120.0, 560.0)),
@@ -479,16 +480,16 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
                     final sel = item == value;
                     return Material(
                       color: sel ? context.colors.primary.opaque(0.16) : context.colors.surfaceContainer.opaque(0.72),
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(10),
                       child: InkWell(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(10),
                         onTap: () => Navigator.pop(sheetCtx, item),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
                           child: Row(children: [
                             Expanded(child: AnymeXText(itemLabel(item),
                               style: TextStyle(color: context.colors.onSurface, fontSize: 15,
-                                fontWeight: sel ? FontWeight.w700 : FontWeight.w500))),
+                                fontWeight: sel ? FontWeight.w600 : FontWeight.w500))),
                             Icon(sel ? Icons.check_circle_rounded : Icons.circle_outlined, size: 19,
                               color: sel ? context.colors.primary : context.colors.onSurface.opaque(0.5)),
                           ]),
@@ -521,7 +522,7 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               Row(children: [
-                Expanded(child: AnymeXText(context.l10n.sectionOrder(title.toString()), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
+                Expanded(child: AnymeXText(context.l10n.sectionOrder(title.toString()), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600))),
                 TextButton(onPressed: () { onApply(order); Navigator.pop(context); }, child: AnymeXText(context.l10n.done2)),
               ]),
               const SizedBox(height: 8),
@@ -561,7 +562,7 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
     final inputController = TextEditingController();
     await showModalBottomSheet(
       context: context, isScrollControlled: true, backgroundColor: context.colors.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(10))),
       builder: (sheetContext) => StatefulBuilder(
         builder: (context, setModalState) {
           void addItem() {
@@ -578,10 +579,10 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
               padding: EdgeInsets.only(left: 16, right: 16, top: 10,
                 bottom: MediaQuery.viewInsetsOf(context).bottom + 14),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Container(width: 44, height: 4, margin: const EdgeInsets.only(bottom: 12),
+                Container(width: 58, height: 4, margin: const EdgeInsets.only(bottom: 12),
                   decoration: BoxDecoration(color: context.colors.outline.opaque(0.45), borderRadius: BorderRadius.circular(999))),
                 Row(children: [
-                  Expanded(child: AnymeXText(title, style: TextStyle(color: context.colors.onSurface, fontSize: 18, fontWeight: FontWeight.w700))),
+                  Expanded(child: AnymeXText(title, style: TextStyle(color: context.colors.onSurface, fontSize: 18, fontWeight: FontWeight.w600))),
                   TextButton(onPressed: () { onApply(local); Navigator.pop(sheetContext); }, child: AnymeXText(context.l10n.done2)),
                 ]),
                 const SizedBox(height: 10),
@@ -590,7 +591,7 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
                     controller: inputController, onSubmitted: (_) => addItem(),
                     decoration: InputDecoration(
                       hintText: context.l10n.newCustomListName, filled: true,
-                      fillColor: context.colors.surfaceContainer.opaque(0.72),
+                      fillColor: context.lookCard,
                       enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14),
                         borderSide: BorderSide(color: context.colors.outline.opaque(0.25))),
                       focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14),
@@ -600,7 +601,7 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
                   const SizedBox(width: 10),
                   FilledButton(onPressed: addItem,
                     style: FilledButton.styleFrom(minimumSize: const Size(48, 48),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)), padding: EdgeInsets.zero),
+                      shape: const StadiumBorder(), padding: EdgeInsets.zero),
                     child: const Icon(Icons.add_rounded)),
                 ]),
                 const SizedBox(height: 12),
@@ -608,14 +609,14 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
                   constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.48),
                   child: local.isEmpty
                       ? Container(width: double.infinity, padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(color: context.colors.surfaceContainer.opaque(0.6), borderRadius: BorderRadius.circular(14)),
+                          decoration: BoxDecoration(color: context.lookCard, borderRadius: BorderRadius.circular(10)),
                           child: AnymeXText(context.l10n.noCustomListsYet2, style: TextStyle(color: context.colors.onSurface.opaque(0.65))))
                       : ListView.separated(
                           shrinkWrap: true, itemCount: local.length,
                           separatorBuilder: (_, __) => const SizedBox(height: 8),
                           itemBuilder: (_, index) => Material(
-                            color: context.colors.surfaceContainer.opaque(0.72),
-                            borderRadius: BorderRadius.circular(14),
+                            color: context.lookCard,
+                            borderRadius: BorderRadius.circular(10),
                             child: ListTile(dense: true, title: AnymeXText(local[index]),
                               trailing: IconButton(
                                 icon: Icon(Icons.delete_outline_rounded, color: context.colors.error),
@@ -1117,7 +1118,7 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
         const SizedBox(width: 20),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Expanded(child: AnymeXText(context.l10n.about, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: context.colors.onSurface))),
+            Expanded(child: AnymeXText(context.l10n.about, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: context.colors.onSurface))),
             SegmentedButton<bool>(
               segments: [
                 ButtonSegment(value: false, label: AnymeXText(context.l10n.edit)),
@@ -1144,9 +1145,8 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
           if (!_aboutPreview) ...[
             Container(
               decoration: BoxDecoration(
-                color: context.colors.surfaceContainer.opaque(0.72),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: context.colors.outline.opaque(0.25)),
+                color: context.lookCard,
+                borderRadius: BorderRadius.circular(10),
               ),
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
@@ -1166,10 +1166,10 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
               style: TextStyle(fontSize: 15, color: context.colors.onSurface, height: 1.35),
               decoration: InputDecoration(
                 hintText: context.l10n.writeYourAnilistBio,
-                filled: true, fillColor: context.colors.surfaceContainer.opaque(0.72),
+                filled: true, fillColor: context.lookCard,
                 enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16),
                   borderSide: BorderSide(color: context.colors.outline.opaque(0.25))),
-                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16),
+                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide(color: context.colors.primary.opaque(0.75), width: 1.25)),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               ),
@@ -1180,9 +1180,8 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
               constraints: const BoxConstraints(minHeight: 120),
               padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
               decoration: BoxDecoration(
-                color: context.colors.surfaceContainer.opaque(0.72),
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: context.colors.outline.opaque(0.25)),
+                color: context.lookCard,
+                borderRadius: BorderRadius.circular(10),
               ),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [

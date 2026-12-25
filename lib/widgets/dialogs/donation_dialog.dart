@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/database/data_keys/keys.dart';
 import 'package:anymex/screens/settings/sub_settings/settings_donation.dart';
@@ -106,16 +107,6 @@ class DonationDialog extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.colors.primary.opaque(0.12, iReallyMeanIt: true),
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: context.colors.primary.opaque(0.28, iReallyMeanIt: true),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: context.colors.primary.opaque(0.15, iReallyMeanIt: true),
-            blurRadius: 16,
-            spreadRadius: 1,
-          ),
-        ],
       ),
       child: Icon(
         Icons.favorite_rounded,
@@ -133,12 +124,8 @@ class DonationDialog extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: context.colors.surfaceContainerHighest
-            .opaque(0.5, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: context.colors.onSurface.opaque(0.06, iReallyMeanIt: true),
-        ),
+        color: context.lookRaised,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -160,10 +147,7 @@ class DonationDialog extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
           color: context.colors.primary.opaque(0.08, iReallyMeanIt: true),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: context.colors.primary.opaque(0.28, iReallyMeanIt: true),
-          ),
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
           children: [

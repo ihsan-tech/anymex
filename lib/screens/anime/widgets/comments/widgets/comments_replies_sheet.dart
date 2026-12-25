@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/database/comments/model/commentum_role.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_bottomsheet.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
@@ -461,10 +462,10 @@ class _CommentsRepliesSheetState extends State<CommentsRepliesSheet> {
       }
 
       card = AnymeXContainer(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(10),
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(10),
           image: DecorationImage(
             image: CachedNetworkImageProvider(nameplateImg),
             fit: BoxFit.cover,
@@ -536,7 +537,7 @@ class _CommentsRepliesSheetState extends State<CommentsRepliesSheet> {
                     children: [
                       Center(
                         child: AnymeXContainer(
-                          width: 36,
+                          width: 58,
                           height: 4,
                           color: colorScheme.outlineVariant.opaque(0.4),
                           borderRadius: BorderRadius.circular(2),
@@ -587,14 +588,8 @@ class _CommentsRepliesSheetState extends State<CommentsRepliesSheet> {
                         // Pinned Original Comment Header Card
                         AnymeXContainer(
                           padding: const EdgeInsets.all(12),
-                          color: colorScheme.surfaceContainerHighest
-                              .withValues(alpha: 0.2),
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(
-                            color: colorScheme.outlineVariant
-                                .withValues(alpha: 0.15),
-                            width: 1,
-                          ),
+                          color: context.lookRaised,
+                          borderRadius: BorderRadius.circular(10),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -611,7 +606,7 @@ class _CommentsRepliesSheetState extends State<CommentsRepliesSheet> {
                                     size: 10,
                                     color: colorScheme.primary,
                                     style: const TextStyle(
-                                      fontWeight: FontWeight.w800,
+                                      fontWeight: FontWeight.w600,
                                       letterSpacing: 0.5,
                                     ),
                                     maxLines: null,
@@ -692,14 +687,8 @@ class _CommentsRepliesSheetState extends State<CommentsRepliesSheet> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 12),
                         decoration: BoxDecoration(
-                          color: colorScheme.surfaceContainerHighest
-                              .opaque(0.2, iReallyMeanIt: true),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: colorScheme.onSurface
-                                .opaque(0.08, iReallyMeanIt: true),
-                            width: 1,
-                          ),
+                          color: context.lookRaised,
+                          borderRadius: BorderRadius.circular(10),
                         ),
                         child: AnymeXText(
                           context.l10n.youNeedToBeLoggedIn2,

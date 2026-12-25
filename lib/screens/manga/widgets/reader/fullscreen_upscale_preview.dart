@@ -262,12 +262,6 @@ class _FullscreenUpscalePreviewState extends State<FullscreenUpscalePreview> {
                 child: Container(
                   decoration: const BoxDecoration(
                     color: Colors.white,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black54,
-                        blurRadius: 4,
-                      ),
-                    ],
                   ),
                 ),
               ),
@@ -280,13 +274,6 @@ class _FullscreenUpscalePreviewState extends State<FullscreenUpscalePreview> {
                   decoration: BoxDecoration(
                     color: colors.primary,
                     shape: BoxShape.circle,
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Colors.black45,
-                        blurRadius: 6,
-                        spreadRadius: 1,
-                      ),
-                    ],
                   ),
                   child: Icon(
                     Icons.swap_horiz_rounded,
@@ -304,9 +291,6 @@ class _FullscreenUpscalePreviewState extends State<FullscreenUpscalePreview> {
                   decoration: BoxDecoration(
                     color: Colors.black.withOpacity(0.65),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: Colors.white.withOpacity(0.2),
-                    ),
                   ),
                   child: const AnymeXText(
                     'Original',
@@ -331,13 +315,7 @@ class _FullscreenUpscalePreviewState extends State<FullscreenUpscalePreview> {
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
                       color: colors.primary.withOpacity(0.85),
-                      borderRadius: BorderRadius.circular(12),
-                      boxShadow: const [
-                        BoxShadow(
-                          color: Colors.black45,
-                          blurRadius: 4,
-                        ),
-                      ],
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: AnymeXText(
                       context.l10n.superResPreset(preset.title),
@@ -419,7 +397,7 @@ class _FullscreenUpscalePreviewState extends State<FullscreenUpscalePreview> {
                     widget.controller.toggleUpscalerDenoise();
                     setState(() => _triggerPreview());
                   },
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   child: Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -427,7 +405,7 @@ class _FullscreenUpscalePreviewState extends State<FullscreenUpscalePreview> {
                       color: denoise
                           ? colors.primary.withOpacity(0.2)
                           : Colors.white.withOpacity(0.08),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color: denoise ? colors.primary : Colors.transparent,
                       ),
@@ -477,7 +455,7 @@ class _FullscreenUpscalePreviewState extends State<FullscreenUpscalePreview> {
                         widget.controller.setUpscalerShader(preset.id);
                         setState(() => _triggerPreview());
                       },
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 180),
                         padding: const EdgeInsets.symmetric(
@@ -488,7 +466,7 @@ class _FullscreenUpscalePreviewState extends State<FullscreenUpscalePreview> {
                           color: isSelected
                               ? colors.primary
                               : Colors.white.withOpacity(0.08),
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: isSelected
                                 ? colors.primary
@@ -501,14 +479,14 @@ class _FullscreenUpscalePreviewState extends State<FullscreenUpscalePreview> {
                             Icon(
                               icon,
                               size: 14,
-                              color: isSelected ? Colors.white : Colors.white70,
+                              color: isSelected ? colors.onPrimary : Colors.white70,
                             ),
                             const SizedBox(width: 6),
                             AnymeXText(
                               preset.title,
                               size: 12,
                               variant: TextVariant.bold,
-                              color: isSelected ? Colors.white : Colors.white70,
+                              color: isSelected ? colors.onPrimary : Colors.white70,
                             ),
                           ],
                         ),

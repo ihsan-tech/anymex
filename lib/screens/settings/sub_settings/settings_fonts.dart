@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/controllers/theme.dart';
 import 'package:anymex/utils/external_font_loader.dart';
@@ -112,8 +113,8 @@ class _SettingsFontsState extends State<SettingsFonts> {
 
     return AnymeXContainer(
       useIosBorder: true,
-      color: colors.surfaceContainerHighest.withValues(alpha: 0.35),
-      borderRadius: BorderRadius.circular(18),
+      color: context.lookRaised,
+      borderRadius: BorderRadius.circular(10),
       padding: const EdgeInsets.all(18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,7 +149,7 @@ class _SettingsFontsState extends State<SettingsFonts> {
             style: TextStyle(
               fontFamily: currentFont,
               fontSize: 22,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
               color: colors.onSurface,
             ),
           ),
@@ -235,9 +236,12 @@ class _SettingsFontsState extends State<SettingsFonts> {
                       decoration: BoxDecoration(
                         color: isSelected
                             ? colors.primary
-                            : colors.surfaceContainerHighest.withValues(alpha: 0.4),
+                            : Colors.transparent,
                         borderRadius: BorderRadius.circular(10),
-                      ),
+                      border: Border.all(
+                      color: isSelected
+                          ? colors.primary
+                          : context.lookOutline),),
                       child: AnymeXText.semiBold(
                         p.label,
                         size: 12,
@@ -267,7 +271,7 @@ class _SettingsFontsState extends State<SettingsFonts> {
           subtitle: context.l10n.defaultGeometricRoundedFontDesignedFor,
           titleStyle: const TextStyle(
             fontFamily: 'GoogleSans',
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
           trailing: current.isEmpty
               ? Icon(Icons.check_circle_rounded, color: colors.primary)

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/utils/theme_extensions.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_section_builder.dart';
@@ -95,41 +96,15 @@ class AnymeXTileBuilder<T> extends StatelessWidget {
         resolvedHeaderChildren.isEmpty &&
         footerItems.isEmpty) {
       final states = [for (final item in items) _isItemChecked(item)];
-      final selectedIndex = isRadio ? states.indexOf(true) : -1;
 
       Widget buildSelectionTile(int i) {
         final item = items[i];
         final on = states[i];
-        final double t;
-        final double b;
-        final EdgeInsets margin;
-
-        if (isRadio) {
-          final topRound =
-              on || i == 0 || (selectedIndex != -1 && i - 1 == selectedIndex);
-          final bottomRound = on ||
-              i == items.length - 1 ||
-              (selectedIndex != -1 && i + 1 == selectedIndex);
-          t = topRound ? 24.0 : 6.0;
-          b = bottomRound ? 24.0 : 6.0;
-          margin = EdgeInsets.only(
-            top: (i == 0 ? 0.0 : 3.0) + (on ? 5.0 : 0.0),
-            bottom: on ? 5.0 : 0.0,
-          );
-        } else {
-          final first = i == 0 || states[i - 1] != on;
-          final last = i == items.length - 1 || states[i + 1] != on;
-          t = first ? 24.0 : 6.0;
-          b = last ? 24.0 : 6.0;
-          margin = EdgeInsets.only(
-            top: i == 0 ? 0.0 : (first ? 9.0 : 3.0),
-          );
-        }
+        final margin = EdgeInsets.only(top: i == 0 ? 0.0 : 4.0);
 
         final bg = on
-            ? (selectedBackgroundColor ??
-                colors.primary.opaque(0.18, iReallyMeanIt: true))
-            : colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true);
+            ? (selectedBackgroundColor ?? context.lookRaised)
+            : Colors.transparent;
         final fg = on
             ? (selectedForegroundColor ?? colors.primary)
             : colors.onSurface;
@@ -145,10 +120,7 @@ class AnymeXTileBuilder<T> extends StatelessWidget {
         final icon = getIcon?.call(item);
         final leadingWidget = getLeading?.call(item);
         final hasPrefix = icon != null || leadingWidget != null;
-        final tileRadius = BorderRadius.vertical(
-          top: Radius.circular(t),
-          bottom: Radius.circular(b),
-        );
+        final tileRadius = BorderRadius.circular(10);
         final enabled = isEnabled?.call(item) ?? true;
 
         return MouseRegion(
@@ -161,9 +133,9 @@ class AnymeXTileBuilder<T> extends StatelessWidget {
               curve: Curves.easeOutCubic,
               margin: margin,
               padding: EdgeInsets.symmetric(
-                horizontal: 20,
+                horizontal: 14,
                 vertical:
-                    (subtitle != null || subtitleWidget != null) ? 14 : 16,
+                    (subtitle != null || subtitleWidget != null) ? 11 : 14,
               ),
               decoration: BoxDecoration(
                 color: bg,
@@ -172,22 +144,9 @@ class AnymeXTileBuilder<T> extends StatelessWidget {
               child: Row(
                   children: [
                     if (hasPrefix) ...[
-                      AnimatedContainer(
-                        duration: const Duration(milliseconds: 350),
-                        curve: const Cubic(0.34, 1.4, 0.64, 1),
-                        width: 38,
-                        height: 38,
-                        decoration: BoxDecoration(
-                          color: on
-                              ? (selectedForegroundColor != null
-                                  ? selectedForegroundColor!
-                                      .opaque(0.2, iReallyMeanIt: true)
-                                  : colors.primary
-                                      .opaque(0.22, iReallyMeanIt: true))
-                              : colors.surfaceContainerHighest
-                                  .opaque(0.55, iReallyMeanIt: true),
-                          borderRadius: BorderRadius.circular(on ? 19 : 10),
-                        ),
+                      SizedBox(
+                        width: 26,
+                        height: 26,
                         child: Center(
                           child: leadingWidget ??
                               Icon(
@@ -196,7 +155,7 @@ class AnymeXTileBuilder<T> extends StatelessWidget {
                                 color: on
                                     ? (selectedForegroundColor ??
                                         colors.primary)
-                                    : colors.onSurfaceVariant,
+                                    : colors.onSurface,
                               ),
                         ),
                       ),
@@ -209,7 +168,7 @@ class AnymeXTileBuilder<T> extends StatelessWidget {
                         children: [
                           AnymeXText.semiBold(
                             getTitle(item),
-                            size: 16,
+                            size: 14.5,
                             color: fg,
                             maxLines: maxLines ?? 2,
                             autoResize: autoResize,
@@ -222,7 +181,7 @@ class AnymeXTileBuilder<T> extends StatelessWidget {
                             const SizedBox(height: 2),
                             AnymeXText(
                               subtitle,
-                              size: 13,
+                              size: 12,
                               color: subFg,
                               maxLines: maxLines ?? 2,
                               autoResize: autoResize,
@@ -243,7 +202,7 @@ class AnymeXTileBuilder<T> extends StatelessWidget {
                           curve: const Cubic(0.34, 1.6, 0.64, 1),
                           child: Icon(
                             Icons.check_rounded,
-                            size: 24,
+                            size: 20,
                             color: colors.primary,
                           ),
                         ),
@@ -331,28 +290,28 @@ class AnymeXTileBuilder<T> extends StatelessWidget {
           BorderRadius radius;
           if (isModern) {
             if (totalCount == 1) {
-              radius = BorderRadius.circular(18.0);
+              radius = BorderRadius.circular(10);
             } else if (index == 0) {
               radius = const BorderRadius.vertical(
-                top: Radius.circular(18.0),
+                top: Radius.circular(10),
                 bottom: Radius.circular(4.0),
               );
             } else if (index == totalCount - 1) {
               radius = const BorderRadius.vertical(
                 top: Radius.circular(4.0),
-                bottom: Radius.circular(18.0),
+                bottom: Radius.circular(10),
               );
             } else {
               radius = BorderRadius.circular(4.0);
             }
           } else {
             if (totalCount == 1) {
-              radius = BorderRadius.circular(18.0);
+              radius = BorderRadius.circular(10);
             } else if (index == 0) {
-              radius = const BorderRadius.vertical(top: Radius.circular(18.0));
+              radius = const BorderRadius.vertical(top: Radius.circular(10));
             } else if (index == totalCount - 1) {
               radius =
-                  const BorderRadius.vertical(bottom: Radius.circular(18.0));
+                  const BorderRadius.vertical(bottom: Radius.circular(10));
             } else {
               radius = BorderRadius.zero;
             }
@@ -459,13 +418,9 @@ class AnymeXTileBuilder<T> extends StatelessWidget {
       }
 
       return Material(
-        color: colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
+        color: context.lookCard,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18.0),
-          side: BorderSide(
-            color: colors.onSurface.opaque(0.08, iReallyMeanIt: true),
-            width: 0.8,
-          ),
+          borderRadius: BorderRadius.circular(10),
         ),
         clipBehavior: Clip.antiAlias,
         child: listView,

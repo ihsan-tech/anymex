@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/service_handler/params.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
@@ -215,9 +216,6 @@ class _TrackSheetState extends State<_TrackSheet> {
                   const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               child: Row(
                 children: [
-                  Icon(Icons.track_changes_rounded,
-                      size: 18, color: theme.primary),
-                  const SizedBox(width: 10),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -229,8 +227,8 @@ class _TrackSheetState extends State<_TrackSheet> {
                               : context.l10n.trackThisMedia,
                           style: TextStyle(
                             color: theme.onSurface,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w800,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                         AnymeXText(
@@ -238,8 +236,8 @@ class _TrackSheetState extends State<_TrackSheet> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            color: theme.onSurface.withOpacity(0.5),
-                            fontSize: 11,
+                            color: context.lookMuted,
+                            fontSize: 12,
                           ),
                         ),
                       ],
@@ -257,9 +255,6 @@ class _TrackSheetState extends State<_TrackSheet> {
                 ],
               ),
             ),
-            Divider(
-                height: 1,
-                color: theme.outlineVariant.withOpacity(0.2)),
             if (loggedTrackers.isEmpty)
               _buildNoTrackersState(theme)
             else if (_searchingTracker != null)
@@ -285,10 +280,8 @@ class _TrackSheetState extends State<_TrackSheet> {
             AnymeXText(
               context.l10n.loggedInTrackingServices,
               style: TextStyle(
-                color: theme.onSurface.withOpacity(0.5),
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.4,
+                color: context.lookMuted,
+                fontSize: 13,
               ),
             ),
             const SizedBox(height: 10),
@@ -307,8 +300,8 @@ class _TrackSheetState extends State<_TrackSheet> {
               'A single media can be tracked on all logged-in services at once. '
               '${context.l10n.progressPushedParallel}',
               style: TextStyle(
-                color: theme.onSurface.withOpacity(0.4),
-                fontSize: 11,
+                color: context.lookMuted,
+                fontSize: 12,
                 height: 1.4,
               ),
             ),
@@ -327,16 +320,11 @@ class _TrackSheetState extends State<_TrackSheet> {
     final b = binding;
     final bound = b != null;
     return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.fromLTRB(12, 12, 6, 12),
       decoration: BoxDecoration(
-        color: theme.surfaceContainer.withOpacity(0.3),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: bound
-              ? Color(tracker.color).withOpacity(0.4)
-              : theme.outlineVariant.withOpacity(0.2),
-        ),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         children: [
@@ -354,7 +342,7 @@ class _TrackSheetState extends State<_TrackSheet> {
                   child: AnymeXText(
                     tracker.label.substring(0, 1),
                     style: const TextStyle(
-                        color: Colors.white, fontWeight: FontWeight.w800),
+                        color: Colors.white, fontWeight: FontWeight.w600),
                   ),
                 ),
               ),
@@ -375,21 +363,17 @@ class _TrackSheetState extends State<_TrackSheet> {
                               style: TextStyle(
                                 color: theme.onSurface,
                                 fontSize: 14,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
-                            const SizedBox(width: 6),
-                            Icon(Icons.edit_rounded,
-                                size: 11,
-                                color: theme.onSurface.withOpacity(0.3)),
                           ],
                         ),
                         const SizedBox(height: 2),
                         AnymeXText(
                           _formatBindingSummary(b),
                           style: TextStyle(
-                            color: theme.onSurface.withOpacity(0.55),
-                            fontSize: 11,
+                            color: context.lookMuted,
+                            fontSize: 12,
                           ),
                         ),
                       ],
@@ -403,15 +387,15 @@ class _TrackSheetState extends State<_TrackSheet> {
                         style: TextStyle(
                           color: theme.onSurface,
                           fontSize: 14,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 2),
                       AnymeXText(
                         context.l10n.notTracked,
                         style: TextStyle(
-                          color: theme.onSurface.withOpacity(0.4),
-                          fontSize: 11,
+                          color: context.lookMuted,
+                          fontSize: 12,
                         ),
                       ),
                     ],
@@ -424,13 +408,13 @@ class _TrackSheetState extends State<_TrackSheet> {
                 IconButton(
                   tooltip: context.l10n.edit,
                   icon: Icon(Icons.edit_rounded,
-                      size: 18, color: theme.primary.withOpacity(0.8)),
+                      size: 19, color: theme.onSurface),
                   onPressed: () => _showEditDialog(context, theme, tracker, b),
                 ),
                 IconButton(
                   tooltip: context.l10n.unbind,
                   icon: Icon(Icons.link_off_rounded,
-                      size: 18, color: theme.error.withOpacity(0.7)),
+                      size: 19, color: theme.error),
                   onPressed: () => _unbind(b),
                 ),
               ],
@@ -439,18 +423,23 @@ class _TrackSheetState extends State<_TrackSheet> {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                TextButton.icon(
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: theme.primary,
+                    foregroundColor: theme.onPrimary,
+                    minimumSize: const Size(64, 38),
+                    padding: const EdgeInsets.symmetric(horizontal: 18),
+                    shape: const StadiumBorder(),
+                  ),
                   onPressed: () =>
                       _bindDirectFromOrigin(tracker, _knownRemoteIds[tracker]!),
-                  icon: Icon(Icons.add_link_rounded,
-                      size: 16, color: theme.primary),
-                  label: AnymeXText(context.l10n.track,
-                      style: TextStyle(color: theme.primary)),
+                  child: AnymeXText.semiBold(context.l10n.track,
+                      size: 13, color: theme.onPrimary),
                 ),
                 IconButton(
                   tooltip: context.l10n.search,
                   icon: Icon(Icons.search_rounded,
-                      size: 18, color: theme.onSurface.withOpacity(0.6)),
+                      size: 20, color: theme.onSurface),
                   onPressed: () {
                     setState(() {
                       _searchingTracker = tracker;
@@ -463,7 +452,14 @@ class _TrackSheetState extends State<_TrackSheet> {
               ],
             )
           else
-            TextButton.icon(
+            FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: theme.primary,
+                    foregroundColor: theme.onPrimary,
+                    minimumSize: const Size(64, 38),
+                    padding: const EdgeInsets.symmetric(horizontal: 18),
+                    shape: const StadiumBorder(),
+                  ),
               onPressed: () {
                 setState(() {
                   _searchingTracker = tracker;
@@ -472,10 +468,8 @@ class _TrackSheetState extends State<_TrackSheet> {
                 });
                 _runSearch(tracker, widget.title);
               },
-              icon: Icon(Icons.add_link_rounded,
-                  size: 16, color: theme.primary),
-              label: AnymeXText(context.l10n.track,
-                  style: TextStyle(color: theme.primary)),
+                  child: AnymeXText.semiBold(context.l10n.track,
+                      size: 13, color: theme.onPrimary),
             ),
         ],
       ),
@@ -575,10 +569,8 @@ class _TrackSheetState extends State<_TrackSheet> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
               decoration: BoxDecoration(
-                color: theme.surfaceContainer.withOpacity(0.3),
+                color: context.lookCard,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                    color: theme.outlineVariant.withOpacity(0.15)),
               ),
               child: Row(
                 children: categories.map((c) {
@@ -623,7 +615,7 @@ class _TrackSheetState extends State<_TrackSheet> {
                                 label,
                                 style: TextStyle(
                                   fontSize: 11,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w600,
                                   color: selected
                                       ? Color(tracker.color)
                                       : theme.onSurface.withOpacity(0.6),
@@ -685,7 +677,7 @@ class _TrackSheetState extends State<_TrackSheet> {
                   FilterChip(
                     label: const AnymeXText('18+',
                         style: TextStyle(
-                            fontSize: 11, fontWeight: FontWeight.w700)),
+                            fontSize: 11, fontWeight: FontWeight.w600)),
                     selected: _showAdult,
                     selectedColor: theme.error.withOpacity(0.25),
                     checkmarkColor: theme.error,
@@ -810,9 +802,8 @@ class _TrackSheetState extends State<_TrackSheet> {
   ) {
     return Container(
       decoration: BoxDecoration(
-        color: theme.surfaceContainer.withOpacity(0.25),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: theme.outlineVariant.withOpacity(0.15)),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: ListTile(
         contentPadding:
@@ -842,7 +833,7 @@ class _TrackSheetState extends State<_TrackSheet> {
           style: TextStyle(
             color: theme.onSurface,
             fontSize: 13,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
           ),
         ),
         subtitle: AnymeXText(
@@ -880,7 +871,7 @@ class _TrackSheetState extends State<_TrackSheet> {
             style: TextStyle(
               color: theme.onSurface,
               fontSize: 15,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(height: 6),

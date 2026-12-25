@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:convert';
 
@@ -182,7 +183,7 @@ class JsonThemesSheetState extends State<JsonThemesSheet>
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: context.colors.secondaryContainer,
+                color: context.lookRaised,
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Icon(Icons.style_rounded,
@@ -195,7 +196,7 @@ class JsonThemesSheetState extends State<JsonThemesSheet>
                 children: [
                   AnymeXText(context.l10n.playerThemes,
                       style: tt.titleMedium
-                          ?.copyWith(fontWeight: FontWeight.w700)),
+                          ?.copyWith(fontWeight: FontWeight.w600)),
                   AnymeXText(context.l10n.importManageCustomJsonThemes,
                       style: tt.bodySmall?.copyWith(
                           color: context.colors.onSurfaceVariant)),
@@ -243,14 +244,14 @@ class JsonThemesSheetState extends State<JsonThemesSheet>
               padding: const EdgeInsets.symmetric(
                   horizontal: 8, vertical: 2),
               decoration: BoxDecoration(
-                color: context.colors.secondaryContainer,
+                color: context.lookRaised,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: AnymeXText(
                 '${_themes.length}',
                 style: tt.labelSmall?.copyWith(
                     color: context.colors.onSecondaryContainer,
-                    fontWeight: FontWeight.w700),
+                    fontWeight: FontWeight.w600),
               ),
             ),
           ],
@@ -309,8 +310,7 @@ class _ImportActionsRow extends StatelessWidget {
             onPressed: isImporting ? null : onPickFiles,
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16)),
+              shape: const StadiumBorder(),
             ),
             icon: isImporting
                 ? SizedBox(
@@ -330,8 +330,7 @@ class _ImportActionsRow extends StatelessWidget {
             onPressed: isImporting ? null : onImportUrl,
             style: OutlinedButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16)),
+              shape: const StadiumBorder(),
             ),
             icon: const Icon(Icons.link_rounded, size: 18),
             label: AnymeXText(context.l10n.fromUrl),
@@ -362,7 +361,7 @@ class _StatusBanner extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: AnymeXText(
         message,
@@ -408,14 +407,14 @@ class _ThemeCard extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeOutCubic,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
             color: cardColor,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(color: borderColor, width: 1.2),
           ),
           child: Row(
@@ -495,7 +494,7 @@ class _EmptyState extends StatelessWidget {
             width: 72,
             height: 72,
             decoration: BoxDecoration(
-              color: context.colors.surfaceContainerHighest,
+              color: context.lookRaised,
               borderRadius: BorderRadius.circular(24),
             ),
             child: Icon(Icons.style_outlined,

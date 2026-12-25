@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/database/data_keys/keys.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_dialog.dart';
@@ -51,7 +52,7 @@ class _TrackingDialogState extends State<TrackingDialog> {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: colors.primaryContainer.opaque(0.2, iReallyMeanIt: true),
+              color: context.lookRaised,
               shape: BoxShape.circle,
             ),
             child: Icon(

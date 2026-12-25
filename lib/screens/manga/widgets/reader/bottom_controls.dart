@@ -1,3 +1,5 @@
+import 'package:anymex/widgets/common/round_button.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'dart:ui';
 
 import 'package:anymex/l10n/l10n_extension.dart';
@@ -38,9 +40,9 @@ class ReaderBottomControls extends StatelessWidget {
       return AnimatedPositioned(
         duration: const Duration(milliseconds: 260),
         curve: Curves.easeOutCubic,
-        bottom: show ? bottomInset : -220,
-        left: leftInset,
-        right: rightInset,
+        bottom: show ? (isDesktop ? bottomInset : 0) : -240,
+        left: isDesktop ? leftInset : 0,
+        right: isDesktop ? rightInset : 0,
         child: IgnorePointer(
           ignoring: !show,
           child: AnimatedOpacity(
@@ -100,47 +102,84 @@ class ReaderBottomControls extends StatelessWidget {
   }
 
   Widget _buildMobileCard(BuildContext context) {
-    final radius = isIos ? 30.0 : 36.0;
-    final autoScrollRadius = isIos ? 28.0 : 18.0;
+    final isReady = controller.loadingState.value == LoadingState.loaded &&
+        controller.pageList.isNotEmpty;
 
-    return _buildSurface(
-      context,
-      radius: radius,
-      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+    final panel = Container(
+      padding: EdgeInsets.fromLTRB(
+          16, 14, 16, MediaQuery.paddingOf(context).bottom + 12),
+      color: context.colors.surface.withValues(alpha: isIos ? 0.72 : 1),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _buildSliderSection(context),
-          const SizedBox(height: 8),
+          AnymeXText(
+            isReady
+                ? context.l10n.pageOfTotal(
+                    '${controller.currentPageIndex.value}',
+                    '${controller.pageList.length}',
+                  )
+                : context.l10n.labelLoading,
+            size: 12.5,
+          ),
+          const SizedBox(height: 6),
           Row(
             children: [
-              _buildChapterButton(
-                context,
-                width: 72,
-                height: 56,
-                radius: 28,
-                isNext: false,
-              ),
-              const SizedBox(width: 8),
+              _roundChapterButton(context, isNext: false),
+              const SizedBox(width: 12),
               Expanded(
-                child: _buildAutoScrollButton(
-                  context,
-                  height: 56,
-                  radius: autoScrollRadius,
-                ),
+                child: isReady
+                    ? _buildSliderSection(context)
+                    : const SizedBox(height: 36),
               ),
-              const SizedBox(width: 8),
-              _buildChapterButton(
-                context,
-                width: 72,
-                height: 56,
-                radius: 28,
-                isNext: true,
-              ),
+              const SizedBox(width: 12),
+              _roundChapterButton(context, isNext: true),
             ],
           ),
+          const SizedBox(height: 10),
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: controller.startAutoScrollMode,
+            child: Container(
+              height: 36,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: context.lookOutline),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.play_arrow_rounded,
+                      size: 18, color: context.colors.onSurface),
+                  const SizedBox(width: 6),
+                  AnymeXText.semiBold(context.l10n.autoScroll, size: 13),
+                ],
+              ),
+            ),
+          ),
         ],
+      ),
+    );
+    if (!isIos) return panel;
+    return ClipRect(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+        child: panel,
+      ),
+    );
+  }
+
+  Widget _roundChapterButton(BuildContext context, {required bool isNext}) {
+    final enabled =
+        isNext ? controller.canGoNext.value : controller.canGoPrev.value;
+    return Opacity(
+      opacity: enabled ? 1 : 0.35,
+      child: RoundButton(
+        size: 46,
+        iconSize: 22,
+        icon: isNext ? Icons.skip_next_rounded : Icons.skip_previous_rounded,
+        label: isNext ? context.l10n.nextChapter : context.l10n.previousChapter,
+        onTap: enabled ? () => controller.chapterNavigator(isNext) : null,
       ),
     );
   }

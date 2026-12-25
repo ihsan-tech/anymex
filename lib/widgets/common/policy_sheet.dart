@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:get/get.dart';
 import 'package:anymex/widgets/non_widgets/snackbar.dart';
@@ -91,32 +92,20 @@ void _showBottomSheetUI(BuildContext context, String title, String content) {
       minChildSize: 0.3,
       builder: (context, scrollController) => Container(
         decoration: BoxDecoration(
-          color: context.colors.surface,
+          color: context.lookSheet,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-          border: Border.all(
-            color: context.colors.outline.opaque(0.12),
-            width: 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: context.colors.shadow.opaque(0.15),
-              blurRadius: 32,
-              offset: const Offset(0, -8),
-              spreadRadius: 0,
-            ),
-          ],
         ),
         child: Column(
           children: [
             Container(
               margin: const EdgeInsets.only(top: 16, bottom: 8),
               child: Container(
-                width: 48,
-                height: 5,
+                width: 58,
+                height: 4,
                 decoration: BoxDecoration(
                   color:
                       context.colors.onSurface.opaque(0.2),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                 ),
               ),
             ),
@@ -137,7 +126,7 @@ void _showBottomSheetUI(BuildContext context, String title, String content) {
                   AnymeXText(
                     title,
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                           letterSpacing: -0.5,
                           color: context.colors.onSurface,
                         ),
@@ -165,11 +154,11 @@ void _showBottomSheetUI(BuildContext context, String title, String content) {
                 shrinkWrap: false,
                 styleSheet: MarkdownStyleSheet(
                   h1: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: context.colors.onSurface,
                       ),
                   h2: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: context.colors.onSurface,
                       ),
                   h3: Theme.of(context).textTheme.titleLarge?.copyWith(

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/screens/anime/watch/controller/player_controller.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/episodes_pane.dart';
@@ -108,7 +109,7 @@ class _SyncSubsContentState extends State<_SyncSubsContent> {
                 AnymeXText(
                   '${seconds.toStringAsFixed(1)}s',
                   style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     color: cs.primary,
                   ),
                 ),
@@ -162,11 +163,10 @@ class _SyncSubsContentState extends State<_SyncSubsContent> {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: cs.surfaceContainerHighest.withOpacity(0.4),
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: cs.outline.withOpacity(0.15)),
+          color: context.lookRaised,
+          borderRadius: BorderRadius.circular(20),
         ),
         child: AnymeXText(
           label,
@@ -183,11 +183,10 @@ class _SyncSubsContentState extends State<_SyncSubsContent> {
     return GestureDetector(
       onTap: () => widget.controller.setSubtitleDelay(Duration.zero),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: cs.primary.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: cs.primary.withOpacity(0.2)),
+          color: context.lookRaised,
+          borderRadius: BorderRadius.circular(20),
         ),
         child: Icon(Icons.sync_rounded, size: 18, color: cs.primary),
       ),
@@ -280,15 +279,9 @@ class _SyncSubsContentState extends State<_SyncSubsContent> {
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 decoration: BoxDecoration(
                   color: isActive
-                      ? cs.primary.withOpacity(0.12)
+                      ? context.lookRaised
                       : Colors.transparent,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: isActive
-                        ? cs.primary.withOpacity(0.3)
-                        : Colors.transparent,
-                    width: 1.5,
-                  ),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -341,7 +334,7 @@ class _SyncSubsContentState extends State<_SyncSubsContent> {
                         onTap: () {},
                         child: SliderTheme(
                           data: SliderTheme.of(context).copyWith(
-                            trackHeight: 6,
+                            trackHeight: 4,
                             thumbShape: SliderComponentShape.noThumb,
                             overlayShape: SliderComponentShape.noOverlay,
                             activeTrackColor: cs.primary,

@@ -89,7 +89,7 @@ class _SettingsUiComponentsState extends State<SettingsUiComponents> {
       labelFor: (i) => CarouselStyleRegistry.styles[i].name,
       descriptionFor: (i) => CarouselStyleRegistry.styles[i].description,
       previewBuilder: (i) => ClipRRect(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         child: CarouselStyleRegistry.build(
           selectedIndex: i,
           data: _sampleHeroMedia,

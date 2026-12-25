@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 
 import 'package:anymex/utils/theme_extensions.dart';
@@ -120,12 +121,8 @@ class _StylePickerSectionState extends State<StylePickerSection> {
       margin: const EdgeInsets.only(bottom: 20),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: colors.onSurface.opaque(0.08, iReallyMeanIt: true),
-          width: 0.8,
-        ),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

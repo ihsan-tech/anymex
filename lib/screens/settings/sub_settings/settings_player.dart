@@ -133,7 +133,7 @@ class _SettingsPlayerState extends State<SettingsPlayer> {
       children: [
         Container(
           margin: EdgeInsets.only(top: topPadding, bottom: 8),
-          width: 40,
+          width: 58,
           height: 4,
           decoration: BoxDecoration(
             color: cs.outline.withValues(alpha: 0.3),
@@ -149,7 +149,7 @@ class _SettingsPlayerState extends State<SettingsPlayer> {
                   context.l10n.playerSettings,
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontFamily: 'GoogleSans',
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     fontSize: 22,
                     color: cs.onSurface,
                   ),
@@ -160,7 +160,7 @@ class _SettingsPlayerState extends State<SettingsPlayer> {
                 style: IconButton.styleFrom(
                   backgroundColor: cs.surfaceContainerHigh,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                 ),
                 icon: Icon(Icons.close_rounded, color: cs.onSurface),

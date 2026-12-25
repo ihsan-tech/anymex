@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/models/Media/media.dart';
@@ -129,20 +130,13 @@ class _WatchOrderPageState extends State<WatchOrderPage> {
                 decoration: BoxDecoration(
                   color: colorScheme.primary,
                   shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: colorScheme.primary.opaque(0.4),
-                      blurRadius: 8,
-                      offset: const Offset(0, 2),
-                    )
-                  ],
                 ),
                 alignment: Alignment.center,
                 child: AnymeXText(
                   "$index",
                   style: TextStyle(
                     color: colorScheme.onPrimary,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     fontSize: 12,
                   ),
                 ),
@@ -189,10 +183,8 @@ class _WatchOrderPageState extends State<WatchOrderPage> {
       },
       child: Container(
         decoration: BoxDecoration(
-          color: colorScheme.surfaceContainer.opaque(0.5),
-          borderRadius: BorderRadius.circular(16),
-          border:
-              Border.all(color: colorScheme.outlineVariant.opaque(0.2)),
+          color: context.lookCard,
+          borderRadius: BorderRadius.circular(10),
         ),
         clipBehavior: Clip.antiAlias,
         child: Row(
@@ -224,7 +216,7 @@ class _WatchOrderPageState extends State<WatchOrderPage> {
                             horizontal: 6, vertical: 2),
                         margin: const EdgeInsets.only(bottom: 6),
                         decoration: BoxDecoration(
-                          color: colorScheme.primaryContainer,
+                          color: context.lookRaised,
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: AnymeXText(item.relationType.toUpperCase(),
@@ -301,7 +293,7 @@ class _WatchOrderPageState extends State<WatchOrderPage> {
           text.toUpperCase(),
           style: TextStyle(
             fontSize: 10,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
             color: color,
           ),
         ),

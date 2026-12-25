@@ -39,7 +39,7 @@ class CompactEpisodeWidget extends StatelessWidget {
       context,
       episode,
       singleLine: true,
-      fontSize: 10.5,
+      fontSize: 11.5,
     );
 
     return GestureDetector(
@@ -50,8 +50,8 @@ class CompactEpisodeWidget extends StatelessWidget {
         child: buildEpisodeCardContainer(
           context,
           color: bgColor,
-          radius: 16,
-          padding: const EdgeInsets.all(6),
+          radius: 10,
+          padding: const EdgeInsets.symmetric(vertical: 4),
           child: Row(
             children: [
               buildEpisodeThumbnail(
@@ -59,8 +59,8 @@ class CompactEpisodeWidget extends StatelessWidget {
                 episode: episode,
                 progress: progress,
                 media: media,
-                width: 156,
-                height: 92,
+                width: 146,
+                height: 82,
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -70,14 +70,14 @@ class CompactEpisodeWidget extends StatelessWidget {
                   children: [
                     AnymeXText(
                       resolveEpisodeTitle(episode, media),
-                      variant: TextVariant.bold,
+                      variant: TextVariant.semiBold,
                       size: 14,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       isMarquee: true,
                     ),
                     if (metaRow is! SizedBox) ...[
-                      const SizedBox(height: 6),
+                      const SizedBox(height: 3),
                       metaRow,
                     ],
                   ],

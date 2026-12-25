@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/utils/language.dart';
 import 'package:anymex/utils/string_extensions.dart';
@@ -128,14 +129,12 @@ class SourceSelectorWidget extends StatelessWidget {
 
     return Material(
       color: Colors.transparent,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(10),
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color:
-              colors.surfaceContainerHighest.opaque(0.3, iReallyMeanIt: true),
-          borderRadius: BorderRadius.circular(18),
-          border: AnymeXBorder.boxBorder(context),
+          color: context.lookCard,
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -155,13 +154,13 @@ class SourceSelectorWidget extends StatelessWidget {
                       children: [
                         AnymeXText(
                           hasSource
-                              ? (activeSource!.name?.toUpperCase() ??
+                              ? (activeSource!.name ??
                                   context.l10n.unknownSourceUpper)
                               : context.l10n.selectSourceUpper,
                           style: TextStyle(
                             fontSize: 14,
                             fontFamily: 'GoogleSans',
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             color: hasSource
                                 ? colors.onSurface
                                 : colors.onSurfaceVariant,
@@ -198,7 +197,7 @@ class SourceSelectorWidget extends StatelessWidget {
                   ),
                   if (hasSource) ...[
                     Icon(
-                      Icons.unfold_more_rounded,
+                      Icons.keyboard_arrow_down_rounded,
                       size: 20,
                       color: colors.onSurfaceVariant
                           .opaque(0.7, iReallyMeanIt: true),
@@ -250,7 +249,7 @@ class _SourceIcon extends StatelessWidget {
         height: 36,
         width: 36,
         decoration: BoxDecoration(
-          color: colors.primaryContainer.opaque(0.5, iReallyMeanIt: true),
+          color: context.lookRaised,
           borderRadius: BorderRadius.circular(10),
         ),
         child: Icon(Icons.extension_rounded, size: 20, color: colors.primary),
@@ -343,19 +342,21 @@ class _Badge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isWarning = textColor == Theme.of(context).colorScheme.error;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      padding: isWarning
+          ? const EdgeInsets.symmetric(horizontal: 6, vertical: 2)
+          : EdgeInsets.zero,
       decoration: BoxDecoration(
-        color: bgColor,
+        color: isWarning ? bgColor : Colors.transparent,
         borderRadius: BorderRadius.circular(6),
       ),
       child: AnymeXText(
         label,
         style: TextStyle(
-          fontSize: 10,
+          fontSize: 11.5,
           fontFamily: 'GoogleSans',
-          fontWeight: FontWeight.w700,
-          color: textColor,
+          color: isWarning ? textColor : context.lookMuted,
         ),
       ),
     );
@@ -381,8 +382,8 @@ class _ActionIconButton extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(6),
             child: Icon(icon,
-                size: 18,
-                color: colors.primary.opaque(0.8, iReallyMeanIt: true)),
+                size: 20,
+                color: colors.onSurface),
           ),
         ),
       ),
@@ -401,8 +402,8 @@ class _EmptySourceState extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: colors.surfaceContainer.opaque(0.3, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(16),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
         border: AnymeXBorder.boxBorder(context),
       ),
       child: Row(
@@ -578,31 +579,23 @@ class _SourceSheetContentState extends State<_SourceSheetContent> {
           padding: const EdgeInsets.fromLTRB(4, 2, 4, 10),
           child: Row(
             children: [
-              Icon(Icons.extension_rounded, size: 20, color: colors.primary),
-              const SizedBox(width: 10),
               AnymeXText(
                 widget.label ??
                     (widget.isManga
                         ? context.l10n.selectMangaSource
                         : context.l10n.selectAnimeSource),
-                size: 16,
-                variant: TextVariant.bold,
+                size: 18,
+                variant: TextVariant.semiBold,
               ),
               const Spacer(),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color:
-                      colors.primaryContainer.opaque(0.4, iReallyMeanIt: true),
-                  borderRadius: BorderRadius.circular(20),
-                ),
+              Padding(
+                padding: const EdgeInsets.only(left: 8),
                 child: AnymeXText(
                   context.l10n.installed(widget.installedSources.length),
                   style: TextStyle(
                     fontSize: 11,
                     fontFamily: 'GoogleSans',
-                    fontWeight: FontWeight.w600,
-                    color: colors.primary,
+                    color: context.lookMuted,
                   ),
                 ),
               ),
@@ -643,22 +636,21 @@ class _SourceSheetContentState extends State<_SourceSheetContent> {
                   )
                 : null,
             filled: true,
-            fillColor:
-                colors.surfaceContainerHighest.opaque(0.4, iReallyMeanIt: true),
+            fillColor: context.lookCard,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 16,
               vertical: 10,
             ),
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide.none,
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide.none,
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(
                 color: colors.primary.opaque(0.4, iReallyMeanIt: true),
                 width: 1.5,
@@ -768,9 +760,9 @@ class _SourceTile extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     return Material(
       color: Colors.transparent,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(10),
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(10),
         onTap: () {
           HapticFeedback.selectionClick();
           onTap();
@@ -779,16 +771,14 @@ class _SourceTile extends StatelessWidget {
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
-            color: isSelected
-                ? colors.primary.opaque(0.10, iReallyMeanIt: true)
-                : colors.surfaceContainerHighest
-                    .opaque(0.3, iReallyMeanIt: true),
-            borderRadius: BorderRadius.circular(14),
+            color: context.lookRaised
+                .withValues(alpha: isSelected ? 1 : 0.62),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: isSelected
-                  ? colors.primary.opaque(0.35, iReallyMeanIt: true)
-                  : colors.surface.opaque(0, iReallyMeanIt: true),
-              width: 1.5,
+                  ? colors.onSurface.opaque(0.5, iReallyMeanIt: true)
+                  : Colors.transparent,
+              width: 1,
             ),
           ),
           child: Row(
@@ -828,12 +818,12 @@ class _SourceTile extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     AnymeXText(
-                      source.name?.toUpperCase() ?? 'UNKNOWN',
+                      source.name ?? 'Unknown',
                       style: TextStyle(
                         fontSize: 13,
                         fontFamily: 'GoogleSans',
                         fontWeight: FontWeight.w600,
-                        color: isSelected ? colors.primary : colors.onSurface,
+                        color: colors.onSurface,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -860,7 +850,7 @@ class _SourceTile extends StatelessWidget {
                 duration: const Duration(milliseconds: 200),
                 child: isSelected
                     ? Icon(
-                        Icons.check_circle_rounded,
+                        Icons.radio_button_checked_rounded,
                         key: const ValueKey('chk'),
                         size: 22,
                         color: colors.primary,
@@ -942,14 +932,12 @@ class _LangSubPicker extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: isActive
                           ? colors.primary
-                          : colors.surfaceContainerHighest
-                              .opaque(0.5, iReallyMeanIt: true),
+                          : Colors.transparent,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: isActive
-                            ? colors.primary
-                            : colors.outline.opaque(0.2, iReallyMeanIt: true),
-                      ),
+                      color: isActive
+                          ? colors.primary
+                          : context.lookOutline),
                     ),
                     child: AnymeXText(
                       extensionLanguageName(lang.lang),

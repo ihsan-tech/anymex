@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/screens/search/widgets/search_filter_kit.dart';
 import 'package:anymex/utils/theme_extensions.dart';
@@ -386,9 +387,9 @@ class ExtensionFilterSheetState extends State<ExtensionFilterSheet> {
           isDense: true,
           filled: true,
           fillColor:
-              colors.surfaceContainerHighest.opaque(0.35, iReallyMeanIt: true),
+              context.lookRaised,
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide.none,
           ),
         ),

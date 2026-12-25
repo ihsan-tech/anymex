@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 
@@ -217,12 +218,8 @@ class _MentionAutocompleteState extends State<MentionAutocomplete> {
 
   Widget _buildDropdown(ColorScheme colorScheme) {
     return AnymeXContainer(
-      borderRadius: BorderRadius.circular(16),
-      color: colorScheme.surfaceContainerHigh,
-      border: Border.all(
-        color: colorScheme.outlineVariant.withValues(alpha: 0.25),
-        width: 1,
-      ),
+      borderRadius: BorderRadius.circular(10),
+      color: context.lookRaised,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

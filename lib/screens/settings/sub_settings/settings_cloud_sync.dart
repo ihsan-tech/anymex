@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/sync/cloud/cloud_sync_controller.dart';
 import 'package:anymex/controllers/sync/gist_sync_controller.dart';
 import 'package:anymex/database/data_keys/keys.dart';
@@ -267,8 +268,8 @@ class _CloudSyncStatusCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
       decoration: BoxDecoration(
-        color: colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(18),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: connected
               ? colors.primary.opaque(0.35, iReallyMeanIt: true)
@@ -378,9 +379,7 @@ class _CloudSyncStatusCard extends StatelessWidget {
                     backgroundColor: colors.primary,
                     foregroundColor: colors.onPrimary,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
+                    shape: const StadiumBorder(),
                     elevation: 0,
                   ),
                   child: Row(
@@ -419,13 +418,8 @@ class _CloudSyncStatusCard extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         decoration: BoxDecoration(
-                          color: colors.surfaceContainerHighest
-                              .opaque(0.4, iReallyMeanIt: true),
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(
-                            color: colors.outlineVariant
-                                .opaque(0.5, iReallyMeanIt: true),
-                          ),
+                          color: context.lookRaised,
+                          borderRadius: BorderRadius.circular(10),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -480,9 +474,7 @@ class _CloudSyncStatusCard extends StatelessWidget {
                     backgroundColor: colors.primary,
                     foregroundColor: colors.onPrimary,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
+                    shape: const StadiumBorder(),
                     elevation: 0,
                   ),
                   child: Row(
@@ -611,11 +603,8 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: colors.surfaceContainer.opaque(0.4),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: colors.outlineVariant.opaque(0.5),
-              ),
+              color: context.lookCard,
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Row(
               children: [
@@ -675,7 +664,7 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
                       AnymeXText(
                         'Configure Cloud Sync',
                         style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -770,10 +759,8 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
         children: [
           Container(
             decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainer.opaque(0.4),
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(
-                  color: theme.colorScheme.outlineVariant.opaque(0.5)),
+              color: context.lookCard,
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -884,9 +871,7 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
                   backgroundColor: theme.colorScheme.primary,
                   foregroundColor: theme.colorScheme.onPrimary,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
+                  shape: const StadiumBorder(),
                   elevation: 0,
                 ),
                 child: widget.controller.isBusy.value
@@ -924,9 +909,7 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
                   backgroundColor: theme.colorScheme.primary,
                   foregroundColor: theme.colorScheme.onPrimary,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
+                  shape: const StadiumBorder(),
                   elevation: 0,
                 ),
                 child: gistCtrl.isAuthenticating.value
@@ -1011,12 +994,11 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
                         }
                       },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: theme.colorScheme.surfaceContainerHighest
-                      .opaque(0.5, iReallyMeanIt: true),
+                  backgroundColor: context.lookRaised,
                   foregroundColor: theme.colorScheme.onSurface,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(10),
                     side: BorderSide(
                       color: theme.colorScheme.outlineVariant.opaque(0.5),
                     ),
@@ -1143,9 +1125,7 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
                   backgroundColor: theme.colorScheme.primary,
                   foregroundColor: theme.colorScheme.onPrimary,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
+                  shape: const StadiumBorder(),
                   elevation: 0,
                 ),
                 child: widget.controller.isBusy.value
@@ -1183,11 +1163,7 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: colorScheme.surface.opaque(0.3, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: colorScheme.outlineVariant.opaque(0.2, iReallyMeanIt: true),
-          width: 1,
-        ),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         children: [

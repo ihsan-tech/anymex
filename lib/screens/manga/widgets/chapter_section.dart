@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/local_library/local_library_controller.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/services/local_library/local_library_paths.dart';
@@ -74,11 +75,8 @@ class ChapterSection extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: colors.surfaceContainer.opaque(0.55, iReallyMeanIt: true),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: colors.outlineVariant.opaque(0.2, iReallyMeanIt: true),
-          ),
+          color: context.lookCard,
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
           children: [
@@ -329,7 +327,7 @@ class _ProviderOptionTile extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(10),
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.all(12),
@@ -338,7 +336,7 @@ class _ProviderOptionTile extends StatelessWidget {
                 ? colors.primaryContainer.opaque(0.35, iReallyMeanIt: true)
                 : colors.surfaceContainerHighest
                     .opaque(0.3, iReallyMeanIt: true),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: isSelected
                   ? colors.primary.opaque(0.4, iReallyMeanIt: true)

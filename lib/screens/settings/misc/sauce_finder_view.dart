@@ -1,3 +1,5 @@
+import 'package:anymex/screens/other_features.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
@@ -99,67 +101,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
   }
 
   Widget _buildAppBar() {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.only(top: 50, left: 20, right: 20, bottom: 20),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface.opaque(0.4),
-        border: Border(
-          bottom: BorderSide(
-            color: theme.colorScheme.outline.opaque(0.2),
-            width: 1,
-          ),
-        ),
-      ),
-      child: GestureDetector(
-        onTap: () => Navigator.pop(context),
-        behavior: HitTestBehavior.opaque,
-        child: MouseRegion(
-          cursor: SystemMouseCursors.click,
-          child: Row(
-            children: [
-              IconButton(
-                onPressed: () => Navigator.pop(context),
-                icon: Icon(
-                  Icons.arrow_back_ios_rounded,
-                  color: theme.colorScheme.onSurface,
-                ),
-                style: IconButton.styleFrom(
-                  backgroundColor:
-                      theme.colorScheme.surfaceContainerHighest.opaque(0.3),
-                  padding: const EdgeInsets.all(12),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AnymeXText(
-                      context.l10n.sauceSearcher,
-                      style: TextStyle(
-                        color: theme.colorScheme.onSurface,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 22,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    AnymeXText(
-                      context.l10n.findAnimeSauceByScreenshots,
-                      style: TextStyle(
-                        color: theme.colorScheme.onSurface.opaque(0.7),
-                        fontSize: 12,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+    return NestedHeader(title: context.l10n.sauceSearcher);
   }
 
   Widget _buildLayout(ColorScheme colorScheme) {
@@ -203,8 +145,8 @@ class _SauceFinderViewState extends State<SauceFinderView> {
         AnymeXText(
           context.l10n.uploadImage,
           style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w600,
+            fontSize: 17,
+            fontWeight: FontWeight.w500,
             color: colorScheme.onSurface,
             letterSpacing: -0.3,
           ),
@@ -229,8 +171,8 @@ class _SauceFinderViewState extends State<SauceFinderView> {
         width: double.infinity,
         height: 280,
         decoration: BoxDecoration(
-          color: colorScheme.surfaceContainerLowest.withValues(alpha: 0.3),
-          borderRadius: BorderRadius.circular(24),
+          color: context.lookCard,
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: colorScheme.outline.opaque(0.2),
             width: 2,
@@ -244,7 +186,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
               width: 80,
               height: 80,
               decoration: BoxDecoration(
-                color: colorScheme.primaryContainer,
+                color: context.lookRaised,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Icon(
@@ -258,7 +200,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
               context.l10n.chooseImage,
               style: TextStyle(
                 fontSize: 18,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w500,
                 color: colorScheme.onSurface,
                 letterSpacing: -0.2,
               ),
@@ -282,14 +224,14 @@ class _SauceFinderViewState extends State<SauceFinderView> {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colorScheme.outline.opaque(0.15),
           width: 1,
         ),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(10),
         child: Stack(
           children: [
             AspectRatio(
@@ -332,14 +274,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
           height: 56,
           decoration: BoxDecoration(
             color: colorScheme.primary,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: colorScheme.primary.opaque(0.3),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
-              ),
-            ],
+            borderRadius: BorderRadius.circular(10),
           ),
           child: Material(
             color: Colors.transparent,
@@ -366,7 +301,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
                             context.l10n.findSource,
                             style: TextStyle(
                               fontSize: 16,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               color: colorScheme.onPrimary,
                               letterSpacing: -0.1,
                             ),
@@ -382,15 +317,13 @@ class _SauceFinderViewState extends State<SauceFinderView> {
           width: double.infinity,
           height: 48,
           decoration: BoxDecoration(
-              color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                  color: colorScheme.outline.withValues(alpha: 0.5))),
+              color: context.lookCard,
+              borderRadius: BorderRadius.circular(10)),
           child: Material(
             color: Colors.transparent,
             child: InkWell(
               onTap: _clearSearch,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               child: Center(
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -426,8 +359,8 @@ class _SauceFinderViewState extends State<SauceFinderView> {
         AnymeXText(
           context.l10n.results,
           style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w600,
+            fontSize: 17,
+            fontWeight: FontWeight.w500,
             color: colorScheme.onSurface,
             letterSpacing: -0.3,
           ),
@@ -450,8 +383,8 @@ class _SauceFinderViewState extends State<SauceFinderView> {
       width: double.infinity,
       padding: const EdgeInsets.all(40),
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLowest.withValues(alpha: 0.3),
-        borderRadius: BorderRadius.circular(24),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         children: [
@@ -465,7 +398,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
             context.l10n.searchingDatabase,
             style: TextStyle(
               fontSize: 16,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w500,
               color: colorScheme.onSurface,
               letterSpacing: -0.2,
             ),
@@ -489,7 +422,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
       padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(
         color: colorScheme.errorContainer.opaque(0.1),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colorScheme.error.opaque(0.2),
           width: 1,
@@ -515,7 +448,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
             context.l10n.searchFailed,
             style: TextStyle(
               fontSize: 18,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w500,
               color: colorScheme.error,
               letterSpacing: -0.2,
             ),
@@ -541,7 +474,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
               color: Colors.transparent,
               child: InkWell(
                 onTap: _searchAnime,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(10),
                 child: Center(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -556,7 +489,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
                         context.l10n.tryAgain,
                         style: TextStyle(
                           fontSize: 14,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                           color: colorScheme.onError,
                         ),
                       ),
@@ -576,8 +509,8 @@ class _SauceFinderViewState extends State<SauceFinderView> {
       width: double.infinity,
       height: 300,
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLowest.withValues(alpha: 0.3),
-        borderRadius: BorderRadius.circular(24),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -586,7 +519,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
             width: 80,
             height: 80,
             decoration: BoxDecoration(
-              color: colorScheme.surfaceContainerHighest,
+              color: context.lookRaised,
               borderRadius: BorderRadius.circular(20),
             ),
             child: Icon(
@@ -623,18 +556,14 @@ class _SauceFinderViewState extends State<SauceFinderView> {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLowest.withValues(alpha: 0.3),
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: colorScheme.outline.opaque(0.1),
-          width: 1,
-        ),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ClipRRect(
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
             child: AspectRatio(
               aspectRatio: 16 / 9,
               child: AnymeXImage(
@@ -652,8 +581,8 @@ class _SauceFinderViewState extends State<SauceFinderView> {
                 AnymeXText(
                   _result!.name,
                   style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w500,
                     color: colorScheme.onSurface,
                     letterSpacing: -0.3,
                     height: 1.2,
@@ -684,13 +613,6 @@ class _SauceFinderViewState extends State<SauceFinderView> {
                   decoration: BoxDecoration(
                     color: colorScheme.primary,
                     borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
-                      BoxShadow(
-                        color: colorScheme.primary.opaque(0.3),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
                   ),
                   child: Material(
                     color: Colors.transparent,
@@ -703,7 +625,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
                                 serviceType: ServicesType.anilist),
                             tag: ''));
                       },
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(10),
                       child: Center(
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -718,7 +640,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
                               context.l10n.watchAnime,
                               style: TextStyle(
                                 fontSize: 16,
-                                fontWeight: FontWeight.w600,
+                                fontWeight: FontWeight.w500,
                                 color: colorScheme.onPrimary,
                                 letterSpacing: -0.1,
                               ),
@@ -758,7 +680,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
             label,
             style: TextStyle(
               fontSize: 13,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w500,
               color: textColor,
               letterSpacing: -0.1,
             ),

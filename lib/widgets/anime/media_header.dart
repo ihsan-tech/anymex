@@ -521,13 +521,6 @@ class MediaHeader extends StatelessWidget {
                         height: posterHeight,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(posterRadius),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.35),
-                              blurRadius: 16,
-                              offset: const Offset(0, 8),
-                            ),
-                          ],
                         ),
                         child: Hero(
                           tag: tag,
@@ -853,8 +846,7 @@ class MediaHeaderTopBar extends StatelessWidget {
           height: height,
           padding: padding,
           decoration: BoxDecoration(
-            color: colors.surfaceContainerHighest
-                .opaque(0.45, iReallyMeanIt: true),
+            color: context.lookRaised,
             borderRadius: borderRadius,
             border: AnymeXBorder.boxBorder(context),
           ),

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'dart:ui';
@@ -414,9 +415,8 @@ class _SettingsUiDetailsState extends State<SettingsUiDetails> {
                     key: ValueKey(item.id),
                     margin: const EdgeInsets.symmetric(vertical: 4),
                     decoration: BoxDecoration(
-                      color: theme.colorScheme.surfaceContainerHigh
-                          .withValues(alpha: 0.5),
-                      borderRadius: BorderRadius.circular(14),
+                      color: context.lookRaised,
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: ListTile(
                       leading: ReorderableDragStartListener(
@@ -513,13 +513,6 @@ class _SettingsUiDetailsState extends State<SettingsUiDetails> {
         decoration: BoxDecoration(
           color: colors.surface,
           borderRadius: BorderRadius.circular(cardRadius),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.4),
-              blurRadius: 28,
-              offset: const Offset(0, 10),
-            ),
-          ],
         ),
       );
     }
@@ -531,13 +524,6 @@ class _SettingsUiDetailsState extends State<SettingsUiDetails> {
         decoration: BoxDecoration(
           color: isOled ? Colors.black : colors.surface,
           borderRadius: BorderRadius.circular(cardRadius),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.4),
-              blurRadius: 28,
-              offset: const Offset(0, 10),
-            ),
-          ],
         ),
         clipBehavior: Clip.antiAlias,
         child: Builder(builder: (context) {
@@ -712,13 +698,8 @@ class _SettingsUiDetailsState extends State<SettingsUiDetails> {
                                 color: colors.primary
                                     .opaque(0.12, iReallyMeanIt: true),
                                 borderRadius: const BorderRadius.horizontal(
-                                  left: Radius.circular(16),
+                                  left: Radius.circular(10),
                                   right: Radius.circular(5),
-                                ),
-                                border: Border.all(
-                                  color: colors.primary
-                                      .opaque(0.25, iReallyMeanIt: true),
-                                  width: 1.2,
                                 ),
                               ),
                               child: Row(
@@ -737,7 +718,7 @@ class _SettingsUiDetailsState extends State<SettingsUiDetails> {
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         color: colors.primary,
-                                        fontWeight: FontWeight.bold,
+                                        fontWeight: FontWeight.w600,
                                         fontSize: 12.5,
                                         letterSpacing: 0.6,
                                       ),
@@ -753,16 +734,10 @@ class _SettingsUiDetailsState extends State<SettingsUiDetails> {
                               height: 50,
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
-                                color: colors.surfaceContainerHighest
-                                    .opaque(0.4, iReallyMeanIt: true),
+                                color: context.lookRaised,
                                 borderRadius: const BorderRadius.horizontal(
                                   left: Radius.circular(5),
-                                  right: Radius.circular(16),
-                                ),
-                                border: Border.all(
-                                  color: colors.onSurface
-                                      .opaque(0.08, iReallyMeanIt: true),
-                                  width: 1.2,
+                                  right: Radius.circular(10),
                                 ),
                               ),
                               child: Row(
@@ -781,7 +756,7 @@ class _SettingsUiDetailsState extends State<SettingsUiDetails> {
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         color: colors.onSurface,
-                                        fontWeight: FontWeight.bold,
+                                        fontWeight: FontWeight.w600,
                                         fontSize: 12.5,
                                         letterSpacing: 0.6,
                                       ),
@@ -801,13 +776,8 @@ class _SettingsUiDetailsState extends State<SettingsUiDetails> {
                           width: double.infinity,
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: colors.surfaceContainerHighest
-                                .opaque(0.3, iReallyMeanIt: true),
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(
-                              color: colors.onSurface
-                                  .opaque(0.08, iReallyMeanIt: true),
-                            ),
+                            color: context.lookRaised,
+                            borderRadius: BorderRadius.circular(10),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,

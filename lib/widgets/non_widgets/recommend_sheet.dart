@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/controllers/services/community_service.dart';
@@ -164,14 +165,14 @@ class _RecommendSheetState extends State<RecommendSheet> {
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
       decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        color: context.lookSheet,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 40,
+            width: 58,
             height: 4,
             margin: const EdgeInsets.only(bottom: 16),
             decoration: BoxDecoration(
@@ -374,7 +375,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
               children: [
                 Center(
                   child: Container(
-                    width: 40,
+                    width: 58,
                     height: 4,
                     margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
@@ -405,11 +406,11 @@ class _RecommendSheetState extends State<RecommendSheet> {
                     filled: true,
                     fillColor: colors.surfaceContainerLow,
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(color: colors.outlineVariant),
                     ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(color: colors.outlineVariant),
                     ),
                     focusedBorder: OutlineInputBorder(
@@ -449,9 +450,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
                     label: AnymeXText(context.l10n.saveChanges2),
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
+                      shape: const StadiumBorder(),
                     ),
                   ),
                 ),
@@ -581,7 +580,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
               children: [
                 Center(
                   child: Container(
-                    width: 40,
+                    width: 58,
                     height: 4,
                     margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
@@ -612,11 +611,11 @@ class _RecommendSheetState extends State<RecommendSheet> {
                     filled: true,
                     fillColor: colors.surfaceContainerLow,
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(color: colors.outlineVariant),
                     ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(color: colors.outlineVariant),
                     ),
                     focusedBorder: OutlineInputBorder(
@@ -656,9 +655,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
                     label: AnymeXText(context.l10n.saveChanges2),
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
+                      shape: const StadiumBorder(),
                     ),
                   ),
                 ),
@@ -833,9 +830,8 @@ class _RecommendSheetState extends State<RecommendSheet> {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: colors.primaryContainer.withOpacity(0.3),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: colors.primary.withOpacity(0.3)),
+                color: context.lookRaised,
+                borderRadius: BorderRadius.circular(10),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -884,8 +880,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
                             label: AnymeXText(context.l10n.editReason),
                             style: OutlinedButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 10),
-                              shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10)),
+                              shape: const StadiumBorder(),
                             ),
                           ),
                         ),
@@ -900,8 +895,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
                               backgroundColor: colors.error,
                               foregroundColor: colors.onError,
                               padding: const EdgeInsets.symmetric(vertical: 10),
-                              shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10)),
+                              shape: const StadiumBorder(),
                             ),
                           ),
                         ),
@@ -948,10 +942,8 @@ class _RecommendSheetState extends State<RecommendSheet> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: colors.surfaceContainerLow,
+                    color: context.lookCard,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                        color: colors.outlineVariant.withOpacity(0.5)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1064,9 +1056,8 @@ class _RecommendSheetState extends State<RecommendSheet> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: colors.outlineVariant),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1093,7 +1084,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
               hintStyle:
                   TextStyle(color: colors.onSurfaceVariant, fontSize: 12),
               filled: true,
-              fillColor: colors.surfaceContainerHighest.withOpacity(0.3),
+              fillColor: context.lookRaised,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide(color: colors.outlineVariant),
@@ -1128,8 +1119,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
                   : context.l10n.addRecommendation),
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 12),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10)),
+                shape: const StadiumBorder(),
               ),
             ),
           ),
@@ -1176,15 +1166,15 @@ class _RecommendSheetState extends State<RecommendSheet> {
             filled: true,
             fillColor: colors.surfaceContainerLow,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(color: colors.outlineVariant),
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(color: colors.outlineVariant),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(color: colors.primary, width: 1.5),
             ),
             contentPadding:
@@ -1209,8 +1199,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
                 : context.l10n.submitRecommendation),
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
+              shape: const StadiumBorder(),
             ),
           ),
         ),

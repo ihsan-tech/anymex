@@ -69,13 +69,6 @@ class MinimalExoticCard extends CarouselCard {
       constraints: BoxConstraints(maxWidth: cardW),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12.toDouble().multiplyRoundness()),
-        boxShadow: [
-          BoxShadow(
-            color: primaryColor.opaque(0.15, iReallyMeanIt: true),
-            blurRadius: 10,
-            offset: const Offset(0, 5),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

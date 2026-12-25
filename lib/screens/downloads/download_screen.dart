@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'package:anymex/controllers/settings/settings.dart';
@@ -248,9 +249,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                   backgroundColor: theme.primary,
                   foregroundColor: theme.onPrimary,
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                  shape: const StadiumBorder(),
                 ),
                 onPressed: _pickDownloadDirectory,
                 icon: const Icon(Icons.folder_open_rounded),
@@ -295,8 +294,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                   backgroundColor: theme.primary,
                   foregroundColor: theme.onPrimary,
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
+                  shape: const StadiumBorder(),
                 ),
                 onPressed: _checkPermissions,
                 child: AnymeXText(context.l10n.grantPermissions,
@@ -344,11 +342,8 @@ class _DownloadScreenState extends State<DownloadScreen> {
             return Container(
               clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
-                color: theme.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: theme.outlineVariant.opaque(0.2, iReallyMeanIt: true),
-                ),
+                color: context.lookCard,
+                borderRadius: BorderRadius.circular(10),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -497,9 +492,8 @@ class _DownloadScreenState extends State<DownloadScreen> {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: theme.surfaceContainer.opaque(0.3),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: theme.outline.opaque(0.15)),
+          color: context.lookCard,
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -510,7 +504,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                 children: [
                   ClipRRect(
                     borderRadius:
-                        const BorderRadius.vertical(top: Radius.circular(16)),
+                        const BorderRadius.vertical(top: Radius.circular(10)),
                     child: meta.poster != null && meta.poster!.isNotEmpty
                         ? AnymeXImage(
                             imageUrl: meta.poster!,
@@ -610,7 +604,6 @@ class _DownloadScreenState extends State<DownloadScreen> {
         decoration: BoxDecoration(
           color: Colors.black.withOpacity(0.55),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: Colors.white.withOpacity(0.15)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -623,7 +616,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 10,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ],
@@ -817,7 +810,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                 child: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: theme.surfaceContainerHighest.opaque(0.4),
+                    color: context.lookCard,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(Icons.arrow_back_ios_new_rounded,
@@ -955,7 +948,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 12, vertical: 6),
                           decoration: BoxDecoration(
-                              color: theme.primaryContainer.opaque(0.3),
+                              color: context.lookRaised,
                               borderRadius: BorderRadius.circular(10)),
                           child: AnymeXText(
                             currentBatch.isNotEmpty &&
@@ -997,7 +990,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                       width: 34,
                       height: 34,
                       decoration: BoxDecoration(
-                        color: theme.primaryContainer.opaque(0.35),
+                        color: context.lookRaised,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Center(
@@ -1044,7 +1037,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                         top: false,
                         child: Material(
                           color: theme.primary,
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(10),
                           elevation: 6,
                           shadowColor: Colors.black.withValues(alpha: 0.35),
                           clipBehavior: Clip.antiAlias,
@@ -1115,7 +1108,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                 child: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: theme.surfaceContainerHighest.opaque(0.4),
+                    color: context.lookCard,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(Icons.arrow_back_ios_new_rounded,
@@ -1174,7 +1167,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 12, vertical: 6),
                           decoration: BoxDecoration(
-                              color: theme.primaryContainer.opaque(0.3),
+                              color: context.lookRaised,
                               borderRadius: BorderRadius.circular(10)),
                           child: AnymeXText(
                             controller.selectedChapters.length ==
@@ -1236,7 +1229,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                           color: isSelected
                               ? theme.primaryContainer.opaque(0.3)
                               : theme.surfaceContainer.opaque(0.25),
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: isSelected
                                 ? theme.primary.opaque(0.5)
@@ -1537,9 +1530,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                 backgroundColor: theme.primary,
                 foregroundColor: theme.onPrimary,
                 padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
+                shape: const StadiumBorder(),
                 elevation: 0,
               ),
               child: AnymeXText(
@@ -1562,7 +1553,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: theme.surfaceContainer,
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(10),
         ),
         child: AnymeXText(
@@ -1681,18 +1672,18 @@ class _DownloadScreenState extends State<DownloadScreen> {
           vertical: 14,
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(
             color: theme.outline.opaque(0.3),
             width: 1,
           ),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(
             color: theme.primary,
             width: 1.5,

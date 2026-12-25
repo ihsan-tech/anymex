@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/offline/offline_storage_controller.dart';
 import 'package:anymex/controllers/settings/methods.dart';
@@ -195,7 +196,6 @@ class ChapterListItem extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.colors.primary,
         borderRadius: BorderRadius.circular(16.multiplyRadius()),
-        boxShadow: [glowingShadow(context)],
       ),
       child: AnymeXText(chapter.formattedNumber,
         variant: TextVariant.bold,
@@ -224,7 +224,7 @@ class ChapterListItem extends StatelessWidget {
             height: 40,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: context.colors.surfaceContainerHighest,
+              color: context.lookRaised,
             ),
           ),
           SizedBox(
@@ -283,7 +283,7 @@ class ChapterListItem extends StatelessWidget {
 
   Widget _buildReadButton(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(boxShadow: [glowingShadow(context)]),
+      decoration: BoxDecoration(),
       child: AnymeXContainerButton(
         onTap: onTap,
         radius: 12,

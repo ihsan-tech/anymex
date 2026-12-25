@@ -411,15 +411,7 @@ class _VisualsPopupState extends State<VisualsPopup> {
                           horizontal: 16, vertical: 8),
                       decoration: BoxDecoration(
                           color: Colors.white.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(30),
-                          border:
-                              Border.all(color: Colors.white.withOpacity(0.1)),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.2),
-                              blurRadius: 10,
-                            )
-                          ]),
+                          borderRadius: BorderRadius.circular(30)),
                       child: AnymeXText("${effectiveIndex + 1} / ${currentList.length}",
                         color: Colors.white,
                         variant: TextVariant.bold,
@@ -453,16 +445,7 @@ class _VisualsPopupState extends State<VisualsPopup> {
                           horizontal: 10, vertical: 8),
                       decoration: BoxDecoration(
                           color: Colors.black.withOpacity(0.5),
-                          borderRadius: BorderRadius.circular(100),
-                          border:
-                              Border.all(color: Colors.white.withOpacity(0.15)),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.3),
-                              blurRadius: 20,
-                              spreadRadius: 2,
-                            )
-                          ]),
+                          borderRadius: BorderRadius.circular(100)),
                       child: SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         child: Row(
@@ -530,15 +513,6 @@ class _VisualsPopupState extends State<VisualsPopup> {
               color: isSelected
                   ? brandColor.withOpacity(0.5)
                   : Colors.transparent),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: brandColor.withOpacity(0.6),
-                    blurRadius: 20,
-                    spreadRadius: 2,
-                  )
-                ]
-              : [],
         ),
         child: Row(
           children: [

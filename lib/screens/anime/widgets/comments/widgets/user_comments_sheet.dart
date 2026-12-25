@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/database/comments/model/comment.dart';
@@ -91,10 +92,6 @@ class _UserCommentsSheetContentState extends State<_UserCommentsSheetContent> {
       clipBehavior: Clip.antiAlias,
       borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
       color: colorScheme.surface,
-      border: Border.all(
-        color: colorScheme.outlineVariant.withOpacity(0.2),
-        width: 1,
-      ),
       child: FutureBuilder<List<dynamic>>(
         future: _dataFuture,
         builder: (context, snapshot) {
@@ -367,11 +364,6 @@ class _UserCommentsSheetContentState extends State<_UserCommentsSheetContent> {
                 padding: const EdgeInsets.all(3.5),
                 shape: BoxShape.circle,
                 color: colorScheme.surface,
-                shadow: BoxShadow(
-                  color: Colors.black.withOpacity(0.25),
-                  blurRadius: 10,
-                  offset: const Offset(0, 3),
-                ),
                 child: AnymeXDecoratedAvatar(
                   avatarUrl: comment.avatarUrl,
                   decorationUrl: comment.avatarDecoration,
@@ -389,15 +381,7 @@ class _UserCommentsSheetContentState extends State<_UserCommentsSheetContent> {
   static Widget _buildDefaultBanner(ColorScheme colorScheme) {
     return AnymeXContainer(
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            colorScheme.primary.withOpacity(0.3),
-            colorScheme.secondary.withOpacity(0.2),
-            colorScheme.surfaceContainerHigh,
-          ],
-        ),
+        color: colorScheme.surfaceContainer,
       ),
     );
   }
@@ -455,7 +439,7 @@ class _UserCommentsSheetContentState extends State<_UserCommentsSheetContent> {
           radius: 12,
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: Colors.white.withOpacity(0.25),
               width: 1,
@@ -464,13 +448,6 @@ class _UserCommentsSheetContentState extends State<_UserCommentsSheetContent> {
               image: CachedNetworkImageProvider(resolvedUrl),
               fit: BoxFit.cover,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.2),
-                blurRadius: 8,
-                offset: const Offset(0, 2),
-              ),
-            ],
           ),
           child: AnymeXContainer(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
@@ -654,11 +631,7 @@ class _UserCommentsSheetContentState extends State<_UserCommentsSheetContent> {
 
     return AnymeXContainer(
       radius: 16,
-      color: colorScheme.surfaceContainerLow,
-      border: Border.all(
-        color: colorScheme.outlineVariant.withOpacity(0.2),
-        width: 1,
-      ),
+      color: context.lookCard,
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -710,11 +683,7 @@ class _UserCommentsSheetContentState extends State<_UserCommentsSheetContent> {
 
     return AnymeXContainer(
       radius: 16,
-      color: colorScheme.surfaceContainerLow,
-      border: Border.all(
-        color: colorScheme.outlineVariant.withOpacity(0.2),
-        width: 1,
-      ),
+      color: context.lookCard,
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -770,10 +739,7 @@ class _UserCommentsSheetContentState extends State<_UserCommentsSheetContent> {
         if (p.value > 0)
           AnymeXContainer(
             radius: 10,
-            color: colorScheme.surfaceContainerHigh.withOpacity(0.5),
-            border: Border.all(
-              color: colorScheme.outlineVariant.withOpacity(0.25),
-            ),
+            color: context.lookRaised,
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             child: AnymeXText(
               '${p.key} +${p.value}',

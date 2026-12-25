@@ -1,3 +1,5 @@
+import 'package:anymex/widgets/common/round_button.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io' show Platform;
 import 'dart:ui';
@@ -56,7 +58,7 @@ class _EpisodeSidePaneState extends State<EpisodeSidePane>
     );
 
     _slideAnimation = Tween<Offset>(
-      begin: const Offset(1.0, 0.0),
+      begin: const Offset(0.0, 1.0),
       end: Offset.zero,
     ).animate(CurvedAnimation(
       parent: _controller,
@@ -107,7 +109,11 @@ class _EpisodeSidePaneState extends State<EpisodeSidePane>
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final isDesktop = !Platform.isAndroid && !Platform.isIOS;
-    final panelWidth = size.width * (isDesktop ? 0.4 : 0.6);
+    // A sheet from the bottom: nearly full height on a turned phone, where
+    // there is little room, and a bit over half of an upright one.
+    final isWide = size.width > size.height;
+    final panelHeight = size.height * (isWide ? 0.86 : 0.62);
+    const corners = BorderRadius.vertical(top: Radius.circular(28));
 
     return AnimatedBuilder(
       animation: _controller,
@@ -133,9 +139,10 @@ class _EpisodeSidePaneState extends State<EpisodeSidePane>
                 builder: (context, isFullScreen, child) {
                   final topInset = (isDesktop && !isFullScreen) ? 44.0 : 0.0;
                   return Positioned(
+                    left: 0,
                     right: 0,
-                    top: topInset,
                     bottom: 0,
+                    height: panelHeight - topInset,
                     child: child!,
                   );
                 },
@@ -144,44 +151,14 @@ class _EpisodeSidePaneState extends State<EpisodeSidePane>
                   child: FadeTransition(
                     opacity: _fadeAnimation,
                     child: Container(
-                      width: panelWidth,
-                      height: double.infinity,
+                      width: double.infinity,
                       decoration: BoxDecoration(
                         color: widget.backgroundColor ??
-                            context.theme.colorScheme.surfaceContainer
-                                .withValues(alpha: 0.82),
-                        borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(24),
-                          bottomLeft: Radius.circular(24),
-                        ),
-                        border: Border(
-                          left: BorderSide(
-                            color: context.theme.colorScheme.outlineVariant
-                                .withValues(alpha: 0.2),
-                            width: 1.0,
-                          ),
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: widget.shadowColor ??
-                                context.theme.colorScheme.shadow
-                                    .withValues(alpha: 0.3),
-                            blurRadius: 20,
-                            offset: const Offset(-4, 0),
-                          ),
-                          BoxShadow(
-                            color: context.theme.colorScheme.primary
-                                .withValues(alpha: 0.1),
-                            blurRadius: 30,
-                            offset: const Offset(-8, 0),
-                          ),
-                        ],
+                            context.lookSheet.withValues(alpha: 0.94),
+                        borderRadius: corners,
                       ),
                       child: ClipRRect(
-                        borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(24),
-                          bottomLeft: Radius.circular(24),
-                        ),
+                        borderRadius: corners,
                         child: _controller.status == AnimationStatus.completed
                             ? BackdropFilter(
                                 filter: ImageFilter.blur(
@@ -424,7 +401,7 @@ class EpisodesPane extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(10),
             child: Theme(
               data: Theme.of(context).copyWith(
                 dividerColor: Colors.transparent,
@@ -434,9 +411,9 @@ class EpisodesPane extends StatelessWidget {
                 initiallyExpanded: containsActive,
                 maintainState: false,
                 backgroundColor:
-                    colors.surfaceContainerHigh.withValues(alpha: 0.55),
+                    context.lookCard,
                 collapsedBackgroundColor:
-                    colors.surfaceContainerHigh.withValues(alpha: 0.35),
+                    context.lookCard,
                 tilePadding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
                 childrenPadding: const EdgeInsets.fromLTRB(10, 6, 10, 4),
@@ -499,30 +476,24 @@ class EpisodesPane extends StatelessWidget {
             title: context.l10n.episodes,
             onClose: _closePane,
             actions: [
-              IconButton(
-                onPressed: () {
-                  final styles = EpisodeStyleRegistry.styles;
-                  final currentId = EpisodeStyleRegistry.currentStyleId.value;
-                  final currentIndex = styles.indexWhere((s) => s.id == currentId);
-                  final nextIndex = (currentIndex + 1) % styles.length;
-                  EpisodeStyleRegistry.setStyle(styles[nextIndex].id);
-                },
-                style: IconButton.styleFrom(
-                  backgroundColor: context.theme.colorScheme.surfaceContainerHigh,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                icon: Obx(() {
-                  final currentId = EpisodeStyleRegistry.currentStyleId.value;
-                  final icon = currentId == 'minimal'
+              Obx(() {
+                final currentId = EpisodeStyleRegistry.currentStyleId.value;
+                return RoundButton(
+                  size: 40,
+                  iconSize: 18,
+                  icon: currentId == 'minimal'
                       ? Icons.list_rounded
                       : currentId == 'compact'
                           ? Icons.grid_view_rounded
-                          : Icons.view_stream_rounded;
-                  return Icon(icon, color: context.theme.colorScheme.onSurface);
-                }),
-              ),
+                          : Icons.view_stream_rounded,
+                  onTap: () {
+                    final styles = EpisodeStyleRegistry.styles;
+                    final index = styles.indexWhere((s) => s.id == currentId);
+                    EpisodeStyleRegistry.setStyle(
+                        styles[(index + 1) % styles.length].id);
+                  },
+                );
+              }),
             ],
             child: Obx(() {
               final torrentFiles = TorrentService.instance.activeTorrentFiles;
@@ -544,6 +515,9 @@ class EpisodesPane extends StatelessWidget {
                             (e) => e.link == controller.selectedVideo.value?.url);
                         return idx >= 0 ? idx : 0;
                       }
+                      final same = episodes.indexWhere((e) =>
+                          e.isSameEpisode(controller.currentEpisode.value));
+                      if (same >= 0) return same;
                       final numIdx =
                           controller.currentEpisode.value.number.toInt() - 1;
                       return numIdx.clamp(0, episodes.length - 1);
@@ -561,12 +535,12 @@ class EpisodesPane extends StatelessWidget {
                     if (currentStyle.isGrid) {
                       return GridView.builder(
                         controller: scrollController,
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: getResponsiveCrossAxisCount(
                             context,
                             baseColumns: 1,
-                            maxColumns: 2,
+                            maxColumns: 3,
                             mobileItemWidth: 200,
                             tabletItemWidth: 200,
                             desktopItemWidth: 200,
@@ -610,7 +584,7 @@ class EpisodesPane extends StatelessWidget {
                     } else {
                       return ListView.builder(
                         controller: scrollController,
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
                         itemCount: episodes.length,
                         itemBuilder: (context, index) {
                           final episode = episodes[index];

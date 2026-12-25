@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:convert';
 
@@ -90,7 +91,7 @@ class MediaPeekPopup extends StatefulWidget {
       isScrollControlled: true,
       backgroundColor: context.colors.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(10)),
       ),
       builder: (_) => MediaPeekPopup(
         media: media,
@@ -425,8 +426,8 @@ class _MediaPeekPopupState extends State<MediaPeekPopup> {
       builder: (context, scrollController) {
         return Container(
           decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+            color: context.lookSheet,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -463,7 +464,7 @@ class _MediaPeekPopupState extends State<MediaPeekPopup> {
         children: [
           const SizedBox(width: 48),
           Container(
-            width: 40,
+            width: 58,
             height: 4,
             decoration: BoxDecoration(
               color: colors.onSurfaceVariant.withOpacity(0.4),
@@ -595,12 +596,8 @@ class _MediaPeekPopupState extends State<MediaPeekPopup> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.55, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: colors.outlineVariant.opaque(0.3, iReallyMeanIt: true),
-          width: 0.8,
-        ),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -739,7 +736,7 @@ class _MediaPeekPopupState extends State<MediaPeekPopup> {
             height: 14,
             width: i == 3 ? 120 : double.infinity,
             decoration: BoxDecoration(
-              color: colors.surfaceContainerHigh,
+              color: context.lookRaised,
               borderRadius: BorderRadius.circular(8),
             ),
           ),
@@ -772,9 +769,8 @@ class _MediaPeekPopupState extends State<MediaPeekPopup> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
-                  color: colors.secondaryContainer.withOpacity(0.5),
+                  color: context.lookRaised,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: colors.outline.withOpacity(0.1)),
                 ),
                 child: Row(
                   children: [
@@ -934,9 +930,8 @@ class _MediaPeekPopupState extends State<MediaPeekPopup> {
 
     return Container(
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.opaque(0.35),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.outline.withOpacity(0.12)),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       child: _voteLoading
@@ -993,9 +988,8 @@ class _MediaPeekPopupState extends State<MediaPeekPopup> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: colors.primaryContainer.withOpacity(0.3),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: colors.primary.withOpacity(0.3)),
+        color: context.lookRaised,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1149,7 +1143,7 @@ class _PeekAuthorAvatar extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: Theme.of(context).colorScheme.primaryContainer,
+        color: context.lookRaised,
       ),
       clipBehavior: Clip.antiAlias,
       child: hasAvatar
@@ -1167,7 +1161,7 @@ class _PeekAuthorAvatar extends StatelessWidget {
                     .toUpperCase(),
                 style: TextStyle(
                   fontSize: size * 0.46,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: Theme.of(context).colorScheme.onPrimaryContainer,
                 ),
               ),
@@ -1192,13 +1186,13 @@ class _DetailsStyleButton extends StatelessWidget {
       height: 50,
       child: Material(
         color: scheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           child: Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(color: scheme.outline.withOpacity(0.2)),
             ),
             alignment: Alignment.center,

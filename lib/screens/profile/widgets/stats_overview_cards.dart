@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/models/Anilist/anilist_profile.dart';
 import 'package:anymex/screens/profile/widgets/user_media_list_page.dart';
@@ -134,9 +135,8 @@ class DesktopStatsGrid extends StatelessWidget {
                       duration: const Duration(milliseconds: 200),
                       clipBehavior: Clip.antiAlias,
                       decoration: BoxDecoration(
-                        color: context.theme.colorScheme.surfaceContainerHigh
-                            .withOpacity(0.3),
-                        borderRadius: BorderRadius.circular(16),
+                        color: context.lookRaised,
+                        borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                           color: isHovered
                               ? context.theme.colorScheme.primary
@@ -146,39 +146,6 @@ class DesktopStatsGrid extends StatelessWidget {
                           width: isHovered ? 2.5 : 1.0,
                           strokeAlign: BorderSide.strokeAlignOutside,
                         ),
-                        boxShadow: hasThumbs
-                            ? [
-                                BoxShadow(
-                                  color: Colors.black
-                                      .withOpacity(isHovered ? 0.7 : 0.45),
-                                  blurRadius: isHovered ? 24 : 20,
-                                  spreadRadius: isHovered ? 4 : 2,
-                                  offset: const Offset(0, 8),
-                                ),
-                                if (isHovered)
-                                  BoxShadow(
-                                    color: context.theme.colorScheme.primary
-                                        .withOpacity(0.4),
-                                    blurRadius: 28,
-                                    spreadRadius: 6,
-                                  ),
-                              ]
-                            : (isHovered
-                                ? [
-                                    BoxShadow(
-                                      color: Colors.black.withOpacity(0.2),
-                                      blurRadius: 16,
-                                      spreadRadius: 2,
-                                      offset: const Offset(0, 4),
-                                    ),
-                                    BoxShadow(
-                                      color: context.theme.colorScheme.primary
-                                          .withOpacity(0.35),
-                                      blurRadius: 24,
-                                      spreadRadius: 4,
-                                    ),
-                                  ]
-                                : null),
                       ),
                       child: Stack(
                         children: [
@@ -229,7 +196,7 @@ class DesktopStatsGrid extends StatelessWidget {
                                       item.value,
                                       style: TextStyle(
                                         fontSize: 18,
-                                        fontWeight: FontWeight.w800,
+                                        fontWeight: FontWeight.w600,
                                         fontFamily: 'GoogleSans',
                                         color: hasThumbs
                                             ? Colors.white
@@ -347,8 +314,8 @@ class ScoreCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(compact ? 10 : 12),
       decoration: BoxDecoration(
-        color: context.theme.colorScheme.secondaryContainer.withOpacity(0.35),
-        borderRadius: BorderRadius.circular(compact ? 14 : 16),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -370,7 +337,7 @@ class ScoreCard extends StatelessWidget {
             '$value%',
             style: TextStyle(
               fontSize: compact ? 14 : 16,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
               color: context.theme.colorScheme.primary,
             ),
           ),
@@ -404,7 +371,7 @@ class SectionHeader extends StatelessWidget {
           title,
           style: const TextStyle(
             fontSize: 16,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
             fontFamily: 'GoogleSans',
           ),
         ),
@@ -461,7 +428,7 @@ class _PressableHighlightCardState extends State<_PressableHighlightCard> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final radius = widget.compact ? 24.0 : 18.0;
+    const radius = 10.0;
     return AnimatedScale(
       scale: _isPressed ? 0.96 : 1,
       duration: const Duration(milliseconds: 120),
@@ -471,7 +438,7 @@ class _PressableHighlightCardState extends State<_PressableHighlightCard> {
         duration: const Duration(milliseconds: 120),
         curve: Curves.easeOut,
         child: Material(
-          color: colors.surfaceContainer.withOpacity(0.35),
+          color: context.lookCard,
           borderRadius: BorderRadius.circular(radius),
           elevation: 0,
           shadowColor: Colors.transparent,
@@ -494,18 +461,9 @@ class _PressableHighlightCardState extends State<_PressableHighlightCard> {
                       ? (_isPressed
                           ? colors.primary.withOpacity(0.8)
                           : colors.outlineVariant.withOpacity(0.15))
-                      : colors.outlineVariant.withOpacity(0.3),
+                      : Colors.transparent,
                   width: widget.imageUrl != null && _isPressed ? 1.5 : 1,
                 ),
-                boxShadow: widget.imageUrl != null && _isPressed
-                    ? [
-                        BoxShadow(
-                          color: colors.primary.withOpacity(0.3),
-                          blurRadius: 16,
-                          spreadRadius: 2,
-                        )
-                      ]
-                    : null,
               ),
               child: Stack(
                 fit: StackFit.passthrough,
@@ -547,7 +505,7 @@ class _PressableHighlightCardState extends State<_PressableHighlightCard> {
                             widget.value,
                             style: TextStyle(
                               fontSize: widget.compact ? 16 : 20,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w600,
                               fontFamily: 'GoogleSans',
                               color: widget.imageUrl != null
                                   ? Colors.white

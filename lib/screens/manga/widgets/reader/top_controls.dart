@@ -1,3 +1,5 @@
+import 'package:anymex/widgets/common/round_button.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 import 'dart:ui';
 
@@ -73,9 +75,10 @@ class ReaderTopControls extends StatelessWidget {
 
     return Obx(() {
       final show = controller.showControls.value;
-      final showPagePill = show ||
-          (controller.showPageIndicator.value &&
-              !controller.showAutoScrollControls.value);
+      final pageIndicator = controller.showPageIndicator.value &&
+          !controller.showAutoScrollControls.value;
+      // On a phone the open controls already say which page this is.
+      final showPagePill = isDesktop ? show || pageIndicator : !show && pageIndicator;
       final paneWidth = ReaderChaptersPanel.desktopPaneWidth(context);
       final leftInset =
           isDesktop && controller.showChapters.value ? paneWidth + 24.0 : 12.0;
@@ -88,9 +91,11 @@ class ReaderTopControls extends StatelessWidget {
           AnimatedPositioned(
             duration: const Duration(milliseconds: 260),
             curve: Curves.easeOutCubic,
-            top: show ? topInset : -(topInset + 84),
-            left: leftInset,
-            right: rightInset,
+            top: isDesktop
+                ? (show ? topInset : -(topInset + 84))
+                : (show ? 0 : -(topInset + 84)),
+            left: isDesktop ? leftInset : 0,
+            right: isDesktop ? rightInset : 0,
             child: IgnorePointer(
               ignoring: !show,
               child: AnimatedOpacity(
@@ -98,7 +103,11 @@ class ReaderTopControls extends StatelessWidget {
                 opacity: show ? 1.0 : 0.0,
                 child: isDesktop
                     ? _buildDesktopBar(context)
-                    : _buildMobileBar(context),
+                    : _buildPanel(
+                        context,
+                        padding: EdgeInsets.fromLTRB(16, topInset - 4, 16, 12),
+                        child: _buildMobileBar(context),
+                      ),
               ),
             ),
           ),
@@ -221,110 +230,94 @@ class ReaderTopControls extends StatelessWidget {
 
   Widget _buildMobileBar(BuildContext context) {
     final isChaptersOpen = controller.showChapters.value;
-    final isSettingsOpen = controller.showSettings.value;
     final chapterNum = _formatNumber(controller.currentChapter.value?.number);
-    final chapterTitle =
-        controller.currentChapter.value?.title ?? controller.media.title;
-
-    final backRadius = isIos ? 32.0 : 26.0;
-    final pillRadius = isIos ? 32.0 : (isChaptersOpen ? 18.0 : 32.0);
-    final settingsRadius = isIos ? 32.0 : (isSettingsOpen ? 18.0 : 26.0);
+    final chapterTitle = controller.currentChapter.value?.title ?? '';
+    final position = context.l10n.chapterOfTotal(
+      chapterNum,
+      '${controller.chapterList.length}',
+    );
 
     return Row(
       children: [
-        _buildIconButton(
-          context,
-          width: 52,
-          height: 64,
-          radius: backRadius,
-          isActive: false,
-          icon: isIos
-              ? CupertinoIcons.back
-              : Icons.arrow_back_ios_new_rounded,
+        RoundButton(
+          icon: Icons.arrow_back_ios_new_rounded,
+          iconSize: 17,
           onTap: () => Get.back(),
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: 10),
         Expanded(
-          child: _buildGlassSurface(
-            context,
-            radius: pillRadius,
-            isActive: isChaptersOpen,
-            child: Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: () => _onChaptersTap(context),
-                borderRadius: BorderRadius.circular(pillRadius),
-                child: Container(
-                  height: 64,
-                  padding: const EdgeInsets.fromLTRB(22, 0, 16, 0),
-                  child: Row(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _onChaptersTap(context),
+            child: SizedBox(
+              height: 44,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AnymeXText.semiBold(
+                    controller.media.title,
+                    size: 15.5,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Row(
                     children: [
-                      Expanded(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            AnymeXText(
-                              context.l10n.chapterOfTotal(
-                                chapterNum,
-                                '${controller.chapterList.length}',
-                              ),
-                              size: 16,
-                              variant: TextVariant.bold,
-                              color: isChaptersOpen
-                                  ? context.colors.onPrimaryContainer
-                                  : context.colors.onSurface,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            AnymeXText(
-                              chapterTitle,
-                              size: 12,
-                              color: isChaptersOpen
-                                  ? context.colors.onPrimaryContainer.opaque(0.8)
-                                  : context.colors.onSurfaceVariant,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ],
+                      Flexible(
+                        child: AnymeXText(
+                          chapterTitle.isEmpty
+                              ? position
+                              : '$position • $chapterTitle',
+                          size: 12,
+                          color: context.lookMuted,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 4),
                       AnimatedRotation(
                         turns: isChaptersOpen ? 0.5 : 0.0,
                         duration: const Duration(milliseconds: 220),
-                        curve: Curves.easeOutCubic,
                         child: Icon(
-                          isIos
-                              ? CupertinoIcons.chevron_down
-                              : Icons.keyboard_arrow_down_rounded,
-                          size: isIos ? 16 : 20,
-                          color: isChaptersOpen
-                              ? context.colors.onPrimaryContainer
-                              : context.colors.onSurface,
+                          Icons.keyboard_arrow_down_rounded,
+                          size: 16,
+                          color: context.lookMuted,
                         ),
                       ),
                     ],
                   ),
-                ),
+                ],
               ),
             ),
           ),
         ),
-        const SizedBox(width: 8),
-        _buildIconButton(
-          context,
-          width: 52,
-          height: 64,
-          radius: settingsRadius,
-          isActive: isSettingsOpen,
-          icon: isIos
-              ? CupertinoIcons.slider_horizontal_3
-              : Icons.tune_rounded,
-          onTap: () =>
-              TabbedReaderSettings(controller: controller).openSettings(context),
+        const SizedBox(width: 10),
+        RoundButton(
+          icon: Icons.tune_rounded,
+          onTap: () => TabbedReaderSettings(controller: controller)
+              .openSettings(context),
         ),
       ],
+    );
+  }
+
+  /// Full width bar behind the controls, see-through in the iOS style.
+  Widget _buildPanel(
+    BuildContext context, {
+    required EdgeInsets padding,
+    required Widget child,
+  }) {
+    final panel = Container(
+      padding: padding,
+      color: context.colors.surface.withValues(alpha: isIos ? 0.72 : 1),
+      child: child,
+    );
+    if (!isIos) return panel;
+    return ClipRect(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+        child: panel,
+      ),
     );
   }
 

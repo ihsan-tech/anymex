@@ -1,3 +1,5 @@
+import 'package:anymex/widgets/common/app_segmented.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/offline/offline_storage_controller.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
@@ -326,18 +328,12 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
     required String label,
   }) {
     final colors = context.colors;
-    final containerBg = Color.lerp(
-            colors.surfaceContainerHighest, colors.primaryContainer, 0.1)!
-        .opaque(0.3, iReallyMeanIt: true);
     return Container(
       height: 36,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
+      padding: const EdgeInsets.only(left: 14, right: 11),
       decoration: BoxDecoration(
-        color: containerBg,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: colors.outline.opaque(0.12, iReallyMeanIt: true),
-        ),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: context.lookOutline),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -365,76 +361,10 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
     required int downloadedCount,
     required bool isDownloadedTab,
   }) {
-    final colors = context.colors;
-    final containerBg = Color.lerp(
-            colors.surfaceContainerHighest, colors.primaryContainer, 0.1)!
-        .opaque(0.3, iReallyMeanIt: true);
-    final activeTabBg = Color.lerp(
-            colors.surfaceContainerHighest, colors.primaryContainer, 0.15)!
-        .opaque(0.65, iReallyMeanIt: true);
-
-    return Container(
-      height: 38,
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: containerBg,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: colors.outline.opaque(0.12, iReallyMeanIt: true),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => selectedViewTab.value = 0,
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                curve: Curves.easeInOut,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: !isDownloadedTab ? activeTabBg : Colors.transparent,
-                  borderRadius: BorderRadius.circular(11),
-                ),
-                child: AnymeXText(
-                  context.l10n.onlineCount(onlineCount),
-                  size: 12,
-                  variant:
-                      !isDownloadedTab ? TextVariant.bold : TextVariant.regular,
-                  color: !isDownloadedTab
-                      ? colors.onSurface
-                      : colors.onSurface.opaque(0.5, iReallyMeanIt: true),
-                ),
-              ),
-            ),
-          ),
-          Expanded(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => selectedViewTab.value = 1,
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                curve: Curves.easeInOut,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: isDownloadedTab ? activeTabBg : Colors.transparent,
-                  borderRadius: BorderRadius.circular(11),
-                ),
-                child: AnymeXText(
-                  context.l10n.downloadedCount(downloadedCount),
-                  size: 12,
-                  variant:
-                      isDownloadedTab ? TextVariant.bold : TextVariant.regular,
-                  color: isDownloadedTab
-                      ? colors.onSurface
-                      : colors.onSurface.opaque(0.5, iReallyMeanIt: true),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+    return AppSegmented(
+      labels: [context.l10n.onlineCount(onlineCount), context.l10n.downloadedCount(downloadedCount)],
+      selectedIndex: isDownloadedTab ? 1 : 0,
+      onChanged: (index) => selectedViewTab.value = index,
     );
   }
 
@@ -443,31 +373,13 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
     required IconData icon,
     required VoidCallback onTap,
   }) {
-    final colors = context.colors;
-    final containerBg = Color.lerp(
-            colors.surfaceContainerHighest, colors.primaryContainer, 0.1)!
-        .opaque(0.3, iReallyMeanIt: true);
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          height: 38,
-          width: 38,
-          decoration: BoxDecoration(
-            color: containerBg,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: colors.outline.opaque(0.12, iReallyMeanIt: true),
-            ),
-          ),
-          child: Icon(
-            icon,
-            size: 18,
-            color: colors.onSurface.opaque(0.85, iReallyMeanIt: true),
-          ),
-        ),
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: SizedBox(
+        width: 40,
+        height: 44,
+        child: Icon(icon, size: 22, color: context.colors.onSurface),
       ),
     );
   }
@@ -989,18 +901,10 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
         opacity: data.isRead ? 0.5 : 1.0,
         child: Container(
           margin: const EdgeInsets.only(bottom: 8),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
-            color: data.isSelected
-                ? colors.primaryContainer.opaque(0.4, iReallyMeanIt: true)
-                : colors.surfaceContainerHighest
-                    .opaque(0.35, iReallyMeanIt: true),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: data.isSelected
-                  ? colors.primary.opaque(0.5, iReallyMeanIt: true)
-                  : colors.onSurface.opaque(0.08, iReallyMeanIt: true),
-            ),
+            color: data.isSelected ? context.lookRaised : context.lookCard,
+            borderRadius: BorderRadius.circular(10),
           ),
           child: Row(
             children: [
@@ -1017,20 +921,21 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
                 )
               else
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  width: 46,
+                  height: 46,
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: data.isSelected
-                        ? colors.primary
-                        : colors.primaryContainer
-                            .opaque(0.3, iReallyMeanIt: true),
+                    color: data.isSelected ? colors.primary : Colors.transparent,
                     borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: AnymeXText(
+                  border: Border.all(
+                      color: data.isSelected
+                          ? colors.primary
+                          : context.lookOutline),),
+                  child: AnymeXText.semiBold(
                     chNum,
-                    size: 13,
-                    variant: TextVariant.bold,
-                    color: data.isSelected ? colors.onPrimary : colors.primary,
+                    size: 14,
+                    maxLines: 1,
+                    color: data.isSelected ? colors.onPrimary : colors.onSurface,
                   ),
                 ),
               const SizedBox(width: 12),
@@ -1041,7 +946,7 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
                   children: [
                     AnymeXText(
                       chTitle,
-                      size: 13,
+                      size: 14,
                       variant: TextVariant.semiBold,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -1057,21 +962,31 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
               if (data.progressValue > 0 && data.progressValue < 0.95) ...[
                 const SizedBox(width: 10),
                 SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(
-                    value: data.progressValue,
-                    strokeWidth: 2.0,
-                    backgroundColor: colors.primary.withOpacity(0.15),
-                    color: colors.primary,
+                  width: 32,
+                  height: 32,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      CircularProgressIndicator(
+                        value: data.progressValue,
+                        strokeWidth: 2.5,
+                        backgroundColor: context.lookLine,
+                        color: colors.onSurface,
+                      ),
+                      AnymeXText(
+                        '${(data.progressValue * 100).round()}%',
+                        size: 9,
+                        maxLines: 1,
+                      ),
+                    ],
                   ),
                 ),
               ] else if (data.isRead || data.progressValue >= 0.95) ...[
                 const SizedBox(width: 10),
                 Icon(
-                  Icons.check_circle_rounded,
-                  size: 18,
-                  color: colors.primary.opaque(0.7, iReallyMeanIt: true),
+                  Icons.check_rounded,
+                  size: 20,
+                  color: colors.tertiary,
                 ),
               ],
             ],
@@ -1097,21 +1012,19 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
           decoration: BoxDecoration(
             color: data.isSelected
                 ? colors.primary
-                : colors.surfaceContainerHighest.opaque(0.4),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: data.isSelected
-                  ? colors.primary
-                  : colors.onSurface.opaque(0.08),
-            ),
-          ),
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+                      color: data.isSelected
+                          ? colors.primary
+                          : context.lookOutline),),
           child: Stack(
             alignment: Alignment.center,
             children: [
               AnymeXText(
                 chapter.formattedNumber,
-                variant: TextVariant.bold,
-                size: 13,
+                variant: TextVariant.semiBold,
+                size: 14,
                 color: data.isSelected ? colors.onPrimary : colors.onSurface,
               ),
               if (downloadButton != null)
@@ -1156,68 +1069,30 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
           margin: const EdgeInsets.only(bottom: 8),
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: data.isSelected
-                ? colors.secondary.withValues(alpha: 0.4)
-                : colors.surfaceContainerHighest.opaque(0.4),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: colors.onSurface.opaque(0.08),
-            ),
+            color: data.isSelected ? context.lookRaised : context.lookCard,
+            borderRadius: BorderRadius.circular(10),
           ),
           child: Row(
             children: [
-              if (data.progressPercentage > 0)
                 Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16.multiplyRadius()),
-                  ),
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: colors.surfaceContainerHighest,
-                        ),
-                      ),
-                      SizedBox(
-                        width: 40,
-                        height: 40,
-                        child: AnymeXProgressIndicator(
-                          value: data.progressValue,
-                          strokeWidth: 4,
-                          backgroundColor: colors.surfaceContainer,
-                        ),
-                      ),
-                      AnymeXText(
-                        '${data.progressPercentage}%',
-                        size: 9,
-                        variant: TextVariant.bold,
-                      ),
-                    ],
-                  ),
-                )
-              else
-                Container(
-                  width: 40,
-                  height: 40,
+                  width: 46,
+                  height: 46,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: colors.primary,
-                    borderRadius: BorderRadius.circular(16.multiplyRadius()),
-                    boxShadow: [glowingShadow(context)],
-                  ),
-                  child: AnymeXText(
+                    color: data.isSelected ? colors.primary : Colors.transparent,
+                    borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                      color: data.isSelected
+                          ? colors.primary
+                          : context.lookOutline),),
+                  child: AnymeXText.semiBold(
                     chapter.formattedNumber,
-                    variant: TextVariant.bold,
-                    color: colors.onPrimary,
+                    size: 14,
+                    maxLines: 1,
+                    color: data.isSelected ? colors.onPrimary : colors.onSurface,
                   ),
                 ),
-              const SizedBox(width: 15),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1226,19 +1101,30 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
                     AnymeXText(
                       '${chapter.title}$progressText',
                       variant: TextVariant.semiBold,
-                      size: 13,
+                      size: 14,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 5),
+                    const SizedBox(height: 3),
                     AnymeXText(
                       chapterMetaText,
                       size: 11,
-                      color: colors.inverseSurface.opaque(0.7),
-                      fontStyle: FontStyle.italic,
+                      color: context.lookMuted,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
+                    if (data.progressValue > 0 && data.progressValue < 0.95) ...[
+                      const SizedBox(height: 7),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(2),
+                        child: LinearProgressIndicator(
+                          value: data.progressValue,
+                          minHeight: 3,
+                          color: colors.onSurface,
+                          backgroundColor: context.lookOutline,
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -1247,21 +1133,26 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
                 downloadButton,
               ],
               const SizedBox(width: 8),
-              Container(
-                decoration: BoxDecoration(boxShadow: [glowingShadow(context)]),
-                child: AnymeXContainerButton(
+              if (data.isRead)
+                Padding(
+                  padding: const EdgeInsets.only(right: 4),
+                  child: Icon(Icons.check_rounded,
+                      size: 20, color: colors.tertiary),
+                )
+              else if (data.isSelected || data.progressValue > 0)
+                AnymeXContainerButton(
                   onTap: onTap,
-                  radius: 12,
-                  width: 90,
-                  height: 38,
+                  radius: 20,
+                  width: 64,
+                  height: 36,
                   color: colors.primary,
                   child: AnymeXText(
                     context.l10n.read,
+                    size: 13,
                     variant: TextVariant.semiBold,
                     color: colors.onPrimary,
                   ),
                 ),
-              ),
             ],
           ),
         ),
@@ -1277,47 +1168,14 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
     Widget? downloadButton,
   }) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
+      margin: const EdgeInsets.only(bottom: 2),
       decoration: BoxDecoration(
-        color: data.isRead
-            ? colors.surfaceContainerHighest.opaque(0.2, iReallyMeanIt: true)
-            : colors.surfaceContainerHighest.opaque(0.4, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: colors.onSurface.opaque(0.08, iReallyMeanIt: true),
-        ),
+        color: data.isSelected ? context.lookRaised : context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: ListTile(
         onTap: onTap,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        leading: data.progressPercentage > 0
-            ? SizedBox(
-                width: 32,
-                height: 32,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    CircularProgressIndicator(
-                      value: data.progressValue,
-                      strokeWidth: 3,
-                      backgroundColor: colors.surfaceContainer,
-                      color: colors.primary,
-                    ),
-                    AnymeXText(
-                      '${data.progressPercentage}%',
-                      size: 9,
-                      variant: TextVariant.bold,
-                    ),
-                  ],
-                ),
-              )
-            : Icon(
-                HugeIcons.strokeRoundedBookOpen01,
-                color: data.isRead
-                    ? colors.onSurface.opaque(0.4, iReallyMeanIt: true)
-                    : colors.primary,
-                size: 20,
-              ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
         title: AnymeXText(
           context.l10n.chapterNumberTitle(
             chapter.formattedNumber,
@@ -1325,17 +1183,16 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
                 ? chapter.title!
                 : "Chapter ${chapter.formattedNumber}",
           ),
-          size: 13,
-          variant: TextVariant.semiBold,
+          size: 14,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          color: data.isSelected ? colors.primary : null,
+          color: data.isRead ? context.lookMuted : colors.onSurface,
         ),
         subtitle: chapter.scanlator?.isNotEmpty == true
             ? AnymeXText(
                 chapter.scanlator!,
-                size: 11,
-                color: colors.onSurface.opaque(0.5, iReallyMeanIt: true),
+                size: 11.5,
+                color: context.lookMuted,
               )
             : null,
         trailing: Row(
@@ -1345,12 +1202,29 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
               downloadButton,
               const SizedBox(width: 4),
             ],
-            data.isRead
-                ? Icon(Icons.check_circle_rounded,
-                    color: colors.primary, size: 20)
-                : Icon(Icons.circle_outlined,
-                    color: colors.onSurface.opaque(0.3, iReallyMeanIt: true),
-                    size: 20),
+            if (data.isRead)
+              Icon(Icons.check_rounded, color: colors.tertiary, size: 20)
+            else if (data.progressValue > 0)
+              SizedBox(
+                  width: 32,
+                  height: 32,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      CircularProgressIndicator(
+                        value: data.progressValue,
+                        strokeWidth: 2.5,
+                        backgroundColor: context.lookLine,
+                        color: colors.onSurface,
+                      ),
+                      AnymeXText(
+                        '${(data.progressValue * 100).round()}%',
+                        size: 9,
+                        maxLines: 1,
+                      ),
+                    ],
+                  ),
+                ),
           ],
         ),
       ),
@@ -1447,20 +1321,12 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
                       .chapterIsDownloaded(chapter.formattedNumber.toString()));
                 },
                 child: Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: colors.primary.opaque(0.15, iReallyMeanIt: true),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: colors.primary.opaque(0.35, iReallyMeanIt: true),
-                      width: 0.8,
-                    ),
-                  ),
+                  width: 40,
+                  height: 44,
                   child: Icon(
                     Icons.check_rounded,
-                    color: colors.primary,
-                    size: 16,
+                    color: colors.tertiary,
+                    size: 21,
                   ),
                 ),
               ),
@@ -1480,16 +1346,8 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
                   }
                 },
                 child: Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: colors.primary.opaque(0.1, iReallyMeanIt: true),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: colors.primary.opaque(0.25, iReallyMeanIt: true),
-                      width: 0.8,
-                    ),
-                  ),
+                  width: 40,
+                  height: 44,
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
@@ -1517,17 +1375,8 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
           return Tooltip(
             message: context.l10n.queuedForDownload,
             child: Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: colors.surfaceContainerHighest
-                    .opaque(0.3, iReallyMeanIt: true),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                  color: colors.outline.opaque(0.12, iReallyMeanIt: true),
-                  width: 0.8,
-                ),
-              ),
+              width: 40,
+              height: 44,
               child: Stack(
                 alignment: Alignment.center,
                 children: [
@@ -1568,20 +1417,12 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
                   _startMangaDownload(context, [chapter]);
                 },
                 child: Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: colors.error.opaque(0.15, iReallyMeanIt: true),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: colors.error.opaque(0.35, iReallyMeanIt: true),
-                      width: 0.8,
-                    ),
-                  ),
+                  width: 40,
+                  height: 44,
                   child: Icon(
                     Icons.refresh_rounded,
                     color: colors.error,
-                    size: 16,
+                    size: 21,
                   ),
                 ),
               ),
@@ -1598,21 +1439,12 @@ class _ChapterListBuilderState extends State<ChapterListBuilder>
                   _startMangaDownload(context, [chapter]);
                 },
                 child: Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: colors.surfaceContainerHighest
-                        .opaque(0.3, iReallyMeanIt: true),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: colors.outline.opaque(0.12, iReallyMeanIt: true),
-                      width: 0.8,
-                    ),
-                  ),
+                  width: 40,
+                  height: 44,
                   child: Icon(
-                    Icons.download_rounded,
+                    Icons.file_download_outlined,
                     color: colors.onSurface.opaque(0.7),
-                    size: 16,
+                    size: 21,
                   ),
                 ),
               ),

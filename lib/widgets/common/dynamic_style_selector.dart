@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_tile_builder.dart';
 import 'package:flutter/material.dart';
@@ -58,11 +59,8 @@ class _DynamicStyleSelectorState<T> extends State<DynamicStyleSelector<T>> {
             width: double.infinity,
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainerLow.withOpacity(0.5),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: theme.colorScheme.outline.withOpacity(0.08),
-              ),
+              color: context.lookCard,
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Column(
               children: [
@@ -71,7 +69,7 @@ class _DynamicStyleSelectorState<T> extends State<DynamicStyleSelector<T>> {
                   style: TextStyle(
                     fontFamily: 'GoogleSans',
                     fontSize: 10,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     letterSpacing: 1.5,
                     color: theme.colorScheme.primary,
                   ),

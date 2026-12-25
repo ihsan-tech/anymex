@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 
@@ -379,7 +380,7 @@ class _SettingsUiState extends State<SettingsUi> {
                           context.l10n.visibleTabs,
                           style: theme.textTheme.titleSmall?.copyWith(
                             color: theme.colorScheme.primary,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),
@@ -413,7 +414,7 @@ class _SettingsUiState extends State<SettingsUi> {
                                   child: Material(
                                     color: Colors.transparent,
                                     elevation: 6 * t,
-                                    borderRadius: BorderRadius.circular(14),
+                                    borderRadius: BorderRadius.circular(10),
                                     shadowColor: theme.colorScheme.primary
                                         .withOpacity(0.3),
                                     child: child,
@@ -430,8 +431,8 @@ class _SettingsUiState extends State<SettingsUi> {
                               width: double.infinity,
                               margin: const EdgeInsets.symmetric(vertical: 4),
                               decoration: BoxDecoration(
-                                color: theme.colorScheme.surfaceContainerHigh,
-                                borderRadius: BorderRadius.circular(14),
+                                color: context.lookRaised,
+                                borderRadius: BorderRadius.circular(10),
                               ),
                               child: ListTile(
                                 contentPadding:
@@ -452,7 +453,7 @@ class _SettingsUiState extends State<SettingsUi> {
                                     '${i + 1}',
                                     style: theme.textTheme.labelLarge?.copyWith(
                                       color: theme.colorScheme.primary,
-                                      fontWeight: FontWeight.bold,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                   ),
                                 ),
@@ -518,7 +519,7 @@ class _SettingsUiState extends State<SettingsUi> {
                           context.l10n.hiddenTabs,
                           style: theme.textTheme.titleSmall?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),
@@ -544,9 +545,8 @@ class _SettingsUiState extends State<SettingsUi> {
                             return Container(
                               margin: const EdgeInsets.symmetric(vertical: 4),
                               decoration: BoxDecoration(
-                                color: theme.colorScheme.surfaceContainerHigh
-                                    .withOpacity(0.5),
-                                borderRadius: BorderRadius.circular(14),
+                                color: context.lookRaised,
+                                borderRadius: BorderRadius.circular(10),
                               ),
                               child: ListTile(
                                 contentPadding:

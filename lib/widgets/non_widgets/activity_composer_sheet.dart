@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -491,7 +492,7 @@ class ActivityComposerSheetState extends State<ActivityComposerSheet> {
           backgroundColor: context.theme.colorScheme.surfaceContainer,
           title: AnymeXText(
             context.l10n.insertValue(type),
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
           ),
           content: TextField(
             autofocus: true,
@@ -500,7 +501,7 @@ class ActivityComposerSheetState extends State<ActivityComposerSheet> {
               filled: true,
               fillColor: context.theme.colorScheme.surface,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide.none,
               ),
             ),
@@ -541,8 +542,7 @@ class ActivityComposerSheetState extends State<ActivityComposerSheet> {
               Expanded(
                 child: SegmentedButton<int>(
                   style: SegmentedButton.styleFrom(
-                    backgroundColor: context.theme.colorScheme.surfaceContainerLow
-                        .opaque(0.4, iReallyMeanIt: true),
+                    backgroundColor: context.lookCard,
                     selectedBackgroundColor: context.theme.colorScheme.primary
                         .opaque(0.18, iReallyMeanIt: true),
                     selectedForegroundColor: context.theme.colorScheme.primary,
@@ -551,7 +551,7 @@ class ActivityComposerSheetState extends State<ActivityComposerSheet> {
                           .opaque(0.08, iReallyMeanIt: true),
                     ),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     padding: const EdgeInsets.symmetric(vertical: 6),
                   ),
@@ -678,13 +678,8 @@ class ActivityComposerSheetState extends State<ActivityComposerSheet> {
                           const BoxConstraints(minHeight: 50, maxHeight: 200),
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: context.theme.colorScheme.surfaceContainerLow
-                            .opaque(0.4, iReallyMeanIt: true),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: context.theme.colorScheme.onSurface
-                              .opaque(0.08, iReallyMeanIt: true),
-                        ),
+                        color: context.lookCard,
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       child: SingleChildScrollView(
                         child: _textController.text.trim().isEmpty
@@ -724,29 +719,28 @@ class ActivityComposerSheetState extends State<ActivityComposerSheet> {
                           fontSize: 14,
                         ),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           borderSide: BorderSide(
                             color: context.theme.colorScheme.onSurface
                                 .opaque(0.08, iReallyMeanIt: true),
                           ),
                         ),
                         enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           borderSide: BorderSide(
                             color: context.theme.colorScheme.onSurface
                                 .opaque(0.08, iReallyMeanIt: true),
                           ),
                         ),
                         focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           borderSide: BorderSide(
                             color: context.theme.colorScheme.primary
                                 .opaque(0.5, iReallyMeanIt: true),
                           ),
                         ),
                         filled: true,
-                        fillColor: context.theme.colorScheme.surfaceContainerLow
-                            .opaque(0.4, iReallyMeanIt: true),
+                        fillColor: context.lookCard,
                         contentPadding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 10),
                       ),

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:ui';
 import 'package:anymex/controllers/settings/methods.dart';
@@ -137,14 +138,6 @@ class _FloatingPillNavBarState extends State<_FloatingPillNavBar>
                   .opaque(0.12, iReallyMeanIt: true),
               width: 0.8,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.opaque(0.12, iReallyMeanIt: true),
-                blurRadius: 24,
-                spreadRadius: 0,
-                offset: const Offset(0, 6),
-              ),
-            ],
           ),
           child: ClipRRect(
             borderRadius: borderRadius,
@@ -304,22 +297,8 @@ class _FloatingPillNavBarState extends State<_FloatingPillNavBar>
                                 height: 52,
                                 child: Container(
                                   decoration: BoxDecoration(
-                                    color: theme.colorScheme.surfaceContainer
-                                        .withValues(alpha: 0.95),
-                                    borderRadius: BorderRadius.circular(26),
-                                    border: Border.all(
-                                      color: theme.colorScheme.primary
-                                          .withValues(alpha: 0.6),
-                                      width: 1.5,
-                                    ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black
-                                            .withValues(alpha: 0.35),
-                                        blurRadius: 16,
-                                        offset: const Offset(0, 6),
-                                      ),
-                                    ],
+                                    color: context.lookCard,
+                                    borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: _FloatingPillNavItem(
                                     item: widget.items[index],

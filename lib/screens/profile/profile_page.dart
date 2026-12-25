@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 import 'dart:ui';
@@ -622,7 +623,7 @@ class _ProfilePageState extends State<ProfilePage>
                       context.l10n.createStatus,
                       style: TextStyle(
                         fontSize: 18,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: context.theme.colorScheme.onSurface,
                       ),
                     ),
@@ -652,8 +653,8 @@ class _ProfilePageState extends State<ProfilePage>
                     bottom: 12,
                   ),
                   decoration: BoxDecoration(
-                    color: context.theme.colorScheme.surfaceContainer,
-                    borderRadius: BorderRadius.circular(16),
+                    color: context.lookCard,
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: ActivityComposerSheet(
                     key: composerKey,
@@ -1160,13 +1161,8 @@ class _ProfilePageState extends State<ProfilePage>
           padding: const EdgeInsets.symmetric(horizontal: 24.0),
           child: Container(
             decoration: BoxDecoration(
-              color: context.theme.colorScheme.surfaceContainerLow.withOpacity(0.35),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: context.theme.colorScheme.outlineVariant.withOpacity(
-                  0.3,
-                ),
-              ),
+              color: context.lookCard,
+              borderRadius: BorderRadius.circular(10),
             ),
             padding: const EdgeInsets.all(14),
             child: Column(

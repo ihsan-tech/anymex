@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/core/metadata/episode_metadata_service.dart';
 import 'package:anymex/core/metadata/models/episode_metadata.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
@@ -104,11 +105,8 @@ class _SettingsEpisodeMetadataState extends State<SettingsEpisodeMetadata> {
                           margin: const EdgeInsets.only(bottom: 8.0),
                           decoration: BoxDecoration(
                             color:
-                                cs.surfaceContainerHigh.withValues(alpha: 0.5),
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(
-                              color: cs.outlineVariant.withValues(alpha: 0.3),
-                            ),
+                                context.lookCard,
+                            borderRadius: BorderRadius.circular(10),
                           ),
                           child: ListTile(
                             contentPadding: const EdgeInsets.symmetric(

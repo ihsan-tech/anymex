@@ -1,3 +1,5 @@
+import 'package:anymex/widgets/common/round_button.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 
 import 'package:anymex/l10n/l10n_extension.dart';
@@ -25,7 +27,7 @@ class NovelTopControls extends StatelessWidget {
 
     return Obx(() {
       final statusBarHeight = MediaQuery.paddingOf(context).top;
-      final topControlsHeight = isDesktop ? 48.0 : 64.0;
+      final topControlsHeight = isDesktop ? 48.0 : 44.0;
       final topVisible = isDesktop
           ? (hasDesktopTitleBar ? 52.0 : 12.0)
           : statusBarHeight + 8.0;
@@ -33,9 +35,9 @@ class NovelTopControls extends StatelessWidget {
       final isVisible = controller.showControls.value;
       final paneWidth = ReaderChaptersPanel.desktopPaneWidth(context);
       final leftInset =
-          isDesktop && controller.showChapters.value ? paneWidth + 24.0 : 12.0;
+          isDesktop && controller.showChapters.value ? paneWidth + 24.0 : 16.0;
       final rightInset =
-          isDesktop && controller.showSettings.value ? paneWidth + 24.0 : 12.0;
+          isDesktop && controller.showSettings.value ? paneWidth + 24.0 : 16.0;
 
       return Stack(
         children: [
@@ -43,7 +45,7 @@ class NovelTopControls extends StatelessWidget {
             top: 0,
             left: 0,
             right: 0,
-            height: topVisible + (isDesktop ? 76 : 122),
+            height: topVisible + (isDesktop ? 76 : 88),
             child: IgnorePointer(
               child: AnimatedOpacity(
                 duration: const Duration(milliseconds: 250),
@@ -83,30 +85,68 @@ class NovelTopControls extends StatelessWidget {
   }
 
   Widget _buildMobileBar(BuildContext context) {
+    final number = '${controller.currentChapter.value.number?.round() ?? '-'}';
+    final total = controller.chapters.isNotEmpty
+        ? '${controller.chapters.last.number?.round() ?? '-'}'
+        : '-';
+    final title =
+        controller.currentChapter.value.title ?? context.l10n.unknownChapter;
+
     return Row(
       children: [
-        _buildIconButton(
-          context,
-          width: 52,
-          height: 64,
-          radius: 26,
-          backgroundColor: context.colors.surfaceContainerHigh,
-          iconColor: context.colors.onSurface,
+        RoundButton(
           icon: Icons.arrow_back_ios_new_rounded,
-          onTap: () => Get.back(),
+          iconSize: 17,
+          onTap: () {
+            HapticFeedback.lightImpact();
+            Get.back();
+          },
         ),
-        const SizedBox(width: 8),
-        _buildMobileChapterPill(context),
-        const SizedBox(width: 8),
-        _buildIconButton(
-          context,
-          width: 52,
-          height: 64,
-          radius: 18,
-          backgroundColor: context.colors.primaryContainer,
-          iconColor: context.colors.onPrimaryContainer,
+        const SizedBox(width: 10),
+        Expanded(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              HapticFeedback.lightImpact();
+              controller.toggleChapters();
+            },
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AnymeXText.semiBold(
+                  controller.media.title,
+                  size: 15.5,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                Row(
+                  children: [
+                    Flexible(
+                      child: AnymeXText(
+                        '${context.l10n.chapterOfTotal(number, total)} • $title',
+                        size: 12,
+                        color: context.lookMuted,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Icon(Icons.keyboard_arrow_down_rounded,
+                        size: 16, color: context.lookMuted),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        RoundButton(
           icon: Icons.tune_rounded,
-          onTap: () => controller.toggleSettings(),
+          onTap: () {
+            HapticFeedback.lightImpact();
+            controller.toggleSettings();
+          },
         ),
       ],
     );
@@ -231,63 +271,6 @@ class NovelTopControls extends StatelessWidget {
           width: width,
           height: height,
           child: Icon(icon, color: iconColor, size: 20),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildMobileChapterPill(BuildContext context) {
-    return Expanded(
-      child: Material(
-        color: context.colors.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(32),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(32),
-          onTap: () {
-            HapticFeedback.lightImpact();
-            controller.toggleChapters();
-          },
-          child: SizedBox(
-            height: 64,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 22, right: 16),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AnymeXText(
-                          controller.currentChapter.value.title ??
-                              context.l10n.unknownChapter,
-                          size: 16,
-                          variant: TextVariant.bold,
-                          color: context.colors.onSurface,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          isMarquee: true,
-                        ),
-                        AnymeXText(
-                          controller.media.title,
-                          size: 12,
-                          color: context.colors.onSurfaceVariant,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Icon(
-                    Icons.keyboard_arrow_down_rounded,
-                    size: 20,
-                    color: context.colors.onSurfaceVariant,
-                  ),
-                ],
-              ),
-            ),
-          ),
         ),
       ),
     );

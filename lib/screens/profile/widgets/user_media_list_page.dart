@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:math';
 
@@ -306,7 +307,7 @@ class _UserMediaListPageState extends State<UserMediaListPage>
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 36,
+                width: 58,
                 height: 4,
                 margin: const EdgeInsets.only(bottom: 16),
                 decoration: BoxDecoration(
@@ -324,7 +325,7 @@ class _UserMediaListPageState extends State<UserMediaListPage>
                         style: TextStyle(
                           fontSize: 16,
                           fontFamily: 'GoogleSans',
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: colors.onSurface,
                         )),
                     const Spacer(),
@@ -367,7 +368,7 @@ class _UserMediaListPageState extends State<UserMediaListPage>
                   title: AnymeXText(label,
                       style: TextStyle(
                         fontWeight:
-                            selected ? FontWeight.w700 : FontWeight.w500,
+                            selected ? FontWeight.w600 : FontWeight.w500,
                         color: selected ? colors.primary : colors.onSurface,
                       )),
                   trailing: selected
@@ -411,7 +412,7 @@ class _UserMediaListPageState extends State<UserMediaListPage>
               children: [
                 const SizedBox(height: 12),
                 Container(
-                  width: 36,
+                  width: 58,
                   height: 4,
                   decoration: BoxDecoration(
                     color: colors.onSurfaceVariant.withOpacity(0.3),
@@ -429,7 +430,7 @@ class _UserMediaListPageState extends State<UserMediaListPage>
                           style: TextStyle(
                             fontSize: 16,
                             fontFamily: 'GoogleSans',
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: colors.onSurface,
                           )),
                       const Spacer(),
@@ -501,8 +502,7 @@ class _UserMediaListPageState extends State<UserMediaListPage>
                       },
                       style: FilledButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14))),
+                          shape: const StadiumBorder()),
                       child: AnymeXText(
                         tempSelected.isEmpty
                             ? context.l10n.showAll
@@ -662,8 +662,8 @@ class _UserMediaListPageState extends State<UserMediaListPage>
                     margin:
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                     decoration: BoxDecoration(
-                      color: colors.surfaceContainerHighest.withOpacity(0.5),
-                      borderRadius: BorderRadius.circular(20),
+                      color: context.lookCard,
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       children: [

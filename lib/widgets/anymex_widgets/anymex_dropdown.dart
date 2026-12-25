@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/utils/theme_extensions.dart';
 import 'package:flutter/material.dart';
@@ -371,8 +372,8 @@ class _AnymexDropdownState extends State<AnymeXDropdown>
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.surfaceContainer.opaque(0.3),
-            borderRadius: BorderRadius.circular(16),
+            color: context.lookCard,
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: _isOpen
                   ? context.colors.primary

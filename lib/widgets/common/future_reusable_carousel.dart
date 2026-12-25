@@ -59,7 +59,7 @@ class _FutureReusableCarouselState extends State<FutureReusableCarousel> {
                   padding: const EdgeInsets.all(14.0),
                   decoration: BoxDecoration(
                     color: theme.colorScheme.errorContainer.opaque(0.2, iReallyMeanIt: true),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: theme.colorScheme.error.opaque(0.3, iReallyMeanIt: true),
                       width: 0.5,

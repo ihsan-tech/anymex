@@ -193,9 +193,7 @@ class _LocalLibraryPageState extends State<LocalLibraryPage> {
                     label: AnymeXText(context.l10n.addCustomFolder, size: 13),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(double.infinity, 46),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
+                      shape: const StadiumBorder(),
                     ),
                   ),
                 ],
@@ -294,8 +292,7 @@ class _LocalLibraryPageState extends State<LocalLibraryPage> {
             final isMediaTab = activeType == ItemType.anime;
             final scanProgress = _controller.scanProgress.value;
             final scanFolder = _controller.scanStatusFolder.value;
-            final effectiveTopPad =
-                (topPad - 30.0).clamp(0.0, double.infinity);
+            final effectiveTopPad = topPad + 6;
 
             return RefreshIndicator(
               onRefresh: () => _controller.scanType(activeType),

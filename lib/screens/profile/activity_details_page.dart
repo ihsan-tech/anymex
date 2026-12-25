@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:anymex/screens/profile/user_profile_page.dart';
@@ -224,9 +225,9 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
           builder: (context, scrollController) {
             return Container(
               decoration: BoxDecoration(
-                color: context.theme.colorScheme.surface,
+                color: context.lookSheet,
                 borderRadius:
-                    const BorderRadius.vertical(top: Radius.circular(20)),
+                    const BorderRadius.vertical(top: Radius.circular(28)),
               ),
               child: Column(
                 children: [
@@ -237,7 +238,7 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
                         Expanded(
                           child: Center(
                             child: Container(
-                              width: 40,
+                              width: 58,
                               height: 4,
                               decoration: BoxDecoration(
                                 color: Colors.grey.withOpacity(0.3),
@@ -306,7 +307,7 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
                       bottom: 12 + MediaQuery.paddingOf(context).bottom,
                     ),
                     decoration: BoxDecoration(
-                      color: context.theme.colorScheme.surfaceContainer,
+                      color: context.lookCard,
                       border: Border(
                         top: BorderSide(
                           color: context.theme.dividerColor.withOpacity(0.1),
@@ -393,7 +394,7 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
                         reply.authorName ?? 'User',
                         style: const TextStyle(
                           fontSize: 13,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
@@ -423,7 +424,7 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
                             }
                             _focusComposer('@${reply.authorName} ');
                           },
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(10),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8.0, vertical: 4.0),
@@ -440,7 +441,7 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
                         if (reply.authorId.toString() == currentUserId) ...[
                           InkWell(
                             onTap: () => _deleteReply(reply),
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(10),
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8.0, vertical: 4.0),
@@ -456,7 +457,7 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
                           ),
                           InkWell(
                             onTap: () => _editReply(reply),
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(10),
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8.0, vertical: 4.0),
@@ -477,7 +478,7 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
                     InkWell(
                       onTap: () => _toggleReplyLike(reply),
                       onLongPress: () => _showReplyLikedBySheet(context, reply),
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(10),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6.0, vertical: 4.0),
@@ -535,16 +536,16 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
           builder: (dragContext, scrollController) {
             return Container(
               decoration: BoxDecoration(
-                color: dragContext.theme.colorScheme.surfaceContainer,
+                color: context.lookSheet,
                 borderRadius:
-                    const BorderRadius.vertical(top: Radius.circular(20)),
+                    const BorderRadius.vertical(top: Radius.circular(28)),
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const SizedBox(height: 8),
                   Container(
-                    width: 40,
+                    width: 58,
                     height: 4,
                     decoration: BoxDecoration(
                       color: Colors.grey.withOpacity(0.3),
@@ -562,7 +563,7 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
                           context.l10n.likedBy,
                           style: TextStyle(
                             fontSize: 18,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: dragContext.theme.colorScheme.onSurface,
                           ),
                         ),
@@ -618,7 +619,7 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
           }
         },
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           child: SizedBox(
             height: 80,
             width: double.infinity,

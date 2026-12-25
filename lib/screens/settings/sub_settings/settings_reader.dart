@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 
@@ -360,9 +361,8 @@ class _SettingsReaderState extends State<SettingsReader> {
     return AnymeXContainer(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(14),
-      color: colors.surfaceContainer.opaque(0.45),
-      borderRadius: BorderRadius.circular(18),
-      border: Border.all(color: colors.outline.opaque(0.16)),
+      color: context.lookCard,
+      borderRadius: BorderRadius.circular(10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -387,7 +387,6 @@ class _SettingsReaderState extends State<SettingsReader> {
             decoration: BoxDecoration(
               color: bgColor.withValues(alpha: _novelBackgroundOpacity),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: colors.outline.opaque(0.12)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -468,7 +467,7 @@ class _SettingsReaderState extends State<SettingsReader> {
               AspectRatio(
                 aspectRatio: 16 / 11,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(10),
                   child: Container(
                     color: const Color(0xFF10131A),
                     child: Stack(

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/database/comments/model/user_customization.dart';
 import 'package:anymex/l10n/app_localizations.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
@@ -268,8 +269,8 @@ class _ClosetPageState extends State<ClosetPage> {
           margin: const EdgeInsets.all(12),
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
           decoration: BoxDecoration(
-            color: colorScheme.surfaceContainer,
-            borderRadius: BorderRadius.circular(20),
+            color: context.lookCard,
+            borderRadius: BorderRadius.circular(10),
           ),
           child: SafeArea(
             top: false,
@@ -280,7 +281,7 @@ class _ClosetPageState extends State<ClosetPage> {
                 children: [
                   Center(
                     child: Container(
-                      width: 36,
+                      width: 58,
                       height: 4,
                       decoration: BoxDecoration(
                         color: colorScheme.outlineVariant.withOpacity(0.4),
@@ -394,12 +395,8 @@ class _ClosetPageState extends State<ClosetPage> {
       onTap: () => _openItemPopup(item),
       child: Container(
         decoration: BoxDecoration(
-          color: colorScheme.surfaceContainer,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: colorScheme.outline.withOpacity(0.08),
-            width: 1.0,
-          ),
+          color: context.lookCard,
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
           children: [
@@ -480,9 +477,8 @@ class _ClosetPageState extends State<ClosetPage> {
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
-          color: colorScheme.surfaceContainer,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: colorScheme.outline.withOpacity(0.08)),
+          color: context.lookCard,
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
           children: [
@@ -634,8 +630,8 @@ class _ClosetItemPopupState extends State<_ClosetItemPopup> {
       margin: const EdgeInsets.all(12),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(20),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: SafeArea(
         top: false,
@@ -646,7 +642,7 @@ class _ClosetItemPopupState extends State<_ClosetItemPopup> {
             children: [
               Center(
                 child: Container(
-                  width: 36,
+                  width: 58,
                   height: 4,
                   decoration: BoxDecoration(
                     color: colorScheme.outlineVariant.withOpacity(0.4),
@@ -810,9 +806,8 @@ class _ClosetItemPopupState extends State<_ClosetItemPopup> {
     return Container(
       height: 150,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        color: colorScheme.surfaceContainerHigh,
-        border: Border.all(color: colorScheme.outline.withOpacity(0.12)),
+        borderRadius: BorderRadius.circular(10),
+        color: context.lookRaised,
         image: bannerUrl != null && bannerUrl.isNotEmpty
             ? DecorationImage(
                 image: CachedNetworkImageProvider(bannerUrl),
@@ -824,7 +819,7 @@ class _ClosetItemPopupState extends State<_ClosetItemPopup> {
         children: [
           Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -838,7 +833,7 @@ class _ClosetItemPopupState extends State<_ClosetItemPopup> {
           if (effectUrl != null && effectUrl.isNotEmpty)
             Positioned.fill(
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(10),
                 child: Opacity(
                   opacity: 0.5,
                   child: CachedNetworkImage(

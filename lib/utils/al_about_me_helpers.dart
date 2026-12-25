@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -25,11 +26,8 @@ class _AnilistSpoilerWidgetState extends State<AnilistSpoilerWidget> {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
-        color: context.theme.colorScheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: context.theme.colorScheme.outlineVariant.withOpacity(0.4),
-        ),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       clipBehavior: Clip.hardEdge,
       child: _open ? _buildRevealed(context) : _buildHidden(context),

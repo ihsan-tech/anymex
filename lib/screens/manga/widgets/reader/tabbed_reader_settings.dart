@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 import 'package:anymex/controllers/settings/settings.dart';
@@ -69,7 +70,7 @@ class MangaSettingsPanel extends StatelessWidget {
         : (screenWidth * 0.85).clamp(280.0, 380.0);
     final paneRadius = isDesktop
         ? BorderRadius.circular(28)
-        : const BorderRadius.horizontal(left: Radius.circular(36));
+        : const BorderRadius.horizontal(left: Radius.circular(28));
     final topInset = isDesktop ? (hasDesktopTitleBar ? 52.0 : 12.0) : 0.0;
 
     return Obx(() {
@@ -103,18 +104,8 @@ class MangaSettingsPanel extends StatelessWidget {
                 color: Colors.transparent,
                 child: Container(
                   decoration: BoxDecoration(
-                    color: context.colors.surface,
+                    color: context.lookSheet,
                     borderRadius: paneRadius,
-                    border: Border.all(
-                      color: context.colors.outline.opaque(0.1, iReallyMeanIt: true),
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: context.colors.shadow.opaque(0.18),
-                        blurRadius: 20,
-                        offset: const Offset(0, 8),
-                      ),
-                    ],
                   ),
                   child: ClipRRect(
                     borderRadius: paneRadius,
@@ -218,14 +209,14 @@ class _TabbedSettingsSheetState extends State<_TabbedSettingsSheet>
           Padding(
             padding: widget.asPane
                 ? const EdgeInsets.fromLTRB(16, 16, 12, 10)
-                : const EdgeInsets.fromLTRB(12, 0, 12, 6),
+                : const EdgeInsets.fromLTRB(16, 0, 16, 6),
             child: Row(
               children: [
                 Expanded(
                   child: AnymeXText(
                     context.l10n.readerSettings,
-                    size: widget.asPane ? 16 : 18,
-                    variant: TextVariant.bold,
+                    size: 18,
+                    variant: TextVariant.semiBold,
                     color: context.colors.onSurface,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -267,7 +258,7 @@ class _TabbedSettingsSheetState extends State<_TabbedSettingsSheet>
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: AnymeXTabBar(
               selectTabs: [
                 context.l10n.readingMode,
@@ -349,7 +340,7 @@ class _TabbedSettingsSheetState extends State<_TabbedSettingsSheet>
           width: 36,
           height: 36,
           decoration: BoxDecoration(
-            color: context.colors.surfaceContainerHigh,
+            color: context.lookRaised,
             borderRadius: BorderRadius.circular(18),
           ),
           child: Icon(
@@ -392,11 +383,8 @@ class _ReadingModePage extends StatelessWidget {
                   trailing: Container(
                     padding: const EdgeInsets.all(3),
                     decoration: BoxDecoration(
-                      color: context.colors.surfaceContainer,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: context.colors.outline.withOpacity(0.1),
-                      ),
+                      color: context.lookCard,
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -411,7 +399,7 @@ class _ReadingModePage extends StatelessWidget {
                                 horizontal: 12, vertical: 6),
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? context.colors.primary.withOpacity(0.2)
+                                  ? context.lookRaised
                                   : Colors.transparent,
                               borderRadius: BorderRadius.circular(9),
                             ),
@@ -445,11 +433,8 @@ class _ReadingModePage extends StatelessWidget {
                   trailing: Container(
                     padding: const EdgeInsets.all(3),
                     decoration: BoxDecoration(
-                      color: context.colors.surfaceContainer,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: context.colors.outline.withOpacity(0.1),
-                      ),
+                      color: context.lookCard,
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -464,7 +449,7 @@ class _ReadingModePage extends StatelessWidget {
                                 horizontal: 10, vertical: 6),
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? context.colors.primary.withOpacity(0.2)
+                                  ? context.lookRaised
                                   : Colors.transparent,
                               borderRadius: BorderRadius.circular(9),
                             ),
@@ -500,11 +485,8 @@ class _ReadingModePage extends StatelessWidget {
                   trailing: Container(
                     padding: const EdgeInsets.all(3),
                     decoration: BoxDecoration(
-                      color: context.colors.surfaceContainer,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: context.colors.outline.withOpacity(0.1),
-                      ),
+                      color: context.lookCard,
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -519,7 +501,7 @@ class _ReadingModePage extends StatelessWidget {
                                 horizontal: 12, vertical: 6),
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? context.colors.primary.withOpacity(0.2)
+                                  ? context.lookRaised
                                   : Colors.transparent,
                               borderRadius: BorderRadius.circular(9),
                             ),

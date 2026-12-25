@@ -376,7 +376,7 @@ class _AnymeXModerationActionSheetState
                     labelStyle: TextStyle(
                       color: isSelected ? actionColor : colorScheme.onSurface,
                       fontWeight:
-                          isSelected ? FontWeight.bold : FontWeight.normal,
+                          isSelected ? FontWeight.w600 : FontWeight.normal,
                     ),
                     onSelected: (selected) {
                       if (selected) {
@@ -396,7 +396,7 @@ class _AnymeXModerationActionSheetState
                     color:
                         _isCustomDuration ? actionColor : colorScheme.onSurface,
                     fontWeight:
-                        _isCustomDuration ? FontWeight.bold : FontWeight.normal,
+                        _isCustomDuration ? FontWeight.w600 : FontWeight.normal,
                   ),
                   onSelected: (selected) {
                     if (selected) {
@@ -504,7 +504,7 @@ class _AnymeXModerationActionSheetState
                       fontSize: 12,
                       color: isCurrent ? actionColor : null,
                       fontWeight:
-                          isCurrent ? FontWeight.bold : FontWeight.normal,
+                          isCurrent ? FontWeight.w600 : FontWeight.normal,
                     ),
                     onPressed: () {
                       setState(() {
@@ -523,7 +523,7 @@ class _AnymeXModerationActionSheetState
             decoration: InputDecoration(
               hintText: context.l10n.enterReasonOrDetailsForThis,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
@@ -541,9 +541,7 @@ class _AnymeXModerationActionSheetState
               onPressed: _isSubmitting ? null : _submit,
               style: FilledButton.styleFrom(
                 backgroundColor: actionColor,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
+                shape: const StadiumBorder(),
               ),
               child: _isSubmitting
                   ? const SizedBox(

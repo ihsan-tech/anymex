@@ -242,7 +242,7 @@ class _AudioPopupContentState extends State<_AudioPopupContent> {
                 child: AnymeXText(
                   context.l10n.audioChannelsLayout,
                   style: theme.textTheme.labelSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     letterSpacing: 1.2,
                     color: cs.primary,
                   ),

@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
 
@@ -92,7 +93,7 @@ class SettingsSheet extends StatelessWidget {
         width: 44,
         height: 44,
         decoration: BoxDecoration(
-          color: colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
+          color: context.lookCard,
           shape: BoxShape.circle,
         ),
         child: Center(
@@ -231,7 +232,7 @@ class SettingsSheet extends StatelessWidget {
         isLoggedIn && currentService == ServicesType.anilist;
 
     return Material(
-      color: colors.surfaceContainer.opaque(0.55, iReallyMeanIt: true),
+      color: context.lookCard,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
         side: BorderSide(
@@ -274,8 +275,7 @@ class SettingsSheet extends StatelessWidget {
                           imageUrl: avatar,
                         )
                       : ColoredBox(
-                          color: colors.surfaceContainerHighest
-                              .opaque(0.7, iReallyMeanIt: true),
+                          color: context.lookRaised,
                           child: Center(
                             child: Icon(
                               Icons.person_rounded,
@@ -341,16 +341,15 @@ class SettingsSheet extends StatelessWidget {
                 }
                 final notifRadius = canAuth
                     ? const BorderRadius.horizontal(
-                        left: Radius.circular(16),
+                        left: Radius.circular(10),
                         right: Radius.circular(6),
                       )
-                    : BorderRadius.circular(16);
+                    : BorderRadius.circular(10);
                 return Stack(
                   clipBehavior: Clip.none,
                   children: [
                     Material(
-                      color: colors.surfaceContainerHighest
-                          .opaque(0.7, iReallyMeanIt: true),
+                      color: context.lookRaised,
                       borderRadius: notifRadius,
                       clipBehavior: Clip.antiAlias,
                       child: InkWell(
@@ -398,7 +397,7 @@ class SettingsSheet extends StatelessWidget {
                               style: TextStyle(
                                 color: colors.onError,
                                 fontSize: 9,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w600,
                                 height: 1.2,
                               ),
                               textAlign: TextAlign.center,
@@ -420,7 +419,7 @@ class SettingsSheet extends StatelessWidget {
                         : colors.primaryContainer,
                     borderRadius: const BorderRadius.horizontal(
                       left: Radius.circular(6),
-                      right: Radius.circular(16),
+                      right: Radius.circular(10),
                     ),
                     clipBehavior: Clip.antiAlias,
                     child: InkWell(
@@ -434,7 +433,7 @@ class SettingsSheet extends StatelessWidget {
                       },
                       borderRadius: const BorderRadius.horizontal(
                         left: Radius.circular(6),
-                        right: Radius.circular(16),
+                        right: Radius.circular(10),
                       ),
                       child: SizedBox(
                         width: 38,

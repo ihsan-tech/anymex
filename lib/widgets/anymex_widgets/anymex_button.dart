@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/settings/methods.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/utils/theme_extensions.dart';
@@ -37,8 +38,16 @@ class AnymeXButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isOutline = variant == ButtonVariant.outline;
+    final fill = Color.alphaBlend(
+        backgroundColor ?? theme.colorScheme.primary, theme.colorScheme.surface);
+    final foreground = isOutline
+        ? theme.colorScheme.onSurface
+        : (ThemeData.estimateBrightnessForColor(fill) == Brightness.dark
+            ? Colors.white
+            : AppLook.background);
 
     return Stack(
+      fit: StackFit.passthrough,
       children: [
         if (isBlurred)
           Positioned.fill(
@@ -58,17 +67,19 @@ class AnymeXButton extends StatelessWidget {
           child: ElevatedButton(
             onPressed: onTap,
             style: ElevatedButton.styleFrom(
+              foregroundColor: foreground,
+              elevation: 0,
               backgroundColor: isOutline
                   ? Colors.transparent
                   : (backgroundColor ?? theme.colorScheme.primary),
               side: isOutline
                   ? BorderSide(
-                      color: borderColor ?? theme.colorScheme.primary,
-                      width: 1.5,
+                      color: borderColor ?? context.lookOutline,
+                      width: 1,
                     )
                   : null,
               shape: RoundedRectangleBorder(
-                borderRadius: borderRadius ?? BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(50),
               ),
             ),
             child: child,
@@ -206,17 +217,17 @@ class AnymeXButton2 extends StatelessWidget {
     return Container(
       height: 50,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: context.colors.outline.opaque(0.2, iReallyMeanIt: true),
         ),
-        color: context.colors.surfaceContainer.opaque(0.5, iReallyMeanIt: true),
+        color: context.lookCard,
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -276,7 +287,7 @@ class BlurWrapper extends StatelessWidget {
                   blurColor:
                       blurColor ?? theme.colorScheme.primary.withAlpha(175),
                   colorOpacity: colorOpacity,
-                  borderRadius: borderRadius ?? BorderRadius.circular(12),
+                  borderRadius: borderRadius ?? BorderRadius.circular(10),
                   child: Container(
                     color: Colors.transparent,
                   ),

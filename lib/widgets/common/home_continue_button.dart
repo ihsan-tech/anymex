@@ -156,22 +156,11 @@ class _HomeContinueWatchingBarState extends State<HomeContinueWatchingBar> {
           color: theme.colorScheme.secondaryContainer
               .opaque(0.4, iReallyMeanIt: true),
           borderRadius: BorderRadius.circular(24.multiplyRadius()),
-          border: Border.all(
-            color: theme.colorScheme.outline.opaque(0.12, iReallyMeanIt: true),
-            width: 0.8,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.opaque(0.12, iReallyMeanIt: true),
-              blurRadius: 16,
-              offset: const Offset(0, 4),
-            ),
-          ],
         ),
         child: Row(
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(10),
               child: SizedBox(
                 width: 60,
                 height: 38,

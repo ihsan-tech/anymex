@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/database/isar_models/episode.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/models/Media/media.dart';
@@ -99,20 +100,8 @@ Color resolveEpisodeBackgroundColor(
   bool usePrimaryContainerOnSelected = false,
   bool useSurfaceContainerHighest = false,
 }) {
-  final colors = context.colors;
-  if (isSelected) {
-    return (usePrimaryContainerOnSelected
-            ? colors.primaryContainer
-            : colors.primary)
-        .opaque(0.4, iReallyMeanIt: true);
-  }
-  if (isFiller) {
-    return colors.tertiary.opaque(fillerOpacity, iReallyMeanIt: true);
-  }
-  final base = useSurfaceContainerHighest
-      ? colors.surfaceContainerHighest
-      : colors.secondaryContainer;
-  return base.opaque(normalOpacity, iReallyMeanIt: true);
+  // Rows sit straight on the page; only the open one gets a card.
+  return isSelected ? context.lookCard : Colors.transparent;
 }
 
 Widget buildEpisodeCardContainer(
@@ -125,10 +114,9 @@ Widget buildEpisodeCardContainer(
   return Container(
     clipBehavior: Clip.antiAlias,
     padding: padding,
-    decoration: AnymeXBorder.decoration(
-      context,
+    decoration: BoxDecoration(
       color: color,
-      radius: radius,
+      borderRadius: BorderRadius.circular(radius),
     ),
     child: child,
   );
@@ -166,8 +154,6 @@ Widget buildEpisodeThumbnail(
   double height = 96.0,
   double progressBarHeight = 3.5,
 }) {
-  final colors = context.colors;
-  final epNum = resolveEpisodeNumber(episode);
   final imageUrl = resolveEpisodeImage(episode, media);
   final fallbackUrl = resolveEpisodeFallbackImage(media);
   final hasProgress = progress > 0.0 && progress <= 1.0;
@@ -176,7 +162,7 @@ Widget buildEpisodeThumbnail(
     width: width,
     height: height,
     child: ClipRRect(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(8),
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -187,61 +173,9 @@ Widget buildEpisodeThumbnail(
             radius: 0,
             errorImage: fallbackUrl,
           ),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  colors.surface.opaque(0.0, iReallyMeanIt: true),
-                  colors.surface.opaque(0.68, iReallyMeanIt: true),
-                ],
-                stops: const [0.45, 1.0],
-              ),
-            ),
-          ),
-          if (hasProgress)
-            Positioned(
-              top: 6,
-              right: 6,
-              child: Container(
-                padding: const EdgeInsets.all(5),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: colors.primary,
-                ),
-                child: Icon(
-                  Icons.remove_red_eye_rounded,
-                  color: colors.onPrimary,
-                  size: 14,
-                ),
-              ),
-            ),
-          Positioned(
-            bottom: hasProgress ? 9 : 7,
-            left: 7,
-            right: 7,
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: AnymeXBorder.decoration(
-                  context,
-                  color: colors.surfaceContainerHighest
-                      .opaque(0.85, iReallyMeanIt: true),
-                  radius: 8,
-                  width: 0.75,
-                ),
-                child: AnymeXText(
-                  'EP $epNum',
-                  size: 11,
-                  variant: TextVariant.bold,
-                  color: colors.onSurface,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ),
+          ColoredBox(color: Colors.black.withValues(alpha: 0.2)),
+          const Center(
+            child: Icon(Icons.play_arrow_rounded, size: 30, color: Colors.white),
           ),
           if (hasProgress)
             Positioned(
@@ -250,13 +184,13 @@ Widget buildEpisodeThumbnail(
               right: 0,
               child: Container(
                 height: progressBarHeight,
-                color: colors.onSurface.opaque(0.18, iReallyMeanIt: true),
+                color: Colors.white.withValues(alpha: 0.25),
                 alignment: Alignment.centerLeft,
                 child: FractionallySizedBox(
                   widthFactor: progress.clamp(0.0, 1.0),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: colors.primary,
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -269,169 +203,70 @@ Widget buildEpisodeThumbnail(
   );
 }
 
+/// One quiet line: 25m • 8.4 • Dec 2, 2026, with Filler and Recap in color.
 Widget buildEpisodeMetaRow(
   BuildContext context,
   Episode episode, {
   bool showBadges = true,
   bool singleLine = false,
+  bool showNumber = true,
   double fontSize = 11,
 }) {
   final colors = context.colors;
-  final isFiller = episode.filler ?? false;
-  final isRecap = episode.isRecap ?? false;
   final rating = episode.rating;
-  final durationText = formatEpisodeDuration(episode);
-  final releaseDate = formatEpisodeReleaseDate(episode.dateUpload);
+  final duration = formatEpisodeDuration(episode);
+  final released = formatEpisodeReleaseDate(episode.dateUpload);
+  final hasRating = rating != null && rating > 0;
+  final isFiller = showBadges && (episode.filler ?? false);
+  final isRecap = showBadges && (episode.isRecap ?? false);
 
-  final items = <Widget>[];
-
-  if (showBadges && isFiller) {
-    items.add(
-      buildEpisodeStatChip(
-        context,
-        color: colors.tertiaryContainer.opaque(0.3, iReallyMeanIt: true),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.warning_amber_rounded,
-              size: fontSize + 1,
-              color: colors.tertiary,
-            ),
-            const SizedBox(width: 3),
-            AnymeXText(
-              context.l10n.filler,
-              size: fontSize,
-              variant: TextVariant.bold,
-              color: colors.tertiary,
-            ),
-          ],
+  final details = <InlineSpan>[
+    if (duration != null) TextSpan(text: duration),
+    if (hasRating)
+      TextSpan(children: [
+        WidgetSpan(
+          alignment: PlaceholderAlignment.middle,
+          child: Icon(Icons.star_rounded,
+              size: fontSize + 2, color: context.lookMuted),
         ),
-      ),
-    );
-  }
+        TextSpan(text: ' ${rating.toStringAsFixed(1)}'),
+      ]),
+    if (released != null) TextSpan(text: released),
+    if (isFiller)
+      TextSpan(
+          text: context.l10n.filler, style: TextStyle(color: colors.error)),
+    if (isRecap)
+      TextSpan(text: 'Recap', style: TextStyle(color: colors.tertiary)),
+  ];
 
-  if (showBadges && isRecap) {
-    items.add(
-      buildEpisodeStatChip(
-        context,
-        color: colors.secondaryContainer.opaque(0.3, iReallyMeanIt: true),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.replay_rounded,
-              size: fontSize + 1,
-              color: colors.secondary,
-            ),
-            const SizedBox(width: 3),
-            AnymeXText(
-              'Recap',
-              size: fontSize,
-              variant: TextVariant.bold,
-              color: colors.secondary,
-            ),
-          ],
+  final style = TextStyle(
+    fontFamily: 'GoogleSans',
+    fontSize: fontSize,
+    height: 1.35,
+    color: context.lookMuted,
+  );
+
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      if (showNumber)
+        Text('Episode ${resolveEpisodeNumber(episode)}',
+            maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
+      if (details.isNotEmpty) ...[
+        if (showNumber) const SizedBox(height: 4),
+        Text.rich(
+          TextSpan(children: [
+            for (var i = 0; i < details.length; i++) ...[
+              if (i > 0) const TextSpan(text: ' • '),
+              details[i],
+            ],
+          ]),
+          maxLines: singleLine ? 1 : 2,
+          overflow: TextOverflow.ellipsis,
+          style: style,
         ),
-      ),
-    );
-  }
-
-  if (rating != null && rating > 0) {
-    items.add(
-      buildEpisodeStatChip(
-        context,
-        color: colors.primaryContainer.opaque(0.3, iReallyMeanIt: true),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.star_rounded, size: fontSize + 2, color: colors.primary),
-            const SizedBox(width: 3),
-            AnymeXText(
-              rating.toStringAsFixed(1),
-              size: fontSize,
-              variant: TextVariant.semiBold,
-              color: colors.onSurface.opaque(0.92, iReallyMeanIt: true),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  if (durationText != null) {
-    items.add(
-      buildEpisodeStatChip(
-        context,
-        color: colors.secondaryContainer.opaque(0.3, iReallyMeanIt: true),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.schedule_rounded,
-              size: fontSize + 1,
-              color: colors.primary,
-            ),
-            const SizedBox(width: 3),
-            AnymeXText(
-              durationText,
-              size: fontSize,
-              variant: TextVariant.semiBold,
-              color: colors.onSurface.opaque(0.9, iReallyMeanIt: true),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  if (releaseDate != null) {
-    items.add(
-      buildEpisodeStatChip(
-        context,
-        color: colors.secondaryContainer.opaque(0.3, iReallyMeanIt: true),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.calendar_today_rounded,
-              size: fontSize,
-              color: colors.primary,
-            ),
-            const SizedBox(width: 3),
-            AnymeXText(
-              releaseDate,
-              size: fontSize,
-              variant: TextVariant.semiBold,
-              color: colors.onSurface.opaque(0.9, iReallyMeanIt: true),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  if (items.isEmpty) return const SizedBox.shrink();
-
-  if (singleLine) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (int i = 0; i < items.length; i++) ...[
-            if (i > 0) const SizedBox(width: 4),
-            items[i],
-          ],
-        ],
-      ),
-    );
-  }
-
-  return Wrap(
-    spacing: 4,
-    runSpacing: 4,
-    crossAxisAlignment: WrapCrossAlignment.center,
-    children: items,
+      ],
+    ],
   );
 }

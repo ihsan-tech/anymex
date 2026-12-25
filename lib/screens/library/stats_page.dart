@@ -1,3 +1,5 @@
+import 'package:anymex/widgets/common/anymex_scaffold.dart';
+import 'package:anymex/screens/other_features.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/offline/offline_storage_controller.dart';
 import 'package:anymex/database/isar_models/custom_list.dart';
@@ -15,12 +17,10 @@ class StatisticsPage extends StatelessWidget {
     final OfflineStorageController controller =
         Get.find<OfflineStorageController>();
 
-    return Scaffold(
-      appBar: AppBar(
-        title: AnymeXText(context.l10n.libraryStatistics),
-        backgroundColor: Theme.of(context).primaryColor,
-      ),
-      body: SingleChildScrollView(
+    return AnymeXScaffold(
+      body: Column(children: [
+        NestedHeader(title: context.l10n.libraryStatistics),
+        Expanded(child: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -28,7 +28,7 @@ class StatisticsPage extends StatelessWidget {
             // Anime Library Section
             AnymeXText(
               context.l10n.animeLibrary,
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 8),
             StreamBuilder<List<OfflineMedia>>(
@@ -47,7 +47,7 @@ class StatisticsPage extends StatelessWidget {
             // Manga Library Section
             AnymeXText(
               context.l10n.mangaLibrary,
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 8),
             StreamBuilder<List<OfflineMedia>>(
@@ -66,7 +66,7 @@ class StatisticsPage extends StatelessWidget {
             // Novel Library Section
             AnymeXText(
               context.l10n.novelLibrary,
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 8),
             StreamBuilder<List<OfflineMedia>>(
@@ -85,7 +85,7 @@ class StatisticsPage extends StatelessWidget {
             // Anime Custom Lists Section
             AnymeXText(
               context.l10n.animeCustomLists,
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 8),
             StreamBuilder<List<CustomList>>(
@@ -106,7 +106,7 @@ class StatisticsPage extends StatelessWidget {
             // Manga Custom Lists Section
             AnymeXText(
               context.l10n.mangaCustomLists,
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 8),
             StreamBuilder<List<CustomList>>(
@@ -127,7 +127,7 @@ class StatisticsPage extends StatelessWidget {
             // Novel Custom Lists Section
             AnymeXText(
               context.l10n.novelCustomLists,
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 8),
             StreamBuilder<List<CustomList>>(
@@ -145,6 +145,7 @@ class StatisticsPage extends StatelessWidget {
             ),
           ],
         ),
+      ))],
       ),
     );
   }

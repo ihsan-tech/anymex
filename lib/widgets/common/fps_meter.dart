@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:anymex/database/kv_helper.dart';
@@ -170,21 +171,13 @@ class _FpsMeterState extends State<FpsMeter> {
                   right: 3.5,
                 ),
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.surfaceContainerHighest
-                      .withValues(alpha: isDark ? 0.88 : 0.94),
+                  color: context.lookRaised,
                   borderRadius: BorderRadius.circular(999),
                   border: Border.all(
                     color: theme.colorScheme.outlineVariant
                         .withValues(alpha: isDark ? 0.35 : 0.5),
                     width: 1.0,
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: isDark ? 0.28 : 0.12),
-                      blurRadius: 10,
-                      offset: const Offset(0, 3),
-                    ),
-                  ],
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -195,7 +188,7 @@ class _FpsMeterState extends State<FpsMeter> {
                       style: TextStyle(
                         color: theme.colorScheme.onSurfaceVariant,
                         fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         letterSpacing: 1.1,
                       ),
                     ),
@@ -218,7 +211,7 @@ class _FpsMeterState extends State<FpsMeter> {
                         style: TextStyle(
                           color: statusColors.text,
                           fontSize: 11.5,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                           fontFamily: 'monospace',
                           letterSpacing: 0.3,
                         ),

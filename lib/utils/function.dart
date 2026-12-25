@@ -889,7 +889,6 @@ Widget buildNewsSection(BuildContext context, List<NewsItem> news) {
             decoration: BoxDecoration(
               color: colorScheme.surface.opaque(0.3),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: colorScheme.outline.opaque(0.1)),
             ),
             child: Row(
               children: [
