@@ -110,7 +110,13 @@ class MediaDetailsController extends GetxController {
 
   Future<void> fetchAnimeThemes() async {
     if (!isAnime) return;
-    final current = media.value;
+    // A name alone finds the songs of another show too easily.
+    final match = infoMatch.value;
+    if (usesInfoMatch && match == null) {
+      animeThemes.clear();
+      return;
+    }
+    final current = match ?? media.value;
     final id = current.id.isNotEmpty ? current.id : initialMedia.id.toString();
     if (id.isEmpty) return;
     final rawTitle = current.romajiTitle.isNotEmpty &&
@@ -199,9 +205,7 @@ class MediaDetailsController extends GetxController {
       if (info == null || isClosed || request != _infoRequest) return;
       infoMatch.value = info;
       _applyInfo();
-      if (isAnime && animeThemes.isEmpty && !isThemesLoading.value) {
-        unawaited(fetchAnimeThemes());
-      }
+      unawaited(fetchAnimeThemes());
     } catch (e) {
       Logger.e('Error finding info for an extension title: $e');
     } finally {
@@ -223,6 +227,7 @@ class MediaDetailsController extends GetxController {
     infoMatch.value = null;
     countdownTimer?.cancel();
     countdownTimer = null;
+    animeThemes.clear();
     media.refresh();
     if (choice != null) await _loadInfoMatch();
   }

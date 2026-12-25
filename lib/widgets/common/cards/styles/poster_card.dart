@@ -114,7 +114,11 @@ class PosterCard extends CarouselCard {
                       maxLines: config.titleLines,
                     ),
                   ),
-                  if (caption.isNotEmpty && caption != '?' && caption != '??') ...[
+                  if (caption.isNotEmpty &&
+                      caption != '?' &&
+                      caption != '??' &&
+                      caption != '0.0' &&
+                      caption != 'null') ...[
                     const SizedBox(height: 2),
                     Row(
                       children: [

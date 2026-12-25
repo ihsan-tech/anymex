@@ -1,3 +1,4 @@
+import 'package:anymex/widgets/common/look_section.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/models/Media/character.dart';
@@ -18,14 +19,12 @@ Widget buildCharactersSection(BuildContext context, Media media) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: AnymeXText(media.mediaType.isManga ? context.l10n.characters : context.l10n.charactersAndVoiceActors,
-          size: 16,
-          variant: TextVariant.bold,
-          color: context.colors.primary,
-        ),
+      LookSectionTitle(
+        title: media.mediaType.isManga
+            ? context.l10n.characters
+            : context.l10n.charactersAndVoiceActors,
       ),
+      const SizedBox(height: 10),
       SizedBox(
         height: 110,
         child: ShaderMask(

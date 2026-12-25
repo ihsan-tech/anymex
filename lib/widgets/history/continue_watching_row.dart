@@ -1,3 +1,4 @@
+import 'package:anymex/widgets/common/anymex_scaffold.dart';
 import 'package:anymex/utils/function.dart';
 import 'package:anymex/screens/library/history_page.dart';
 import 'package:anymex/widgets/common/look_section.dart';
@@ -40,7 +41,8 @@ class ContinueWatchingRow extends StatelessWidget {
           children: [
             LookSectionTitle(
               title: context.l10n.continueWatching,
-              onSeeAll: () => navigate(() => const AnymeXHistoryPage()),
+              onSeeAll: () => navigate(
+                  () => const AnymeXScaffold(body: AnymeXHistoryPage())),
             ),
             const SizedBox(height: 10),
             SizedBox(
