@@ -153,8 +153,8 @@ class _CharacterStaffSheetContentState
       builder: (context, scrollController) {
         return Container(
           decoration: BoxDecoration(
-            color: theme.surface,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(25)),
+            color: context.lookSheet,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
           ),
           child: FutureBuilder(
             future: _detailsFuture,
@@ -230,7 +230,7 @@ class _CharacterStaffSheetContentState
                     const SizedBox(height: 10),
                     Center(
                       child: Container(
-                        width: 40,
+                        width: 58,
                         height: 4,
                         decoration: BoxDecoration(
                           color: theme.onSurface.withOpacity(0.2),

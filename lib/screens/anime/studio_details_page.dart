@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/services/anilist/anilist_data.dart';
 import 'package:anymex/models/Media/media.dart';
@@ -128,8 +129,8 @@ class _StudioDetailsSheetContentState extends State<StudioDetailsSheetContent> {
       builder: (context, scrollController) {
         return Container(
           decoration: BoxDecoration(
-            color: theme.surface,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(25)),
+            color: context.lookSheet,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
           ),
           child: SingleChildScrollView(
             controller: scrollController,
@@ -139,7 +140,7 @@ class _StudioDetailsSheetContentState extends State<StudioDetailsSheetContent> {
                 const SizedBox(height: 10),
                 Center(
                   child: Container(
-                    width: 40,
+                    width: 58,
                     height: 4,
                     decoration: BoxDecoration(
                       color: theme.onSurface.withOpacity(0.2),

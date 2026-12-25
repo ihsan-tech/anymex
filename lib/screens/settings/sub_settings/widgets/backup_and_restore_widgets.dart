@@ -821,15 +821,15 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
       minChildSize: 0.5,
       builder: (_, scrollController) => Container(
         decoration: BoxDecoration(
-          color: theme.colorScheme.surface,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+          color: context.lookSheet,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
         ),
         child: Column(
           children: [
             Padding(
               padding: const EdgeInsets.only(top: 12),
               child: Container(
-                width: 40,
+                width: 58,
                 height: 4,
                 decoration: BoxDecoration(
                   color: theme.colorScheme.outline,

@@ -2067,7 +2067,7 @@ class _CommentSectionState extends State<CommentSection>
                     Center(
                       child: AnymeXContainer(
                         margin: const EdgeInsets.only(bottom: 8),
-                        width: 36,
+                        width: 58,
                         height: 4,
                         color:
                             colorScheme.onSurfaceVariant.withValues(alpha: 0.3),
@@ -2676,7 +2676,7 @@ class _CommentSectionState extends State<CommentSection>
             children: [
               Center(
                 child: AnymeXContainer(
-                  width: 40,
+                  width: 58,
                   height: 4,
                   color: colorScheme.outlineVariant,
                   borderRadius: BorderRadius.circular(2),
@@ -2900,7 +2900,7 @@ class _CommentSectionState extends State<CommentSection>
             children: [
               Center(
                 child: AnymeXContainer(
-                  width: 40,
+                  width: 58,
                   height: 4,
                   color: colorScheme.outlineVariant,
                   borderRadius: BorderRadius.circular(2),
@@ -3303,7 +3303,7 @@ class _CommentSectionState extends State<CommentSection>
                 children: [
                   Center(
                     child: AnymeXContainer(
-                      width: 40,
+                      width: 58,
                       height: 4,
                       color: colorScheme.outlineVariant,
                       borderRadius: BorderRadius.circular(2),
@@ -3808,7 +3808,7 @@ Widget _buildUserProfileSheet(
       children: [
         AnymeXContainer(
           margin: const EdgeInsets.symmetric(vertical: 12),
-          width: 40,
+          width: 58,
           height: 4,
           color: colorScheme.onSurfaceVariant.withOpacity(0.3),
           borderRadius: BorderRadius.circular(2),

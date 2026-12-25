@@ -422,7 +422,7 @@ class _GistSyncCard extends StatelessWidget {
                   Align(
                     alignment: Alignment.center,
                     child: Container(
-                      width: 36,
+                      width: 58,
                       height: 4,
                       decoration: BoxDecoration(
                         color: ctx.colors.outlineVariant.withOpacity(0.5),

@@ -307,7 +307,7 @@ class _UserMediaListPageState extends State<UserMediaListPage>
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 36,
+                width: 58,
                 height: 4,
                 margin: const EdgeInsets.only(bottom: 16),
                 decoration: BoxDecoration(
@@ -412,7 +412,7 @@ class _UserMediaListPageState extends State<UserMediaListPage>
               children: [
                 const SizedBox(height: 12),
                 Container(
-                  width: 36,
+                  width: 58,
                   height: 4,
                   decoration: BoxDecoration(
                     color: colors.onSurfaceVariant.withOpacity(0.3),

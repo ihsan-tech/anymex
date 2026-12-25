@@ -294,7 +294,7 @@ Future<void> _walk() async {
   await _page('51_active', () => const ActiveDownloads());
   await _page('52_notifications', () => const NotificationScreen());
   await _page('53_profile', () => const ProfilePage());
-  await _page('54_user', () => const UserProfilePage(userId: 1),
+  await _page('54_user', () => const UserProfilePage(userId: 2),
       wait: 8000, more: 2);
   await _page('55_match', () => const CompatibilityInputPage());
   await _page('56_closet', () => const ClosetPage(), wait: 5000);

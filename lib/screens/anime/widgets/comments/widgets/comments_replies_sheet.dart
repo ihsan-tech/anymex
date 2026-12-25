@@ -537,7 +537,7 @@ class _CommentsRepliesSheetState extends State<CommentsRepliesSheet> {
                     children: [
                       Center(
                         child: AnymeXContainer(
-                          width: 36,
+                          width: 58,
                           height: 4,
                           color: colorScheme.outlineVariant.opaque(0.4),
                           borderRadius: BorderRadius.circular(2),

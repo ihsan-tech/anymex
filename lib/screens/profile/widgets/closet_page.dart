@@ -281,7 +281,7 @@ class _ClosetPageState extends State<ClosetPage> {
                 children: [
                   Center(
                     child: Container(
-                      width: 36,
+                      width: 58,
                       height: 4,
                       decoration: BoxDecoration(
                         color: colorScheme.outlineVariant.withOpacity(0.4),
@@ -642,7 +642,7 @@ class _ClosetItemPopupState extends State<_ClosetItemPopup> {
             children: [
               Center(
                 child: Container(
-                  width: 36,
+                  width: 58,
                   height: 4,
                   decoration: BoxDecoration(
                     color: colorScheme.outlineVariant.withOpacity(0.4),

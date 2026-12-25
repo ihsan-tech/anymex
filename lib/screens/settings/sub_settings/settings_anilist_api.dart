@@ -465,7 +465,7 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Container(width: 44, height: 4, margin: const EdgeInsets.only(bottom: 12),
+              Container(width: 58, height: 4, margin: const EdgeInsets.only(bottom: 12),
                 decoration: BoxDecoration(color: context.colors.outline.opaque(0.45), borderRadius: BorderRadius.circular(999))),
               Align(alignment: Alignment.centerLeft,
                 child: AnymeXText(title, style: TextStyle(color: context.colors.onSurface, fontSize: 17, fontWeight: FontWeight.w600))),
@@ -579,7 +579,7 @@ class _SettingsAnilistApiState extends State<SettingsAnilistApi> {
               padding: EdgeInsets.only(left: 16, right: 16, top: 10,
                 bottom: MediaQuery.viewInsetsOf(context).bottom + 14),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Container(width: 44, height: 4, margin: const EdgeInsets.only(bottom: 12),
+                Container(width: 58, height: 4, margin: const EdgeInsets.only(bottom: 12),
                   decoration: BoxDecoration(color: context.colors.outline.opaque(0.45), borderRadius: BorderRadius.circular(999))),
                 Row(children: [
                   Expanded(child: AnymeXText(title, style: TextStyle(color: context.colors.onSurface, fontSize: 18, fontWeight: FontWeight.w600))),

@@ -217,7 +217,7 @@ class _SettingsLogsState extends State<SettingsLogs> {
             children: [
               Center(
                 child: Container(
-                  width: 40,
+                  width: 58,
                   height: 4,
                   decoration: BoxDecoration(
                     color: theme.colorScheme.onSurfaceVariant.withOpacity(0.3),

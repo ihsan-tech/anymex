@@ -247,7 +247,7 @@ class VisualZoneEditor extends StatelessWidget {
              
               Container(
                 margin: const EdgeInsets.only(top: 12),
-                width: 40,
+                width: 58,
                 height: 4,
                 decoration: BoxDecoration(
                   color: theme.colorScheme.onSurfaceVariant.withOpacity(0.4),

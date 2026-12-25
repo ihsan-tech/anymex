@@ -82,7 +82,7 @@ class DiscordBadgeWidget extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               AnymeXContainer(
-                width: 40,
+                width: 58,
                 height: 4,
                 color: colorScheme.onSurfaceVariant.opaque(0.3),
                 radius: 2,

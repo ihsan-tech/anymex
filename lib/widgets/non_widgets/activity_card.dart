@@ -282,16 +282,16 @@ class _ActivityCardState extends State<ActivityCard> {
           builder: (dragContext, scrollController) {
             return Container(
               decoration: BoxDecoration(
-                color: dragContext.theme.colorScheme.surfaceContainer,
+                color: context.lookSheet,
                 borderRadius:
-                    const BorderRadius.vertical(top: Radius.circular(20)),
+                    const BorderRadius.vertical(top: Radius.circular(28)),
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const SizedBox(height: 8),
                   Container(
-                    width: 40,
+                    width: 58,
                     height: 4,
                     decoration: BoxDecoration(
                       color: Colors.grey.withOpacity(0.3),

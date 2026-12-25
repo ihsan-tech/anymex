@@ -133,7 +133,7 @@ class _SettingsPlayerState extends State<SettingsPlayer> {
       children: [
         Container(
           margin: EdgeInsets.only(top: topPadding, bottom: 8),
-          width: 40,
+          width: 58,
           height: 4,
           decoration: BoxDecoration(
             color: cs.outline.withValues(alpha: 0.3),

@@ -314,8 +314,8 @@ class ScoreCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(compact ? 10 : 12),
       decoration: BoxDecoration(
-        color: context.lookRaised,
-        borderRadius: BorderRadius.circular(compact ? 14 : 16),
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -428,7 +428,7 @@ class _PressableHighlightCardState extends State<_PressableHighlightCard> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final radius = widget.compact ? 24.0 : 18.0;
+    const radius = 10.0;
     return AnimatedScale(
       scale: _isPressed ? 0.96 : 1,
       duration: const Duration(milliseconds: 120),
@@ -461,7 +461,7 @@ class _PressableHighlightCardState extends State<_PressableHighlightCard> {
                       ? (_isPressed
                           ? colors.primary.withOpacity(0.8)
                           : colors.outlineVariant.withOpacity(0.15))
-                      : colors.outlineVariant.withOpacity(0.3),
+                      : Colors.transparent,
                   width: widget.imageUrl != null && _isPressed ? 1.5 : 1,
                 ),
               ),

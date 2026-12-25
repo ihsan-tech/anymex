@@ -426,8 +426,8 @@ class _MediaPeekPopupState extends State<MediaPeekPopup> {
       builder: (context, scrollController) {
         return Container(
           decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
+            color: context.lookSheet,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -464,7 +464,7 @@ class _MediaPeekPopupState extends State<MediaPeekPopup> {
         children: [
           const SizedBox(width: 48),
           Container(
-            width: 40,
+            width: 58,
             height: 4,
             decoration: BoxDecoration(
               color: colors.onSurfaceVariant.withOpacity(0.4),

@@ -840,7 +840,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  width: 44,
+                  width: 58,
                   height: 4,
                   margin: const EdgeInsets.only(bottom: 12),
                   decoration: BoxDecoration(

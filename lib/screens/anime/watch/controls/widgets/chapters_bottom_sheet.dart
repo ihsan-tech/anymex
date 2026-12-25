@@ -21,8 +21,8 @@ class ChaptersBottomSheet extends StatelessWidget {
       ),
       padding: const EdgeInsets.symmetric(vertical: 16),
       decoration: BoxDecoration(
-        color: context.lookRaised,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
+        color: context.lookSheet,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

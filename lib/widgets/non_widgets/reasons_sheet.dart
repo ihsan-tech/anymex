@@ -224,7 +224,7 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
               children: [
                 Center(
                   child: Container(
-                    width: 40,
+                    width: 58,
                     height: 4,
                     margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
@@ -386,8 +386,8 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
       builder: (context, scrollController) {
         return Container(
           decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            color: context.lookSheet,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -436,7 +436,7 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
         children: [
           const SizedBox(width: 48),
           Container(
-            width: 40,
+            width: 58,
             height: 4,
             decoration: BoxDecoration(
               color: colors.onSurfaceVariant.withOpacity(0.4),

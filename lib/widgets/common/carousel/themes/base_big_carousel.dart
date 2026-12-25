@@ -79,7 +79,7 @@ abstract class BaseBigCarouselState<T extends BaseBigCarousel>
           children: [
             Container(
               margin: const EdgeInsets.only(top: 14, bottom: 8),
-              width: 40,
+              width: 58,
               height: 4,
               decoration: BoxDecoration(
                 color: colors.onSurfaceVariant.opaque(0.3),

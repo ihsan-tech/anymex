@@ -410,7 +410,7 @@ class _UserProfileHeaderState extends State<UserProfileHeader> {
                                         children: [
                                           Center(
                                             child: Container(
-                                              width: 40,
+                                              width: 58,
                                               height: 4,
                                               decoration: BoxDecoration(
                                                 color: context.theme.colorScheme

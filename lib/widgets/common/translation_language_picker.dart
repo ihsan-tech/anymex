@@ -40,7 +40,7 @@ Future<String?> showTranslationLanguagePicker(BuildContext context,
               children: [
                 const SizedBox(height: 12),
                 Container(
-                  width: 36,
+                  width: 58,
                   height: 4,
                   decoration: BoxDecoration(
                     color: ctx.colors.onSurfaceVariant.opaque(0.4),

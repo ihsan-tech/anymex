@@ -268,41 +268,52 @@ class _UserStatsPageState extends State<UserStatsPage> {
 
   Widget _buildPrimaryStatsRow(
       BuildContext context, int hrs, int mins, int units) {
-    final timeReadCard = _buildSmallInfoCard(
-      title: activeFilter.value == 'Anime'
-          ? context.l10n.timeWatchedUpper
-          : (activeFilter.value == 'Manga' || activeFilter.value == 'Novel'
-              ? context.l10n.timeReadUpper
-              : context.l10n.timeSpentUpper),
-      value: hrs > 0 ? "${hrs}h ${mins}m" : "${mins}m",
-      icon: IconlyLight.timeCircle,
-    );
+    final filter = activeFilter.value;
+    final reads = filter == 'Manga' || filter == 'Novel';
+    final amount =
+        units >= 1000 ? '${(units / 1000.0).toStringAsFixed(1)}k' : '$units';
 
-    final pagesCard = _buildSmallInfoCard(
-      title: activeFilter.value == 'Anime'
-          ? 'Episodes'
-          : (activeFilter.value == 'Manga' || activeFilter.value == 'Novel'
-              ? 'Chapters'
-              : context.l10n.itemsConsumed),
-      value:
-          units >= 1000 ? "${(units / 1000.0).toStringAsFixed(1)}k" : "$units",
-      icon: IconlyLight.paper,
-    );
-
-    final daysCard = _buildSmallInfoCard(
-      title: context.l10n.daysActive,
-      value: controller.totalDaysActive.toFormattedNumber(),
-      icon: IconlyLight.calendar,
-    );
-
-    return Row(
-      children: [
-        Expanded(child: timeReadCard),
-        const SizedBox(width: 8),
-        Expanded(child: pagesCard),
-        const SizedBox(width: 8),
-        Expanded(child: daysCard),
-      ],
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color.alphaBlend(
+                AppLook.glow.withValues(alpha: 0.26), context.lookCard),
+            context.lookCard,
+          ],
+          stops: const [0, 0.75],
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AnymeXText(
+            filter == 'Anime'
+                ? 'Time watched'
+                : (reads ? 'Time read' : 'Time spent'),
+            size: 13,
+            color: context.lookMuted,
+          ),
+          const SizedBox(height: 4),
+          AnymeXText.semiBold(
+            hrs >= 24
+                ? '${hrs ~/ 24} d ${hrs % 24} h'
+                : (hrs > 0 ? '$hrs h $mins m' : '$mins m'),
+            size: 32,
+          ),
+          const SizedBox(height: 6),
+          AnymeXText(
+            '$amount ${filter == 'Anime' ? 'episodes' : (reads ? 'chapters' : 'episodes and chapters')}'
+            ' • ${controller.totalDaysActive.toFormattedNumber()} days active',
+            size: 13,
+          ),
+        ],
+      ),
     );
   }
 
@@ -333,36 +344,18 @@ class _UserStatsPageState extends State<UserStatsPage> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      AnymeXText(
-                        title.toUpperCase(),
-                        size: 13,
-                        variant: TextVariant.bold,
-                        color: context.colors.primary,
-                      ),
+                      AnymeXText.semiBold(title, size: 17),
                       const SizedBox(height: 2),
                       AnymeXText(
                         context.l10n.otakuRankLevel,
-                        size: 10,
-                        color: context.colors.onSurfaceVariant.withOpacity(0.5),
+                        size: 12,
+                        color: context.lookMuted,
                       ),
                     ],
                   ),
                 ],
               ),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: context.colors.primary.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: AnymeXText(
-                  context.l10n.xp(points.toFormattedNumber()),
-                  size: 11,
-                  variant: TextVariant.bold,
-                  color: context.colors.primary,
-                ),
-              ),
+              AnymeXText(context.l10n.xp(points.toFormattedNumber()), size: 13),
             ],
           ),
           const SizedBox(height: 16),
@@ -388,9 +381,10 @@ class _UserStatsPageState extends State<UserStatsPage> {
             borderRadius: BorderRadius.circular(4),
             child: LinearProgressIndicator(
               value: progress,
-              minHeight: 8,
-              backgroundColor: context.colors.primary.withOpacity(0.08),
-              valueColor: AlwaysStoppedAnimation<Color>(context.colors.primary),
+              minHeight: 4,
+              backgroundColor: context.lookOutline,
+              valueColor:
+                  AlwaysStoppedAnimation<Color>(context.colors.tertiary),
             ),
           ),
         ],
@@ -402,32 +396,49 @@ class _UserStatsPageState extends State<UserStatsPage> {
     final longestStreak = controller.streaks['longest'] ?? 0;
     final currentStreak = controller.streaks['current'] ?? 0;
 
-    return Row(
-      children: [
-        Expanded(
-          child: _buildSmallInfoCard(
-            title: context.l10n.avgEpisodes,
-            value: '${controller.averageEpisodesPerDay.toStringAsFixed(1)}/day',
-            icon: Icons.play_circle_outline_rounded,
+    Widget cell(String label, String value) => Expanded(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AnymeXText(label, size: 12, color: context.lookMuted),
+                const SizedBox(height: 3),
+                AnymeXText.semiBold(value, size: 16),
+              ],
+            ),
           ),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: _buildSmallInfoCard(
-            title: context.l10n.avgChapters,
-            value: '${controller.averageChaptersPerDay.toStringAsFixed(1)}/day',
-            icon: Icons.chrome_reader_mode_outlined,
+        );
+    Widget pair(Widget a, Widget b) => IntrinsicHeight(
+          child: Row(
+            children: [
+              a,
+              VerticalDivider(width: 1, color: context.lookLine),
+              b,
+            ],
           ),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: _buildSmallInfoCard(
-            title: context.l10n.streakCurLong,
-            value: '${currentStreak}d / ${longestStreak}d',
-            icon: Icons.local_fire_department_rounded,
+        );
+
+    return Container(
+      decoration: BoxDecoration(
+        color: context.lookCard,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        children: [
+          pair(
+            cell('Episodes each day',
+                controller.averageEpisodesPerDay.toStringAsFixed(1)),
+            cell('Chapters each day',
+                controller.averageChaptersPerDay.toStringAsFixed(1)),
           ),
-        ),
-      ],
+          Divider(height: 1, color: context.lookLine),
+          pair(
+            cell('Streak now', '$currentStreak days'),
+            cell('Longest streak', '$longestStreak days'),
+          ),
+        ],
+      ),
     );
   }
 
@@ -497,46 +508,8 @@ class _UserStatsPageState extends State<UserStatsPage> {
     );
   }
 
-  Widget _buildSmallInfoCard({
-    required String title,
-    required String value,
-    required IconData icon,
-  }) {
-    return AnymeXCard(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(icon,
-                  size: 10,
-                  color: context.colors.onSurfaceVariant.withOpacity(0.5)),
-              const SizedBox(width: 4),
-              Expanded(
-                child: AnymeXText(
-                  title,
-                  size: 9,
-                  color: context.colors.onSurfaceVariant.withOpacity(0.5),
-                  maxLines: 1,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 4),
-          AnymeXText(
-            value,
-            size: 14,
-            variant: TextVariant.bold,
-            color: context.colors.onSurface,
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _buildHeatmapSection(BuildContext context) {
-    final primary = context.colors.primary;
+    final primary = context.colors.tertiary;
     final emptyColor = context.colors.surfaceContainerHighest.withOpacity(0.3);
     final subtleText = context.colors.onSurfaceVariant.withOpacity(0.5);
 

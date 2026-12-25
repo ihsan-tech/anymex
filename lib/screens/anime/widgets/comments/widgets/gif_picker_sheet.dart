@@ -300,8 +300,8 @@ class _GifPickerSheetState extends State<GifPickerSheet> {
     return AnymeXContainer(
       height: MediaQuery.of(context).size.height * 0.72 + keyboardHeight,
       decoration: BoxDecoration(
-        color: colorScheme.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
+        color: context.lookSheet,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
       ),
       child: SafeArea(
         top: false,
@@ -310,7 +310,7 @@ class _GifPickerSheetState extends State<GifPickerSheet> {
             Center(
               child: AnymeXContainer(
                 margin: const EdgeInsets.only(top: 10, bottom: 8),
-                width: 38,
+                width: 58,
                 height: 4,
                 color: colorScheme.outlineVariant.withValues(alpha: 0.4),
                 borderRadius: BorderRadius.circular(2),

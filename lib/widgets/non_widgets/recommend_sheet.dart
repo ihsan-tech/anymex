@@ -165,14 +165,14 @@ class _RecommendSheetState extends State<RecommendSheet> {
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
       decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        color: context.lookSheet,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 40,
+            width: 58,
             height: 4,
             margin: const EdgeInsets.only(bottom: 16),
             decoration: BoxDecoration(
@@ -375,7 +375,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
               children: [
                 Center(
                   child: Container(
-                    width: 40,
+                    width: 58,
                     height: 4,
                     margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
@@ -580,7 +580,7 @@ class _RecommendSheetState extends State<RecommendSheet> {
               children: [
                 Center(
                   child: Container(
-                    width: 40,
+                    width: 58,
                     height: 4,
                     margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(

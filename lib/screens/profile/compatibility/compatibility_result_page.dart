@@ -1280,7 +1280,7 @@ class _CompatibilityResultPageState extends State<CompatibilityResultPage> {
           children: [
             Center(
               child: Container(
-                width: 40,
+                width: 58,
                 height: 4,
                 margin: const EdgeInsets.only(bottom: 14),
                 decoration: BoxDecoration(

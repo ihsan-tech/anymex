@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:get/get.dart';
 import 'package:anymex/widgets/non_widgets/snackbar.dart';
@@ -91,7 +92,7 @@ void _showBottomSheetUI(BuildContext context, String title, String content) {
       minChildSize: 0.3,
       builder: (context, scrollController) => Container(
         decoration: BoxDecoration(
-          color: context.colors.surface,
+          color: context.lookSheet,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
         ),
         child: Column(
@@ -99,8 +100,8 @@ void _showBottomSheetUI(BuildContext context, String title, String content) {
             Container(
               margin: const EdgeInsets.only(top: 16, bottom: 8),
               child: Container(
-                width: 48,
-                height: 5,
+                width: 58,
+                height: 4,
                 decoration: BoxDecoration(
                   color:
                       context.colors.onSurface.opaque(0.2),

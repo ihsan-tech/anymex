@@ -318,7 +318,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
         mainAxisSize: MainAxisSize.min,
         children: [
           AnymeXContainer(
-            width: 40,
+            width: 58,
             height: 4,
             margin: const EdgeInsets.only(bottom: 16),
             color: colorScheme.onSurfaceVariant.withValues(alpha: 0.3),
