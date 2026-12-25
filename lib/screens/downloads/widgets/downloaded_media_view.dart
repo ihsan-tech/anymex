@@ -1021,7 +1021,7 @@ class _DownloadedMediaViewState extends State<DownloadedMediaView> {
     return Material(
       color: theme.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         side: BorderSide(
           color: theme.outlineVariant.opaque(0.22, iReallyMeanIt: true),
           width: 0.8,
@@ -1076,7 +1076,7 @@ class _DownloadedMediaViewState extends State<DownloadedMediaView> {
                                           color:
                                               theme.onSurface.withOpacity(0.3),
                                           fontSize: 16,
-                                          fontWeight: FontWeight.w800,
+                                          fontWeight: FontWeight.w600,
                                         ),
                                       ),
                                     ),
@@ -1119,7 +1119,7 @@ class _DownloadedMediaViewState extends State<DownloadedMediaView> {
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 8.5,
-                                  fontWeight: FontWeight.w900,
+                                  fontWeight: FontWeight.w600,
                                   letterSpacing: 0.5,
                                 ),
                               ),
@@ -1325,7 +1325,7 @@ class _DownloadedMediaViewState extends State<DownloadedMediaView> {
     return Material(
       color: theme.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         side: BorderSide(
           color: theme.outlineVariant.opaque(0.22, iReallyMeanIt: true),
           width: 0.8,

@@ -364,7 +364,7 @@ class _GifPickerSheetState extends State<GifPickerSheet> {
                   height: 42,
                   color: colorScheme.surfaceContainerHighest
                       .withValues(alpha: 0.4),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   border: Border.all(
                     color: colorScheme.outlineVariant.withValues(alpha: 0.3),
                   ),
@@ -452,7 +452,7 @@ class _GifPickerSheetState extends State<GifPickerSheet> {
                         height: 42,
                         color: colorScheme.surfaceContainerHighest
                             .withValues(alpha: 0.4),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                           color: colorScheme.outlineVariant
                               .withValues(alpha: 0.3),
@@ -486,7 +486,7 @@ class _GifPickerSheetState extends State<GifPickerSheet> {
                       style: FilledButton.styleFrom(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                         ),
                       ),
                       child: AnymeXText(context.l10n.insert),

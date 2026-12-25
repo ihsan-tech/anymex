@@ -94,7 +94,7 @@ class NovelStats extends StatelessWidget {
                 fontSize: FontSize(14.0),
                 color: context.colors.onSurface.opaque(0.9),
               ),
-              "b": Style(fontWeight: FontWeight.bold),
+              "b": Style(fontWeight: FontWeight.w600),
               "i": Style(fontStyle: FontStyle.italic),
             },
           ),

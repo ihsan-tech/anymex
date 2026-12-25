@@ -35,7 +35,7 @@ class OtherFeaturesPage extends StatelessWidget {
                     AnymeXText(
                       context.l10n.anime,
                       style: theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: colorScheme.onSurface,
                       ),
                     ),
@@ -93,7 +93,7 @@ class OtherFeaturesPage extends StatelessWidget {
                     AnymeXText(
                       context.l10n.manga,
                       style: theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: colorScheme.onSurface,
                       ),
                     ),
@@ -157,7 +157,7 @@ class _FeatureCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: cs.surfaceContainerHighest.withOpacity(0.3),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: cs.outline.withOpacity(0.12),
           width: 1,
@@ -165,10 +165,10 @@ class _FeatureCard extends StatelessWidget {
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           child: Container(
             padding: EdgeInsets.all(isFullWidth ? 20 : 16),
             child: Column(
@@ -179,7 +179,7 @@ class _FeatureCard extends StatelessWidget {
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: effectiveAccent.withOpacity(0.12),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(
                     icon,
@@ -191,7 +191,7 @@ class _FeatureCard extends StatelessWidget {
                 AnymeXText(
                   title,
                   style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     color: cs.onSurface,
                   ),
                 ),

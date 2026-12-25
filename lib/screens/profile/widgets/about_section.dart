@@ -69,7 +69,7 @@ class AboutSection extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: context.theme.colorScheme.surfaceContainerLow.withOpacity(0.35),
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color:
                     context.theme.colorScheme.outlineVariant.withOpacity(0.3),

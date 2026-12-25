@@ -372,7 +372,7 @@ class _AnymexDropdownState extends State<AnymeXDropdown>
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.surfaceContainer.opaque(0.3),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: _isOpen
                   ? context.colors.primary

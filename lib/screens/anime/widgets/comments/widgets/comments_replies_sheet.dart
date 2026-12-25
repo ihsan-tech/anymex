@@ -461,10 +461,10 @@ class _CommentsRepliesSheetState extends State<CommentsRepliesSheet> {
       }
 
       card = AnymeXContainer(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(10),
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(10),
           image: DecorationImage(
             image: CachedNetworkImageProvider(nameplateImg),
             fit: BoxFit.cover,
@@ -589,7 +589,7 @@ class _CommentsRepliesSheetState extends State<CommentsRepliesSheet> {
                           padding: const EdgeInsets.all(12),
                           color: colorScheme.surfaceContainerHighest
                               .withValues(alpha: 0.2),
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: colorScheme.outlineVariant
                                 .withValues(alpha: 0.15),
@@ -611,7 +611,7 @@ class _CommentsRepliesSheetState extends State<CommentsRepliesSheet> {
                                     size: 10,
                                     color: colorScheme.primary,
                                     style: const TextStyle(
-                                      fontWeight: FontWeight.w800,
+                                      fontWeight: FontWeight.w600,
                                       letterSpacing: 0.5,
                                     ),
                                     maxLines: null,
@@ -694,7 +694,7 @@ class _CommentsRepliesSheetState extends State<CommentsRepliesSheet> {
                         decoration: BoxDecoration(
                           color: colorScheme.surfaceContainerHighest
                               .opaque(0.2, iReallyMeanIt: true),
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: colorScheme.onSurface
                                 .opaque(0.08, iReallyMeanIt: true),

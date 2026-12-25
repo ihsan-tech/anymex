@@ -353,7 +353,7 @@ class _CommentSectionState extends State<CommentSection>
         margin: const EdgeInsets.fromLTRB(16, 10, 16, 0),
         decoration: BoxDecoration(
           color: colorScheme.surfaceContainer.opaque(0.35, iReallyMeanIt: true),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: colorScheme.onSurface.opaque(0.08, iReallyMeanIt: true),
             width: 1,
@@ -377,7 +377,7 @@ class _CommentSectionState extends State<CommentSection>
                   decoration: BoxDecoration(
                     color: colorScheme.surfaceContainerHighest
                         .opaque(0.2, iReallyMeanIt: true),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: colorScheme.onSurface
                           .opaque(0.08, iReallyMeanIt: true),
@@ -415,7 +415,7 @@ class _CommentSectionState extends State<CommentSection>
           decoration: BoxDecoration(
             color: colorScheme.surfaceContainerHighest
                 .opaque(0.2, iReallyMeanIt: true),
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
             border: Border(
               bottom: BorderSide(
                 color: colorScheme.onSurface.opaque(0.06, iReallyMeanIt: true),
@@ -707,7 +707,7 @@ class _CommentSectionState extends State<CommentSection>
                     size: 13,
                     style: TextStyle(
                       fontWeight:
-                          isSelected ? FontWeight.w700 : FontWeight.w500,
+                          isSelected ? FontWeight.w600 : FontWeight.w500,
                     ),
                     maxLines: null,
                   ),
@@ -732,19 +732,19 @@ class _CommentSectionState extends State<CommentSection>
               filled: true,
               fillColor: colorScheme.surfaceContainerHighest.opaque(0.15),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide(
                   color: colorScheme.outlineVariant.opaque(0.3),
                 ),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide(
                   color: colorScheme.outlineVariant.opaque(0.3),
                 ),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide(
                   color: colorScheme.primary.opaque(0.5),
                   width: 1.5,
@@ -822,7 +822,7 @@ class _CommentSectionState extends State<CommentSection>
                 'No comments yet',
                 style: theme.textTheme.titleLarge?.copyWith(
                   color: colorScheme.onSurface,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                 ),
                 maxLines: null,
               ),
@@ -1020,7 +1020,7 @@ class _CommentSectionState extends State<CommentSection>
                     'Notification Target',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: colorScheme.primary,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       fontSize: 12,
                     ),
                     maxLines: null,
@@ -1046,7 +1046,7 @@ class _CommentSectionState extends State<CommentSection>
                     'Pinned',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: colorScheme.primary,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       fontSize: 12,
                     ),
                     maxLines: null,
@@ -1085,7 +1085,7 @@ class _CommentSectionState extends State<CommentSection>
                       'Notification Target',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: colorScheme.primary,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         fontSize: 12,
                       ),
                       maxLines: null,
@@ -1112,7 +1112,7 @@ class _CommentSectionState extends State<CommentSection>
                       'Pinned',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: colorScheme.primary,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         fontSize: 12,
                       ),
                       maxLines: null,
@@ -1613,7 +1613,7 @@ class _CommentSectionState extends State<CommentSection>
                 margin: const EdgeInsets.only(left: 16, right: 16),
                 padding: const EdgeInsets.all(12),
                 color: colorScheme.surfaceContainerLowest.opaque(0.5),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(10),
                 border: Border.all(
                   color: colorScheme.primary.opaque(0.3, iReallyMeanIt: true),
                   width: 1.5,
@@ -1665,19 +1665,19 @@ class _CommentSectionState extends State<CommentSection>
                           fontSize: 14,
                         ),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           borderSide: BorderSide(
                             color: colorScheme.outlineVariant.opaque(0.3),
                           ),
                         ),
                         enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           borderSide: BorderSide(
                             color: colorScheme.outlineVariant.opaque(0.3),
                           ),
                         ),
                         focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           borderSide: BorderSide(
                             color: colorScheme.primary.opaque(0.5),
                             width: 1.5,
@@ -2028,10 +2028,10 @@ class _CommentSectionState extends State<CommentSection>
 
       return AnymeXContainer(
         margin: const EdgeInsets.symmetric(vertical: 4),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(10),
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(10),
           image: DecorationImage(
             image: CachedNetworkImageProvider(nameplateImg),
             fit: BoxFit.cover,
@@ -2157,7 +2157,7 @@ class _CommentSectionState extends State<CommentSection>
           child: Padding(
             padding: const EdgeInsets.fromLTRB(14, 0, 14, 16),
             child: AnymeXContainer(
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(10),
               color: colorScheme.surfaceContainerHigh,
               border: Border.all(
                 color: colorScheme.outlineVariant.withValues(alpha: 0.2),
@@ -2477,7 +2477,7 @@ class _CommentSectionState extends State<CommentSection>
         backgroundColor: Colors.transparent,
         insetPadding: const EdgeInsets.symmetric(horizontal: 24),
         child: AnymeXContainer(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(10),
           color: colorScheme.surfaceContainerHigh,
           border: Border.all(
             color: colorScheme.outlineVariant.withOpacity(0.2),
@@ -2542,7 +2542,7 @@ class _CommentSectionState extends State<CommentSection>
                     },
                     style: FilledButton.styleFrom(
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                     ),
                     child: AnymeXText(context.l10n.actionSave, maxLines: null),
@@ -2565,7 +2565,7 @@ class _CommentSectionState extends State<CommentSection>
         backgroundColor: Colors.transparent,
         insetPadding: const EdgeInsets.symmetric(horizontal: 24),
         child: AnymeXContainer(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(10),
           color: colorScheme.surfaceContainerHigh,
           border: Border.all(
             color: colorScheme.outlineVariant.withOpacity(0.2),
@@ -2624,7 +2624,7 @@ class _CommentSectionState extends State<CommentSection>
                       backgroundColor: colorScheme.error,
                       foregroundColor: colorScheme.onError,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                     ),
                     child:
@@ -2651,7 +2651,7 @@ class _CommentSectionState extends State<CommentSection>
         backgroundColor: Colors.transparent,
         insetPadding: const EdgeInsets.symmetric(horizontal: 24),
         child: AnymeXContainer(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(10),
           color: colorScheme.surfaceContainerHigh,
           border: Border.all(
             color: colorScheme.outlineVariant.withOpacity(0.2),
@@ -2764,7 +2764,7 @@ class _CommentSectionState extends State<CommentSection>
                       backgroundColor: colorScheme.error,
                       foregroundColor: colorScheme.onError,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                     ),
                     child: AnymeXText(context.l10n.report, maxLines: null),
@@ -2804,7 +2804,7 @@ class _CommentSectionState extends State<CommentSection>
               AnymeXText(
                 'Moderate Comment',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                     ),
                 maxLines: null,
               ),
@@ -2812,7 +2812,7 @@ class _CommentSectionState extends State<CommentSection>
               AnymeXContainer(
                 padding: const EdgeInsets.all(12),
                 color: colorScheme.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
                 child: AnymeXText(
                   '"${comment.commentText}"',
                   maxLines: 3,
@@ -2926,7 +2926,7 @@ class _CommentSectionState extends State<CommentSection>
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(10),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
         child: Row(
@@ -3063,7 +3063,7 @@ class _CommentSectionState extends State<CommentSection>
                                 style: Theme.of(context)
                                     .textTheme
                                     .titleMedium
-                                    ?.copyWith(fontWeight: FontWeight.w700),
+                                    ?.copyWith(fontWeight: FontWeight.w600),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -3094,7 +3094,7 @@ class _CommentSectionState extends State<CommentSection>
               AnymeXText(
                 'User Actions',
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       color: colorScheme.onSurfaceVariant,
                     ),
                 maxLines: null,
@@ -3147,7 +3147,7 @@ class _CommentSectionState extends State<CommentSection>
                 child: AnymeXText(
                   'Restore Actions',
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         color: Colors.teal,
                       ),
                   maxLines: null,
@@ -3180,7 +3180,7 @@ class _CommentSectionState extends State<CommentSection>
                 child: AnymeXText(
                   'Info',
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         color: colorScheme.onSurfaceVariant,
                       ),
                   maxLines: null,
@@ -3320,7 +3320,7 @@ class _CommentSectionState extends State<CommentSection>
                           style: Theme.of(context)
                               .textTheme
                               .titleMedium
-                              ?.copyWith(fontWeight: FontWeight.w700),
+                              ?.copyWith(fontWeight: FontWeight.w600),
                           maxLines: null,
                         ),
                         const SizedBox(height: 4),
@@ -3442,7 +3442,7 @@ class _CommentSectionState extends State<CommentSection>
                           style: Theme.of(context)
                               .textTheme
                               .titleSmall
-                              ?.copyWith(fontWeight: FontWeight.w700),
+                              ?.copyWith(fontWeight: FontWeight.w600),
                           maxLines: null,
                         ),
                       ),
@@ -3963,7 +3963,7 @@ Widget _buildUserProfileSheet(
                     child: AnymeXText(
                       username,
                       style: theme.textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                       ),
                       overflow: TextOverflow.ellipsis,
                       maxLines: null,

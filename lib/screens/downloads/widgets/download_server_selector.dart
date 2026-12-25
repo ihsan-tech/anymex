@@ -420,7 +420,7 @@ class _DownloadServerSelectorState extends State<DownloadServerSelector> {
                                 color: isSelected
                                     ? theme.primaryContainer.opaque(0.35)
                                     : theme.surfaceContainer.opaque(0.3),
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
                                   color: isSelected
                                       ? theme.primary.opaque(0.5)
@@ -699,7 +699,7 @@ class _DownloadServerSelectorState extends State<DownloadServerSelector> {
                       video.quality ?? context.l10n.serverTracks,
                       style: TextStyle(
                         fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: theme.onSurface,
                       ),
                     ),
@@ -720,7 +720,7 @@ class _DownloadServerSelectorState extends State<DownloadServerSelector> {
                       AnymeXText(
                         context.l10n.subtitlesCount(subtitles.length),
                         style: TextStyle(
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           fontSize: 14,
                           color: theme.primary,
                         ),
@@ -761,7 +761,7 @@ class _DownloadServerSelectorState extends State<DownloadServerSelector> {
                       AnymeXText(
                         context.l10n.audioTracksCount(audios.length),
                         style: TextStyle(
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           fontSize: 14,
                           color: theme.primary,
                         ),

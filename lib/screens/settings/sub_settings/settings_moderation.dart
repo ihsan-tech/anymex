@@ -342,7 +342,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
                         _searchResults = [];
                       });
                     },
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 150),
                       padding: const EdgeInsets.symmetric(vertical: 12),
@@ -350,7 +350,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
                         color: _searchMode == 0
                             ? colorScheme.primary
                             : colorScheme.surface,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                           color: _searchMode == 0
                               ? colorScheme.primary
@@ -386,7 +386,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
                         _searchResults = [];
                       });
                     },
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 150),
                       padding: const EdgeInsets.symmetric(vertical: 12),
@@ -394,7 +394,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
                         color: _searchMode == 1
                             ? colorScheme.primary
                             : colorScheme.surface,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                           color: _searchMode == 1
                               ? colorScheme.primary
@@ -435,7 +435,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
                   child: Material(
                     color: Colors.transparent,
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       onTap: () {
                         setState(() => _selectedClientType = ct.$1);
                         if (_searchMode == 1 &&
@@ -452,7 +452,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
                               ? colorScheme.primary.withValues(alpha: 0.1)
                               : colorScheme.surfaceContainer
                                   .withValues(alpha: 0.5),
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: isSelected
                                 ? colorScheme.primary
@@ -544,15 +544,15 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
               filled: true,
               fillColor: colorScheme.surfaceContainerLow,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide(color: colorScheme.outlineVariant),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide(color: colorScheme.outlineVariant),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
               ),
               contentPadding:
@@ -669,7 +669,7 @@ class _UserSearchSheetState extends State<_UserSearchSheet> {
                               ),
                             );
                           },
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           child: AnymeXContainer(
                             padding: const EdgeInsets.all(12),
                             color: colorScheme.surfaceContainer
@@ -825,7 +825,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                       Text(
                         context.l10n.noPendingReports,
                         style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -897,7 +897,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                     );
                   }
                 : null,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
               child: Row(
@@ -915,7 +915,7 @@ class _ReportsQueuePageState extends State<ReportsQueuePage> {
                         Text(
                           authorName,
                           style: theme.textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                         if (mediaTitle.isNotEmpty)
@@ -1468,7 +1468,7 @@ class _UserListPageState extends State<UserListPage> {
                       Text(
                         context.l10n.noUsersFound,
                         style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -1654,7 +1654,7 @@ class _UserListPageState extends State<UserListPage> {
             ),
           );
         },
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         child: AnymeXCard(
           padding: const EdgeInsets.all(12),
           child: Row(
@@ -1675,7 +1675,7 @@ class _UserListPageState extends State<UserListPage> {
                           child: Text(
                             username,
                             style: theme.textTheme.bodyMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w600,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -1891,7 +1891,7 @@ class _UserManagementPageState extends State<UserManagementPage> {
                                     userInfo?['username']?.toString() ??
                                         'Unknown',
                                     style: theme.textTheme.titleLarge?.copyWith(
-                                      fontWeight: FontWeight.bold,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                   ),
                                   const SizedBox(height: 6),
@@ -1929,7 +1929,7 @@ class _UserManagementPageState extends State<UserManagementPage> {
                                                     .toUpperCase(),
                                                 style: TextStyle(
                                                   color: colorScheme.primary,
-                                                  fontWeight: FontWeight.bold,
+                                                  fontWeight: FontWeight.w600,
                                                   fontSize: 12,
                                                 ),
                                               ),
@@ -1978,7 +1978,7 @@ class _UserManagementPageState extends State<UserManagementPage> {
                             Text(
                               context.l10n.changeRole,
                               style: theme.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w600,
                                 color: colorScheme.onSurfaceVariant,
                               ),
                             ),
@@ -2045,7 +2045,7 @@ class _UserManagementPageState extends State<UserManagementPage> {
                             Text(
                               context.l10n.moderationActions,
                               style: theme.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w600,
                                 color: colorScheme.onSurfaceVariant,
                               ),
                             ),
@@ -2237,7 +2237,7 @@ class _UserManagementPageState extends State<UserManagementPage> {
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(10),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Row(

@@ -94,7 +94,7 @@ class _AboutPageState extends State<AboutPage> {
                               decoration: BoxDecoration(
                                 color: theme.colorScheme.surfaceContainer
                                     .opaque(0.5),
-                                borderRadius: BorderRadius.circular(16),
+                                borderRadius: BorderRadius.circular(10),
                                 boxShadow: [
                                   BoxShadow(
                                     color: Colors.black
@@ -368,7 +368,7 @@ class _ForksPage extends StatelessWidget {
                   margin: const EdgeInsets.only(bottom: 12),
                   decoration: BoxDecoration(
                     color: theme.colorScheme.surfaceContainer.opaque(0.5),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: colors.outlineVariant.withOpacity(0.35),
                       width: 1,

@@ -112,7 +112,7 @@ class _GitHubRepoDialogState extends State<GitHubRepoDialog> {
       child: Container(
         decoration: BoxDecoration(
           color: colorScheme.surface,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           boxShadow: [
             BoxShadow(
               color: colorScheme.shadow.opaque(0.15),
@@ -131,8 +131,8 @@ class _GitHubRepoDialogState extends State<GitHubRepoDialog> {
               decoration: BoxDecoration(
                 color: colorScheme.surfaceContainer.opaque(0.3),
                 borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(16),
-                  topRight: Radius.circular(16),
+                  topLeft: Radius.circular(10),
+                  topRight: Radius.circular(10),
                 ),
               ),
               child: Row(
@@ -191,7 +191,7 @@ class _GitHubRepoDialogState extends State<GitHubRepoDialog> {
                   const SizedBox(height: 8),
                   Container(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color: _errorMessage != null
                             ? colorScheme.error
@@ -201,7 +201,7 @@ class _GitHubRepoDialogState extends State<GitHubRepoDialog> {
                       color: colorScheme.surfaceContainerLowest,
                     ),
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       child: TextField(
                         controller: _controller,
                         focusNode: _focusNode,

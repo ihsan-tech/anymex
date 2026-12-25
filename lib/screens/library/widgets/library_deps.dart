@@ -250,7 +250,7 @@ class ChipTabs extends StatelessWidget {
         decoration: BoxDecoration(
           color:
               colors.surfaceContainerHighest.opaque(0.3, iReallyMeanIt: true),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: colors.onSurface.opaque(0.08, iReallyMeanIt: true),
             width: 0.5,

@@ -302,7 +302,7 @@ class _ExtensionListTileWidgetState extends State<ExtensionListTileWidget> {
                 children: [
                   Container(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(10),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withOpacity(0.10),
@@ -312,7 +312,7 @@ class _ExtensionListTileWidgetState extends State<ExtensionListTileWidget> {
                       ],
                     ),
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(10),
                       child: Container(
                         color: theme.surfaceContainerHighest.withOpacity(0.55),
                         child: buildMainIcon(),
@@ -537,7 +537,7 @@ class _ExtensionListTileWidgetState extends State<ExtensionListTileWidget> {
           iconSize: 17,
           onTap: () => _onActionTap(false),
           borderRadius: BorderRadius.horizontal(
-            left: const Radius.circular(16),
+            left: const Radius.circular(10),
             right: Radius.circular(hasSettings ? 5 : 16),
           ),
         ),
@@ -551,7 +551,7 @@ class _ExtensionListTileWidgetState extends State<ExtensionListTileWidget> {
             onTap: _handleOpenSettings,
             borderRadius: const BorderRadius.horizontal(
               left: Radius.circular(5),
-              right: Radius.circular(16),
+              right: Radius.circular(10),
             ),
           ),
         ],

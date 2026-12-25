@@ -180,7 +180,7 @@ class _SourcePopupContentState extends State<_SourcePopupContent> {
     final isTesting = _isTestingAll.value;
     return Material(
       color: cs.surfaceContainerHigh,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(10),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: isTesting ? null : () => _testAllServers(servers),
@@ -248,7 +248,7 @@ class _SourcePopupContentState extends State<_SourcePopupContent> {
               'Testing',
               style: theme.textTheme.labelSmall?.copyWith(
                 color: cs.primary,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ],
@@ -273,7 +273,7 @@ class _SourcePopupContentState extends State<_SourcePopupContent> {
           '${ms}ms',
           style: theme.textTheme.labelSmall?.copyWith(
             color: badgeColor,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             fontFeatures: const [FontFeature.tabularFigures()],
           ),
         ),
@@ -292,7 +292,7 @@ class _SourcePopupContentState extends State<_SourcePopupContent> {
         errorLabel,
         style: theme.textTheme.labelSmall?.copyWith(
           color: cs.error,
-          fontWeight: FontWeight.w700,
+          fontWeight: FontWeight.w600,
         ),
       ),
     );

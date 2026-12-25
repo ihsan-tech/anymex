@@ -209,7 +209,7 @@ class _UserProfileHeaderState extends State<UserProfileHeader> {
                                       style: TextStyle(
                                         fontSize: 28,
                                         fontFamily: 'GoogleSans',
-                                        fontWeight: FontWeight.w800,
+                                        fontWeight: FontWeight.w600,
                                         letterSpacing: -0.5,
                                         color:
                                             context.theme.colorScheme.onSurface,
@@ -427,7 +427,7 @@ class _UserProfileHeaderState extends State<UserProfileHeader> {
                                             style: TextStyle(
                                               fontSize: 18,
                                               fontFamily: 'GoogleSans',
-                                              fontWeight: FontWeight.bold,
+                                              fontWeight: FontWeight.w600,
                                               color: context
                                                   .theme.colorScheme.onSurface,
                                             ),
@@ -631,7 +631,7 @@ class _UserProfileHeaderState extends State<UserProfileHeader> {
                                           style: TextStyle(
                                             fontSize: 13,
                                             fontFamily: 'GoogleSans',
-                                            fontWeight: FontWeight.bold,
+                                            fontWeight: FontWeight.w600,
                                             color: _isFollowHovered
                                                 ? (widget.isFollowingUser ==
                                                         true

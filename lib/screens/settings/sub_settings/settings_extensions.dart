@@ -492,7 +492,7 @@ class _SettingsExtensionsState extends State<SettingsExtensions> {
           decoration: BoxDecoration(
             color:
                 colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(10),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -545,7 +545,7 @@ class _SettingsExtensionsState extends State<SettingsExtensions> {
           decoration: BoxDecoration(
             color:
                 colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(10),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -601,7 +601,7 @@ class _SettingsExtensionsState extends State<SettingsExtensions> {
           decoration: BoxDecoration(
             color:
                 colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(10),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -886,7 +886,7 @@ class _SettingsExtensionsState extends State<SettingsExtensions> {
             color: colors.surfaceContainerHighest
                 .opaque(0.65, iReallyMeanIt: true),
             borderRadius: const BorderRadius.horizontal(
-              left: Radius.circular(14),
+              left: Radius.circular(10),
               right: Radius.circular(4),
             ),
             clipBehavior: Clip.antiAlias,
@@ -910,7 +910,7 @@ class _SettingsExtensionsState extends State<SettingsExtensions> {
             color: colors.tertiary.opaque(0.22, iReallyMeanIt: true),
             borderRadius: const BorderRadius.horizontal(
               left: Radius.circular(4),
-              right: Radius.circular(14),
+              right: Radius.circular(10),
             ),
             clipBehavior: Clip.antiAlias,
             child: InkWell(

@@ -146,7 +146,7 @@ class MediaModeSelector extends StatelessWidget {
         return Container(
           width: 86,
           decoration: containerDecoration.copyWith(
-              borderRadius: BorderRadius.circular(16)),
+              borderRadius: BorderRadius.circular(10)),
           padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -162,7 +162,7 @@ class MediaModeSelector extends StatelessWidget {
                     color: isSelected
                         ? theme.colorScheme.primary
                         : Colors.transparent,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: _buildCustomPillItemContent(
                       theme, opt.key, isSelected),
@@ -210,7 +210,7 @@ class MediaModeSelector extends StatelessWidget {
                       color: isSelected
                           ? theme.colorScheme.primary
                           : Colors.transparent,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: GestureDetector(
                       onTap: () => onOptionSelected?.call(opt.value),
@@ -326,7 +326,7 @@ class MediaModeSelector extends StatelessWidget {
             curve: Curves.easeInOut,
             width: 86,
             decoration: containerDecoration.copyWith(
-                borderRadius: BorderRadius.circular(16)),
+                borderRadius: BorderRadius.circular(10)),
             padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
             child: AnimatedSize(
               duration: const Duration(milliseconds: 300),
@@ -353,7 +353,7 @@ class MediaModeSelector extends StatelessWidget {
                           color: isSelected
                               ? theme.colorScheme.primary
                               : Colors.transparent,
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                         ),
                         child: _buildPillItemContent(
                             theme, opt.key, opt.value, isSelected),
@@ -409,7 +409,7 @@ class MediaModeSelector extends StatelessWidget {
                               color: isSelected
                                   ? theme.colorScheme.primary
                                   : Colors.transparent,
-                              borderRadius: BorderRadius.circular(16),
+                              borderRadius: BorderRadius.circular(10),
                             ),
                             child: GestureDetector(
                               onTap: () => controller.mode = opt.value,
@@ -442,7 +442,7 @@ class MediaModeSelector extends StatelessWidget {
           curve: Curves.easeInOut,
           width: 86,
           decoration: containerDecoration.copyWith(
-              borderRadius: BorderRadius.circular(16)),
+              borderRadius: BorderRadius.circular(10)),
           padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
           child: AnimatedSize(
             duration: const Duration(milliseconds: 300),
@@ -469,7 +469,7 @@ class MediaModeSelector extends StatelessWidget {
                         color: isSelected
                             ? theme.colorScheme.primary
                             : Colors.transparent,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       child: _buildPillItemContent(
                           theme, opt.key, opt.value, isSelected),
@@ -524,7 +524,7 @@ class MediaModeSelector extends StatelessWidget {
                             color: isSelected
                                 ? theme.colorScheme.primary
                                 : Colors.transparent,
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(10),
                           ),
                           child: GestureDetector(
                             onTap: () => controller.mode = opt.value,
@@ -586,7 +586,7 @@ class MediaModeSelector extends StatelessWidget {
                         label,
                         style: TextStyle(
                           fontFamily: 'GoogleSans',
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           fontSize: 11,
                           color: theme.colorScheme.onPrimary,
                         ),
@@ -632,7 +632,7 @@ class MediaModeSelector extends StatelessWidget {
               text,
               style: TextStyle(
                 fontFamily: 'GoogleSans',
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
                 fontSize: 11,
                 color: theme.colorScheme.onPrimary,
               ),
@@ -711,7 +711,7 @@ class MediaModeSelector extends StatelessWidget {
                         label,
                         style: TextStyle(
                           fontFamily: 'GoogleSans',
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           fontSize: 11,
                           color: theme.colorScheme.onPrimary,
                         ),

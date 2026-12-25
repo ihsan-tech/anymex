@@ -230,7 +230,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
         height: 280,
         decoration: BoxDecoration(
           color: colorScheme.surfaceContainerLowest.withValues(alpha: 0.3),
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: colorScheme.outline.opaque(0.2),
             width: 2,
@@ -282,14 +282,14 @@ class _SauceFinderViewState extends State<SauceFinderView> {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colorScheme.outline.opaque(0.15),
           width: 1,
         ),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(10),
         child: Stack(
           children: [
             AspectRatio(
@@ -332,7 +332,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
           height: 56,
           decoration: BoxDecoration(
             color: colorScheme.primary,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             boxShadow: [
               BoxShadow(
                 color: colorScheme.primary.opaque(0.3),
@@ -390,7 +390,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
             color: Colors.transparent,
             child: InkWell(
               onTap: _clearSearch,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               child: Center(
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -489,7 +489,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
       padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(
         color: colorScheme.errorContainer.opaque(0.1),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colorScheme.error.opaque(0.2),
           width: 1,
@@ -541,7 +541,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
               color: Colors.transparent,
               child: InkWell(
                 onTap: _searchAnime,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(10),
                 child: Center(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -577,7 +577,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
       height: 300,
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainerLowest.withValues(alpha: 0.3),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -624,7 +624,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
       width: double.infinity,
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainerLowest.withValues(alpha: 0.3),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colorScheme.outline.opaque(0.1),
           width: 1,
@@ -634,7 +634,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ClipRRect(
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
             child: AspectRatio(
               aspectRatio: 16 / 9,
               child: AnymeXImage(
@@ -653,7 +653,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
                   _result!.name,
                   style: TextStyle(
                     fontSize: 20,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: colorScheme.onSurface,
                     letterSpacing: -0.3,
                     height: 1.2,
@@ -703,7 +703,7 @@ class _SauceFinderViewState extends State<SauceFinderView> {
                                 serviceType: ServicesType.anilist),
                             tag: ''));
                       },
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(10),
                       child: Center(
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,

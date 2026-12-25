@@ -755,7 +755,7 @@ class _AuthorAvatar extends StatelessWidget {
                     .toUpperCase(),
                 style: TextStyle(
                   fontSize: size * 0.52,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: Theme.of(context).colorScheme.onPrimaryContainer,
                 ),
               ),
@@ -897,7 +897,7 @@ class _SeeAllListTile extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 10),
         decoration: BoxDecoration(
           color: colors.surfaceContainer.opaque(0.4),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
           children: [
@@ -907,8 +907,8 @@ class _SeeAllListTile extends StatelessWidget {
               flightShuttleBuilder: AnymeXImage.heroFlightShuttleBuilder,
               child: ClipRRect(
                 borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(12),
-                  bottomLeft: Radius.circular(12),
+                  topLeft: Radius.circular(10),
+                  bottomLeft: Radius.circular(10),
                 ),
                 child: AnymeXImage(
                   imageUrl: item.media.poster,

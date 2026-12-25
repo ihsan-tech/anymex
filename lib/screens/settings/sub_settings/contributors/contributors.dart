@@ -403,7 +403,7 @@ class _ContributorsPageState extends State<ContributorsPage> {
               label,
               style: TextStyle(
                 fontSize: 18,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
                 color: colors.onSurface,
               ),
             ),
@@ -452,7 +452,7 @@ class _ContributorsPageState extends State<ContributorsPage> {
                   title,
                   style: TextStyle(
                     fontSize: 18,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: colors.onSurface,
                   ),
                 ),
@@ -597,7 +597,7 @@ class _ContributorsPageState extends State<ContributorsPage> {
                         contributor.displayName,
                         style: TextStyle(
                           fontSize: 14,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                           color: colors.onSurface,
                         ),
                         maxLines: 1,
@@ -682,12 +682,12 @@ class _ContributorsPageState extends State<ContributorsPage> {
         child: Material(
           color: Colors.transparent,
           child: InkWell(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(10),
             onTap: () => _openExternalLink(contributor.profileUrl),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(10),
                 color: colors.surfaceContainerLow.opaque(0.5),
                 border: Border.all(
                   color: colors.outlineVariant.withOpacity(0.35),
@@ -702,7 +702,7 @@ class _ContributorsPageState extends State<ContributorsPage> {
                       '#${index + 1}',
                       style: TextStyle(
                         fontSize: 11,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         color: index < 3
                             ? colors.primary
                             : colors.onSurface.opaque(0.7),
@@ -750,7 +750,7 @@ class _ContributorsPageState extends State<ContributorsPage> {
                         '${contributor.commitCount} commit${contributor.commitCount == 1 ? '' : 's'}',
                         style: TextStyle(
                           fontSize: 11,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                           color: colors.onSecondaryContainer,
                         ),
                       ),
@@ -769,7 +769,7 @@ class _ContributorsPageState extends State<ContributorsPage> {
                         context.l10n.prsCount(contributor.prCount),
                         style: TextStyle(
                           fontSize: 11,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                           color: colors.primary,
                         ),
                       ),
@@ -788,7 +788,7 @@ class _ContributorsPageState extends State<ContributorsPage> {
                         _localizedRole(context, contributor.roleTitle),
                         style: TextStyle(
                           fontSize: 11,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                           color: colors.primary,
                         ),
                       ),
@@ -828,13 +828,13 @@ class _ContributorsPageState extends State<ContributorsPage> {
                 child: Material(
                   color: Colors.transparent,
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(10),
                     onTap: () => _openExternalLink(member.profileUrl),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 10),
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(10),
                         color: colors.surfaceContainerLow.opaque(0.5),
                         border: Border.all(
                           color: colors.outlineVariant.withOpacity(0.35),

@@ -289,7 +289,7 @@ class _SettingsPlayerShadersState extends State<SettingsPlayerShaders> {
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
       decoration: BoxDecoration(
         color: cardBg,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colors.outlineVariant.withValues(alpha: 0.2),
         ),
@@ -343,7 +343,7 @@ class _SettingsPlayerShadersState extends State<SettingsPlayerShaders> {
                       return Container(
                         decoration: BoxDecoration(
                           color: cardBg,
-                          borderRadius: BorderRadius.circular(24),
+                          borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: colors.outlineVariant.withValues(alpha: 0.2),
                           ),
@@ -720,7 +720,7 @@ class _SettingsPlayerShadersState extends State<SettingsPlayerShaders> {
                                         decoration: BoxDecoration(
                                           color: p.c1,
                                           borderRadius:
-                                              BorderRadius.circular(12),
+                                              BorderRadius.circular(10),
                                         ),
                                       ),
                                     ),
@@ -731,7 +731,7 @@ class _SettingsPlayerShadersState extends State<SettingsPlayerShaders> {
                                         decoration: BoxDecoration(
                                           color: p.c2,
                                           borderRadius:
-                                              BorderRadius.circular(12),
+                                              BorderRadius.circular(10),
                                         ),
                                       ),
                                     ),

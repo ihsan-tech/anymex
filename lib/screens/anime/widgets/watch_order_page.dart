@@ -142,7 +142,7 @@ class _WatchOrderPageState extends State<WatchOrderPage> {
                   "$index",
                   style: TextStyle(
                     color: colorScheme.onPrimary,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     fontSize: 12,
                   ),
                 ),
@@ -190,7 +190,7 @@ class _WatchOrderPageState extends State<WatchOrderPage> {
       child: Container(
         decoration: BoxDecoration(
           color: colorScheme.surfaceContainer.opaque(0.5),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           border:
               Border.all(color: colorScheme.outlineVariant.opaque(0.2)),
         ),
@@ -301,7 +301,7 @@ class _WatchOrderPageState extends State<WatchOrderPage> {
           text.toUpperCase(),
           style: TextStyle(
             fontSize: 10,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
             color: color,
           ),
         ),

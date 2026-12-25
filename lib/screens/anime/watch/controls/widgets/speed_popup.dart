@@ -261,7 +261,7 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
                                 ? colors.primary
                                 : colors.surfaceContainerLowest
                                     .withValues(alpha: 0.5),
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(10),
                             border: Border.all(
                               color: isSel
                                   ? colors.primary
@@ -335,7 +335,7 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
           children: [
             InkWell(
               onTap: _restoreChips,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
               child: Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
@@ -343,7 +343,7 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
                 ),
                 decoration: BoxDecoration(
                   color: cs.surfaceContainerHighest.withValues(alpha: 0.45),
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(10),
                   border: Border.all(
                     color: cs.outlineVariant.withValues(alpha: 0.18),
                   ),
@@ -371,7 +371,7 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
             const SizedBox(width: 8),
             InkWell(
               onTap: _addChip,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
               child: Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,

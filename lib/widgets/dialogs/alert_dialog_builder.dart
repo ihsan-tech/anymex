@@ -115,7 +115,7 @@ class AlertDialogBuilder {
         return AlertDialog(
           title: _titleWidget ?? AnymeXText(_title ?? ''),
           titleTextStyle: TextStyle(
-              fontSize: 20, fontWeight: FontWeight.bold, color: theme.primary),
+              fontSize: 20, fontWeight: FontWeight.w600, color: theme.primary),
           content: StatefulBuilder(
               builder: (BuildContext context, StateSetter setState) =>
                   _buildContent(setState)),
@@ -183,7 +183,7 @@ class AlertDialogBuilder {
                     key: ValueKey(item),
                     title: AnymeXText(item,
                         style: const TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.bold)),
+                            fontSize: 16, fontWeight: FontWeight.w600)),
                     value: _checkedItems![index],
                     onChanged: (bool? value) {
                       setState(() {
@@ -215,7 +215,7 @@ class AlertDialogBuilder {
                     key: ValueKey(item),
                     title: AnymeXText(item,
                         style: const TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.bold)),
+                            fontSize: 16, fontWeight: FontWeight.w600)),
                   );
                 }).toList(),
               ),
@@ -228,7 +228,7 @@ class AlertDialogBuilder {
         (item) => RadioListTile<int>(
           title: AnymeXText(item,
               style:
-                  const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
           value: _items!.indexOf(item),
           groupValue: _selectedItemIndex,
           onChanged: (int? value) {
@@ -245,7 +245,7 @@ class AlertDialogBuilder {
           return CheckboxListTile(
             title: AnymeXText(item,
                 style:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
             value: _checkedItems![index],
             onChanged: (bool? value) {
               setState(() => _checkedItems![index] = value!);
@@ -300,7 +300,7 @@ class AlertDialogBuilder {
         child: AnymeXText(title,
             style: TextStyle(
                 fontSize: 16,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
                 color: theme.primary)),
       );
 

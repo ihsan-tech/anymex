@@ -201,10 +201,10 @@ class _TapZoneSettingsScreenState extends State<TapZoneSettingsScreen> {
               child: Container(
                 decoration: BoxDecoration(
                   border: Border.all(color: Colors.grey.withOpacity(0.3)),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   child: VisualZoneEditor(
                     layout: layout,
                     onUpdate: onSave,
@@ -243,7 +243,7 @@ class VisualZoneEditor extends StatelessWidget {
           margin: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: theme.colorScheme.surfaceContainer,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: theme.colorScheme.primary.withOpacity(0.2),
               width: 1,
@@ -272,7 +272,7 @@ class VisualZoneEditor extends StatelessWidget {
                     AnymeXText(
                       context.l10n.tapAction,
                       style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: theme.colorScheme.onSurface,
                       ),
                     ),

@@ -144,19 +144,19 @@ class BottomControls extends StatelessWidget {
           : 0.0;
 
       return Material(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         color: Colors.transparent,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap:
               controller.isLocked.value ? null : controller.performSkipAction,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           child: Container(
             decoration: BoxDecoration(
               color: isDark
                   ? theme.colorScheme.surfaceContainer.withValues(alpha: 0.6)
                   : theme.colorScheme.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: isDark
                     ? theme.colorScheme.outline
@@ -276,7 +276,7 @@ class BottomControls extends StatelessWidget {
               color: isDark
                   ? theme.colorScheme.surfaceVariant.opaque(0.2)
                   : theme.colorScheme.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: isDark
                     ? theme.colorScheme.outline.opaque(0.15)

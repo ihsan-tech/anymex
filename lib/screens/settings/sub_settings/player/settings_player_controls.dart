@@ -350,7 +350,7 @@ class _SettingsPlayerControlsState extends State<SettingsPlayerControls> {
               AspectRatio(
                 aspectRatio: 16 / 9,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(10),
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
@@ -932,7 +932,7 @@ class _SettingsPlayerControlsState extends State<SettingsPlayerControls> {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: colorScheme.primaryContainer.opaque(0.18, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colorScheme.primary.opaque(0.4, iReallyMeanIt: true),
         ),

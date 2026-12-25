@@ -45,12 +45,12 @@ class AnymeXDecoratedAvatar extends StatelessWidget {
       // carried the radius while the outer ClipRRect stayed square (0),
       // so rectangle avatars painted square corners.
       borderRadius:
-          isCircle ? null : (borderRadius ?? BorderRadius.circular(12)),
+          isCircle ? null : (borderRadius ?? BorderRadius.circular(10)),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         shape: isCircle ? BoxShape.circle : BoxShape.rectangle,
         borderRadius:
-            isCircle ? null : (borderRadius ?? BorderRadius.circular(12)),
+            isCircle ? null : (borderRadius ?? BorderRadius.circular(10)),
         // When a frame is equipped the frame itself is the border —
         // painting our own 1px ring + bg underneath is what peeked
         // through as a "second border".
@@ -97,7 +97,7 @@ class AnymeXDecoratedAvatar extends StatelessWidget {
                     ),
             )
           : ClipRRect(
-              borderRadius: borderRadius ?? BorderRadius.circular(12),
+              borderRadius: borderRadius ?? BorderRadius.circular(10),
               child: hasAvatar
                   ? AnymeXImage(
                       imageUrl: avatarUrl!,
@@ -134,7 +134,7 @@ class AnymeXDecoratedAvatar extends StatelessWidget {
       // stick out past the rounded avatar. Circle frames stay unclipped.
       if (!isCircle) {
         frame = ClipRRect(
-          borderRadius: borderRadius ?? BorderRadius.circular(12),
+          borderRadius: borderRadius ?? BorderRadius.circular(10),
           child: frame,
         );
       }

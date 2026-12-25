@@ -242,7 +242,7 @@ class _SettingsExtensionManagerState extends State<SettingsExtensionManager> {
                             .opaque(0.35, iReallyMeanIt: true)
                         : theme.colorScheme.surfaceContainer
                             .opaque(0.3, iReallyMeanIt: true),
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: isCurrent
                           ? theme.colorScheme.primary
@@ -287,7 +287,7 @@ class _SettingsExtensionManagerState extends State<SettingsExtensionManager> {
                                 fontFamily: 'GoogleSans',
                                 fontSize: 14,
                                 fontWeight: isCurrent
-                                    ? FontWeight.bold
+                                    ? FontWeight.w600
                                     : FontWeight.normal,
                                 color: theme.colorScheme.onSurface,
                               ),
@@ -540,7 +540,7 @@ class _SettingsExtensionManagerState extends State<SettingsExtensionManager> {
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           color: colors.surfaceContainer.withValues(alpha: 0.4),
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(10),
           border:
               Border.all(color: colors.outlineVariant.withValues(alpha: 0.5)),
         ),
@@ -554,7 +554,7 @@ class _SettingsExtensionManagerState extends State<SettingsExtensionManager> {
                   height: 42,
                   decoration: BoxDecoration(
                     color: cardColor,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: isBusy
                       ? Padding(
@@ -583,7 +583,7 @@ class _SettingsExtensionManagerState extends State<SettingsExtensionManager> {
                         statusTitle,
                         style: TextStyle(
                           fontSize: 16,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                           color: colors.onSurface,
                         ),
                       ),

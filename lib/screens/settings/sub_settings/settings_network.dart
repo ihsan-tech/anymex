@@ -193,7 +193,7 @@ class _SettingsNetworkState extends State<SettingsNetwork> {
     return Container(
       decoration: BoxDecoration(
         color: colors.surfaceContainer.opaque(0.55),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colors.onSurface.opaque(0.08, iReallyMeanIt: true),
           width: 0.8,

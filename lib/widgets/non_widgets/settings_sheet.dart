@@ -341,10 +341,10 @@ class SettingsSheet extends StatelessWidget {
                 }
                 final notifRadius = canAuth
                     ? const BorderRadius.horizontal(
-                        left: Radius.circular(16),
+                        left: Radius.circular(10),
                         right: Radius.circular(6),
                       )
-                    : BorderRadius.circular(16);
+                    : BorderRadius.circular(10);
                 return Stack(
                   clipBehavior: Clip.none,
                   children: [
@@ -398,7 +398,7 @@ class SettingsSheet extends StatelessWidget {
                               style: TextStyle(
                                 color: colors.onError,
                                 fontSize: 9,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w600,
                                 height: 1.2,
                               ),
                               textAlign: TextAlign.center,
@@ -420,7 +420,7 @@ class SettingsSheet extends StatelessWidget {
                         : colors.primaryContainer,
                     borderRadius: const BorderRadius.horizontal(
                       left: Radius.circular(6),
-                      right: Radius.circular(16),
+                      right: Radius.circular(10),
                     ),
                     clipBehavior: Clip.antiAlias,
                     child: InkWell(
@@ -434,7 +434,7 @@ class SettingsSheet extends StatelessWidget {
                       },
                       borderRadius: const BorderRadius.horizontal(
                         left: Radius.circular(6),
-                        right: Radius.circular(16),
+                        right: Radius.circular(10),
                       ),
                       child: SizedBox(
                         width: 38,

@@ -245,7 +245,7 @@ class FavoritesSection extends StatelessWidget {
             Hero(
               tag: mediaTag,
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
                 child: item.cover != null
                     ? CachedNetworkImage(
                         imageUrl: item.cover!,

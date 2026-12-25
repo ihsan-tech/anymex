@@ -331,28 +331,28 @@ class AnymeXTileBuilder<T> extends StatelessWidget {
           BorderRadius radius;
           if (isModern) {
             if (totalCount == 1) {
-              radius = BorderRadius.circular(18.0);
+              radius = BorderRadius.circular(10);
             } else if (index == 0) {
               radius = const BorderRadius.vertical(
-                top: Radius.circular(18.0),
+                top: Radius.circular(10),
                 bottom: Radius.circular(4.0),
               );
             } else if (index == totalCount - 1) {
               radius = const BorderRadius.vertical(
                 top: Radius.circular(4.0),
-                bottom: Radius.circular(18.0),
+                bottom: Radius.circular(10),
               );
             } else {
               radius = BorderRadius.circular(4.0);
             }
           } else {
             if (totalCount == 1) {
-              radius = BorderRadius.circular(18.0);
+              radius = BorderRadius.circular(10);
             } else if (index == 0) {
-              radius = const BorderRadius.vertical(top: Radius.circular(18.0));
+              radius = const BorderRadius.vertical(top: Radius.circular(10));
             } else if (index == totalCount - 1) {
               radius =
-                  const BorderRadius.vertical(bottom: Radius.circular(18.0));
+                  const BorderRadius.vertical(bottom: Radius.circular(10));
             } else {
               radius = BorderRadius.zero;
             }
@@ -461,7 +461,7 @@ class AnymeXTileBuilder<T> extends StatelessWidget {
       return Material(
         color: colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18.0),
+          borderRadius: BorderRadius.circular(10),
           side: BorderSide(
             color: colors.onSurface.opaque(0.08, iReallyMeanIt: true),
             width: 0.8,

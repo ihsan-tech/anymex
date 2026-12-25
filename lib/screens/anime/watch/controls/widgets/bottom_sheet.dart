@@ -129,8 +129,8 @@ class _DynamicBottomSheetState extends State<DynamicBottomSheet>
                         color: context.theme.colorScheme.surfaceContainer
                             .withValues(alpha: 0.82),
                         borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(24),
-                          topRight: Radius.circular(24),
+                          topLeft: Radius.circular(10),
+                          topRight: Radius.circular(10),
                         ),
                         border: Border.all(
                           color: context.theme.colorScheme.outlineVariant
@@ -148,8 +148,8 @@ class _DynamicBottomSheetState extends State<DynamicBottomSheet>
                       ),
                       child: ClipRRect(
                         borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(24),
-                          topRight: Radius.circular(24),
+                          topLeft: Radius.circular(10),
+                          topRight: Radius.circular(10),
                         ),
                         child: AnimatedBuilder(
                           animation: _slideController,
@@ -192,7 +192,7 @@ class _DynamicBottomSheetState extends State<DynamicBottomSheet>
                                               .theme.textTheme.titleLarge
                                               ?.copyWith(
                                             fontFamily: 'GoogleSans',
-                                            fontWeight: FontWeight.bold,
+                                            fontWeight: FontWeight.w600,
                                             fontSize: 22,
                                             color: context
                                                 .theme.colorScheme.onSurface,
@@ -208,7 +208,7 @@ class _DynamicBottomSheetState extends State<DynamicBottomSheet>
                                               .surfaceContainerHigh,
                                           shape: RoundedRectangleBorder(
                                             borderRadius:
-                                                BorderRadius.circular(12),
+                                                BorderRadius.circular(10),
                                           ),
                                         ),
                                         icon: Icon(
@@ -358,7 +358,7 @@ class _BottomSheetListItemState extends State<_BottomSheetListItem>
                             ? context.theme.colorScheme.primary
                                 .opaque(0.08, iReallyMeanIt: true)
                             : Colors.transparent),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: widget.isSelected
                           ? context.theme.colorScheme.primary

@@ -230,7 +230,7 @@ class _TrackSheetState extends State<_TrackSheet> {
                           style: TextStyle(
                             color: theme.onSurface,
                             fontSize: 16,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                         AnymeXText(
@@ -287,7 +287,7 @@ class _TrackSheetState extends State<_TrackSheet> {
               style: TextStyle(
                 color: theme.onSurface.withOpacity(0.5),
                 fontSize: 11,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
                 letterSpacing: 0.4,
               ),
             ),
@@ -331,7 +331,7 @@ class _TrackSheetState extends State<_TrackSheet> {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: theme.surfaceContainer.withOpacity(0.3),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: bound
               ? Color(tracker.color).withOpacity(0.4)
@@ -354,7 +354,7 @@ class _TrackSheetState extends State<_TrackSheet> {
                   child: AnymeXText(
                     tracker.label.substring(0, 1),
                     style: const TextStyle(
-                        color: Colors.white, fontWeight: FontWeight.w800),
+                        color: Colors.white, fontWeight: FontWeight.w600),
                   ),
                 ),
               ),
@@ -375,7 +375,7 @@ class _TrackSheetState extends State<_TrackSheet> {
                               style: TextStyle(
                                 color: theme.onSurface,
                                 fontSize: 14,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                             const SizedBox(width: 6),
@@ -403,7 +403,7 @@ class _TrackSheetState extends State<_TrackSheet> {
                         style: TextStyle(
                           color: theme.onSurface,
                           fontSize: 14,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -623,7 +623,7 @@ class _TrackSheetState extends State<_TrackSheet> {
                                 label,
                                 style: TextStyle(
                                   fontSize: 11,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w600,
                                   color: selected
                                       ? Color(tracker.color)
                                       : theme.onSurface.withOpacity(0.6),
@@ -685,7 +685,7 @@ class _TrackSheetState extends State<_TrackSheet> {
                   FilterChip(
                     label: const AnymeXText('18+',
                         style: TextStyle(
-                            fontSize: 11, fontWeight: FontWeight.w700)),
+                            fontSize: 11, fontWeight: FontWeight.w600)),
                     selected: _showAdult,
                     selectedColor: theme.error.withOpacity(0.25),
                     checkmarkColor: theme.error,
@@ -811,7 +811,7 @@ class _TrackSheetState extends State<_TrackSheet> {
     return Container(
       decoration: BoxDecoration(
         color: theme.surfaceContainer.withOpacity(0.25),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(color: theme.outlineVariant.withOpacity(0.15)),
       ),
       child: ListTile(
@@ -842,7 +842,7 @@ class _TrackSheetState extends State<_TrackSheet> {
           style: TextStyle(
             color: theme.onSurface,
             fontSize: 13,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
           ),
         ),
         subtitle: AnymeXText(
@@ -880,7 +880,7 @@ class _TrackSheetState extends State<_TrackSheet> {
             style: TextStyle(
               color: theme.onSurface,
               fontSize: 15,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(height: 6),

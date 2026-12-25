@@ -346,7 +346,7 @@ class _MangaStatsState extends State<MangaStats> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainer.opaque(0.35),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colorScheme.outline.opaque(0.15, iReallyMeanIt: true),
           width: 1.5,
@@ -508,7 +508,7 @@ class _MangaStatsState extends State<MangaStats> {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
             color: colorScheme.surface.opaque(0.4),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: colorScheme.primary.opaque(0.1, iReallyMeanIt: true),
               width: 1,
@@ -572,7 +572,7 @@ class _MangaStatsState extends State<MangaStats> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: colorScheme.primary.opaque(0.3, iReallyMeanIt: true),
                 width: 1.5,
@@ -641,7 +641,7 @@ class _MangaStatsState extends State<MangaStats> {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: colorScheme.surface.opaque(0.3, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colorScheme.outline.opaque(0.15, iReallyMeanIt: true),
           width: 1,

@@ -560,7 +560,7 @@ class _SettingsPlayerEngineState extends State<SettingsPlayerEngine> {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: context.colors.primaryContainer.opaque(0.2),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: context.colors.primary.opaque(0.35),
         ),

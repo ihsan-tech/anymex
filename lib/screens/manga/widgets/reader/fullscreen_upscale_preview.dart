@@ -331,7 +331,7 @@ class _FullscreenUpscalePreviewState extends State<FullscreenUpscalePreview> {
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
                       color: colors.primary.withOpacity(0.85),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       boxShadow: const [
                         BoxShadow(
                           color: Colors.black45,
@@ -419,7 +419,7 @@ class _FullscreenUpscalePreviewState extends State<FullscreenUpscalePreview> {
                     widget.controller.toggleUpscalerDenoise();
                     setState(() => _triggerPreview());
                   },
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   child: Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -427,7 +427,7 @@ class _FullscreenUpscalePreviewState extends State<FullscreenUpscalePreview> {
                       color: denoise
                           ? colors.primary.withOpacity(0.2)
                           : Colors.white.withOpacity(0.08),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color: denoise ? colors.primary : Colors.transparent,
                       ),
@@ -477,7 +477,7 @@ class _FullscreenUpscalePreviewState extends State<FullscreenUpscalePreview> {
                         widget.controller.setUpscalerShader(preset.id);
                         setState(() => _triggerPreview());
                       },
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 180),
                         padding: const EdgeInsets.symmetric(
@@ -488,7 +488,7 @@ class _FullscreenUpscalePreviewState extends State<FullscreenUpscalePreview> {
                           color: isSelected
                               ? colors.primary
                               : Colors.white.withOpacity(0.08),
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: isSelected
                                 ? colors.primary

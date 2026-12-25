@@ -127,7 +127,7 @@ class DecoderQuickButton extends StatelessWidget {
         style = const TextStyle(
             color: Colors.white,
             fontSize: 13,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             letterSpacing: 0.2);
       } else {
         bg = isDark

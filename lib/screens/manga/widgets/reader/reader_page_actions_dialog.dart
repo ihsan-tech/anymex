@@ -66,7 +66,7 @@ class _ReaderPageActionsSheet extends StatelessWidget {
           AnymeXText(
             context.l10n.pageActions,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                 ),
           ),
           const SizedBox(height: 16),
@@ -230,7 +230,7 @@ class _ActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(10),
       child: Container(
         width: 90,
         padding: const EdgeInsets.symmetric(vertical: 14),

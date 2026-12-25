@@ -16,7 +16,7 @@ void showCustomDialog({
     context: context,
     backgroundColor: context.colors.surface,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(10)),
     ),
     builder: (context) {
       return Padding(
@@ -52,7 +52,7 @@ Widget _buildButton(BuildContext context, String title, VoidCallback onTap) {
     style: ElevatedButton.styleFrom(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
       ),
     ),
     onPressed: () {

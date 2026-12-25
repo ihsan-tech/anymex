@@ -268,7 +268,7 @@ class _CloudSyncStatusCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 20),
       decoration: BoxDecoration(
         color: colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: connected
               ? colors.primary.opaque(0.35, iReallyMeanIt: true)
@@ -379,7 +379,7 @@ class _CloudSyncStatusCard extends StatelessWidget {
                     foregroundColor: colors.onPrimary,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     elevation: 0,
                   ),
@@ -421,7 +421,7 @@ class _CloudSyncStatusCard extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: colors.surfaceContainerHighest
                               .opaque(0.4, iReallyMeanIt: true),
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: colors.outlineVariant
                                 .opaque(0.5, iReallyMeanIt: true),
@@ -481,7 +481,7 @@ class _CloudSyncStatusCard extends StatelessWidget {
                     foregroundColor: colors.onPrimary,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     elevation: 0,
                   ),
@@ -675,7 +675,7 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
                       AnymeXText(
                         'Configure Cloud Sync',
                         style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -771,7 +771,7 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
           Container(
             decoration: BoxDecoration(
               color: theme.colorScheme.surfaceContainer.opaque(0.4),
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                   color: theme.colorScheme.outlineVariant.opaque(0.5)),
             ),
@@ -1016,7 +1016,7 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
                   foregroundColor: theme.colorScheme.onSurface,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(10),
                     side: BorderSide(
                       color: theme.colorScheme.outlineVariant.opaque(0.5),
                     ),
@@ -1183,7 +1183,7 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: colorScheme.surface.opaque(0.3, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colorScheme.outlineVariant.opaque(0.2, iReallyMeanIt: true),
           width: 1,

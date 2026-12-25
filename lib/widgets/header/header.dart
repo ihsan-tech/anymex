@@ -842,7 +842,7 @@ class _LibrarySettingsSheetState extends State<LibrarySettingsSheet>
             context.l10n.librarySettings,
             style: const TextStyle(
               fontSize: 18,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
               fontFamily: 'GoogleSans',
             ),
           ),
@@ -1080,7 +1080,7 @@ class SortTile extends StatelessWidget {
         color: isSelected
             ? theme.colorScheme.secondary.withOpacity(0.08)
             : theme.colorScheme.surfaceVariant.withOpacity(0.2),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: isSelected
               ? theme.colorScheme.secondary.withOpacity(0.3)

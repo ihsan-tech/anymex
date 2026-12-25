@@ -333,7 +333,7 @@ class _NovelContentWidgetState extends State<NovelContentWidget> {
             style: block.headingLevel > 0
                 ? baseStyle.copyWith(
                     fontSize: baseStyle.fontSize! + (7 - block.headingLevel) * 2,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                   )
                 : baseStyle,
           ),
@@ -390,7 +390,7 @@ class _NovelContentWidgetState extends State<NovelContentWidget> {
     final effectiveStyle = isHeading
         ? baseStyle.copyWith(
             fontSize: (baseStyle.fontSize ?? 16) + (7 - textBlock.headingLevel) * 2,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           )
         : (textBlock.isBlockquote
             ? baseStyle.copyWith(fontStyle: FontStyle.italic)
@@ -436,7 +436,7 @@ class _NovelContentWidgetState extends State<NovelContentWidget> {
         );
       } else if (span is NovelTextSpan) {
         var style = effectiveStyle;
-        if (span.bold) style = style.copyWith(fontWeight: FontWeight.bold);
+        if (span.bold) style = style.copyWith(fontWeight: FontWeight.w600);
         if (span.italic) style = style.copyWith(fontStyle: FontStyle.italic);
         if (span.underline) {
           style = style.copyWith(decoration: TextDecoration.underline);
@@ -651,7 +651,7 @@ class _DictionarySheetState extends State<_DictionarySheet> {
           AnymeXText(widget.word,
               style: TextStyle(
                   fontSize: 22,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   color: colors.primary)),
           const SizedBox(height: 12),
           if (_loading)

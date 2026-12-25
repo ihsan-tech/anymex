@@ -217,7 +217,7 @@ class _MentionAutocompleteState extends State<MentionAutocomplete> {
 
   Widget _buildDropdown(ColorScheme colorScheme) {
     return AnymeXContainer(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(10),
       color: colorScheme.surfaceContainerHigh,
       border: Border.all(
         color: colorScheme.outlineVariant.withValues(alpha: 0.25),

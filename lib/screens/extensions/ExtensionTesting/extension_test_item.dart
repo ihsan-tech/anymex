@@ -211,7 +211,7 @@ class ExtensionTestResultItemState extends State<ExtensionTestResultItem> {
     return Container(
       decoration: BoxDecoration(
         color: theme.surfaceContainer.withValues(alpha: 0.2),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
       ),
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -226,7 +226,7 @@ class ExtensionTestResultItemState extends State<ExtensionTestResultItem> {
                   widget.source.name ?? 'Unknown',
                   style: TextStyle(
                     fontFamily: 'GoogleSans',
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     fontSize: 16,
                     color: theme.onSurface,
                   ),

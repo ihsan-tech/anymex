@@ -367,7 +367,7 @@ class _ChapterSliverSectionState extends State<ChapterSliverSection> {
                           .colorScheme
                           .primaryContainer
                           .opaque(0.4),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color: Theme.of(context)
                             .colorScheme

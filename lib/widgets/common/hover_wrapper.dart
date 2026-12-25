@@ -59,7 +59,7 @@ class _ModernHoverWrapperState extends State<ModernHoverWrapper> {
             left: _isHovering ? (widget.margin ?? 5) : 0,
           ),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
             color: _isHovering
                 ? (widget.bgColor ?? colorScheme.secondaryContainer)
                 : Colors.transparent,

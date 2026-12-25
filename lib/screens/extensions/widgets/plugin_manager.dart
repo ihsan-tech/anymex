@@ -612,7 +612,7 @@ class _PluginReleaseSheetState extends State<_PluginReleaseSheet>
               context.l10n.changelog,
               style: TextStyle(
                 fontSize: 11,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
                 color: colors.primary,
                 letterSpacing: 1.1,
               ),
@@ -624,7 +624,7 @@ class _PluginReleaseSheetState extends State<_PluginReleaseSheet>
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: colors.surfaceContainerHigh.withOpacity(0.5),
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(10),
                   border: Border.all(
                     color: colors.outlineVariant.withOpacity(0.3),
                   ),
@@ -667,7 +667,7 @@ class _PluginReleaseSheetState extends State<_PluginReleaseSheet>
             height: 48,
             decoration: BoxDecoration(
               color: colors.primaryContainer.withOpacity(0.6),
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: widget.installedVersion.isNotEmpty
                 ? IconButton(
@@ -693,7 +693,7 @@ class _PluginReleaseSheetState extends State<_PluginReleaseSheet>
                     ? context.l10n.pluginSetup
                     : context.l10n.pluginUpdateAvailable,
                 style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   fontSize: 18,
                 ),
               ),
@@ -721,7 +721,7 @@ class _PluginReleaseSheetState extends State<_PluginReleaseSheet>
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: colors.surfaceContainer.withOpacity(0.3),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colors.outlineVariant.withOpacity(0.3),
         ),
@@ -781,7 +781,7 @@ class _PluginReleaseSheetState extends State<_PluginReleaseSheet>
             style: OutlinedButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 12),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
               ),
             ),
             child: AnymeXText(

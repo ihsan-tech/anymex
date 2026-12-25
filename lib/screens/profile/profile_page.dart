@@ -622,7 +622,7 @@ class _ProfilePageState extends State<ProfilePage>
                       context.l10n.createStatus,
                       style: TextStyle(
                         fontSize: 18,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: context.theme.colorScheme.onSurface,
                       ),
                     ),
@@ -653,7 +653,7 @@ class _ProfilePageState extends State<ProfilePage>
                   ),
                   decoration: BoxDecoration(
                     color: context.theme.colorScheme.surfaceContainer,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: ActivityComposerSheet(
                     key: composerKey,
@@ -1161,7 +1161,7 @@ class _ProfilePageState extends State<ProfilePage>
           child: Container(
             decoration: BoxDecoration(
               color: context.theme.colorScheme.surfaceContainerLow.withOpacity(0.35),
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: context.theme.colorScheme.outlineVariant.withOpacity(
                   0.3,

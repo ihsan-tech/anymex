@@ -634,7 +634,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
           fillColor: context.colors.surfaceContainerHighest
               .opaque(0.55, iReallyMeanIt: true),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide.none,
           ),
           hintText: max != null ? '0 - $max' : '0',
@@ -689,7 +689,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -741,7 +741,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
                                 style: TextStyle(
                                   fontFamily: 'GoogleSans',
                                   fontSize: 36,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w600,
                                   height: 1.05,
                                   color: colors.onSurface,
                                 ),
@@ -768,7 +768,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
                     color: colors.surfaceContainerHighest
                         .opaque(0.65, iReallyMeanIt: true),
                     borderRadius: const BorderRadius.horizontal(
-                      left: Radius.circular(18),
+                      left: Radius.circular(10),
                       right: Radius.circular(8),
                     ),
                     clipBehavior: Clip.antiAlias,
@@ -795,7 +795,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
                     color: colors.primary,
                     borderRadius: const BorderRadius.horizontal(
                       left: Radius.circular(8),
-                      right: Radius.circular(18),
+                      right: Radius.circular(10),
                     ),
                     clipBehavior: Clip.antiAlias,
                     child: InkWell(
@@ -948,7 +948,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
                 Material(
                   color: colors.surfaceContainerHighest
                       .opaque(0.65, iReallyMeanIt: true),
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(10),
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
                     onTap: onPick,
@@ -1018,7 +1018,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
               fillColor: colors.surfaceContainerHighest
                   .opaque(0.45, iReallyMeanIt: true),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide.none,
               ),
               contentPadding:
@@ -1409,7 +1409,7 @@ class _ListEditorModalState extends State<ListEditorModal> {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           child: AnymeXImage(
             imageUrl: widget.media.poster,
             width: 48,
@@ -1577,15 +1577,15 @@ class _ListEditorModalState extends State<ListEditorModal> {
           filled: true,
           fillColor: colors.primary.opaque(0.10, iReallyMeanIt: true),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide.none,
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide.none,
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(color: colors.primary, width: 1.5),
           ),
           contentPadding:

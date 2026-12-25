@@ -232,7 +232,7 @@ class DesktopProfileHeader extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 28,
                                   fontFamily: 'GoogleSans',
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w600,
                                   letterSpacing: -0.5,
                                   color: context.theme.colorScheme.onSurface,
                                   shadows: [
@@ -459,7 +459,7 @@ class DesktopProfileHeader extends StatelessWidget {
                                             style: TextStyle(
                                               fontSize: 18,
                                               fontFamily: 'GoogleSans',
-                                              fontWeight: FontWeight.bold,
+                                              fontWeight: FontWeight.w600,
                                               color: context
                                                   .theme.colorScheme.onSurface,
                                             ),
@@ -738,7 +738,7 @@ class MobileProfileHeaderSliver extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 18,
                             fontFamily: 'GoogleSans',
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: context.theme.colorScheme.onSurface,
                           ),
                         ),
@@ -918,7 +918,7 @@ class MobileProfileHeaderSliver extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 15,
                                 fontFamily: 'GoogleSans',
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w600,
                                 color: Colors.white,
                                 shadows: [
                                   Shadow(

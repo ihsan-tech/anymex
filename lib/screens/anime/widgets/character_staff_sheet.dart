@@ -262,7 +262,7 @@ class _CharacterStaffSheetContentState
                               tag: widget.heroTag ?? widget.item.id.toString(),
                               child: Container(
                                 decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(18),
+                                  borderRadius: BorderRadius.circular(10),
                                   boxShadow: [
                                     BoxShadow(
                                       color: Colors.black.withOpacity(0.3),
@@ -272,7 +272,7 @@ class _CharacterStaffSheetContentState
                                   ],
                                 ),
                                 child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(18),
+                                  borderRadius: BorderRadius.circular(10),
                                   child: AnymeXImage(
                                     imageUrl: widget.item.image ?? '',
                                     width: 130,
@@ -382,7 +382,7 @@ class _CharacterStaffSheetContentState
                                                 : theme.surfaceContainerHighest
                                                     .withOpacity(0.5),
                                             borderRadius:
-                                                BorderRadius.circular(12),
+                                                BorderRadius.circular(10),
                                             border: Border.all(
                                               color: isFav.value
                                                   ? Colors.red.withOpacity(0.5)
@@ -747,7 +747,7 @@ class _CharacterStaffSheetContentState
                                                 width: 100,
                                                 child: ClipRRect(
                                                   borderRadius:
-                                                      BorderRadius.circular(12),
+                                                      BorderRadius.circular(10),
                                                   child: AnymeXImage(
                                                     imageUrl: actor.image ?? '',
                                                     width: 100,
@@ -1039,13 +1039,13 @@ class _CharacterStaffSheetContentState
               width: 120,
               child: Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   color: Theme.of(context).cardColor,
                 ),
                 child: Stack(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       child: AnymeXImage(
                         imageUrl: character.image ?? '',
                         width: double.infinity,
@@ -1159,11 +1159,11 @@ class _CharacterStaffSheetContentState
                           tag: tag,
                           child: Container(
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(10),
                               color: Theme.of(context).cardColor,
                             ),
                             child: ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(10),
                               child: AnymeXImage(
                                 imageUrl: item.poster,
                                 width: double.infinity,
@@ -1183,8 +1183,8 @@ class _CharacterStaffSheetContentState
                               padding: const EdgeInsets.fromLTRB(5, 20, 5, 5),
                               decoration: BoxDecoration(
                                 borderRadius: const BorderRadius.only(
-                                  bottomLeft: Radius.circular(12),
-                                  bottomRight: Radius.circular(12),
+                                  bottomLeft: Radius.circular(10),
+                                  bottomRight: Radius.circular(10),
                                 ),
                                 gradient: LinearGradient(
                                   colors: [
@@ -1205,7 +1205,7 @@ class _CharacterStaffSheetContentState
                                 style: TextStyle(
                                   color: theme.primary,
                                   fontSize: 8,
-                                  fontWeight: FontWeight.w900,
+                                  fontWeight: FontWeight.w600,
                                   fontFamily: 'GoogleSans',
                                   letterSpacing: 0.5,
                                   shadows: [
@@ -1243,7 +1243,7 @@ class _CharacterStaffSheetContentState
                                   style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 9,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w600,
                                   ),
                                 ),
                               ],
@@ -1261,14 +1261,14 @@ class _CharacterStaffSheetContentState
                                   horizontal: 8, vertical: 3),
                               decoration: BoxDecoration(
                                 color: theme.primary,
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(10),
                               ),
                               child: AnymeXText(
                                 item.type.toUpperCase(),
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 8,
-                                  fontWeight: FontWeight.w900,
+                                  fontWeight: FontWeight.w600,
                                   fontFamily: 'GoogleSans',
                                   letterSpacing: 0.5,
                                 ),
@@ -1321,7 +1321,7 @@ class _CharacterStaffSheetContentState
               fontFamily: 'GoogleSans',
             ),
             strong: TextStyle(
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
               color: theme.primary,
             ),
             blockSpacing: 10,
@@ -1351,7 +1351,7 @@ class _CharacterStaffSheetContentState
             fontFamily: 'GoogleSans',
           ),
           strong: TextStyle(
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
             color: theme.primary,
           ),
           blockSpacing: 10,
@@ -1414,7 +1414,7 @@ class _SpoilerWidgetState extends State<SpoilerWidget> {
                     fontFamily: 'GoogleSans',
                   ),
                   strong: TextStyle(
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     color: theme.colorScheme.primary,
                   ),
                   blockSpacing: 10,
@@ -1438,7 +1438,7 @@ class _SpoilerWidgetState extends State<SpoilerWidget> {
                     context.l10n.spoiler,
                     style: TextStyle(
                       color: theme.colorScheme.primary,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                       fontSize: 12,
                     ),
                   ),

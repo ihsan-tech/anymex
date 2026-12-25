@@ -520,10 +520,10 @@ class _SettingsThemeState extends State<SettingsTheme> {
                           : Colors.transparent,
                     ),
                     color: context.colors.surfaceContainerHighest,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(10),
                     child: Stack(
                       children: [
                         Positioned(
@@ -534,7 +534,7 @@ class _SettingsThemeState extends State<SettingsTheme> {
                               padding: const EdgeInsets.only(left: 10, top: 5),
                               decoration: BoxDecoration(
                                 color: isSystem ? null : colorScheme.surface,
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(10),
                                 gradient: isSystem
                                     ? LinearGradient(colors: [
                                         lightScheme.surface,
@@ -735,7 +735,7 @@ class _SettingsThemeState extends State<SettingsTheme> {
                     'System' => context.l10n.themeSystem,
                     _ => theme['label'] as String,
                   },
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                  style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
               ],
             ),
@@ -833,7 +833,7 @@ class _SettingsThemeState extends State<SettingsTheme> {
                   const SizedBox(height: 20),
                   AnymeXText(
                     context.l10n.hue,
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
                   ),
                   const SizedBox(height: 6),
                   Container(
@@ -875,7 +875,7 @@ class _SettingsThemeState extends State<SettingsTheme> {
                   const SizedBox(height: 14),
                   AnymeXText(
                     context.l10n.saturation,
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
                   ),
                   const SizedBox(height: 6),
                   Container(
@@ -912,7 +912,7 @@ class _SettingsThemeState extends State<SettingsTheme> {
                   const SizedBox(height: 14),
                   AnymeXText(
                     context.l10n.lightness,
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
                   ),
                   const SizedBox(height: 6),
                   Container(
@@ -1024,7 +1024,7 @@ class _SettingsThemeState extends State<SettingsTheme> {
                     ? colors.primary.opaque(0.12, iReallyMeanIt: true)
                     : colors.surfaceContainerHighest
                         .opaque(0.3, iReallyMeanIt: true),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(10),
                 border: Border.all(
                   width: isSelected ? 2 : 1,
                   color: isSelected
@@ -1045,7 +1045,7 @@ class _SettingsThemeState extends State<SettingsTheme> {
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight:
-                          isSelected ? FontWeight.bold : FontWeight.w600,
+                          isSelected ? FontWeight.w600 : FontWeight.w600,
                       color: isSelected
                           ? colors.primary
                           : colors.onSurface.opaque(0.7, iReallyMeanIt: true),

@@ -393,7 +393,7 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
                         reply.authorName ?? 'User',
                         style: const TextStyle(
                           fontSize: 13,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
@@ -423,7 +423,7 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
                             }
                             _focusComposer('@${reply.authorName} ');
                           },
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(10),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8.0, vertical: 4.0),
@@ -440,7 +440,7 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
                         if (reply.authorId.toString() == currentUserId) ...[
                           InkWell(
                             onTap: () => _deleteReply(reply),
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(10),
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8.0, vertical: 4.0),
@@ -456,7 +456,7 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
                           ),
                           InkWell(
                             onTap: () => _editReply(reply),
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(10),
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8.0, vertical: 4.0),
@@ -477,7 +477,7 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
                     InkWell(
                       onTap: () => _toggleReplyLike(reply),
                       onLongPress: () => _showReplyLikedBySheet(context, reply),
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(10),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6.0, vertical: 4.0),
@@ -562,7 +562,7 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
                           context.l10n.likedBy,
                           style: TextStyle(
                             fontSize: 18,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: dragContext.theme.colorScheme.onSurface,
                           ),
                         ),
@@ -618,7 +618,7 @@ class _ActivityDetailsSheetState extends State<ActivityDetailsSheet> {
           }
         },
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           child: SizedBox(
             height: 80,
             width: double.infinity,

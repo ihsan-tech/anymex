@@ -179,7 +179,7 @@ class _SettingsReaderNovelState extends State<SettingsReaderNovel> {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(14),
       color: colors.surfaceContainer.opaque(0.45),
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(10),
       border: Border.all(color: colors.outline.opaque(0.16)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

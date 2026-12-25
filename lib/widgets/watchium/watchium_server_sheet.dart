@@ -217,7 +217,7 @@ class _ServerTile extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: theme.surfaceContainer.opaque(0.3),
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: theme.outline.opaque(0.15),
                 width: 1,

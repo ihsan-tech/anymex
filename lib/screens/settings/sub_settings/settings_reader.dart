@@ -361,7 +361,7 @@ class _SettingsReaderState extends State<SettingsReader> {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(14),
       color: colors.surfaceContainer.opaque(0.45),
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(10),
       border: Border.all(color: colors.outline.opaque(0.16)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -468,7 +468,7 @@ class _SettingsReaderState extends State<SettingsReader> {
               AspectRatio(
                 aspectRatio: 16 / 11,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(10),
                   child: Container(
                     color: const Color(0xFF10131A),
                     child: Stack(

@@ -305,7 +305,7 @@ class _WatchiumCreateSheetState extends State<WatchiumCreateSheet> {
             _isPrivate = !_isPrivate;
             if (!_isPrivate) _password = '';
           }),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
@@ -480,11 +480,11 @@ class _WatchiumCreateSheetState extends State<WatchiumCreateSheet> {
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: cs.outlineVariant),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: cs.primary, width: 1.5),
         ),
       ),

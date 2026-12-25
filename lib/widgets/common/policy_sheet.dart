@@ -116,7 +116,7 @@ void _showBottomSheetUI(BuildContext context, String title, String content) {
                 decoration: BoxDecoration(
                   color:
                       context.colors.onSurface.opaque(0.2),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                 ),
               ),
             ),
@@ -137,7 +137,7 @@ void _showBottomSheetUI(BuildContext context, String title, String content) {
                   AnymeXText(
                     title,
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                           letterSpacing: -0.5,
                           color: context.colors.onSurface,
                         ),
@@ -165,11 +165,11 @@ void _showBottomSheetUI(BuildContext context, String title, String content) {
                 shrinkWrap: false,
                 styleSheet: MarkdownStyleSheet(
                   h1: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: context.colors.onSurface,
                       ),
                   h2: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: context.colors.onSurface,
                       ),
                   h3: Theme.of(context).textTheme.titleLarge?.copyWith(

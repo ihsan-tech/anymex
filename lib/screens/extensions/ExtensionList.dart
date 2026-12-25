@@ -580,7 +580,7 @@ class _ExtensionListState extends State<ExtensionList>
           child: Material(
             elevation: 8 * animation.value,
             color: Colors.transparent,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
             child: child,
           ),
         );
@@ -717,7 +717,7 @@ class _ExtensionListState extends State<ExtensionList>
         children: [
           AnymeXText(
             title,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
           ),
           if (trailing != null) trailing,
         ],

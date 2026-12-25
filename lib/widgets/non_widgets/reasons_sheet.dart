@@ -256,11 +256,11 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
                     filled: true,
                     fillColor: colors.surfaceContainerLow,
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(color: colors.outlineVariant),
                     ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(color: colors.outlineVariant),
                     ),
                     focusedBorder: OutlineInputBorder(
@@ -550,7 +550,7 @@ class _ReasonsSheetState extends State<ReasonsSheet> {
         color: isMine
             ? colors.primaryContainer.withOpacity(0.25)
             : colors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         border:
             isMine ? Border.all(color: colors.primary.withOpacity(0.2)) : null,
       ),
@@ -874,7 +874,7 @@ class _ReasonAvatar extends StatelessWidget {
                 fallbackLetter.toUpperCase(),
                 style: TextStyle(
                   fontSize: size * 0.44,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: colors.onPrimaryContainer,
                 ),
               ),

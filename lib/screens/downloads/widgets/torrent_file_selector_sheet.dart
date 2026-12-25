@@ -245,7 +245,7 @@ class _TorrentFileSelectorSheetState extends State<TorrentFileSelectorSheet> {
               setState(() => _selectedId = f.id);
               Navigator.of(context).pop(f.id);
             },
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
           ),
         );
       },

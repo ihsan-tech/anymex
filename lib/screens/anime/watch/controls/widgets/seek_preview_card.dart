@@ -28,7 +28,7 @@ class SeekPreviewCard extends StatelessWidget {
       width: cardWidth,
       decoration: BoxDecoration(
         color: cs.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: cs.outlineVariant.withValues(alpha: 0.5),
           width: 1.5,

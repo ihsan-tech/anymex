@@ -261,7 +261,7 @@ class _SettingsDiscordState extends State<SettingsDiscord> {
         width: double.infinity,
         decoration: BoxDecoration(
           color: colors.surfaceContainer.opaque(0.4),
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: isLoggedIn
                 ? colors.primary.withOpacity(0.3)

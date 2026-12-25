@@ -261,7 +261,7 @@ class DiscordMarkdown extends StatelessWidget {
       (match) => TextSpan(
         text: (match.group(1) ?? match.group(2))!,
         style: const TextStyle(
-            fontWeight: FontWeight.bold, fontStyle: FontStyle.italic),
+            fontWeight: FontWeight.w600, fontStyle: FontStyle.italic),
       ),
     );
 
@@ -271,7 +271,7 @@ class DiscordMarkdown extends StatelessWidget {
       RegExp(r'\*\*(.+?)\*\*|__(.+?)__'),
       (match) => TextSpan(
         text: (match.group(1) ?? match.group(2))!,
-        style: const TextStyle(fontWeight: FontWeight.bold),
+        style: const TextStyle(fontWeight: FontWeight.w600),
       ),
     );
 
@@ -851,7 +851,7 @@ class MarkdownFormattingToolbar extends StatelessWidget {
               child: Text(
                 'B',
                 style: TextStyle(
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   fontSize: 14,
                   color: colorScheme.onSurfaceVariant,
                 ),
@@ -911,7 +911,7 @@ class MarkdownFormattingToolbar extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12,
                   color: colorScheme.onSurface,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),
@@ -925,7 +925,7 @@ class MarkdownFormattingToolbar extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 14,
                   color: colorScheme.onSurface,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),
@@ -967,7 +967,7 @@ class MarkdownFormattingToolbar extends StatelessWidget {
                     'GIF',
                     style: TextStyle(
                       fontSize: 11,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w600,
                       color: colorScheme.primary,
                     ),
                   ),

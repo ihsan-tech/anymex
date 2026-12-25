@@ -206,7 +206,7 @@ class _StudioDetailsSheetContentState extends State<StudioDetailsSheetContent> {
                                       ? Colors.red.withOpacity(0.2)
                                       : theme.surfaceContainerHighest
                                           .withOpacity(0.5),
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(10),
                                   border: Border.all(
                                     color: isFav.value
                                         ? Colors.red.withOpacity(0.5)
@@ -444,11 +444,11 @@ class _StudioDetailsSheetContentState extends State<StudioDetailsSheetContent> {
                 flightShuttleBuilder: AnymeXImage.heroFlightShuttleBuilder,
                 child: Container(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                     color: Theme.of(context).cardColor,
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                     child: Stack(
                       fit: StackFit.expand,
                       children: [

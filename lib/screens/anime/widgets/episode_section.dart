@@ -1,3 +1,4 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/local_library/local_library_controller.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/services/local_library/local_library_paths.dart';
@@ -209,7 +210,7 @@ class EpisodeSection extends StatelessWidget {
                                 ? AnymeXButton(
                                     width: double.infinity,
                                     height: 40,
-                                    borderRadius: BorderRadius.circular(12),
+                                    borderRadius: BorderRadius.circular(10),
                                     onTap: () {
                                       if (!isRefreshing) {
                                         controller?.refreshEpisodeMetadata();
@@ -511,14 +512,12 @@ class _ProviderOptionTile extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: isSelected
-            ? colors.primaryContainer.opaque(0.35, iReallyMeanIt: true)
-            : colors.surfaceContainerHighest.opaque(0.3, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(14),
+        color: isSelected ? context.lookRaised : context.lookCard,
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: isSelected
-              ? colors.primary.opaque(0.4, iReallyMeanIt: true)
-              : colors.onSurface.opaque(0.1, iReallyMeanIt: true),
+              ? colors.primary.opaque(0.5, iReallyMeanIt: true)
+              : Colors.transparent,
         ),
       ),
       child: Column(
@@ -529,8 +528,8 @@ class _ProviderOptionTile extends StatelessWidget {
             child: InkWell(
               onTap: onTap,
               borderRadius: footer != null
-                  ? const BorderRadius.vertical(top: Radius.circular(14))
-                  : BorderRadius.circular(14),
+                  ? const BorderRadius.vertical(top: Radius.circular(10))
+                  : BorderRadius.circular(10),
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Row(
@@ -557,7 +556,7 @@ class _ProviderOptionTile extends StatelessWidget {
                     const SizedBox(width: 8),
                     Icon(
                       isSelected
-                          ? Icons.check_circle_rounded
+                          ? Icons.radio_button_checked_rounded
                           : Icons.radio_button_unchecked_rounded,
                       color: isSelected
                           ? colors.primary

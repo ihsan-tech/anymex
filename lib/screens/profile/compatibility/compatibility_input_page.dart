@@ -362,7 +362,7 @@ class _CompatibilityInputPageState extends State<CompatibilityInputPage> {
                 : colorScheme.surfaceContainerHigh.opaque(0.25),
           ],
         ),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: isMatched
               ? colorScheme.primary.opaque(0.3)
@@ -504,15 +504,15 @@ class _CompatibilityInputPageState extends State<CompatibilityInputPage> {
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide(color: c.outline.opaque(0.12)),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide(color: c.outline.opaque(0.12)),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide(color: c.primary, width: 1.5),
               ),
             ),
@@ -638,7 +638,7 @@ class _CompatibilityInputPageState extends State<CompatibilityInputPage> {
             color: isSelected
                 ? context.colors.primary.opaque(0.2)
                 : context.colors.surfaceContainerHighest.opaque(0.35),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: isSelected
                   ? context.colors.primary

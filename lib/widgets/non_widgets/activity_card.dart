@@ -309,7 +309,7 @@ class _ActivityCardState extends State<ActivityCard> {
                           context.l10n.likedBy,
                           style: TextStyle(
                             fontSize: 18,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: dragContext.theme.colorScheme.onSurface,
                           ),
                         ),
@@ -365,7 +365,7 @@ class _ActivityCardState extends State<ActivityCard> {
           }
         },
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           child: SizedBox(
             height: 80,
             width: double.infinity,
@@ -471,7 +471,7 @@ class _ActivityCardState extends State<ActivityCard> {
                     context.l10n.editActivity,
                     style: TextStyle(
                       fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                       color: context.theme.colorScheme.onSurface,
                     ),
                   ),
@@ -491,7 +491,7 @@ class _ActivityCardState extends State<ActivityCard> {
                 ),
                 decoration: BoxDecoration(
                   color: context.theme.colorScheme.surfaceContainer,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: ActivityComposerSheet(
                   initialText: activity.text,
@@ -664,7 +664,7 @@ class _ActivityCardState extends State<ActivityCard> {
                                     activity.authorName ?? 'User',
                                     style: TextStyle(
                                       fontSize: 14,
-                                      fontWeight: FontWeight.bold,
+                                      fontWeight: FontWeight.w600,
                                       color:
                                           context.theme.colorScheme.onSurface,
                                     ),
@@ -726,7 +726,7 @@ class _ActivityCardState extends State<ActivityCard> {
                           children: [
                           if (activity.mediaCoverUrl != null)
                             ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(10),
                               child: CachedNetworkImage(
                                 imageUrl: activity.mediaCoverUrl!,
                                 width: 105,
@@ -787,7 +787,7 @@ class _ActivityCardState extends State<ActivityCard> {
                                               '',
                                           style: TextStyle(
                                             fontSize: 13,
-                                            fontWeight: FontWeight.bold,
+                                            fontWeight: FontWeight.w600,
                                             color: context
                                                 .theme.colorScheme.onPrimary,
                                           ),
@@ -817,7 +817,7 @@ class _ActivityCardState extends State<ActivityCard> {
                                     style: TextStyle(
                                       fontSize: 16,
                                       fontFamily: 'GoogleSans',
-                                      fontWeight: FontWeight.bold,
+                                      fontWeight: FontWeight.w600,
                                       color:
                                           context.theme.colorScheme.onSurface,
                                     ),
@@ -1006,7 +1006,7 @@ class _ActivityActionChip extends StatelessWidget {
     final colorScheme = context.theme.colorScheme;
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(10),
       child: BackdropFilter(
         filter: ui.ImageFilter.blur(sigmaX: 2.0, sigmaY: 2.0),
         child: Material(
@@ -1014,12 +1014,12 @@ class _ActivityActionChip extends StatelessWidget {
           child: InkWell(
             onTap: onTap,
             onLongPress: onLongPress,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(10),
             child: Ink(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
                 color: colorScheme.surfaceContainerHighest.withOpacity(0.34),
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(10),
                 border: Border.all(
                   color: colorScheme.outlineVariant.withOpacity(0.32),
                 ),
@@ -1033,7 +1033,7 @@ class _ActivityActionChip extends StatelessWidget {
                     count,
                     style: TextStyle(
                       fontSize: 13,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       color: foreground,
                     ),
                   ),
@@ -1074,7 +1074,7 @@ class _ActivityAnilistCardState extends State<_ActivityAnilistCard> {
             decoration: BoxDecoration(
               color: context.theme.colorScheme.surfaceContainerHighest
                   .withOpacity(0.42),
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: context.theme.colorScheme.outlineVariant.withOpacity(0.22),
               ),
@@ -1094,7 +1094,7 @@ class _ActivityAnilistCardState extends State<_ActivityAnilistCard> {
         final String format = media.format?.toString() ?? '';
 
         return InkWell(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(10),
           onTap: () {
             if (widget.isManga) {
               if (media.mediaType == ItemType.novel) {
@@ -1112,7 +1112,7 @@ class _ActivityAnilistCardState extends State<_ActivityAnilistCard> {
             decoration: BoxDecoration(
               color: context.theme.colorScheme.surfaceContainerHighest
                   .withOpacity(0.52),
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color:
                     context.theme.colorScheme.outlineVariant.withOpacity(0.28),

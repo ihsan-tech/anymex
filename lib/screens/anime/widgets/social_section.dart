@@ -47,7 +47,7 @@ class SocialSection extends StatelessWidget {
     return SizedBox(
       width: 100,
       child: InkWell(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         onTap: user.userId == null
             ? null
             : () {
@@ -96,7 +96,7 @@ class SocialSection extends StatelessWidget {
                           horizontal: 8, vertical: 2),
                       decoration: BoxDecoration(
                           color: theme.primary,
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.3),
@@ -151,7 +151,7 @@ class SocialSection extends StatelessWidget {
                 TextSpan(
                   style: const TextStyle(
                     fontSize: 12,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     fontFamily: 'GoogleSans',
                   ),
                   children: [

@@ -373,7 +373,7 @@ class _SettingsAddonsState extends State<SettingsAddons> {
         decoration: BoxDecoration(
           color:
               colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -494,7 +494,7 @@ class _SettingsAddonsState extends State<SettingsAddons> {
         decoration: BoxDecoration(
           color:
               colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -560,7 +560,7 @@ class _SettingsAddonsState extends State<SettingsAddons> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -376,7 +376,7 @@ class _EpisodeWatchScreenState extends State<EpisodeWatchScreen> {
         color: isSelected
             ? context.colors.primary.opaque(0.6)
             : context.colors.secondaryContainer,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         children: [
@@ -384,7 +384,7 @@ class _EpisodeWatchScreenState extends State<EpisodeWatchScreen> {
             child: Stack(
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   child: AnymeXImage(
                     imageUrl: widget.anilistData?.cover ??
                         widget.anilistData?.poster ??
@@ -429,7 +429,7 @@ class _EpisodeWatchScreenState extends State<EpisodeWatchScreen> {
         color: isSelected
             ? context.colors.primary.opaque(0.6)
             : context.colors.secondaryContainer,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -440,7 +440,7 @@ class _EpisodeWatchScreenState extends State<EpisodeWatchScreen> {
               Stack(
                 children: [
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                     child: AnymeXImage(
                       imageUrl: episode.thumbnail ??
                           widget.anilistData?.cover ??

@@ -388,7 +388,7 @@ class ExtensionFilterSheetState extends State<ExtensionFilterSheet> {
           fillColor:
               colors.surfaceContainerHighest.opaque(0.35, iReallyMeanIt: true),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide.none,
           ),
         ),

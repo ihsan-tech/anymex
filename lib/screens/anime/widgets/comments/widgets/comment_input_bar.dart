@@ -146,7 +146,7 @@ class _CommentInputBarState extends State<CommentInputBar> {
         decoration: BoxDecoration(
           color: colorScheme.surfaceContainerHighest
               .opaque(0.2, iReallyMeanIt: true),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: colorScheme.onSurface.opaque(0.08, iReallyMeanIt: true),
             width: 1,

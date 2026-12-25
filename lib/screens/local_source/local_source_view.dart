@@ -171,7 +171,7 @@ class _WatchOfflineState extends State<WatchOffline> {
           //                     style: TextStyle(
           //                       color: theme.colorScheme.onPrimary,
           //                       fontSize: 12,
-          //                       fontWeight: FontWeight.bold,
+          //                       fontWeight: FontWeight.w600,
           //                     ),
           //                   ),
           //                 ),
@@ -241,7 +241,7 @@ class _WatchOfflineState extends State<WatchOffline> {
       height: 48,
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceVariant.opaque(0.3),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: theme.colorScheme.outline.opaque(0.2),
         ),
@@ -289,7 +289,7 @@ class _WatchOfflineState extends State<WatchOffline> {
                   controller.search(searchController.text);
                 }
               },
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(10),
               child: Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
@@ -500,7 +500,7 @@ class _WatchOfflineState extends State<WatchOffline> {
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           color: theme.colorScheme.surfaceVariant.opaque(0.3),
           border: Border.all(
             color: theme.colorScheme.outline.opaque(0.1),
@@ -514,7 +514,7 @@ class _WatchOfflineState extends State<WatchOffline> {
                 width: 60,
                 height: 88,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   color: theme.colorScheme.primary.opaque(0.1),
                   border: Border.all(
                     color: theme.colorScheme.primary.opaque(0.3),
@@ -583,7 +583,7 @@ class _WatchOfflineState extends State<WatchOffline> {
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           color: theme.colorScheme.surfaceVariant.opaque(0.3),
           border: Border.all(
             color: theme.colorScheme.outline.opaque(0.1),
@@ -597,7 +597,7 @@ class _WatchOfflineState extends State<WatchOffline> {
                 width: 60,
                 height: 88,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   color: theme.colorScheme.primary.opaque(0.1),
                   border: Border.all(
                     color: theme.colorScheme.primary.opaque(0.3),
@@ -651,7 +651,7 @@ class _WatchOfflineState extends State<WatchOffline> {
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           color: theme.colorScheme.surfaceVariant.opaque(0.3),
           border: Border.all(
             color: theme.colorScheme.outline.opaque(0.1),
@@ -665,7 +665,7 @@ class _WatchOfflineState extends State<WatchOffline> {
                 width: 60,
                 height: 88,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   color: theme.colorScheme.primary.opaque(0.1),
                   border: Border.all(
                     color: theme.colorScheme.primary.opaque(0.3),
@@ -717,7 +717,7 @@ class _WatchOfflineState extends State<WatchOffline> {
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           color: theme.colorScheme.surfaceVariant.opaque(0.3),
           border: Border.all(
             color: theme.colorScheme.outline.opaque(0.1),
@@ -731,7 +731,7 @@ class _WatchOfflineState extends State<WatchOffline> {
                 width: 60,
                 height: 88,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   color: theme.colorScheme.primary.opaque(0.1),
                   border: Border.all(
                     color: theme.colorScheme.primary.opaque(0.3),
@@ -780,7 +780,7 @@ class _WatchOfflineState extends State<WatchOffline> {
     }
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(10),
       child: AnymeXImage(
         imageUrl: posterUrl,
         width: double.infinity,
@@ -859,7 +859,7 @@ class _WatchOfflineState extends State<WatchOffline> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                 ),
               ),
             ),
@@ -912,7 +912,7 @@ class _WatchOfflineState extends State<WatchOffline> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                 ),
               ),
             ),
@@ -1004,7 +1004,7 @@ class _WatchOfflineState extends State<WatchOffline> {
       width: double.infinity,
       decoration: BoxDecoration(
         color: Get.theme.colorScheme.surfaceContainerHighest.opaque(0.6),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: Get.theme.colorScheme.outline.opaque(0.12),
           width: 1,
@@ -1061,7 +1061,7 @@ class _WatchOfflineState extends State<WatchOffline> {
         curve: Curves.easeInOut,
         decoration: BoxDecoration(
           color: isSelected ? theme.colorScheme.primary : Colors.transparent,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           boxShadow: isSelected
               ? [
                   BoxShadow(
@@ -1076,7 +1076,7 @@ class _WatchOfflineState extends State<WatchOffline> {
           color: Colors.transparent,
           child: InkWell(
             onTap: () => controller.handleTabSwitch(viewMode),
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               child: Row(
@@ -1170,7 +1170,7 @@ class _WatchOfflineState extends State<WatchOffline> {
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           color: theme.colorScheme.surfaceVariant.opaque(0.3),
           border: Border.all(
             color: theme.colorScheme.outline.opaque(0.1),
@@ -1184,7 +1184,7 @@ class _WatchOfflineState extends State<WatchOffline> {
                 width: isVideoFile ? 104 : 60,
                 height: isVideoFile ? 60 : 88,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   color: isDirectory
                       ? theme.colorScheme.secondary
                           .opaque(0.1, iReallyMeanIt: true)
@@ -1322,11 +1322,11 @@ class _WatchOfflineState extends State<WatchOffline> {
         videoPath: item.path,
         width: 104,
         height: 60,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         fallback: Container(
           decoration: BoxDecoration(
             color: theme.colorScheme.primary.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
           ),
           child: Center(
             child: Icon(

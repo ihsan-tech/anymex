@@ -206,7 +206,7 @@ class AnymeXButton2 extends StatelessWidget {
     return Container(
       height: 50,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: context.colors.outline.opaque(0.2, iReallyMeanIt: true),
         ),
@@ -216,7 +216,7 @@ class AnymeXButton2 extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -276,7 +276,7 @@ class BlurWrapper extends StatelessWidget {
                   blurColor:
                       blurColor ?? theme.colorScheme.primary.withAlpha(175),
                   colorOpacity: colorOpacity,
-                  borderRadius: borderRadius ?? BorderRadius.circular(12),
+                  borderRadius: borderRadius ?? BorderRadius.circular(10),
                   child: Container(
                     color: Colors.transparent,
                   ),

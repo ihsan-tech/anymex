@@ -344,7 +344,7 @@ class _AnilistMangaListState extends State<AnilistMangaList>
                         style: TextStyle(
                           fontSize: 16,
                           fontFamily: 'GoogleSans',
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: colors.onSurface,
                         )),
                     const Spacer(),
@@ -392,7 +392,7 @@ class _AnilistMangaListState extends State<AnilistMangaList>
                   title: AnymeXText(label,
                       style: TextStyle(
                         fontWeight:
-                            selected ? FontWeight.w700 : FontWeight.w500,
+                            selected ? FontWeight.w600 : FontWeight.w500,
                         color: selected ? colors.primary : colors.onSurface,
                       )),
                   trailing: selected
@@ -437,7 +437,7 @@ class _AnilistMangaListState extends State<AnilistMangaList>
                       style: TextStyle(
                         fontSize: 16,
                         fontFamily: 'GoogleSans',
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: colors.onSurface,
                       )),
                   const Spacer(),
@@ -508,7 +508,7 @@ class _AnilistMangaListState extends State<AnilistMangaList>
                   style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14))),
+                          borderRadius: BorderRadius.circular(10))),
                   child: AnymeXText(
                     tempSelected.isEmpty
                         ? context.l10n.showAll

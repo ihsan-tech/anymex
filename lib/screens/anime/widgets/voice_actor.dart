@@ -56,7 +56,7 @@ class CharactersCarousel extends StatelessWidget {
                 child: Material(
                   color: Colors.transparent,
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                     onTap: () {
                       showCharacterStaffSheet(context,
                           item: itemData, isCharacter: true, heroTag: tag);
@@ -87,8 +87,8 @@ class CharactersCarousel extends StatelessWidget {
                                 padding: const EdgeInsets.fromLTRB(10, 4, 5, 2),
                                 decoration: BoxDecoration(
                                   borderRadius: const BorderRadius.only(
-                                    topLeft: Radius.circular(12),
-                                    bottomRight: Radius.circular(12),
+                                    topLeft: Radius.circular(10),
+                                    bottomRight: Radius.circular(10),
                                   ),
                                   color: Theme.of(context)
                                       .colorScheme
@@ -211,8 +211,8 @@ class CharactersCarousel extends StatelessWidget {
                                         const EdgeInsets.fromLTRB(10, 4, 5, 2),
                                     decoration: BoxDecoration(
                                       borderRadius: const BorderRadius.only(
-                                        topLeft: Radius.circular(12),
-                                        bottomRight: Radius.circular(12),
+                                        topLeft: Radius.circular(10),
+                                        bottomRight: Radius.circular(10),
                                       ),
                                       color: Theme.of(context)
                                           .colorScheme
@@ -323,7 +323,7 @@ class StaffCarousel extends StatelessWidget {
                 child: Material(
                   color: Colors.transparent,
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                     onTap: () {
                       showCharacterStaffSheet(context,
                           item: itemData, isCharacter: false, heroTag: tag);
@@ -356,8 +356,8 @@ class StaffCarousel extends StatelessWidget {
                                       const EdgeInsets.fromLTRB(10, 4, 5, 2),
                                   decoration: BoxDecoration(
                                     borderRadius: const BorderRadius.only(
-                                      topLeft: Radius.circular(12),
-                                      bottomRight: Radius.circular(12),
+                                      topLeft: Radius.circular(10),
+                                      bottomRight: Radius.circular(10),
                                     ),
                                     color: Theme.of(context)
                                         .colorScheme

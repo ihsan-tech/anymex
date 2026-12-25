@@ -97,7 +97,7 @@ class _DictionaryPopupState extends State<DictionaryPopup>
             ),
             decoration: BoxDecoration(
               color: context.colors.surfaceContainer,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: context.colors.outline.opaque(0.2),
               ),
@@ -140,7 +140,7 @@ class _DictionaryPopupState extends State<DictionaryPopup>
               widget.selectedText,
               style: TextStyle(
                 fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
                 color: context.colors.onSurface,
               ),
               maxLines: 1,
@@ -255,7 +255,7 @@ class _DictionaryPopupState extends State<DictionaryPopup>
                   meaning['partOfSpeech'] ?? 'Unknown',
                   style: TextStyle(
                     fontSize: 12,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     color: context.colors.primary,
                   ),
                 ),

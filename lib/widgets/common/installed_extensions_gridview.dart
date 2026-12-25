@@ -254,7 +254,7 @@ class _ExtensionCard extends StatelessWidget {
           children: [
             Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(10),
                 border: Border.all(
                   color: theme.colorScheme.onSurface
                       .opaque(0.08, iReallyMeanIt: true),

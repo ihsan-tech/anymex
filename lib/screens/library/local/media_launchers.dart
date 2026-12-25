@@ -276,7 +276,7 @@ void showPlayUrlHeadersSheet(
                 decoration: InputDecoration(
                   hintText: '{"Referer": "https://..."}',
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                 ),
               ),
@@ -418,7 +418,7 @@ void showPlayUrlHeadersSheet(
                               hintText: sheetCtx.l10n.headerKey,
                               isDense: true,
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(10),
                               ),
                             ),
                           ),
@@ -432,7 +432,7 @@ void showPlayUrlHeadersSheet(
                               hintText: sheetCtx.l10n.headerValue,
                               isDense: true,
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(10),
                               ),
                             ),
                           ),

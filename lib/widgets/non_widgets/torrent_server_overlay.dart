@@ -277,7 +277,7 @@ class _TorrentServerOverlayWidgetState
                             horizontal: 14, vertical: 12),
                         decoration: BoxDecoration(
                           color: theme.surfaceContainer,
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: theme.outlineVariant.opaque(0.28),
                           ),

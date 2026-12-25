@@ -874,7 +874,7 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
                       height: 160,
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                     ),
                   );
@@ -904,7 +904,7 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
               height: 50,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(10),
               ),
             ).bottomSpacing(12),
             Container(
@@ -912,7 +912,7 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
               height: 120,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(10),
               ),
             ).bottomSpacing(12),
             Container(
@@ -920,7 +920,7 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
               height: 100,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(10),
               ),
             ),
           ],
@@ -1119,7 +1119,7 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
               decoration: BoxDecoration(
                 color: colorScheme.surfaceContainerHighest
                     .opaque(0.25, iReallyMeanIt: true),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(10),
                 border: Border.all(
                   color:
                       colorScheme.onSurface.opaque(0.08, iReallyMeanIt: true),
@@ -1316,7 +1316,7 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       color:
           colorScheme.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(10),
       border: Border.all(
         color: colorScheme.onSurface.opaque(0.08, iReallyMeanIt: true),
         width: 1,
@@ -1515,7 +1515,7 @@ class _MediaDetailsPageState extends State<MediaDetailsPage>
               child: Row(
                 children: [
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                     child: SizedBox(
                       width: 60,
                       height: 38,

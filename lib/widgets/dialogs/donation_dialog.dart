@@ -135,7 +135,7 @@ class DonationDialog extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.colors.surfaceContainerHighest
             .opaque(0.5, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: context.colors.onSurface.opaque(0.06, iReallyMeanIt: true),
         ),
@@ -160,7 +160,7 @@ class DonationDialog extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
           color: context.colors.primary.opaque(0.08, iReallyMeanIt: true),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: context.colors.primary.opaque(0.28, iReallyMeanIt: true),
           ),

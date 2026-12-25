@@ -69,7 +69,7 @@ Widget buildCharacterCard(BuildContext context, Character character) {
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: colors.surfaceContainerHighest.opaque(0.3, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colors.onSurface.opaque(0.08, iReallyMeanIt: true),
         ),

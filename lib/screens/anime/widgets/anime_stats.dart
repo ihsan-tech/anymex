@@ -494,7 +494,7 @@ class AnimeStats extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colorScheme.primary.opaque(0.3, iReallyMeanIt: true),
           width: 1.5,
@@ -587,7 +587,7 @@ class AnimeStats extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainerHighest.opaque(0.35),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colorScheme.outline.opaque(0.15, iReallyMeanIt: true),
           width: 1.5,
@@ -789,7 +789,7 @@ class AnimeStats extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
               color: colorScheme.surface.opaque(0.4),
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: colorScheme.primary.opaque(0.1),
                 width: 1,

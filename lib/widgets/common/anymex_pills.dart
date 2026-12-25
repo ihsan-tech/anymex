@@ -197,7 +197,7 @@ class AnymeXPills extends StatelessWidget {
     return StatefulBuilder(
       builder: (context, setPillState) {
         final targetRadius = isPressed
-            ? BorderRadius.circular(24)
+            ? BorderRadius.circular(10)
             : activeRadius;
         final duration = Duration(milliseconds: isPressed ? 110 : 420);
         final curve = isPressed ? Curves.easeOutCubic : springCurve;

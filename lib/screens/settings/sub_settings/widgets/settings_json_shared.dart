@@ -195,7 +195,7 @@ class JsonThemesSheetState extends State<JsonThemesSheet>
                 children: [
                   AnymeXText(context.l10n.playerThemes,
                       style: tt.titleMedium
-                          ?.copyWith(fontWeight: FontWeight.w700)),
+                          ?.copyWith(fontWeight: FontWeight.w600)),
                   AnymeXText(context.l10n.importManageCustomJsonThemes,
                       style: tt.bodySmall?.copyWith(
                           color: context.colors.onSurfaceVariant)),
@@ -250,7 +250,7 @@ class JsonThemesSheetState extends State<JsonThemesSheet>
                 '${_themes.length}',
                 style: tt.labelSmall?.copyWith(
                     color: context.colors.onSecondaryContainer,
-                    fontWeight: FontWeight.w700),
+                    fontWeight: FontWeight.w600),
               ),
             ),
           ],
@@ -362,7 +362,7 @@ class _StatusBanner extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: AnymeXText(
         message,
@@ -408,14 +408,14 @@ class _ThemeCard extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeOutCubic,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
             color: cardColor,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(color: borderColor, width: 1.2),
           ),
           child: Row(

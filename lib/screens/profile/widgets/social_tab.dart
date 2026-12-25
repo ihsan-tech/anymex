@@ -280,7 +280,7 @@ class SocialTabState extends State<SocialTab> {
                       }
                     },
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(10),
                       child: SizedBox(
                         height: 90,
                         width: double.infinity,
@@ -407,7 +407,7 @@ class SocialTabState extends State<SocialTab> {
                         decoration: BoxDecoration(
                           color: context.theme.colorScheme.surfaceContainerHigh
                               .withOpacity(0.45),
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(10),
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,

@@ -1086,7 +1086,7 @@ class _AnymeXAnimatedLogoState extends State<AnymeXAnimatedLogo>
                             .opaque(brightness, iReallyMeanIt: true),
                         fontSize: 12,
                         fontFamily: 'monospace',
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),

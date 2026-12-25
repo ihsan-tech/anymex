@@ -336,7 +336,7 @@ class _BlinkingSkeletonCardState extends State<_BlinkingSkeletonCard>
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: blockColor.withValues(alpha: 0.18),
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(10),
               ),
               child: Row(
                 children: [
@@ -387,7 +387,7 @@ class _BlinkingSkeletonCardState extends State<_BlinkingSkeletonCard>
                     width: double.infinity,
                     decoration: BoxDecoration(
                       color: blockColor,
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                   ),
                 ),
@@ -627,7 +627,7 @@ class _SourceSearchCarouselState extends State<SourceSearchCarousel> {
                   decoration: BoxDecoration(
                     color:
                         colors.errorContainer.opaque(0.22, iReallyMeanIt: true),
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: colors.error.opaque(0.3, iReallyMeanIt: true),
                       width: 0.6,

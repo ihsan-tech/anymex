@@ -50,7 +50,7 @@ class AnymeXBadge extends StatelessWidget {
         color: fgColor,
         style: TextStyle(
           fontSize: 8.5,
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w600,
           letterSpacing: 0.5,
           height: 1.1,
           color: fgColor,

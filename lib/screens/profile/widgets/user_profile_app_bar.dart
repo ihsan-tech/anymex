@@ -173,7 +173,7 @@ class _UserProfileAppBarState extends State<UserProfileAppBar> {
                           style: TextStyle(
                             fontSize: 18,
                             fontFamily: 'GoogleSans',
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: context.theme.colorScheme.onSurface,
                           ),
                         ),
@@ -339,7 +339,7 @@ class _UserProfileAppBarState extends State<UserProfileAppBar> {
                                 style: const TextStyle(
                                   fontSize: 15,
                                   fontFamily: 'GoogleSans',
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w600,
                                   color: Colors.white,
                                   shadows: [
                                     Shadow(
@@ -407,7 +407,7 @@ class _UserProfileAppBarState extends State<UserProfileAppBar> {
                                         style: TextStyle(
                                           fontSize: 9.5,
                                           fontFamily: 'GoogleSans',
-                                          fontWeight: FontWeight.w700,
+                                          fontWeight: FontWeight.w600,
                                           color: widget.isFollowingUser == true
                                               ? context
                                                   .theme.colorScheme.onPrimary

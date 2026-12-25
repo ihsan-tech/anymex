@@ -61,7 +61,7 @@ class ListStatusCard extends StatelessWidget {
             style: TextStyle(
               fontSize: isDesktop ? 12 : 10.5,
               fontFamily: 'GoogleSans',
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
               letterSpacing: 1.5,
               color: context.theme.colorScheme.onSurfaceVariant,
             ),
@@ -138,7 +138,7 @@ class ListStatusCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: isDesktop ? 15 : 13,
                             fontFamily: 'GoogleSans',
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: count > 0 ? color : color.withOpacity(0.5),
                           ),
                         ),

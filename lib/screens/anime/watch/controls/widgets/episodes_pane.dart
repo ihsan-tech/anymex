@@ -151,8 +151,8 @@ class _EpisodeSidePaneState extends State<EpisodeSidePane>
                             context.theme.colorScheme.surfaceContainer
                                 .withValues(alpha: 0.82),
                         borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(24),
-                          bottomLeft: Radius.circular(24),
+                          topLeft: Radius.circular(10),
+                          bottomLeft: Radius.circular(10),
                         ),
                         border: Border(
                           left: BorderSide(
@@ -179,8 +179,8 @@ class _EpisodeSidePaneState extends State<EpisodeSidePane>
                       ),
                       child: ClipRRect(
                         borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(24),
-                          bottomLeft: Radius.circular(24),
+                          topLeft: Radius.circular(10),
+                          bottomLeft: Radius.circular(10),
                         ),
                         child: _controller.status == AnimationStatus.completed
                             ? BackdropFilter(
@@ -424,7 +424,7 @@ class EpisodesPane extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(10),
             child: Theme(
               data: Theme.of(context).copyWith(
                 dividerColor: Colors.transparent,
@@ -510,7 +510,7 @@ class EpisodesPane extends StatelessWidget {
                 style: IconButton.styleFrom(
                   backgroundColor: context.theme.colorScheme.surfaceContainerHigh,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                 ),
                 icon: Obx(() {

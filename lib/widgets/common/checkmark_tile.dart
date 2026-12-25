@@ -40,7 +40,7 @@ class ListTileWithCheckMark extends StatelessWidget {
     final tileAlpha = Theme.of(context).brightness == Brightness.dark
         ? context.colors.secondaryContainer
         : context.colors.surfaceContainer;
-    final br = BorderRadius.circular(14.0);
+    final br = BorderRadius.circular(10);
     final titleWidgetFinal = Padding(
       padding: EdgeInsets.symmetric(horizontal: dense ? 10.0 : 14),
       child: Column(
@@ -51,7 +51,7 @@ class ListTileWithCheckMark extends StatelessWidget {
               AnymeXText(
                 title!,
                 style:
-                    const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                    const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
           if (subtitle != '')
             AnymeXText(
@@ -68,7 +68,7 @@ class ListTileWithCheckMark extends StatelessWidget {
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
             color: tileAlpha,
           ),
           padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 10.0),

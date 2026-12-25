@@ -2007,7 +2007,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
                 transitionOnUserGestures: true,
                 flightShuttleBuilder: AnymeXImage.heroFlightShuttleBuilder,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   child: AnymeXImage(
                     width: 60,
                     height: 88,

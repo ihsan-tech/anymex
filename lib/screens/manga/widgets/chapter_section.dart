@@ -329,7 +329,7 @@ class _ProviderOptionTile extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(10),
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.all(12),
@@ -338,7 +338,7 @@ class _ProviderOptionTile extends StatelessWidget {
                 ? colors.primaryContainer.opaque(0.35, iReallyMeanIt: true)
                 : colors.surfaceContainerHighest
                     .opaque(0.3, iReallyMeanIt: true),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: isSelected
                   ? colors.primary.opaque(0.4, iReallyMeanIt: true)

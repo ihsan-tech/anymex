@@ -171,7 +171,7 @@ class _HomeContinueWatchingBarState extends State<HomeContinueWatchingBar> {
         child: Row(
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(10),
               child: SizedBox(
                 width: 60,
                 height: 38,

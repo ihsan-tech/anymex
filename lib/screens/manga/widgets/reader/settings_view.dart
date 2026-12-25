@@ -41,7 +41,7 @@ class ReaderSettings {
       context: context,
       backgroundColor: Colors.transparent,
       builder: (BuildContext context) {
-        const topCornerRadius = BorderRadius.vertical(top: Radius.circular(16));
+        const topCornerRadius = BorderRadius.vertical(top: Radius.circular(10));
         return ClipRRect(
           borderRadius: topCornerRadius,
           child: Container(

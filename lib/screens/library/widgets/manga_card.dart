@@ -46,7 +46,7 @@ class MangaHistoryCard extends StatelessWidget {
             color: context.colors.primary.opaque(0.3),
             width: 2,
           ),
-          borderRadius: BorderRadius.circular(16)),
+          borderRadius: BorderRadius.circular(10)),
       color: context.colors.secondaryContainer.withAlpha(120),
       child: AnymexOnTap(
         onTap: () {
@@ -77,7 +77,7 @@ class MangaHistoryCard extends StatelessWidget {
         child: SizedBox(
           height: getResponsiveSize(context, mobileSize: 140, desktopSize: 180),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             child: Stack(children: [
               Positioned.fill(
                 child: AnymeXImage(

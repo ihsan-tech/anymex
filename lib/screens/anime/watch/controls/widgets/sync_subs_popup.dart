@@ -108,7 +108,7 @@ class _SyncSubsContentState extends State<_SyncSubsContent> {
                 AnymeXText(
                   '${seconds.toStringAsFixed(1)}s',
                   style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     color: cs.primary,
                   ),
                 ),
@@ -282,7 +282,7 @@ class _SyncSubsContentState extends State<_SyncSubsContent> {
                   color: isActive
                       ? cs.primary.withOpacity(0.12)
                       : Colors.transparent,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   border: Border.all(
                     color: isActive
                         ? cs.primary.withOpacity(0.3)

@@ -758,7 +758,7 @@ class _ProfileStatsTabState extends State<ProfileStatsTab> {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
               color: c.surface.opaque(0.4),
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: c.primary.opaque(0.1),
                 width: 1,

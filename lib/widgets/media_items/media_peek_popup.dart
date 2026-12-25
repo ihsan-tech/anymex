@@ -90,7 +90,7 @@ class MediaPeekPopup extends StatefulWidget {
       isScrollControlled: true,
       backgroundColor: context.colors.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(10)),
       ),
       builder: (_) => MediaPeekPopup(
         media: media,
@@ -426,7 +426,7 @@ class _MediaPeekPopupState extends State<MediaPeekPopup> {
         return Container(
           decoration: BoxDecoration(
             color: colors.surface,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -994,7 +994,7 @@ class _MediaPeekPopupState extends State<MediaPeekPopup> {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: colors.primaryContainer.withOpacity(0.3),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(color: colors.primary.withOpacity(0.3)),
       ),
       child: Column(
@@ -1167,7 +1167,7 @@ class _PeekAuthorAvatar extends StatelessWidget {
                     .toUpperCase(),
                 style: TextStyle(
                   fontSize: size * 0.46,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: Theme.of(context).colorScheme.onPrimaryContainer,
                 ),
               ),
@@ -1192,13 +1192,13 @@ class _DetailsStyleButton extends StatelessWidget {
       height: 50,
       child: Material(
         color: scheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           child: Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(color: scheme.outline.withOpacity(0.2)),
             ),
             alignment: Alignment.center,

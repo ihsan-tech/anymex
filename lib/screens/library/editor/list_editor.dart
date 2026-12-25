@@ -78,7 +78,7 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
         style: IconButton.styleFrom(
           backgroundColor: Colors.transparent,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
           ),
           padding: const EdgeInsets.all(12),
         ),
@@ -670,7 +670,7 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
       foregroundColor: theme.colorScheme.onPrimary,
       elevation: 4,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
       ),
       icon: const Icon(Icons.add_rounded),
       label: AnymeXText(
@@ -725,13 +725,13 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
             color: theme.colorScheme.onSurface.opaque(0.5),
           ),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(
               color: theme.colorScheme.outline.opaque(0.3),
             ),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(color: theme.colorScheme.primary),
           ),
           filled: true,
@@ -789,13 +789,13 @@ class _CustomListsEditorState extends State<CustomListsEditor> {
             color: theme.colorScheme.onSurface.opaque(0.5),
           ),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(
               color: theme.colorScheme.outline.opaque(0.3),
             ),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(color: theme.colorScheme.primary),
           ),
           filled: true,
@@ -953,7 +953,7 @@ class __ListMediaEditorBottomSheetState
                           widget.listData.listName,
                           style: TextStyle(
                             color: colors.onSurface,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w600,
                             fontSize: 20,
                             letterSpacing: -0.4,
                           ),
@@ -1052,7 +1052,7 @@ class __ListMediaEditorBottomSheetState
                                 color: colors.outline.withOpacity(0.1)),
                             color: colors.surfaceContainer.withOpacity(0.4),
                             borderRadius: const BorderRadius.horizontal(
-                                right: Radius.circular(12),
+                                right: Radius.circular(10),
                                 left: Radius.circular(5)),
                           ),
                           child: Center(
@@ -1181,7 +1181,7 @@ class __ListMediaEditorBottomSheetState
                                                 style: TextStyle(
                                                   color: colors.primary,
                                                   fontSize: 10,
-                                                  fontWeight: FontWeight.w700,
+                                                  fontWeight: FontWeight.w600,
                                                 ),
                                               ),
                                             ),
@@ -1220,7 +1220,7 @@ class __ListMediaEditorBottomSheetState
               left: 0,
               right: 0,
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(10),
                 child: BackdropFilter(
                   filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                   child: Container(
@@ -1230,7 +1230,7 @@ class __ListMediaEditorBottomSheetState
                       color: colors.surfaceContainer.withOpacity(0.85),
                       border:
                           Border.all(color: colors.outline.withOpacity(0.15)),
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       children: [
@@ -1239,7 +1239,7 @@ class __ListMediaEditorBottomSheetState
                             '${_selectedItemIndices.length} selected',
                             style: TextStyle(
                               color: colors.onSurface,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w600,
                               fontSize: 14,
                             ),
                           ),
@@ -1287,7 +1287,7 @@ class __ListMediaEditorBottomSheetState
                                 ? colors.error
                                 : colors.error.withOpacity(0.3),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(10),
                             ),
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 16, vertical: 10),

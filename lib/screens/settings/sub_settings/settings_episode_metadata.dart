@@ -105,7 +105,7 @@ class _SettingsEpisodeMetadataState extends State<SettingsEpisodeMetadata> {
                           decoration: BoxDecoration(
                             color:
                                 cs.surfaceContainerHigh.withValues(alpha: 0.5),
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(10),
                             border: Border.all(
                               color: cs.outlineVariant.withValues(alpha: 0.3),
                             ),

@@ -251,7 +251,7 @@ class _WatchTogetherPopupContentState
           padding: const EdgeInsets.symmetric(vertical: 16),
           decoration: BoxDecoration(
             color: cs.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: cs.onSurface.opaque(0.08, iReallyMeanIt: true),
               width: 0.8,
@@ -558,11 +558,11 @@ class _WatchTogetherPopupContentState
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: cs.outlineVariant),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: cs.primary, width: 1.5),
         ),
       ),

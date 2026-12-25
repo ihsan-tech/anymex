@@ -113,7 +113,7 @@ class _CustomListDialogState extends State<CustomListDialog> {
               decoration: InputDecoration(
                 labelText: context.l10n.collectionName,
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 16,

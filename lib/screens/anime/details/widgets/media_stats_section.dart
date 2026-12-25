@@ -1823,7 +1823,7 @@ Widget? buildSeasonsSection(BuildContext context, Media mediaData) {
                   filteredRelations[0],
                   const BorderRadius.horizontal(
                     left: Radius.circular(28),
-                    right: Radius.circular(12),
+                    right: Radius.circular(10),
                   ),
                   height: 190,
                 ),
@@ -1833,7 +1833,7 @@ Widget? buildSeasonsSection(BuildContext context, Media mediaData) {
                 child: buildRelationCard(
                   filteredRelations[1],
                   const BorderRadius.horizontal(
-                    left: Radius.circular(12),
+                    left: Radius.circular(10),
                     right: Radius.circular(28),
                   ),
                   height: 190,
@@ -1866,8 +1866,8 @@ Widget? buildSeasonsSection(BuildContext context, Media mediaData) {
               buildRelationCard(
                 filteredRelations[0],
                 const BorderRadius.vertical(
-                  top: Radius.circular(24),
-                  bottom: Radius.circular(12),
+                  top: Radius.circular(10),
+                  bottom: Radius.circular(10),
                 ),
                 height: 150,
               ),
@@ -1875,7 +1875,7 @@ Widget? buildSeasonsSection(BuildContext context, Media mediaData) {
               buildRelationCard(
                 filteredRelations[1],
                 const BorderRadius.vertical(
-                  top: Radius.circular(12),
+                  top: Radius.circular(10),
                   bottom: Radius.circular(24),
                 ),
                 height: 150,
@@ -2181,7 +2181,7 @@ Widget? buildExtensionExtraInfoCard(BuildContext context, Media media) {
     padding: const EdgeInsets.all(14),
     decoration: BoxDecoration(
       color: colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(10),
       border: Border.all(
         color: colors.outlineVariant.opaque(0.2, iReallyMeanIt: true),
       ),
@@ -2235,7 +2235,7 @@ Widget? buildExternalLinksCard(BuildContext context, Media media) {
     padding: const EdgeInsets.all(14),
     decoration: BoxDecoration(
       color: colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(10),
       border: Border.all(
         color: colors.outlineVariant.opaque(0.2, iReallyMeanIt: true),
       ),

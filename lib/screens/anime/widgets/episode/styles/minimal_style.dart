@@ -1,8 +1,8 @@
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/database/isar_models/episode.dart';
 import 'package:anymex/models/Media/media.dart';
 import 'package:anymex/screens/anime/widgets/episode/episode_tile_helpers.dart';
 import 'package:anymex/utils/theme_extensions.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_border.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
 import 'package:flutter/material.dart';
 
@@ -31,22 +31,13 @@ class MinimalEpisodeWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final isFiller = episode.filler ?? false;
     final epNum = resolveEpisodeNumber(episode);
-    final bgColor = resolveEpisodeBackgroundColor(
-      context,
-      isSelected: isSelected,
-      isFiller: isFiller,
-      normalOpacity: 0.35,
-      fillerOpacity: 0.12,
-      usePrimaryContainerOnSelected: true,
-      useSurfaceContainerHighest: true,
-    );
     final metaRow = buildEpisodeMetaRow(
       context,
       episode,
       singleLine: true,
-      fontSize: 10,
+      showNumber: false,
+      fontSize: 11,
     );
 
     return GestureDetector(
@@ -56,28 +47,24 @@ class MinimalEpisodeWidget extends StatelessWidget {
         opacity: isWatched ? 0.5 : 1.0,
         child: buildEpisodeCardContainer(
           context,
-          color: bgColor,
-          radius: 16,
+          color: context.lookCard,
+          radius: 10,
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           child: Row(
             children: [
               Container(
-                clipBehavior: Clip.antiAlias,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                decoration: AnymeXBorder.decoration(
-                  context,
-                  color: isSelected
-                      ? colors.primary
-                      : colors.primaryContainer
-                          .opaque(0.3, iReallyMeanIt: true),
-                  radius: 9,
+                width: 46,
+                height: 46,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: isSelected ? colors.primary : context.lookRaised,
+                  borderRadius: BorderRadius.circular(8),
                 ),
-                child: AnymeXText(
+                child: AnymeXText.semiBold(
                   epNum,
-                  size: 13,
-                  variant: TextVariant.bold,
-                  color: isSelected ? colors.onPrimary : colors.primary,
+                  size: 14,
+                  maxLines: 1,
+                  color: isSelected ? colors.onPrimary : colors.onSurface,
                 ),
               ),
               const SizedBox(width: 12),
@@ -88,13 +75,13 @@ class MinimalEpisodeWidget extends StatelessWidget {
                   children: [
                     AnymeXText(
                       resolveEpisodeTitle(episode, media),
-                      size: 13.5,
+                      size: 14,
                       variant: TextVariant.semiBold,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                     if (metaRow is! SizedBox) ...[
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 2),
                       metaRow,
                     ],
                   ],
@@ -115,9 +102,9 @@ class MinimalEpisodeWidget extends StatelessWidget {
               ] else if (isWatched || progress >= 0.9) ...[
                 const SizedBox(width: 10),
                 Icon(
-                  Icons.check_circle_rounded,
-                  size: 18,
-                  color: colors.primary.opaque(0.7, iReallyMeanIt: true),
+                  Icons.check_rounded,
+                  size: 19,
+                  color: colors.tertiary,
                 ),
               ],
               if (downloadButton != null) ...[

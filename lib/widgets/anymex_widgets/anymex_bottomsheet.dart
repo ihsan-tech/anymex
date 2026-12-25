@@ -410,7 +410,7 @@ class _AnymeXSheetState extends State<AnymeXSheet> {
                       ),
                       decoration: BoxDecoration(
                         color: widget.footerCard!.backgroundColor ?? cardBg,
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       child: Row(
                         children: [

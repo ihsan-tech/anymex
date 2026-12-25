@@ -221,7 +221,7 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                           child: group.poster != null &&
                                   group.poster!.trim().isNotEmpty
                               ? AnymeXImage(
@@ -572,7 +572,7 @@ class _ActiveDownloadsState extends State<ActiveDownloads> {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: theme.surfaceContainerHighest.opaque(0.28),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(color: theme.outline.opaque(0.08)),
       ),
       child: Column(

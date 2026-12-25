@@ -56,7 +56,7 @@ void showDiscordJoinDialog(BuildContext context) {
                       ),
                       decoration: BoxDecoration(
                         color: const Color(0xFF5865F2),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -95,7 +95,7 @@ void showDiscordJoinDialog(BuildContext context) {
                       ),
                       decoration: BoxDecoration(
                         color: const Color(0xFF0088CC),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,

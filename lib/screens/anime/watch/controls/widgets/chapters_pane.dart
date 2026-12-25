@@ -72,7 +72,7 @@ class ChaptersPane extends StatelessWidget {
                           title: ch.title,
                           titleStyle: isCurrent
                               ? TextStyle(
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                   color: cs.primary,
                                 )
                               : null,
@@ -104,7 +104,7 @@ class ChaptersPane extends StatelessWidget {
                           subtitle: seg.source,
                           titleStyle: isCurrent
                               ? TextStyle(
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                   color: cs.primary,
                                 )
                               : null,

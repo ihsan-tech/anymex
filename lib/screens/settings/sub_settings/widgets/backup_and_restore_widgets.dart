@@ -132,7 +132,7 @@ class LoadingDialog extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: theme.colorScheme.surfaceContainer.opaque(0.4),
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(10),
           border:
               Border.all(color: theme.colorScheme.outlineVariant.opaque(0.5)),
         ),
@@ -194,7 +194,7 @@ class LibraryDashboard extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surfaceContainer.opaque(0.4),
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
               color: Theme.of(context).colorScheme.outlineVariant.opaque(0.5)),
         ),
@@ -207,7 +207,7 @@ class LibraryDashboard extends StatelessWidget {
               const SizedBox(height: 12),
               AnymeXText(count.toString(),
                   style: const TextStyle(
-                      fontSize: 22, fontWeight: FontWeight.bold)),
+                      fontSize: 22, fontWeight: FontWeight.w600)),
               AnymeXText(label,
                   style: TextStyle(
                       color: context.colors.onSurfaceVariant, fontSize: 12)),
@@ -267,7 +267,7 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
     return Container(
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainer.opaque(0.4),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(color: theme.colorScheme.outlineVariant.opaque(0.5)),
       ),
       child: child,
@@ -293,14 +293,14 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
               width: 60,
               height: 60,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(10),
                 border: Border.all(
                   color: theme.colorScheme.primary.opaque(0.3),
                   width: 2,
                 ),
               ),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(10),
                 child: avatar != null && avatar.isNotEmpty
                     ? AnymeXImage(
                         imageUrl: avatar,
@@ -336,7 +336,7 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
                     style: TextStyle(
                       color: theme.colorScheme.onSurface,
                       fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -379,7 +379,7 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerHighest.opaque(0.3),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         children: [
@@ -408,7 +408,7 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
                 itemCount.toString(),
                 style: TextStyle(
                   fontSize: 18,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   color: color,
                 ),
               ),
@@ -462,7 +462,7 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
                   context.l10n.libraryStatistics,
                   style: TextStyle(
                     fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     color: theme.colorScheme.onSurface,
                   ),
                 ),
@@ -484,7 +484,7 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
                         totalItems.toString(),
                         style: TextStyle(
                           fontSize: 24,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: theme.colorScheme.primary,
                         ),
                       ),
@@ -508,7 +508,7 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
                         totalLists.toString(),
                         style: TextStyle(
                           fontSize: 24,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: theme.colorScheme.primary,
                         ),
                       ),
@@ -563,7 +563,7 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: theme.colorScheme.errorContainer.opaque(0.2),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: theme.colorScheme.error.opaque(0.3),
         ),
@@ -853,7 +853,7 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
                   AnymeXText(
                     context.l10n.restorePreview,
                     style: theme.textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -902,7 +902,7 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
                     style: TextStyle(
                       color: theme.colorScheme.primary,
                       fontSize: 11,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                       letterSpacing: 1.5,
                     ),
                   ),
@@ -923,13 +923,13 @@ class _RestorePreviewSheetState extends State<RestorePreviewSheet> {
                       foregroundColor: theme.colorScheme.onPrimary,
                       minimumSize: const Size(double.infinity, 60),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                     ),
                     child: AnymeXText(
                       context.l10n.confirmRestore,
                       style: TextStyle(
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         letterSpacing: 1.1,
                         color: theme.colorScheme.onPrimary,
                       ),
@@ -1086,7 +1086,7 @@ class _ExportBackupSheetState extends State<ExportBackupSheet> {
                       AnymeXText(
                         context.l10n.exportBackup,
                         style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -1446,7 +1446,7 @@ class _ExportBackupSheetState extends State<ExportBackupSheet> {
                 foregroundColor: theme.colorScheme.onPrimary,
                 minimumSize: const Size(double.infinity, 48),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 elevation: 0,
               ),

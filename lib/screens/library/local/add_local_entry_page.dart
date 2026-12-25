@@ -100,7 +100,7 @@ class _AddLocalEntryPageState extends State<AddLocalEntryPage> {
         ),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide(
           color: colors.primary.withValues(alpha: 0.45),
           width: 1.2,
@@ -319,7 +319,7 @@ class _AddLocalEntryPageState extends State<AddLocalEntryPage> {
         height: 172,
         decoration: BoxDecoration(
           color: colors.surfaceContainerHighest.withValues(alpha: 0.35),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: hasCover
                 ? colors.primary.withValues(alpha: 0.45)

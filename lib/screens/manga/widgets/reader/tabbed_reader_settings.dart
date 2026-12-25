@@ -393,7 +393,7 @@ class _ReadingModePage extends StatelessWidget {
                     padding: const EdgeInsets.all(3),
                     decoration: BoxDecoration(
                       color: context.colors.surfaceContainer,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color: context.colors.outline.withOpacity(0.1),
                       ),
@@ -446,7 +446,7 @@ class _ReadingModePage extends StatelessWidget {
                     padding: const EdgeInsets.all(3),
                     decoration: BoxDecoration(
                       color: context.colors.surfaceContainer,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color: context.colors.outline.withOpacity(0.1),
                       ),
@@ -501,7 +501,7 @@ class _ReadingModePage extends StatelessWidget {
                     padding: const EdgeInsets.all(3),
                     decoration: BoxDecoration(
                       color: context.colors.surfaceContainer,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color: context.colors.outline.withOpacity(0.1),
                       ),

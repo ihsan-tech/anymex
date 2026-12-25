@@ -127,7 +127,7 @@ Widget _buildStepRow(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
     decoration: BoxDecoration(
       color: colors.surfaceContainerHighest.opaque(0.35, iReallyMeanIt: true),
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(10),
       border: Border.all(
         color: colors.outline.opaque(0.1, iReallyMeanIt: true),
         width: 0.8,

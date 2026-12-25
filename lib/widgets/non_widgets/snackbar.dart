@@ -384,7 +384,7 @@ class _SnackBarWidgetState extends State<_SnackBarWidget>
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: widget.theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       color: cs.onSurface,
                       height: 1.2,
                     ),

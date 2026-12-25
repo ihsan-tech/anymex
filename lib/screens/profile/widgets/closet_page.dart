@@ -395,7 +395,7 @@ class _ClosetPageState extends State<ClosetPage> {
       child: Container(
         decoration: BoxDecoration(
           color: colorScheme.surfaceContainer,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: colorScheme.outline.withOpacity(0.08),
             width: 1.0,
@@ -481,7 +481,7 @@ class _ClosetPageState extends State<ClosetPage> {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
           color: colorScheme.surfaceContainer,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(color: colorScheme.outline.withOpacity(0.08)),
         ),
         child: Row(
@@ -810,7 +810,7 @@ class _ClosetItemPopupState extends State<_ClosetItemPopup> {
     return Container(
       height: 150,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         color: colorScheme.surfaceContainerHigh,
         border: Border.all(color: colorScheme.outline.withOpacity(0.12)),
         image: bannerUrl != null && bannerUrl.isNotEmpty
@@ -824,7 +824,7 @@ class _ClosetItemPopupState extends State<_ClosetItemPopup> {
         children: [
           Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -838,7 +838,7 @@ class _ClosetItemPopupState extends State<_ClosetItemPopup> {
           if (effectUrl != null && effectUrl.isNotEmpty)
             Positioned.fill(
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(10),
                 child: Opacity(
                   opacity: 0.5,
                   child: CachedNetworkImage(

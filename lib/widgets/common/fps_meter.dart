@@ -195,7 +195,7 @@ class _FpsMeterState extends State<FpsMeter> {
                       style: TextStyle(
                         color: theme.colorScheme.onSurfaceVariant,
                         fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         letterSpacing: 1.1,
                       ),
                     ),
@@ -218,7 +218,7 @@ class _FpsMeterState extends State<FpsMeter> {
                         style: TextStyle(
                           color: statusColors.text,
                           fontSize: 11.5,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                           fontFamily: 'monospace',
                           letterSpacing: 0.3,
                         ),

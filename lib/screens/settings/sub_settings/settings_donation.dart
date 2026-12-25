@@ -163,7 +163,7 @@ class _SettingsDonationState extends State<SettingsDonation> {
       radius: 12,
       border: Border.all(color: colors.outlineVariant.opaque(0.2)),
       child: ListTile(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         onTap: onTap,
         leading: Container(
           padding: const EdgeInsets.all(8),
@@ -297,7 +297,7 @@ class _SettingsDonationState extends State<SettingsDonation> {
                       decoration: BoxDecoration(
                         color: colors.surfaceContainerHighest
                             .opaque(0.6, iReallyMeanIt: true),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                           color: colors.outlineVariant
                               .opaque(0.25, iReallyMeanIt: true),
@@ -332,7 +332,7 @@ class _SettingsDonationState extends State<SettingsDonation> {
                       ),
                       decoration: BoxDecoration(
                         color: colors.primary,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                         boxShadow: [
                           BoxShadow(
                             color: colors.primary

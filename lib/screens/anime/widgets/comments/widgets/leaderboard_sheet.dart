@@ -130,7 +130,7 @@ class _LeaderboardSheetState extends State<LeaderboardSheet> {
                         context.l10n.communityLeaderboard,
                         style: TextStyle(
                           fontSize: 18,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                           color: colorScheme.onSurface,
                         ),
                       ),
@@ -361,10 +361,10 @@ class _LeaderboardSheetState extends State<LeaderboardSheet> {
       return Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           onTap: () => _onUserTapped(entry),
           child: AnymeXContainer(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               color: isMyEntry
@@ -376,7 +376,7 @@ class _LeaderboardSheetState extends State<LeaderboardSheet> {
                       fit: BoxFit.cover,
                     )
                   : null,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: isMyEntry
                     ? colorScheme.primary.withValues(alpha: 0.4)

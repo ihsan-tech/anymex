@@ -298,7 +298,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
                   child: AnymeXText(
                     context.l10n.missingRuntimeHost,
                     style: TextStyle(
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                       fontSize: 16,
                       color: Theme.of(ctx).colorScheme.error,
                     ),
@@ -346,7 +346,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
               AnymeXTile(
                 backgroundColor: Colors.transparent,
                 borderRadius:
-                    const BorderRadius.vertical(top: Radius.circular(18.0)),
+                    const BorderRadius.vertical(top: Radius.circular(10)),
                 icon: Icons.archive_outlined,
                 title: context.l10n.exportDeviceBackup,
                 subtitle:
@@ -366,7 +366,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
                       foregroundColor: theme.colorScheme.onPrimary,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       elevation: 0,
                     ),
@@ -469,7 +469,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
                 AnymeXTile(
                   backgroundColor: Colors.transparent,
                   borderRadius:
-                      const BorderRadius.vertical(top: Radius.circular(18.0)),
+                      const BorderRadius.vertical(top: Radius.circular(10)),
                   icon: Icons.folder_open_rounded,
                   title: context.l10n.backupArchive,
                   subtitle:
@@ -494,7 +494,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
                           foregroundColor: theme.colorScheme.onPrimary,
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(10),
                           ),
                           elevation: 0,
                         ),
@@ -778,7 +778,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
                       foregroundColor: theme.colorScheme.onPrimary,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       elevation: 0,
                     ),
@@ -838,7 +838,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
       isScrollControlled: true,
       backgroundColor: context.colors.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(10)),
       ),
       builder: (sheetCtx) {
         final maxH = MediaQuery.of(sheetCtx).size.height * 0.72;
@@ -865,7 +865,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
                     style: TextStyle(
                       color: context.colors.onSurface,
                       fontSize: 17,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
@@ -886,9 +886,9 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
                         color: sel
                             ? context.colors.primary.opaque(0.16)
                             : context.colors.surfaceContainer.opaque(0.72),
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(10),
                         child: InkWell(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(10),
                           onTap: () => Navigator.pop(sheetCtx, item),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
@@ -902,7 +902,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
                                       color: context.colors.onSurface,
                                       fontSize: 15,
                                       fontWeight: sel
-                                          ? FontWeight.w700
+                                          ? FontWeight.w600
                                           : FontWeight.w500,
                                     ),
                                   ),

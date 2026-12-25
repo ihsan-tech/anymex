@@ -452,7 +452,7 @@ Map<String, Widget> buildPlayerControlButtonMap(
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 9,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             height: 1.0,
                           ),
                         ),

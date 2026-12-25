@@ -155,7 +155,7 @@ class _WatchiumPartyPopupContentState
             style: IconButton.styleFrom(
               backgroundColor: context.colors.surfaceContainerHigh,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
               ),
             ),
             icon: Icon(Icons.arrow_back_rounded,
@@ -179,7 +179,7 @@ class _WatchiumPartyPopupContentState
           style: IconButton.styleFrom(
             backgroundColor: cs.surfaceContainerHigh,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(10),
             ),
           ),
           icon: Icon(Icons.settings_rounded, color: cs.primary),
@@ -189,7 +189,7 @@ class _WatchiumPartyPopupContentState
           style: IconButton.styleFrom(
             backgroundColor: cs.surfaceContainerHigh,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(10),
             ),
           ),
           icon: Icon(Icons.exit_to_app_rounded, color: cs.error),
@@ -570,7 +570,7 @@ class _WatchiumPartyPopupContentState
           child: AnymeXText(
             context.l10n.quickReactions,
             style: theme.textTheme.labelSmall?.copyWith(
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
               letterSpacing: 1.2,
               color: cs.primary,
             ),
@@ -594,7 +594,7 @@ class _WatchiumPartyPopupContentState
                   decoration: BoxDecoration(
                     color: cs.surfaceContainerHighest.opaque(0.5,
                         iReallyMeanIt: true),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                         color:
                             cs.outline.opaque(0.2, iReallyMeanIt: true)),
@@ -745,19 +745,19 @@ class _WatchiumPartyPopupContentState
                 contentPadding: const EdgeInsets.symmetric(
                     horizontal: 14, vertical: 13),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide.none,
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide(color: cs.outlineVariant),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide(color: cs.primary, width: 1.5),
                 ),
                 disabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide(
                       color: cs.outline.opaque(0.2, iReallyMeanIt: true)),
                 ),
@@ -774,7 +774,7 @@ class _WatchiumPartyPopupContentState
                   isMuted ? cs.surfaceContainerHigh : cs.primary,
               disabledBackgroundColor: cs.surfaceContainerHigh,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
               ),
               fixedSize: const Size(46, 46),
             ),
@@ -831,7 +831,7 @@ class _WatchiumPartyPopupContentState
     required bool isLast,
     required bool isSingle,
   }) {
-    const large = Radius.circular(16);
+    const large = Radius.circular(10);
     const small = Radius.circular(4);
 
     if (isSelf) {
@@ -882,7 +882,7 @@ class _WatchiumPartyPopupContentState
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
                   color: cs.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(10),
                   border: Border.all(
                     color: (ready ? Colors.green : Colors.orange)
                         .withValues(alpha: 0.35),
@@ -944,7 +944,7 @@ class _WatchiumPartyPopupContentState
                 return Container(
                   decoration: BoxDecoration(
                     color: cs.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
-                    borderRadius: BorderRadius.circular(18.0),
+                    borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: cs.onSurface.opaque(0.08, iReallyMeanIt: true),
                       width: 0.8,
@@ -992,7 +992,7 @@ class _WatchiumPartyPopupContentState
                     trailing: _buildMemberTrailing(cs, member, isHost, isSelf),
                     onTap: () {},
                     showChevron: false,
-                    borderRadius: BorderRadius.circular(18.0),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                 );
               },

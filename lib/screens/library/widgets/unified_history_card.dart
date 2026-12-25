@@ -32,14 +32,14 @@ class UnifiedHistoryCard extends StatelessWidget {
             color: colorScheme.primary.opaque(0.3, iReallyMeanIt: true),
             width: 2,
           ),
-          borderRadius: BorderRadius.circular(16)),
+          borderRadius: BorderRadius.circular(10)),
       color: context.colors.secondaryContainer.withAlpha(120),
       child: AnymexOnTap(
         onTap: media.onTap,
         child: SizedBox(
           height: getResponsiveSize(context, mobileSize: 140, desktopSize: 180),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             child: Stack(children: [
               Positioned.fill(
                 child: AnymeXImage(
@@ -328,7 +328,7 @@ class UnifiedHistoryCardV2 extends StatelessWidget {
             color: colorScheme.primary.opaque(0.3, iReallyMeanIt: true),
             width: 2,
           ),
-          borderRadius: BorderRadius.circular(16)),
+          borderRadius: BorderRadius.circular(10)),
       color: context.colors.secondaryContainer.withAlpha(120),
       child: AnymexOnTap(
         onTap: media.onTap,

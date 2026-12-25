@@ -121,7 +121,7 @@ class _StylePickerSectionState extends State<StylePickerSection> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: colors.surfaceContainer.opaque(0.45, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: colors.onSurface.opaque(0.08, iReallyMeanIt: true),
           width: 0.8,

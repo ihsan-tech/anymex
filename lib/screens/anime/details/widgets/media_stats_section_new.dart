@@ -878,7 +878,7 @@ Widget _buildRankingItem(ColorScheme colors, Ranking ranking) {
           height: 46,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(color: rankColor, width: 2),
           ),
           child: AnymeXText(
@@ -1676,7 +1676,7 @@ Widget? buildSeasonsSection(BuildContext context, Media mediaData) {
                 filteredRelations[0],
                 const BorderRadius.horizontal(
                   left: Radius.circular(28),
-                  right: Radius.circular(12),
+                  right: Radius.circular(10),
                 ),
               ),
             ),
@@ -1685,7 +1685,7 @@ Widget? buildSeasonsSection(BuildContext context, Media mediaData) {
               child: buildRelationCard(
                 filteredRelations[1],
                 const BorderRadius.horizontal(
-                  left: Radius.circular(12),
+                  left: Radius.circular(10),
                   right: Radius.circular(28),
                 ),
               ),

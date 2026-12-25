@@ -127,7 +127,7 @@ class NovelTtsFloatingBar extends StatelessWidget {
                       context,
                       width: 64,
                       height: 52,
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(10),
                       backgroundColor: context.colors.primary,
                       foregroundColor: context.colors.onPrimary,
                       icon: Icons.stop_rounded,

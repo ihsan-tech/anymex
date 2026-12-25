@@ -655,7 +655,7 @@ class _GridAnimeCardState extends State<GridAnimeCard> {
                 child: Hero(
                   tag: widget.data.title,
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                     child: AnymeXImage(
                       radius: 12,
                       imageUrl: widget.data.poster,

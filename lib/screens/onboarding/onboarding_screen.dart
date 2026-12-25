@@ -345,7 +345,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       padding: padding ?? const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: colors.surfaceContainerHighest.opaque(0.25, iReallyMeanIt: true),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: child,
     );

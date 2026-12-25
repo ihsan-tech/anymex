@@ -1082,7 +1082,7 @@ class _UserProfilePageState extends State<UserProfilePage>
           child: Container(
             decoration: BoxDecoration(
               color: context.theme.colorScheme.surfaceContainerLow.withOpacity(0.35),
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color:
                     context.theme.colorScheme.outlineVariant.withOpacity(0.3),
@@ -1255,7 +1255,7 @@ class _UserProfilePageState extends State<UserProfilePage>
                       "Message ${_userProfile?.name ?? 'User'}",
                       style: TextStyle(
                         fontSize: 18,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: context.theme.colorScheme.onSurface,
                       ),
                     ),
@@ -1286,7 +1286,7 @@ class _UserProfilePageState extends State<UserProfilePage>
                   ),
                   decoration: BoxDecoration(
                     color: context.theme.colorScheme.surfaceContainer,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: ActivityComposerSheet(
                     key: composerKey,

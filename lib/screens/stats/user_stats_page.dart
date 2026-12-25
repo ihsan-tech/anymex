@@ -820,7 +820,7 @@ class _UserStatsPageState extends State<UserStatsPage> {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: context.colors.surfaceContainerLowest.opaque(0.2),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -922,7 +922,7 @@ class _UserStatsPageState extends State<UserStatsPage> {
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Container(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(10),
                     color: Theme.of(context)
                         .colorScheme
                         .surfaceContainerHighest
@@ -934,9 +934,9 @@ class _UserStatsPageState extends State<UserStatsPage> {
                   ),
                   child: Material(
                     color: Colors.transparent,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(10),
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(10),
                       onTap: () {
                         final mediaType = item.type == 'anime' ||
                                 item.type == 'movie' ||

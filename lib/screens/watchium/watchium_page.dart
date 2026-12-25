@@ -391,11 +391,11 @@ class _WatchiumPageState extends State<WatchiumPage> {
                       contentPadding: const EdgeInsets.symmetric(
                           horizontal: 14, vertical: 14),
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide.none,
                       ),
                       enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide(color: cs.outlineVariant),
                       ),
                       focusedBorder: OutlineInputBorder(
@@ -808,7 +808,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: theme.colorScheme.errorContainer.opaque(0.3),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: theme.colorScheme.error.opaque(0.3),
             ),
@@ -867,7 +867,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: theme.colorScheme.primaryContainer.opaque(0.3),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: theme.colorScheme.primary.opaque(0.3),
           ),
@@ -945,7 +945,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
                               style: TextStyle(
                                   fontSize: 9,
                                   color: theme.colorScheme.onPrimary,
-                                  fontWeight: FontWeight.bold)),
+                                  fontWeight: FontWeight.w600)),
                         ),
                       if (canKick)
                         IconButton(
@@ -1351,7 +1351,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 16,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w600,
                                   height: 1.3,
                                 ),
                               )
@@ -1361,7 +1361,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
                                 style: TextStyle(
                                   color: Colors.white.opaque(0.8),
                                   fontSize: 16,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             if (content != null) ...[
@@ -1404,7 +1404,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
                                     hostMember.username[0].toUpperCase(),
                                     style: const TextStyle(
                                         fontSize: 12,
-                                        fontWeight: FontWeight.w700),
+                                        fontWeight: FontWeight.w600),
                                   )
                                 : null,
                           )
@@ -1465,7 +1465,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
                                             .toUpperCase(),
                                         style: const TextStyle(
                                             fontSize: 9,
-                                            fontWeight: FontWeight.w700),
+                                            fontWeight: FontWeight.w600),
                                       )
                                     : null,
                               ),
@@ -1485,7 +1485,7 @@ class _WatchiumPageState extends State<WatchiumPage> {
                                   '+$remainingCount',
                                   style: TextStyle(
                                     fontSize: 9,
-                                    fontWeight: FontWeight.w700,
+                                    fontWeight: FontWeight.w600,
                                     color: cs.onSurface,
                                   ),
                                 ),

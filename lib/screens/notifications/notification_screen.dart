@@ -92,7 +92,7 @@ class NotificationScreen extends GetView<NotificationController> {
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
             color: colorScheme.surfaceContainerHighest.opaque(0.35),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: colorScheme.outlineVariant.opaque(0.15),
             ),
@@ -140,13 +140,13 @@ class NotificationScreen extends GetView<NotificationController> {
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(10),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeOutCubic,
         decoration: BoxDecoration(
           color: isSelected ? colorScheme.primary : Colors.transparent,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
         ),
         alignment: Alignment.center,
         child: Row(
@@ -970,13 +970,13 @@ class _NotificationCard extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         child: AnymeXCard(
           color: notification.isRead
               ? null
               : colorScheme.surfaceContainerHigh.opaque(0.45),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             side: BorderSide(
               color: notification.isRead
                   ? colorScheme.outline.opaque(0.08)
@@ -1347,12 +1347,12 @@ class _AnilistNotificationCard extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: colorScheme.surfaceContainerHighest.opaque(0.2),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: colorScheme.outlineVariant.opaque(0.12),
             ),

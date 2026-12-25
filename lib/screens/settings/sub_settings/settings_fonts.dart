@@ -113,7 +113,7 @@ class _SettingsFontsState extends State<SettingsFonts> {
     return AnymeXContainer(
       useIosBorder: true,
       color: colors.surfaceContainerHighest.withValues(alpha: 0.35),
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(10),
       padding: const EdgeInsets.all(18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,7 +148,7 @@ class _SettingsFontsState extends State<SettingsFonts> {
             style: TextStyle(
               fontFamily: currentFont,
               fontSize: 22,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
               color: colors.onSurface,
             ),
           ),
@@ -267,7 +267,7 @@ class _SettingsFontsState extends State<SettingsFonts> {
           subtitle: context.l10n.defaultGeometricRoundedFontDesignedFor,
           titleStyle: const TextStyle(
             fontFamily: 'GoogleSans',
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
           trailing: current.isEmpty
               ? Icon(Icons.check_circle_rounded, color: colors.primary)

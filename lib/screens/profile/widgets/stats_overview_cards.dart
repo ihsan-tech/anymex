@@ -136,7 +136,7 @@ class DesktopStatsGrid extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: context.theme.colorScheme.surfaceContainerHigh
                             .withOpacity(0.3),
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                           color: isHovered
                               ? context.theme.colorScheme.primary
@@ -229,7 +229,7 @@ class DesktopStatsGrid extends StatelessWidget {
                                       item.value,
                                       style: TextStyle(
                                         fontSize: 18,
-                                        fontWeight: FontWeight.w800,
+                                        fontWeight: FontWeight.w600,
                                         fontFamily: 'GoogleSans',
                                         color: hasThumbs
                                             ? Colors.white
@@ -370,7 +370,7 @@ class ScoreCard extends StatelessWidget {
             '$value%',
             style: TextStyle(
               fontSize: compact ? 14 : 16,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
               color: context.theme.colorScheme.primary,
             ),
           ),
@@ -404,7 +404,7 @@ class SectionHeader extends StatelessWidget {
           title,
           style: const TextStyle(
             fontSize: 16,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
             fontFamily: 'GoogleSans',
           ),
         ),
@@ -547,7 +547,7 @@ class _PressableHighlightCardState extends State<_PressableHighlightCard> {
                             widget.value,
                             style: TextStyle(
                               fontSize: widget.compact ? 16 : 20,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w600,
                               fontFamily: 'GoogleSans',
                               color: widget.imageUrl != null
                                   ? Colors.white

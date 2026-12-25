@@ -73,7 +73,7 @@ class DiscordBadgeWidget extends StatelessWidget {
       builder: (ctx) {
         return AnymeXContainer(
           color: colorScheme.surfaceContainerHigh,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
           border: Border.all(
             color: colorScheme.outlineVariant.opaque(0.2),
           ),

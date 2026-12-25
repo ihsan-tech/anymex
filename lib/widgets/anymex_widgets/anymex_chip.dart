@@ -58,7 +58,7 @@ class AnymeXChip extends StatelessWidget {
             color: isSelected
                 ? context.colors.onPrimary
                 : context.colors.onSurfaceVariant,
-            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+            fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
           ),
           checkmarkColor: isSelected
               ? context.colors.onPrimary
@@ -103,7 +103,7 @@ class AnymeXIconChip extends StatelessWidget {
         color: isSelected
             ? context.colors.onPrimary
             : context.colors.onSurfaceVariant,
-        fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+        fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
       ),
       backgroundColor: context.colors.secondaryContainer,
       selectedColor: context.colors.primary,

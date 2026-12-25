@@ -835,7 +835,7 @@ class _LoaderLogSession {
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         color: colors.surfaceContainer.withValues(alpha: 0.55),
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                           color: colors.outlineVariant.withValues(alpha: 0.18),
                           width: 0.8,
