@@ -32,6 +32,8 @@ double getHistoryCardHeight(HistoryCardStyle style, BuildContext context) {
   switch (style) {
     case HistoryCardStyle.bootiful:
       return 300;
+    case HistoryCardStyle.regular:
+      return 94;
     default:
       return getResponsiveSize(context, mobileSize: 150, desktopSize: 190);
   }
