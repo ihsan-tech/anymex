@@ -28,7 +28,9 @@ class _CloudflareBypassWebViewState extends State<CloudflareBypassWebView> {
   bool _initialLoad = true;
   String? _initialClearance;
 
-  Uri get _parsedUri => Uri.parse(widget.url);
+  /// Some extensions give only the name of the site, without "https://".
+  late final Uri _parsedUri = Uri.parse(
+      widget.url.contains('://') ? widget.url : 'https://${widget.url}');
 
   String get _displayHost =>
       _parsedUri.host.isNotEmpty ? _parsedUri.host : widget.url;
@@ -59,7 +61,7 @@ class _CloudflareBypassWebViewState extends State<CloudflareBypassWebView> {
             final cleared = await _syncCookiesAndUserAgent();
             _initialLoad = false;
             if (cleared && mounted) {
-              CloudflareWatch.solved(widget.url);
+              CloudflareWatch.solved('$_parsedUri');
               setState(() => _synced = true);
               snackBar(context.l10n.cloudflareChallengeSolved);
               await Future.delayed(const Duration(milliseconds: 600));
@@ -83,7 +85,7 @@ class _CloudflareBypassWebViewState extends State<CloudflareBypassWebView> {
       _controller.setUserAgent(userAgent);
     }
 
-    _controller.loadRequest(Uri.parse(widget.url));
+    _controller.loadRequest(_parsedUri);
   }
 
   Future<void> _initCookieBaseline() async {
@@ -126,7 +128,7 @@ class _CloudflareBypassWebViewState extends State<CloudflareBypassWebView> {
   }
 
   Future<bool> _syncCookiesAndUserAgent() async {
-    final currentUrl = await _controller.currentUrl() ?? widget.url;
+    final currentUrl = await _controller.currentUrl() ?? '$_parsedUri';
 
     final uri = Uri.tryParse(currentUrl);
     final origin = (uri != null && uri.hasScheme && uri.host.isNotEmpty)
@@ -173,7 +175,7 @@ class _CloudflareBypassWebViewState extends State<CloudflareBypassWebView> {
 
   void _onSyncPressed() async {
     await _syncCookiesAndUserAgent();
-    CloudflareWatch.solved(widget.url);
+    CloudflareWatch.solved('$_parsedUri');
     if (mounted) {
       setState(() => _synced = true);
       snackBar(context.l10n.cookiesUserAgentSynced);
