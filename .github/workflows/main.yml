@@ -4,6 +4,14 @@ name: Build iPhone app
 # When it is green, open the run and download "AnymeX-iPhone" at the bottom.
 on:
   workflow_dispatch:
+    inputs:
+      mac:
+        description: "Which GitHub Mac to use. If the build waits too long, try the Intel one."
+        type: choice
+        default: macos-latest
+        options:
+          - macos-latest
+          - macos-15-intel
 
 permissions:
   contents: read
@@ -13,7 +21,7 @@ env:
 
 jobs:
   ios:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.mac || 'macos-latest' }}
     timeout-minutes: 120
     defaults:
       run:

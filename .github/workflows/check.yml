@@ -1,0 +1,54 @@
+name: Check the code
+
+# Compiles the app code and takes pictures of the screens on a Linux machine,
+# which is much faster to get than a Mac.
+on:
+  push:
+    branches: ["new-screens"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.0"
+          cache: true
+      - name: Get the libraries
+        run: |
+          echo "CALLBACK_SCHEME=anymex" > .env
+          flutter pub get
+      - name: Look for errors
+        run: |
+          set -o pipefail
+          flutter analyze --no-fatal-infos --no-fatal-warnings lib test 2>&1 | grep -v "^   info" | tee analyze.txt | tail -60
+          ! grep -qE "^ +error" analyze.txt
+      - name: Draw the screens
+        if: always()
+        run: |
+          set -o pipefail
+          if ls test/screens/*_test.dart >/dev/null 2>&1; then
+            flutter test --update-goldens test/screens 2>&1 | tee test.txt | tail -150
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: check
+          path: |
+            analyze.txt
+            test.txt
+            test/screens/goldens
+          if-no-files-found: ignore
