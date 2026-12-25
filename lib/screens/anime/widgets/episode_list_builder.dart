@@ -1,3 +1,4 @@
+import 'package:anymex/services/video_prefetch.dart';
 import 'package:anymex/widgets/common/app_segmented.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
@@ -169,6 +170,19 @@ class _EpisodeListBuilderState extends State<EpisodeListBuilder>
   }
 
   bool _isUpdatingChunk = false;
+  Timer? _getReadyTimer;
+
+  /// Fetches the links of the next episode to watch once the page has settled.
+  void _getNextEpisodeReady() {
+    _getReadyTimer?.cancel();
+    _getReadyTimer = Timer(const Duration(milliseconds: 1200), () {
+      if (!mounted || _isLocalMedia) return;
+      if (ModalRoute.of(context)?.isCurrent == false) return;
+      final next = widget.episodeList.firstWhereOrNull(
+          (e) => e.isSameEpisode(continueEpisode.value));
+      VideoPrefetch.start(sourceController.activeSource.value, next);
+    });
+  }
   List<EpisodeSortSection> _cachedSortSections = const [];
   List<Episode> _cachedEpisodesToShow = const [];
   List<List<Episode>> _cachedChunkedEpisodes = const [];
@@ -216,6 +230,7 @@ class _EpisodeListBuilderState extends State<EpisodeListBuilder>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _updateChunkIndex();
     });
+    _getNextEpisodeReady();
   }
 
   bool _episodesChanged(List<Episode> oldList, List<Episode> newList) {
@@ -241,11 +256,13 @@ class _EpisodeListBuilderState extends State<EpisodeListBuilder>
     if (_episodesChanged(oldWidget.episodeList, widget.episodeList)) {
       _initEpisodes();
       _recomputeAllEpisodeData();
+      _getNextEpisodeReady();
     }
   }
 
   @override
   void dispose() {
+    _getReadyTimer?.cancel();
     _authLoginWorker?.dispose();
     _userProgressWorker?.dispose();
     _currentMediaWorker?.dispose();
@@ -1813,7 +1830,7 @@ class _ServerSheetContentState extends State<ServerSheetContent> {
     rememberServer = (savedSticky != null && savedSticky.isNotEmpty).obs;
     useLegacyFetcher =
         DynamicKeys.legacyVideoFetcher.get<bool>(_activeSourceKey, false).obs;
-    fetchServers();
+    fetchServers(useReady: true);
   }
 
   @override
@@ -1870,7 +1887,7 @@ class _ServerSheetContentState extends State<ServerSheetContent> {
     }
   }
 
-  Future<void> fetchServers() async {
+  Future<void> fetchServers({bool useReady = false}) async {
     await streamSubscription?.cancel();
     streamSubscription = null;
     if (scrapeToken != null) {
@@ -1894,6 +1911,20 @@ class _ServerSheetContentState extends State<ServerSheetContent> {
       isServerStreamLoading.value = false;
       errorSnackBar(context.l10n.noActiveSourceSelected);
       return;
+    }
+
+    VideoPrefetch.stopOthers(activeSource, ep);
+    if (!useReady) VideoPrefetch.drop(activeSource, ep);
+    final early = VideoPrefetch.take(activeSource, ep);
+    if (early != null) {
+      final videos = await early;
+      if (!mounted) return;
+      if (videos.isNotEmpty) {
+        streamList.value = videos.map((e) => hive.Video.fromVideo(e)).toList();
+        isServerStreamLoading.value = false;
+        _checkAndAutoSelect(isStreamCompleted: true);
+        return;
+      }
     }
 
     final methods = activeSource.methods;

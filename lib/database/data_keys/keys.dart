@@ -73,6 +73,7 @@ enum PlayerKeys {
   useExternalPlayer,
   audioChannelLayout,
   ambientMode,
+  autoOnlineSubtitles,
 }
 
 enum PlayerUiKeys {

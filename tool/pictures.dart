@@ -44,7 +44,9 @@ import 'package:anymex/screens/settings/sub_settings/settings_backup.dart';
 import 'package:anymex/screens/settings/sub_settings/settings_common.dart';
 import 'package:anymex/screens/settings/sub_settings/settings_downloads.dart';
 import 'package:anymex/screens/settings/sub_settings/settings_extension_manager.dart';
+import 'package:anymex/screens/settings/sub_settings/player/settings_player_subtitles.dart';
 import 'package:anymex/screens/settings/sub_settings/settings_extensions.dart';
+import 'package:anymex/utils/auto_subtitle.dart';
 import 'package:anymex/screens/settings/sub_settings/settings_player.dart';
 import 'package:anymex/screens/settings/sub_settings/settings_reader.dart';
 import 'package:anymex/screens/settings/sub_settings/settings_services.dart';
@@ -349,6 +351,38 @@ Widget _homeRows() => _own(ListView(
     ));
 
 /// What changed last: panels, info for extension titles, See all.
+/// What the last build changed: the repositories page, the subtitle settings
+/// and the automatic subtitle search (its results go to the log).
+Future<void> _latest() async {
+  await _page('06_repos', () => const SettingsExtensions(), more: 1);
+  await _page('06_subtitle_settings', () => const SettingsPlayerSubtitles(),
+      more: 1);
+  final wanted = [
+    ('Frieren: Beyond Journey\'s End', '3', 'en'),
+    ('JUJUTSU KAISEN Season 2', '5', 'en'),
+    ('Attack on Titan', '10', 'fr'),
+    ('ONE PIECE', '1100', 'en'),
+    ('Attack on Titan Season 3 Part 2', '2', 'en'),
+    ('A Title That Is Not Real 77', '1', 'en'),
+  ];
+  for (final (title, episode, language) in wanted) {
+    final clock = Stopwatch()..start();
+    final found = await AutoSubtitle.find(
+      media: _media('test-$title', title, ItemType.anime),
+      episode: episode,
+      languageCode: language,
+    );
+    var text = 'nothing';
+    if (found != null) {
+      final lines = File(found.path).readAsLinesSync();
+      text = '${found.label}, ${lines.length} lines, '
+          '${found.path.split('/').last}: '
+          '${lines.where((l) => l.contains(RegExp('[A-Za-z]{3}'))).skip(20).take(2).join(' / ')}';
+    }
+    _say('SUBTITLE $title $episode: $text (${clock.elapsedMilliseconds} ms)');
+  }
+}
+
 Future<void> _changed() async {
   final trending = Get.find<ServiceHandler>().anilistService.trendingAnimes;
   final mode = Get.isRegistered<MediaModeController>()
@@ -521,6 +555,7 @@ Future<void> _walk() async {
         ? hero.first.cover!
         : hero.first.poster;
   }
+  await _latest();
   await _changed();
   await _feeds();
   await _turned();

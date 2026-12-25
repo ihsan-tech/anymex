@@ -393,7 +393,10 @@ class SoraSourceMethods extends SourceMethods {
       List<Track> subtitles,
     ) async {
       try {
-        final res = await client.get(Uri.parse(url), headers: headers);
+        // A server that doesn't answer must not hold up the others.
+        final res = await client
+            .get(Uri.parse(url), headers: headers)
+            .timeout(const Duration(seconds: 8));
         final body = res.body;
 
         if (!body.contains("#EXT-X-STREAM-INF")) {
@@ -440,12 +443,15 @@ class SoraSourceMethods extends SourceMethods {
       }
     }
 
-    Future<void> addVideo(
+    /// Links are looked up all at once, and keep the order of the extension.
+    final lookups = <Future<List<Video>>>[];
+
+    void addVideo(
       String title,
       dynamic urlData, {
       Map<String, String>? headers,
       List<Track>? subtitles,
-    }) async {
+    }) {
       final h = headers ?? defaultHeaders;
       final subs = subtitles ?? const <Track>[];
 
@@ -491,9 +497,9 @@ class SoraSourceMethods extends SourceMethods {
                 : subs;
               
               if (streamUrl.contains(".m3u8")) {
-                 videos.addAll(await expandM3U8(finalTitle, streamUrl, finalHeaders, streamSubs));
+                 lookups.add(expandM3U8(finalTitle, streamUrl, finalHeaders, streamSubs));
               } else {
-                 videos.add(Video(finalTitle, streamUrl, "auto", headers: finalHeaders, subtitles: streamSubs));
+                 lookups.add(Future.value([Video(finalTitle, streamUrl, "auto", headers: finalHeaders, subtitles: streamSubs)]));
               }
             }
           }
@@ -503,25 +509,26 @@ class SoraSourceMethods extends SourceMethods {
 
       final url = urlData.toString();
       if (url.contains(".m3u8")) {
-        videos.addAll(await expandM3U8(title, url, h, subs));
+        lookups.add(expandM3U8(title, url, h, subs));
       } else {
-        videos.add(Video(title, url, "auto", headers: h, subtitles: subs));
+        lookups.add(Future.value(
+            [Video(title, url, "auto", headers: h, subtitles: subs)]));
       }
     }
 
     if (data is String) {
-      await addVideo("Video", data);
+      addVideo("Video", data);
     } else if (data is Map) {
       if (data.containsKey("stream")) {
         final subs = data["subtitles"] != null
             ? [Track(file: data["subtitles"], label: "Default")]
             : <Track>[];
 
-        await addVideo("Video", data["stream"], subtitles: subs);
+        addVideo("Video", data["stream"], subtitles: subs);
       } else if (data["streams"] is Map) {
         for (final e in (data["streams"] as Map).entries) {
           if (e.value != null) {
-            await addVideo(e.key.toString(), e.value.toString());
+            addVideo(e.key.toString(), e.value.toString());
           }
         }
       } else if (data["streams"] is List) {
@@ -538,7 +545,7 @@ class SoraSourceMethods extends SourceMethods {
                   .toList()
               : <Track>[];
 
-          await addVideo(
+          addVideo(
             stream["title"] ?? "Server",
             url,
             headers: headers,
@@ -548,8 +555,12 @@ class SoraSourceMethods extends SourceMethods {
       }
     } else if (data is List) {
       for (final item in data) {
-        await addVideo("Video", item);
+        addVideo("Video", item);
       }
+    }
+
+    for (final found in await Future.wait(lookups)) {
+      videos.addAll(found);
     }
 
     videos.sort((a, b) {

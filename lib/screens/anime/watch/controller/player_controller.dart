@@ -1,3 +1,6 @@
+import 'package:anymex/services/video_prefetch.dart';
+import 'package:anymex/utils/auto_subtitle.dart';
+import 'package:anymex/utils/online_subtitles.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -56,8 +59,6 @@ import 'package:anymex/controllers/services/torrent/torrent_service.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_titlebar.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_toast.dart';
 import 'package:anymex/widgets/non_widgets/snackbar.dart';
-import 'package:anymex_extension_runtime_bridge/anymex_extension_runtime_bridge.dart'
-    as d;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -566,6 +567,10 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
   final RxBool isOrientationLocked = false.obs;
   StreamSubscription? _accelerometerSub;
 
+  /// The side the screen was last turned to from the tilt sensor. Empty until
+  /// the first reading, so that one is always applied.
+  DeviceOrientation? _tiltOrientation;
+
   final Rx<BoxFit> videoFit = Rx<BoxFit>(BoxFit.contain);
   final RxBool isLocked = false.obs;
   final Rx<int?> videoHeight = Rx<int?>(null);
@@ -1026,6 +1031,13 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
     }
   }
 
+  /// The sensor reads above zero when the left edge of the phone points down,
+  /// which puts the camera on the left. On iPhone the screen side that is
+  /// upright then is called landscapeRight (named after the home button).
+  DeviceOrientation _iosSideForTilt(double x) => x > 0
+      ? DeviceOrientation.landscapeRight
+      : DeviceOrientation.landscapeLeft;
+
   void _initPhysicalOrientationListener() {
     if (!Platform.isIOS) return;
     try {
@@ -1039,24 +1051,19 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
 
         if (defaultMode == 'auto_full') {
           if (x.abs() > 5.5 && x.abs() - y.abs() > 2.5) {
-            targetOrientation = x > 0
-                ? DeviceOrientation.landscapeLeft
-                : DeviceOrientation.landscapeRight;
+            targetOrientation = _iosSideForTilt(x);
           } else if (y > 5.5 && y.abs() - x.abs() > 2.5) {
             targetOrientation = DeviceOrientation.portraitUp;
           }
         } else {
-          if (x > 5.5) {
-            targetOrientation = DeviceOrientation.landscapeLeft;
-          } else if (x < -5.5) {
-            targetOrientation = DeviceOrientation.landscapeRight;
-          }
+          if (x.abs() > 5.5) targetOrientation = _iosSideForTilt(x);
         }
 
         if (targetOrientation != null) {
           physicalOrientation.value = targetOrientation;
           if (!isOrientationLocked.value &&
-              currentOrientation.value != targetOrientation) {
+              _tiltOrientation != targetOrientation) {
+            _tiltOrientation = targetOrientation;
             currentOrientation.value = targetOrientation;
             isLeftLandscaped =
                 targetOrientation != DeviceOrientation.landscapeRight;
@@ -1068,6 +1075,7 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
   }
 
   void _applyAutoOrientations({required bool allowPortrait}) {
+    _tiltOrientation = null;
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     if (Platform.isAndroid) {
       _setAndroidOrientationMode(
@@ -1693,6 +1701,15 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
         }
       }
 
+      final left = episodeDuration.value - pos;
+      if (hasNextEpisode &&
+          !isOffline.value &&
+          nextTorrentFile == null &&
+          pos > const Duration(minutes: 1) &&
+          left < const Duration(minutes: 2)) {
+        VideoPrefetch.start(sourceController.activeSource.value, nextEpisode);
+      }
+
       if (_isTorrentBuffering && pos.inMilliseconds > 500) {
         _isTorrentBuffering = false;
         isBuffering.value = _basePlayer.state.isBuffering;
@@ -2195,12 +2212,10 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
     try {
       PlayerBottomSheets.showLoader();
 
-      final data = await sourceController.activeSource.value!.methods
-          .getVideoList(d.XEpisode(
-        episodeNumber: episode.number.toString(),
-        url: episode.link,
-        sortMap: episode.sortMap.isEmpty ? null : episode.sortMap,
-      ));
+      final data = await VideoPrefetch.load(
+        sourceController.activeSource.value!,
+        episode,
+      );
 
       if (data.isEmpty) {
         PlayerBottomSheets.hideLoader();
@@ -2218,6 +2233,7 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
       _hasTrackedInitialOnline = false;
       _hasAutoSelectedPreferredSub = false;
       selectedSubsTrack.value = null;
+      embeddedSubs.value = [];
 
       episodeTracks.value = data.map((e) => model.Video.fromVideo(e)).toList();
 
@@ -2389,10 +2405,17 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
     }
     final normLabel = label.toLowerCase();
     final normCode = preferredLangCode.toLowerCase();
+    // Whole words only: "French" has "en" in it but isn't English.
+    final words = normLabel.split(RegExp(r'[^a-z]+')).toSet();
     final fullName =
         SubtitleTranslator.languages[preferredLangCode]?.toLowerCase();
     final extName = extensionLanguageNameByCode[normCode]?.toLowerCase();
-    return normLabel.contains(normCode) ||
+    final longCode = subtitleLanguages
+        .firstWhereOrNull(
+            (l) => fullName?.startsWith(l.name.toLowerCase()) ?? false)
+        ?.code;
+    return words.contains(normCode.split('-').first) ||
+        (longCode != null && words.contains(longCode)) ||
         (fullName != null && normLabel.contains(fullName)) ||
         (extName != null && normLabel.contains(extName));
   }
@@ -2423,6 +2446,72 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
     }
   }
 
+  /// Goes up whenever a subtitle is chosen or turned off, so a search that is
+  /// still running can't replace what the person picked in the meantime.
+  int _subtitleSearch = 0;
+
+  /// For videos that come without subtitles: first the ones inside the video,
+  /// then those of another server of this episode, then an online search.
+  Future<void> _findMissingSubtitle() async {
+    if (isPreview || isOffline.value || isNativePlayer) return;
+    if (!PlayerKeys.autoOnlineSubtitles.get<bool>(true)) return;
+
+    final episode = currentEpisode.value;
+    if (episode.source == 'local') return;
+    final preferred = playerSettings.preferredSubtitleLanguage;
+    final label = (selectedVideo.value?.quality ?? '').toLowerCase();
+    if (preferred == 'none' && (selectedVideo.value?.isDub ?? false)) return;
+    if (RegExp(r'hard[\s_-]?sub').hasMatch(label)) return;
+
+    final request = ++_subtitleSearch;
+    bool stillWanted() =>
+        !isClosed &&
+        request == _subtitleSearch &&
+        currentEpisode.value.isSameEpisode(episode);
+
+    final found = AutoSubtitle.find(
+      media: anilistData,
+      fallbackTitle: itemName,
+      episode: episode.number,
+      languageCode: preferred == 'none' ? 'en' : preferred,
+    );
+    // The player lists the subtitles inside the video once it is playing.
+    var last = Duration.zero;
+    for (var i = 0; i < 60 && stillWanted(); i++) {
+      await Future.delayed(const Duration(milliseconds: 500));
+      final now = _basePlayer.state.position;
+      final moving = !isBuffering.value && now > last && last > Duration.zero;
+      if (i > 3 && (moving || embeddedSubs.value.isNotEmpty)) break;
+      last = now;
+    }
+    if (!stillWanted()) return;
+
+    final wanted = preferred == 'none' ? 'en' : preferred;
+    final inside = embeddedSubs.value.firstWhereOrNull((t) =>
+        _matchesPreferredLanguage('${t.language ?? ''} ${t.title ?? ''}', wanted));
+    if (inside != null) {
+      setSubtitleTrack(inside);
+      return;
+    }
+
+    final elsewhere = getAllStreamSubtitleOptions()
+        .firstWhereOrNull((t) => _matchesPreferredLanguage(t.label, wanted));
+    if (elsewhere != null && (elsewhere.file?.isNotEmpty ?? false)) {
+      externalSubs.value = getAllStreamSubtitleOptions();
+      setExternalSub(elsewhere);
+      return;
+    }
+
+    final online = await found;
+    if (online == null || !stillWanted()) return;
+    final track = model.Track(file: online.path, label: online.label);
+    // Drops the ones found for earlier episodes.
+    localSubtitles.removeWhere((t) => t.label?.endsWith('(online)') ?? false);
+    localSubtitles.add(track);
+    setExternalSub(track);
+    AnymeXToast.show(message: 'Subtitles added: ${online.label}');
+  }
+
   void _extractSubtitles() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       externalSubs.value = getAllStreamSubtitleOptions();
@@ -2430,6 +2519,7 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
       final currentStreamSubs = getCurrentStreamSubtitleOptions();
       if (currentStreamSubs.isEmpty) {
         setExternalSub(null);
+        _findMissingSubtitle();
         return;
       }
 
@@ -2756,6 +2846,7 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
   }
 
   void setSubtitleTrack(SubtitleTrack track) {
+    _subtitleSearch++;
     selectedSubsTrack.value = track.id == 'no' ? null : track;
 
     if (track.id != 'no' &&
@@ -2966,6 +3057,7 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
   }
 
   void setExternalSub(model.Track? track) {
+    _subtitleSearch++;
     if (track == null) {
       selectedExternalSub.value = model.Track();
 
