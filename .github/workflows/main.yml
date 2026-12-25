@@ -1,0 +1,116 @@
+name: Build iPhone app
+
+# Actions tab > Build iPhone app > Run workflow.
+# When it is green, open the run and download "AnymeX-iPhone" at the bottom.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: "3.50.0"
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Works both when the project files are in the repository and when only
+      # the project zip was uploaded.
+      - name: Find the project
+        run: |
+          set -euo pipefail
+          if [ -f pubspec.yaml ]; then
+            APP_DIR="$GITHUB_WORKSPACE"
+          else
+            ZIP=$(find . -maxdepth 1 -name "*.zip" | head -n 1)
+            if [ -z "$ZIP" ]; then
+              echo "::error::No project found. Upload AnymeX-source.zip to the main page of this repository."
+              exit 1
+            fi
+            mkdir -p project
+            unzip -q "$ZIP" -d project
+            FOUND=$(find project -maxdepth 3 -name pubspec.yaml -not -path "*/packages/*" | head -n 1)
+            if [ -z "$FOUND" ]; then
+              echo "::error::The zip has no pubspec.yaml in it. Upload AnymeX-source.zip again."
+              exit 1
+            fi
+            APP_DIR="$GITHUB_WORKSPACE/$(dirname "$FOUND")"
+          fi
+          echo "APP_DIR=$APP_DIR" >> "$GITHUB_ENV"
+          echo "Project: $APP_DIR"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      # All of these are optional. Add them under
+      # Settings > Secrets and variables > Actions.
+      - name: Write the settings file
+        env:
+          AL_CLIENT_ID: ${{ secrets.AL_CLIENT_ID }}
+          AL_CLIENT_SECRET: ${{ secrets.AL_CLIENT_SECRET }}
+          SIMKL_CLIENT_ID: ${{ secrets.SIMKL_CLIENT_ID }}
+          SIMKL_CLIENT_SECRET: ${{ secrets.SIMKL_CLIENT_SECRET }}
+          MAL_CLIENT_ID: ${{ secrets.MAL_CLIENT_ID }}
+          MAL_CLIENT_SECRET: ${{ secrets.MAL_CLIENT_SECRET }}
+          CALLBACK_SCHEME: ${{ secrets.CALLBACK_SCHEME }}
+          GOOGLE_BOOKS_API_KEY: ${{ secrets.GOOGLE_BOOKS_API_KEY }}
+          GIT_CLIENT_ID: ${{ secrets.GIT_CLIENT_ID }}
+          GIT_CLIENT_SECRET: ${{ secrets.GIT_CLIENT_SECRET }}
+          GIT_CALLBACK_SCHEME: ${{ secrets.GIT_CALLBACK_SCHEME }}
+          COMMENTS_BASE_URL: ${{ secrets.COMMENTS_BASE_URL }}
+          BOT_BASE_URL: ${{ secrets.BOT_BASE_URL }}
+          BOT_API_SECRET: ${{ secrets.BOT_API_SECRET }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          WATCHIUM_SERVER_URL: ${{ secrets.WATCHIUM_SERVER_URL }}
+          WATCHIUM_API_TOKEN: ${{ secrets.WATCHIUM_API_TOKEN }}
+        run: |
+          cd "$APP_DIR"
+          : > .env
+          for NAME in AL_CLIENT_ID AL_CLIENT_SECRET SIMKL_CLIENT_ID SIMKL_CLIENT_SECRET \
+            MAL_CLIENT_ID MAL_CLIENT_SECRET CALLBACK_SCHEME GOOGLE_BOOKS_API_KEY \
+            GIT_CLIENT_ID GIT_CLIENT_SECRET GIT_CALLBACK_SCHEME COMMENTS_BASE_URL \
+            BOT_BASE_URL BOT_API_SECRET TMDB_API_KEY WATCHIUM_SERVER_URL WATCHIUM_API_TOKEN; do
+            printf '%s=%s\n' "$NAME" "${!NAME:-}" >> .env
+          done
+
+      - name: Build
+        run: |
+          set -o pipefail
+          cd "$APP_DIR"
+          flutter pub get 2>&1 | tee "$RUNNER_TEMP/build-log.txt"
+          flutter build ios --release --no-codesign 2>&1 | tee -a "$RUNNER_TEMP/build-log.txt"
+
+      - name: Pack the IPA
+        run: |
+          set -euo pipefail
+          cd "$APP_DIR/build/ios/iphoneos"
+          rm -rf Payload && mkdir Payload
+          cp -R Runner.app Payload/
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          zip -qry "$GITHUB_WORKSPACE/out/AnymeX.ipa" Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AnymeX-iPhone
+          path: out/AnymeX.ipa
+          if-no-files-found: error
+
+      - name: Keep the log if the build failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: ${{ runner.temp }}/build-log.txt
+          if-no-files-found: ignore
