@@ -1,3 +1,5 @@
+import 'package:anymex/widgets/common/app_segmented.dart';
+import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io';
@@ -10,7 +12,6 @@ import 'package:anymex/screens/settings/sub_settings/settings_tap_zones.dart';
 import 'package:anymex/utils/function.dart';
 import 'package:anymex/utils/theme_extensions.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_section_builder.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_tabbar.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_tile.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_bottomsheet.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_dialog.dart';
@@ -69,8 +70,8 @@ class MangaSettingsPanel extends StatelessWidget {
         ? ReaderChaptersPanel.desktopPaneWidth(context)
         : (screenWidth * 0.85).clamp(280.0, 380.0);
     final paneRadius = isDesktop
-        ? BorderRadius.circular(28)
-        : const BorderRadius.horizontal(left: Radius.circular(28));
+        ? BorderRadius.circular(30)
+        : const BorderRadius.horizontal(left: Radius.circular(30));
     final topInset = isDesktop ? (hasDesktopTitleBar ? 52.0 : 12.0) : 0.0;
 
     return Obx(() {
@@ -102,13 +103,11 @@ class MangaSettingsPanel extends StatelessWidget {
               ignoring: !isVisible,
               child: Material(
                 color: Colors.transparent,
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: context.lookSheet,
-                    borderRadius: paneRadius,
-                  ),
-                  child: ClipRRect(
-                    borderRadius: paneRadius,
+                child: LookGlass(
+                  borderRadius: paneRadius,
+                  opacity: 0.82,
+                  blur: isVisible,
+                  child: LookPanelTheme(
                     child: SafeArea(
                       top: !isDesktop,
                       bottom: !isDesktop,
@@ -157,12 +156,7 @@ class _TabbedSettingsSheetState extends State<_TabbedSettingsSheet>
   late final TabController _tabController;
   int _selectedIndex = 0;
 
-  static final _tabs = [
-    Tab(text: Get.context!.l10n.readingMode),
-    Tab(text: Get.context!.l10n.general),
-    Tab(text: Get.context!.l10n.colorFilter),
-    Tab(text: Get.context!.l10n.upscale),
-  ];
+  static const _tabCount = 4;
 
   void _onTabChanged() {
     if (!mounted) return;
@@ -174,7 +168,7 @@ class _TabbedSettingsSheetState extends State<_TabbedSettingsSheet>
     } else {
       newIndex = _tabController.index;
     }
-    final clamped = newIndex.clamp(0, _tabs.length - 1);
+    final clamped = newIndex.clamp(0, _tabCount - 1);
     if (clamped != _selectedIndex) {
       setState(() => _selectedIndex = clamped);
     }
@@ -183,7 +177,7 @@ class _TabbedSettingsSheetState extends State<_TabbedSettingsSheet>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: _tabs.length, vsync: this);
+    _tabController = TabController(length: _tabCount, vsync: this);
     _tabController.addListener(_onTabChanged);
     _tabController.animation?.addListener(_onTabChanged);
   }
@@ -208,26 +202,18 @@ class _TabbedSettingsSheetState extends State<_TabbedSettingsSheet>
         children: [
           Padding(
             padding: widget.asPane
-                ? const EdgeInsets.fromLTRB(16, 16, 12, 10)
-                : const EdgeInsets.fromLTRB(16, 0, 16, 6),
-            child: Row(
-              children: [
-                Expanded(
-                  child: AnymeXText(
-                    context.l10n.readerSettings,
-                    size: 18,
-                    variant: TextVariant.semiBold,
-                    color: context.colors.onSurface,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                if (isMobile) ...[
+                ? const EdgeInsets.fromLTRB(18, 10, 14, 6)
+                : const EdgeInsets.fromLTRB(4, 0, 0, 6),
+            child: LookPanelHeader(
+              title: 'Reading',
+              size: widget.asPane ? 20 : 23,
+              actions: [
+                if (isMobile)
                   _buildHeaderBtn(
                     context,
                     icon: widget.asPane
                         ? Icons.vertical_align_bottom_rounded
-                        : Icons.view_sidebar_rounded,
+                        : Icons.view_sidebar_outlined,
                     onTap: () {
                       if (widget.asPane) {
                         widget.controller.preferSettingsSheet.value = true;
@@ -241,39 +227,23 @@ class _TabbedSettingsSheetState extends State<_TabbedSettingsSheet>
                       }
                     },
                   ),
-                  const SizedBox(width: 6),
-                ],
-                _buildHeaderBtn(
-                  context,
-                  icon: Icons.close_rounded,
-                  onTap: () {
-                    if (widget.asPane) {
-                      widget.controller.showSettings.value = false;
-                    } else {
-                      Navigator.of(context).pop();
-                    }
-                  },
-                ),
               ],
+              onClose: () {
+                if (widget.asPane) {
+                  widget.controller.showSettings.value = false;
+                } else {
+                  Navigator.of(context).pop();
+                }
+              },
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: AnymeXTabBar(
-              selectTabs: [
-                context.l10n.readingMode,
-                context.l10n.general,
-                context.l10n.colorFilter,
-                context.l10n.upscale,
-              ],
-              icons: const [
-                Icons.chrome_reader_mode_outlined,
-                Icons.tune_rounded,
-                Icons.palette_outlined,
-                Icons.auto_awesome_rounded,
-              ],
+            padding: EdgeInsets.fromLTRB(
+                widget.asPane ? 14 : 0, 4, widget.asPane ? 14 : 0, 10),
+            child: AppSegmented(
+              labels: const ['Page', 'General', 'Colour', 'Upscale'],
               selectedIndex: _selectedIndex,
-              onTabSelected: (index) {
+              onChanged: (index) {
                 setState(() {
                   _selectedIndex = index;
                   _tabController.animateTo(index);
@@ -331,28 +301,83 @@ class _TabbedSettingsSheetState extends State<_TabbedSettingsSheet>
     required IconData icon,
     required VoidCallback onTap,
   }) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
+    return Semantics(
+      button: true,
+      label: widget.asPane ? 'Show at the bottom' : 'Show at the side',
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
-        child: Container(
-          width: 36,
-          height: 36,
-          decoration: BoxDecoration(
-            color: context.lookRaised,
-            borderRadius: BorderRadius.circular(18),
-          ),
-          child: Icon(
-            icon,
-            size: 18,
-            color: context.colors.onSurface,
+        child: SizedBox(
+          width: 40,
+          height: 44,
+          child: Icon(icon, size: 22, color: context.lookMuted),
+        ),
+      ),
+    );
+  }
+}
+
+/// Large tile with a small picture of the choice.
+class _LayoutTile extends StatelessWidget {
+  final String label;
+  final Widget picture;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _LayoutTile({
+    required this.label,
+    required this.picture,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final color = context.colors.onSurface;
+    return Expanded(
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: label,
+        excludeSemantics: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            height: 92,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: selected ? 0.18 : 0.08),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: selected ? color : Colors.transparent,
+                width: 2,
+              ),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SizedBox(height: 30, child: Center(child: picture)),
+                const SizedBox(height: 7),
+                AnymeXText.semiBold(label, size: 14, maxLines: 1),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 }
+
+Widget _sheetOfPaper(BuildContext context, double width, double height) =>
+    Container(
+      width: width,
+      height: height,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(2.5),
+        border: Border.all(color: context.colors.onSurface, width: 2),
+      ),
+    );
 
 class _ReadingModePage extends StatelessWidget {
   const _ReadingModePage({required this.controller});
@@ -365,163 +390,135 @@ class _ReadingModePage extends StatelessWidget {
       final currentDirection = controller.readingDirection.value;
       final currentDual = controller.dualPageMode.value;
 
+      final paged = currentLayout == MangaPageViewMode.paged;
+      final twoPages = paged && currentDual != DualPageMode.off;
+
+      void choose(MangaPageViewMode layout, {bool two = false}) {
+        if (controller.readingLayout.value != layout) {
+          controller.changeReadingLayout(layout);
+        }
+        if (layout == MangaPageViewMode.paged) {
+          if (!two && controller.dualPageMode.value != DualPageMode.off) {
+            controller.toggleDualPageMode(DualPageMode.off);
+          } else if (two &&
+              controller.dualPageMode.value == DualPageMode.off) {
+            controller.toggleDualPageMode(DualPageMode.force);
+          }
+        }
+      }
+
+      const directions = [
+        (MangaPageViewDirection.down, Icons.arrow_downward_rounded, 'Down'),
+        (MangaPageViewDirection.up, Icons.arrow_upward_rounded, 'Up'),
+        (MangaPageViewDirection.left, Icons.arrow_back_rounded, 'To the left'),
+        (
+          MangaPageViewDirection.right,
+          Icons.arrow_forward_rounded,
+          'To the right'
+        ),
+      ];
+
       return SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
+        padding: const EdgeInsets.only(top: 2, bottom: 8),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AnymeXSectionBuilder(
-              margin: const EdgeInsets.only(bottom: 12),
+            LookGroupTitle(context.l10n.layout),
+            Row(
               children: [
-                AnymeXTile(
-                  title: context.l10n.layout,
-                  subtitle: switch (currentLayout) {
-                    MangaPageViewMode.continuous =>
-                      context.l10n.readingLayoutContinuous,
-                    MangaPageViewMode.paged => 'Paged',
-                  },
-                  icon: Iconsax.card,
-                  trailing: Container(
-                    padding: const EdgeInsets.all(3),
-                    decoration: BoxDecoration(
-                      color: context.lookCard,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: MangaPageViewMode.values.map((layout) {
-                        final isSelected = layout == currentLayout;
-                        return InkWell(
-                          onTap: () => controller.changeReadingLayout(layout),
-                          borderRadius: BorderRadius.circular(9),
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: isSelected
-                                  ? context.lookRaised
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(9),
-                            ),
-                            child: Icon(
-                              switch (layout) {
-                                MangaPageViewMode.continuous =>
-                                  Iconsax.slider_vertical,
-                                MangaPageViewMode.paged => Iconsax.grid_9,
-                              },
-                              size: 18,
-                              color: isSelected
-                                  ? context.colors.primary
-                                  : context.colors.onSurface.withOpacity(0.6),
-                            ),
-                          ),
-                        );
-                      }).toList(),
-                    ),
+                _LayoutTile(
+                  label: 'Scroll',
+                  selected: !paged,
+                  onTap: () => choose(MangaPageViewMode.continuous),
+                  picture: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _sheetOfPaper(context, 18, 13),
+                      const SizedBox(height: 3),
+                      _sheetOfPaper(context, 18, 13),
+                    ],
                   ),
                 ),
-                AnymeXTile(
-                  title: context.l10n.direction,
-                  subtitle: switch (currentDirection) {
-                    MangaPageViewDirection.down =>
-                      context.l10n.directionTopDown,
-                    MangaPageViewDirection.right => 'LTR',
-                    MangaPageViewDirection.up => context.l10n.directionBottomUp,
-                    MangaPageViewDirection.left => 'RTL',
-                  },
-                  icon: Iconsax.direct_right,
-                  trailing: Container(
-                    padding: const EdgeInsets.all(3),
-                    decoration: BoxDecoration(
-                      color: context.lookCard,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: MangaPageViewDirection.values.map((dir) {
-                        final isSelected = dir == currentDirection;
-                        return InkWell(
-                          onTap: () => controller.changeReadingDirection(dir),
-                          borderRadius: BorderRadius.circular(9),
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: isSelected
-                                  ? context.lookRaised
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(9),
-                            ),
-                            child: Icon(
-                              switch (dir) {
-                                MangaPageViewDirection.down =>
-                                  Iconsax.arrow_down,
-                                MangaPageViewDirection.right =>
-                                  Iconsax.arrow_right_1,
-                                MangaPageViewDirection.up => Iconsax.arrow_up_3,
-                                MangaPageViewDirection.left =>
-                                  Iconsax.arrow_left,
-                              },
-                              size: 18,
-                              color: isSelected
-                                  ? context.colors.primary
-                                  : context.colors.onSurface.withOpacity(0.6),
-                            ),
-                          ),
-                        );
-                      }).toList(),
-                    ),
+                const SizedBox(width: 9),
+                _LayoutTile(
+                  label: 'One page',
+                  selected: paged && !twoPages,
+                  onTap: () => choose(MangaPageViewMode.paged),
+                  picture: _sheetOfPaper(context, 18, 28),
+                ),
+                const SizedBox(width: 9),
+                _LayoutTile(
+                  label: 'Two pages',
+                  selected: twoPages,
+                  onTap: () => choose(MangaPageViewMode.paged, two: true),
+                  picture: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _sheetOfPaper(context, 16, 25),
+                      const SizedBox(width: 2),
+                      _sheetOfPaper(context, 16, 25),
+                    ],
                   ),
                 ),
-                AnymeXTile(
-                  title: context.l10n.dualPageMode,
-                  subtitle: switch (currentDual) {
-                    DualPageMode.off => context.l10n.dualPageStandard,
-                    DualPageMode.auto => context.l10n.orientationAutoLandscape,
-                    DualPageMode.force => context.l10n.forceAlways,
-                  },
-                  icon: Iconsax.book_1,
-                  trailing: Container(
-                    padding: const EdgeInsets.all(3),
-                    decoration: BoxDecoration(
-                      color: context.lookCard,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: DualPageMode.values.map((mode) {
-                        final isSelected = mode == currentDual;
-                        return InkWell(
-                          onTap: () => controller.toggleDualPageMode(mode),
-                          borderRadius: BorderRadius.circular(9),
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: isSelected
-                                  ? context.lookRaised
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(9),
-                            ),
-                            child: Icon(
-                              switch (mode) {
-                                DualPageMode.off => Icons.crop_portrait_sharp,
-                                DualPageMode.auto => Icons.devices,
-                                DualPageMode.force => Icons.menu_book_rounded,
-                              },
-                              size: 18,
-                              color: isSelected
-                                  ? context.colors.primary
-                                  : context.colors.onSurface.withOpacity(0.6),
-                            ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            LookGroupTitle(context.l10n.direction),
+            Row(
+              children: [
+                for (var i = 0; i < directions.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 9),
+                  Expanded(
+                    child: Semantics(
+                      button: true,
+                      selected: directions[i].$1 == currentDirection,
+                      label: directions[i].$3,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () =>
+                            controller.changeReadingDirection(directions[i].$1),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 180),
+                          height: 46,
+                          decoration: BoxDecoration(
+                            color: directions[i].$1 == currentDirection
+                                ? context.colors.primary
+                                : context.colors.onSurface
+                                    .withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(16),
                           ),
-                        );
-                      }).toList(),
+                          child: Icon(
+                            directions[i].$2,
+                            size: 22,
+                            color: directions[i].$1 == currentDirection
+                                ? context.colors.onPrimary
+                                : context.colors.onSurface,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-                ),
+                ],
+              ],
+            ),
+            const SizedBox(height: 16),
+            AnymeXSectionBuilder(
+              margin: const EdgeInsets.only(bottom: 14),
+              children: [
+                if (!paged)
+                  AnymeXTile.toggle(
+                    title: 'Two pages side by side',
+                    value: currentDual != DualPageMode.off,
+                    onChanged: (on) => controller.toggleDualPageMode(
+                        on ? DualPageMode.force : DualPageMode.off),
+                  ),
+                if (currentDual != DualPageMode.off)
+                  AnymeXTile.toggle(
+                    title: 'Two pages only when turned',
+                    value: currentDual == DualPageMode.auto,
+                    onChanged: (on) => controller.toggleDualPageMode(
+                        on ? DualPageMode.auto : DualPageMode.force),
+                  ),
                 if (Platform.isAndroid || Platform.isIOS)
                   AnymeXTile(
                     title: context.l10n.tapZones,
@@ -535,7 +532,7 @@ class _ReadingModePage extends StatelessWidget {
               ],
             ),
             AnymeXSectionBuilder(
-              margin: const EdgeInsets.only(bottom: 20),
+              margin: const EdgeInsets.only(bottom: 14),
               children: [
                 AnymeXTile.toggle(
                   icon: Iconsax.pharagraphspacing,
@@ -591,7 +588,7 @@ class _GeneralPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(() {
       return SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
+        padding: const EdgeInsets.only(top: 2, bottom: 8),
         child: Column(
           children: [
             AnymeXSectionBuilder(

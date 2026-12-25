@@ -1,3 +1,8 @@
+import 'package:anymex/screens/anime/watch/controls/widgets/player_settings_pane.dart';
+import 'package:anymex/screens/anime/watch/controls/widgets/delay_row.dart';
+import 'package:anymex/screens/anime/watch/controls/widgets/audio_popup.dart';
+import 'package:anymex/widgets/common/app_segmented.dart';
+import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/screens/anime/watch/controller/player_controller.dart';
@@ -7,8 +12,6 @@ import 'package:anymex/screens/anime/watch/controls/widgets/watch_settings_pane.
 import 'package:anymex/utils/online_subtitles.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_search_bar.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_tile_builder.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_tabbar.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_tile.dart';
 import 'package:anymex/screens/anime/watch/player/base_player.dart';
 import 'package:anymex/utils/language.dart';
 import 'package:anymex/utils/theme_extensions.dart';
@@ -22,25 +25,59 @@ import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
 
 enum _SubtitleTab { source, embedded, online }
 
-class TracksPopup extends StatelessWidget {
+/// Subtitles and audio in one panel with two tabs.
+class TracksPopup extends StatefulWidget {
   final PlayerController controller;
 
   const TracksPopup({super.key, required this.controller});
 
-  void _closePane() {
-    controller.isTracksPaneOpened.value = false;
+  @override
+  State<TracksPopup> createState() => _TracksPopupState();
+}
+
+class _TracksPopupState extends State<TracksPopup> {
+  /// Kept while the panel slides away, so it doesn't change on the way out.
+  bool _audio = false;
+
+  void _close() {
+    widget.controller.isTracksPaneOpened.value = false;
+    widget.controller.isAudioPaneOpened.value = false;
+  }
+
+  void _open(int tab) {
+    widget.controller.isAudioPaneOpened.value = tab == 1;
+    widget.controller.isTracksPaneOpened.value = tab == 0;
   }
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() => EpisodeSidePane(
-          isVisible: controller.isTracksPaneOpened.value,
-          onOverlayTap: _closePane,
-          child: _TracksPopupContent(
-            controller: controller,
-            onClose: _closePane,
+    return Obx(() {
+      final subtitles = widget.controller.isTracksPaneOpened.value;
+      final audio = widget.controller.isAudioPaneOpened.value;
+      if (subtitles || audio) _audio = audio && !subtitles;
+      return EpisodeSidePane(
+        isVisible: subtitles || audio,
+        onOverlayTap: _close,
+        child: WatchSettingsPane(
+          title: 'Subtitles and audio',
+          onClose: _close,
+          tabBar: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+            child: AppSegmented(
+              labels: const ['Subtitles', 'Audio'],
+              selectedIndex: _audio ? 1 : 0,
+              onChanged: _open,
+            ),
           ),
-        ));
+          child: _audio
+              ? AudioPaneBody(controller: widget.controller)
+              : _TracksPopupContent(
+                  controller: widget.controller,
+                  onClose: _close,
+                ),
+        ),
+      );
+    });
   }
 }
 
@@ -128,17 +165,38 @@ class _TracksPopupContentState extends State<_TracksPopupContent> {
     final theme = context.theme;
     final cs = theme.colorScheme;
 
-    return WatchSettingsPane(
-      title: context.l10n.subtitleSettings,
-      onClose: widget.onClose,
-      tabBar: _buildTabBar(cs, theme),
-      child: switch (_currentTab) {
-        _SubtitleTab.source => _buildSourceSubtitles(cs, theme),
-        _SubtitleTab.embedded => _buildEmbeddedSubtitles(cs, theme),
-        _SubtitleTab.online => _buildOnlineSubtitles(cs, theme),
-      },
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _buildTabBar(cs, theme),
+        Expanded(
+          child: switch (_currentTab) {
+            _SubtitleTab.source => _buildSourceSubtitles(cs, theme),
+            _SubtitleTab.embedded => _buildEmbeddedSubtitles(cs, theme),
+            _SubtitleTab.online => _buildOnlineSubtitles(cs, theme),
+          },
+        ),
+      ],
     );
   }
+
+  /// Under the list on every tab.
+  List<Widget> _extras() => [
+        Obx(() => DelayRow(
+              label: 'Delay',
+              delay: widget.controller.subtitleDelay.value,
+              onChange: widget.controller.setSubtitleDelay,
+            )),
+        LookRow(
+          title: 'Size and style',
+          chevron: true,
+          onTap: () {
+            widget.onClose();
+            PlayerSettingsPane.openAt.value = 'subtitles';
+            widget.controller.isSettingsPaneOpened.value = true;
+          },
+        ),
+      ];
 
   Widget _buildTabBar(ColorScheme cs, ThemeData theme) {
     final tabs = [
@@ -146,12 +204,6 @@ class _TracksPopupContentState extends State<_TracksPopupContent> {
       context.l10n.tabEmbedded,
       context.l10n.online,
     ];
-    final icons = [
-      Icons.cloud_rounded,
-      Icons.closed_caption_rounded,
-      Icons.language_rounded,
-    ];
-
     final activeIndex = switch (_currentTab) {
       _SubtitleTab.source => 0,
       _SubtitleTab.embedded => 1,
@@ -159,12 +211,11 @@ class _TracksPopupContentState extends State<_TracksPopupContent> {
     };
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: AnymeXTabBar(
-        selectTabs: tabs,
+      padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+      child: LookSmallTabs(
+        labels: tabs,
         selectedIndex: activeIndex,
-        icons: icons,
-        onTabSelected: (index) {
+        onChanged: (index) {
           setState(() {
             _currentTab = switch (index) {
               0 => _SubtitleTab.source,
@@ -199,40 +250,39 @@ class _TracksPopupContentState extends State<_TracksPopupContent> {
           : items.firstWhereOrNull((t) => t?.file == selectedFile);
 
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 14),
         child: AnymeXTileBuilder<model.Track?>(
           items: items,
           selectedItem: selectedItem,
-          headerChildren: [
-            AnymeXTile.toggle(
-              value: allMode,
-              icon: Icons.layers_rounded,
-              title: context.l10n.showAllStreams,
-              onChanged: (val) {
-                _showAllStreams.value = val;
-                widget.controller.showAllStreamSubtitles.value = val;
-              },
-            ),
-            AnymeXTile(
+          footerChildren: [
+            ..._extras(),
+            LookRow(
               title: context.l10n.importLocalSubtitle,
-              subtitle: context.l10n.chooseASubtitleFileFromYour,
-              icon: Icons.file_open_rounded,
+              chevron: true,
               onTap: () {
                 widget.controller.pickLocalSubtitle();
                 widget.onClose();
               },
             ),
+            LookRow(
+              title: context.l10n.showAllStreams,
+              trailing: Switch(
+                value: allMode,
+                onChanged: (val) {
+                  _showAllStreams.value = val;
+                  widget.controller.showAllStreamSubtitles.value = val;
+                },
+              ),
+            ),
           ],
           getTitle: (item) => item == null
-              ? context.l10n.labelNone
+              ? 'Off'
               : (item.label ?? context.l10n.noTitle),
           getSubtitle: (item) {
-            if (item == null) return context.l10n.noSubtitles;
+            if (item == null) return '';
             final isLocal = !tracks.any((t) => t.file == item.file);
             if (isLocal) return context.l10n.localSubtitleFile;
-            return allMode
-                ? context.l10n.allStreams
-                : context.l10n.currentStream;
+            return '';
           },
           getIcon: (item) =>
               item == null ? Icons.subtitles_off : Icons.subtitles,
@@ -257,19 +307,17 @@ class _TracksPopupContentState extends State<_TracksPopupContent> {
       }
 
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 14),
         child: AnymeXTileBuilder<SubtitleTrack>(
           items: subtitleTrackItems,
           selectedItem: selectedItem,
           getTitle: (t) => t.id == 'no'
-              ? context.l10n.labelNone
-              : (completeSubtitleLanguageName(t.language ?? '')).toUpperCase(),
-          getSubtitle: (t) => t.id == 'no'
-              ? context.l10n.noSubtitles
-              : context.l10n.embeddedSubtitle,
+              ? 'Off'
+              : completeSubtitleLanguageName(t.language ?? ''),
           getIcon: (t) =>
               t.id == 'no' ? Icons.subtitles_off : Icons.closed_caption_rounded,
           onItemPressed: (t) => widget.controller.setSubtitleTrack(t),
+          footerChildren: _extras(),
           lazy: true,
         ),
       );
@@ -280,7 +328,7 @@ class _TracksPopupContentState extends State<_TracksPopupContent> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
           child: Row(
             children: [
               Expanded(
@@ -294,11 +342,11 @@ class _TracksPopupContentState extends State<_TracksPopupContent> {
               AnymexOnTap(
                 onTap: _performOnlineSearch,
                 child: Container(
-                  height: 44,
-                  width: 44,
+                  height: 48,
+                  width: 48,
                   decoration: BoxDecoration(
                     color: context.lookRaised,
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(16),
                   ),
                   child: Icon(
                     Icons.search_rounded,
@@ -347,7 +395,7 @@ class _TracksPopupContentState extends State<_TracksPopupContent> {
               (s) => s.id == _activeOnlineSubtitleId.value,
             );
             return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 14),
               child: AnymeXTileBuilder<OnlineSubtitle>(
                 items: _onlineResults,
                 selectedItem: selectedOnline,

@@ -117,7 +117,8 @@ class _ActivityCardState extends State<ActivityCard> {
           if (mounted) setState(() {});
         },
       ),
-      context,
+        context,
+        showDragHandle: true,
     );
   }
 

@@ -1,3 +1,6 @@
+import 'package:anymex/utils/function.dart';
+import 'package:anymex/screens/library/history_page.dart';
+import 'package:anymex/widgets/common/look_section.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/media_mode_controller.dart';
 import 'package:anymex/controllers/settings/settings.dart';
@@ -27,31 +30,27 @@ class ContinueWatchingRow extends StatelessWidget {
       }
 
       final width =
-          (MediaQuery.sizeOf(context).width * 0.56).clamp(200.0, 260.0);
-      final pictureHeight = width * 0.55;
+          (MediaQuery.sizeOf(context).width * 0.7).clamp(230.0, 290.0);
+      final pictureHeight = width * 9 / 16;
 
       return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppLook.gutter),
-              child: AnymeXText.semiBold(
-                context.l10n.continueWatching,
-                size: 17,
-                maxLines: 1,
-              ),
+            LookSectionTitle(
+              title: context.l10n.continueWatching,
+              onSeeAll: () => navigate(() => const AnymeXHistoryPage()),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 10),
             SizedBox(
-              height: pictureHeight + 50,
+              height: pictureHeight + 56,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding:
                     const EdgeInsets.symmetric(horizontal: AppLook.gutter),
                 itemCount: items.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 9),
+                separatorBuilder: (_, __) => const SizedBox(width: 12),
                 itemBuilder: (context, index) => _card(
                   context,
                   HistoryModel.fromOfflineMedia(items[index], ItemType.anime),
@@ -89,7 +88,7 @@ class ContinueWatchingRow extends StatelessWidget {
               },
               onLongPress: item.onCoverTap,
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(12),
                 child: SizedBox(
                   width: width,
                   height: pictureHeight,
@@ -104,18 +103,50 @@ class ContinueWatchingRow extends StatelessWidget {
                         height: pictureHeight,
                         radius: 0,
                       ),
-                      ColoredBox(color: Colors.black.withValues(alpha: 0.22)),
-                      const Center(
-                        child: Icon(Icons.play_arrow_rounded,
-                            size: 34, color: Colors.white),
+                      const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Color(0x1A000000), Color(0x99000000)],
+                            stops: [0.4, 1],
+                          ),
+                        ),
                       ),
-                      Align(
-                        alignment: Alignment.bottomLeft,
-                        child: FractionallySizedBox(
-                          widthFactor: progress,
-                          child: const SizedBox(
-                            height: 3,
-                            child: ColoredBox(color: Colors.white),
+                      Center(
+                        child: Container(
+                          width: 46,
+                          height: 46,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.black.withValues(alpha: 0.45),
+                          ),
+                          child: const Icon(Icons.play_arrow_rounded,
+                              size: 30, color: Colors.white),
+                        ),
+                      ),
+                      Positioned(
+                        left: 12,
+                        right: 12,
+                        bottom: 11,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(2),
+                          child: SizedBox(
+                            height: 4,
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                ColoredBox(
+                                    color:
+                                        Colors.white.withValues(alpha: 0.35)),
+                                FractionallySizedBox(
+                                  alignment: Alignment.centerLeft,
+                                  widthFactor: progress,
+                                  child: const ColoredBox(
+                                      color: AppLook.progress),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -135,10 +166,10 @@ class ContinueWatchingRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AnymeXText.semiBold(item.title ?? '',
-                        size: 13, maxLines: 1),
+                        size: 15, maxLines: 1),
                     const SizedBox(height: 2),
                     AnymeXText(caption,
-                        size: 11, maxLines: 1, color: context.lookMuted),
+                        size: 13, maxLines: 1, color: context.lookMuted),
                   ],
                 ),
               ),

@@ -423,7 +423,7 @@ Future<List<Media>> _fetchAnilistRecommendations({
               native
             }
             coverImage {
-              large
+              large: extraLarge
               color
             }
             description

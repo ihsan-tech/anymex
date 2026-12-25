@@ -153,6 +153,7 @@ Widget buildEpisodeThumbnail(
   double width = 160.0,
   double height = 96.0,
   double progressBarHeight = 3.5,
+  bool showPlay = true,
 }) {
   final imageUrl = resolveEpisodeImage(episode, media);
   final fallbackUrl = resolveEpisodeFallbackImage(media);
@@ -162,7 +163,7 @@ Widget buildEpisodeThumbnail(
     width: width,
     height: height,
     child: ClipRRect(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(10),
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -174,23 +175,28 @@ Widget buildEpisodeThumbnail(
             errorImage: fallbackUrl,
           ),
           ColoredBox(color: Colors.black.withValues(alpha: 0.2)),
+          if (showPlay)
           const Center(
             child: Icon(Icons.play_arrow_rounded, size: 30, color: Colors.white),
           ),
           if (hasProgress)
             Positioned(
-              bottom: 0,
-              left: 0,
-              right: 0,
+              bottom: 5,
+              left: 6,
+              right: 6,
               child: Container(
                 height: progressBarHeight,
-                color: Colors.white.withValues(alpha: 0.25),
+                clipBehavior: Clip.antiAlias,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.35),
+                  borderRadius: BorderRadius.circular(2),
+                ),
                 alignment: Alignment.centerLeft,
                 child: FractionallySizedBox(
                   widthFactor: progress.clamp(0.0, 1.0),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: AppLook.progress,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),

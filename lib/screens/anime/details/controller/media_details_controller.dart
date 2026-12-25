@@ -1,3 +1,4 @@
+import 'package:anymex/controllers/info/info_finder.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'dart:math';
@@ -161,6 +162,70 @@ class MediaDetailsController extends GetxController {
   final RxBool isRefreshingMetadata = false.obs;
   final RxString selectedEpisodeStyle = 'compact'.obs;
   final RxBool isInCustomList = false.obs;
+
+  /// The AniList title whose info is shown for something that was opened
+  /// from an extension.
+  final Rxn<Media> infoMatch = Rxn<Media>();
+  final RxBool isInfoLoading = false.obs;
+  List<void Function()> _undoInfo = [];
+  int _infoRequest = 0;
+
+  bool get usesInfoMatch =>
+      initialMedia.serviceType == ServicesType.extensions &&
+      !LocalLibraryPaths.isLocalMediaId(initialMedia.id);
+
+  void _applyInfo() {
+    final info = infoMatch.value;
+    if (info == null || isClosed) return;
+    _undoInfo.addAll(InfoFinder.fill(
+      media.value,
+      info,
+      noDescription: Get.context?.l10n.noDescriptionAvailable2 ?? '',
+    ));
+    final next = media.value.nextAiringEpisode;
+    if (next != null && countdownTimer == null) startCountdown(next.airingAt);
+    media.refresh();
+  }
+
+  Future<void> _loadInfoMatch() async {
+    final request = ++_infoRequest;
+    isInfoLoading.value = true;
+    try {
+      final saved = InfoFinder.savedChoice(media.value);
+      if (saved == InfoFinder.none) return;
+      final id = saved ?? await InfoFinder.find(media.value);
+      if (id == null || isClosed || request != _infoRequest) return;
+      final info = await InfoFinder.load(id, media.value.mediaType);
+      if (info == null || isClosed || request != _infoRequest) return;
+      infoMatch.value = info;
+      _applyInfo();
+      if (isAnime && animeThemes.isEmpty && !isThemesLoading.value) {
+        unawaited(fetchAnimeThemes());
+      }
+    } catch (e) {
+      Logger.e('Error finding info for an extension title: $e');
+    } finally {
+      if (!isClosed && request == _infoRequest) isInfoLoading.value = false;
+    }
+  }
+
+  void retryInfoMatch() {
+    if (!isInfoLoading.value) _loadInfoMatch();
+  }
+
+  /// [choice] is the right AniList title, or null for no info at all.
+  Future<void> chooseInfoMatch(Media? choice) async {
+    InfoFinder.saveChoice(media.value, choice?.id ?? InfoFinder.none);
+    for (final step in _undoInfo.reversed) {
+      step();
+    }
+    _undoInfo = [];
+    infoMatch.value = null;
+    countdownTimer?.cancel();
+    countdownTimer = null;
+    media.refresh();
+    if (choice != null) await _loadInfoMatch();
+  }
 
   int _sourceRequestVersion = 0;
   Worker? _activeSourceWorker;
@@ -558,6 +623,12 @@ class MediaDetailsController extends GetxController {
     isAnilistLoading.value = true;
     try {
       if (initialMedia.serviceType == ServicesType.extensions) {
+        if (usesInfoMatch) {
+          // Shown as loading for a moment. When it takes longer the page
+          // opens anyway and the info appears once it is there.
+          await _loadInfoMatch()
+              .timeout(const Duration(seconds: 5), onTimeout: () {});
+        }
         return;
       }
       final fullMedia = await initialMedia.serviceType.service.fetchDetails(
@@ -798,6 +869,7 @@ class MediaDetailsController extends GetxController {
             media.value.totalChapters = chapterList.length.toString();
             media.value.altMediaContent = chapterList.toList();
           }
+          _applyInfo();
           media.refresh();
         }
 
@@ -969,6 +1041,7 @@ class MediaDetailsController extends GetxController {
           searchedTitle.value = "No Chapters Found";
         }
         if (media.value.serviceType == ServicesType.extensions) {
+          _applyInfo();
           media.refresh();
         }
         isLoading.value = false;

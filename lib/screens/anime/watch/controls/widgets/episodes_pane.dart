@@ -1,8 +1,9 @@
-import 'package:anymex/widgets/common/round_button.dart';
+import 'package:anymex/widgets/anymex_widgets/anymex_popup_menu.dart';
+import 'package:anymex/screens/anime/widgets/episode/episode_tile_helpers.dart';
+import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:io' show Platform;
-import 'dart:ui';
 import 'package:anymex/controllers/services/torrent/torrent_service.dart';
 import 'package:anymex/database/isar_models/episode.dart';
 import 'package:anymex_extension_runtime_bridge/Engines/TorrentEngine/Models/TorrentInfo.dart';
@@ -44,7 +45,7 @@ class EpisodeSidePane extends StatefulWidget {
 class _EpisodeSidePaneState extends State<EpisodeSidePane>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
-  late Animation<Offset> _slideAnimation;
+  late Animation<double> _slideAnimation;
   late Animation<double> _fadeAnimation;
   late Animation<double> _overlayAnimation;
 
@@ -57,10 +58,7 @@ class _EpisodeSidePaneState extends State<EpisodeSidePane>
       vsync: this,
     );
 
-    _slideAnimation = Tween<Offset>(
-      begin: const Offset(0.0, 1.0),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
+    _slideAnimation = Tween<double>(begin: 1, end: 0).animate(CurvedAnimation(
       parent: _controller,
       curve: widget.animationCurve,
     ));
@@ -75,7 +73,7 @@ class _EpisodeSidePaneState extends State<EpisodeSidePane>
 
     _overlayAnimation = Tween<double>(
       begin: 0.0,
-      end: 0.5,
+      end: 0.18,
     ).animate(CurvedAnimation(
       parent: _controller,
       curve: Curves.easeOut,
@@ -108,12 +106,12 @@ class _EpisodeSidePaneState extends State<EpisodeSidePane>
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    final insets = MediaQuery.paddingOf(context);
     final isDesktop = !Platform.isAndroid && !Platform.isIOS;
-    // A sheet from the bottom: nearly full height on a turned phone, where
-    // there is little room, and a bit over half of an upright one.
+    // On the right of a turned phone, so the video stays in view. From the
+    // bottom of an upright one.
     final isWide = size.width > size.height;
-    final panelHeight = size.height * (isWide ? 0.86 : 0.62);
-    const corners = BorderRadius.vertical(top: Radius.circular(28));
+    final radius = isWide ? 30.0 : AppLook.panelRadius;
 
     return AnimatedBuilder(
       animation: _controller,
@@ -121,60 +119,63 @@ class _EpisodeSidePaneState extends State<EpisodeSidePane>
         if (_controller.isDismissed && !widget.isVisible) {
           return const SizedBox.shrink();
         }
-        return Visibility(
-          visible: _controller.value > 0 || widget.isVisible,
-          child: Stack(
-            children: [
-              GestureDetector(
-                onTap: widget.onOverlayTap,
-                child: Container(
-                  width: double.infinity,
-                  height: double.infinity,
-                  color: context.theme.colorScheme.scrim
-                      .withValues(alpha: _overlayAnimation.value),
-                ),
+        final panel = FractionalTranslation(
+          translation: isWide
+              ? Offset(_slideAnimation.value * 1.1, 0)
+              : Offset(0, _slideAnimation.value * 1.1),
+          child: FadeTransition(
+            opacity: _fadeAnimation,
+            child: LookGlass(
+              color: widget.backgroundColor,
+              opacity: 0.78,
+              blur: _controller.isCompleted,
+              borderRadius: BorderRadius.circular(radius),
+              // The panel has its own edges, so the space that is kept for
+              // the camera must not be added again inside.
+              child: MediaQuery.removePadding(
+                context: context,
+                removeTop: true,
+                removeBottom: true,
+                removeLeft: true,
+                removeRight: true,
+                child: LookPanelTheme(child: widget.child),
               ),
-              ValueListenableBuilder<bool>(
-                valueListenable: AnymeXTitleBar.isFullScreen,
-                builder: (context, isFullScreen, child) {
-                  final topInset = (isDesktop && !isFullScreen) ? 44.0 : 0.0;
+            ),
+          ),
+        );
+        return Stack(
+          children: [
+            GestureDetector(
+              onTap: widget.onOverlayTap,
+              child: ColoredBox(
+                color: Colors.black.withValues(alpha: _overlayAnimation.value),
+                child: const SizedBox.expand(),
+              ),
+            ),
+            ValueListenableBuilder<bool>(
+              valueListenable: AnymeXTitleBar.isFullScreen,
+              builder: (context, isFullScreen, child) {
+                final titleBar = (isDesktop && !isFullScreen) ? 40.0 : 0.0;
+                if (isWide) {
                   return Positioned(
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    height: panelHeight - topInset,
+                    top: 12 + titleBar,
+                    bottom: 12,
+                    right: insets.right > 0 ? 50 : 12,
+                    width: (size.width * 0.42).clamp(330.0, 400.0),
                     child: child!,
                   );
-                },
-                child: SlideTransition(
-                  position: _slideAnimation,
-                  child: FadeTransition(
-                    opacity: _fadeAnimation,
-                    child: Container(
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: widget.backgroundColor ??
-                            context.lookSheet.withValues(alpha: 0.94),
-                        borderRadius: corners,
-                      ),
-                      child: ClipRRect(
-                        borderRadius: corners,
-                        child: _controller.status == AnimationStatus.completed
-                            ? BackdropFilter(
-                                filter: ImageFilter.blur(
-                                  sigmaX: 16.0,
-                                  sigmaY: 16.0,
-                                ),
-                                child: widget.child,
-                              )
-                            : widget.child,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
+                }
+                return Positioned(
+                  left: 8,
+                  right: 8,
+                  bottom: 8,
+                  height: size.height * 0.62 - titleBar,
+                  child: child!,
+                );
+              },
+              child: panel,
+            ),
+          ],
         );
       },
     );
@@ -472,157 +473,236 @@ class EpisodesPane extends StatelessWidget {
     return Obx(() => EpisodeSidePane(
           isVisible: controller.isEpisodePaneOpened.value,
           onOverlayTap: _closePane,
-          child: WatchSettingsPane(
-            title: context.l10n.episodes,
-            onClose: _closePane,
-            actions: [
-              Obx(() {
-                final currentId = EpisodeStyleRegistry.currentStyleId.value;
-                return RoundButton(
-                  size: 40,
-                  iconSize: 18,
-                  icon: currentId == 'minimal'
-                      ? Icons.list_rounded
-                      : currentId == 'compact'
-                          ? Icons.grid_view_rounded
-                          : Icons.view_stream_rounded,
-                  onTap: () {
-                    final styles = EpisodeStyleRegistry.styles;
-                    final index = styles.indexWhere((s) => s.id == currentId);
-                    EpisodeStyleRegistry.setStyle(
-                        styles[(index + 1) % styles.length].id);
-                  },
-                );
-              }),
-            ],
-            child: Obx(() {
-              final torrentFiles = TorrentService.instance.activeTorrentFiles;
-              final isTorrentPlaylist =
-                  controller.currentTorrentFile.value != null &&
-                      controller.episodeList.length <= 1 &&
-                      torrentFiles.length > 1;
-              if (isTorrentPlaylist) {
-                return _buildTorrentFolderList(context, torrentFiles);
-              }
-              if (controller.episodeList.isEmpty) {
-                return const SizedBox.shrink();
-              }
-              final currentStyle = EpisodeStyleRegistry.activeStyle;
-                    final episodes = controller.episodeList;
-                    final initialIndex = (() {
-                      if (controller.isOffline.value) {
-                        final idx = episodes.indexWhere(
-                            (e) => e.link == controller.selectedVideo.value?.url);
-                        return idx >= 0 ? idx : 0;
-                      }
-                      final same = episodes.indexWhere((e) =>
-                          e.isSameEpisode(controller.currentEpisode.value));
-                      if (same >= 0) return same;
-                      final numIdx =
-                          controller.currentEpisode.value.number.toInt() - 1;
-                      return numIdx.clamp(0, episodes.length - 1);
-                    })();
-
-                    final double itemHeight = currentStyle.id == 'minimal'
-                        ? 75.0
-                        : currentStyle.id == 'compact'
-                            ? 110.0
-                            : 120.0;
-                    
-                    final double initialOffset = (initialIndex * itemHeight).clamp(0.0, double.infinity);
-                    final scrollController = ScrollController(initialScrollOffset: initialOffset);
-
-                    if (currentStyle.isGrid) {
-                      return GridView.builder(
-                        controller: scrollController,
-                        padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: getResponsiveCrossAxisCount(
-                            context,
-                            baseColumns: 1,
-                            maxColumns: 3,
-                            mobileItemWidth: 200,
-                            tabletItemWidth: 200,
-                            desktopItemWidth: 200,
-                          ),
-                          mainAxisSpacing: 10,
-                          crossAxisSpacing: 10,
-                          mainAxisExtent: currentStyle.id == 'minimal' ? 65 : 100,
-                        ),
-                        itemCount: episodes.length,
-                        itemBuilder: (context, index) {
-                          final episode = episodes[index];
-                          final isSelected = controller.isOffline.value
-                              ? episode.link ==
-                                  controller.selectedVideo.value?.url
-                              : episode.isSameEpisode(controller.currentEpisode.value);
-                          final watchedEpisodes = controller.offlineStorage
-                              .getAnimeById(controller.anilistData.id)
-                              ?.watchedEpisodes;
-                          final isWatched = (watchedEpisodes ?? []).any((e) => e.isSameEpisode(episode));
-                          
-                          double progress = 0.0;
-                          if (watchedEpisodes != null) {
-                            final matching = watchedEpisodes.firstWhereOrNull((e) => e.isSameEpisode(episode));
-                            if (matching != null && matching.durationInMilliseconds != null && matching.durationInMilliseconds! > 0) {
-                              progress = (matching.timeStampInMilliseconds ?? 0) / matching.durationInMilliseconds!;
-                            }
-                          }
-
-                          return currentStyle.builder(
-                            context,
-                            episode,
-                            isSelected,
-                            isWatched,
-                            progress,
-                            controller.anilistData,
-                            () => controller.changeEpisode(episode),
-                            null,
-                          );
-                        },
-                      );
-                    } else {
-                      return ListView.builder(
-                        controller: scrollController,
-                        padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-                        itemCount: episodes.length,
-                        itemBuilder: (context, index) {
-                          final episode = episodes[index];
-                          final isSelected = controller.isOffline.value
-                              ? episode.link ==
-                                  controller.selectedVideo.value?.url
-                              : episode.isSameEpisode(controller.currentEpisode.value);
-                          final watchedEpisodes = controller.offlineStorage
-                              .getAnimeById(controller.anilistData.id)
-                              ?.watchedEpisodes;
-                          final isWatched = (watchedEpisodes ?? []).any((e) => e.isSameEpisode(episode));
-                          
-                          double progress = 0.0;
-                          if (watchedEpisodes != null) {
-                            final matching = watchedEpisodes.firstWhereOrNull((e) => e.isSameEpisode(episode));
-                            if (matching != null && matching.durationInMilliseconds != null && matching.durationInMilliseconds! > 0) {
-                              progress = (matching.timeStampInMilliseconds ?? 0) / matching.durationInMilliseconds!;
-                            }
-                          }
-
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: 10),
-                            child: currentStyle.builder(
-                              context,
-                              episode,
-                              isSelected,
-                              isWatched,
-                              progress,
-                              controller.anilistData,
-                              () => controller.changeEpisode(episode),
-                              null,
-                            ),
-                          );
-                        },
-                      );
-                    }
-                  }),
-          ),
+          child: Obx(() {
+            final torrentFiles = TorrentService.instance.activeTorrentFiles;
+            final isTorrentPlaylist =
+                controller.currentTorrentFile.value != null &&
+                    controller.episodeList.length <= 1 &&
+                    torrentFiles.length > 1;
+            if (isTorrentPlaylist) {
+              return WatchSettingsPane(
+                title: context.l10n.episodes,
+                onClose: _closePane,
+                child: _buildTorrentFolderList(context, torrentFiles),
+              );
+            }
+            return _EpisodeRows(controller: controller, onClose: _closePane);
+          }),
         ));
+  }
+}
+
+/// All episodes, opened at the one that is playing.
+class _EpisodeRows extends StatefulWidget {
+  final PlayerController controller;
+  final VoidCallback onClose;
+
+  const _EpisodeRows({required this.controller, required this.onClose});
+
+  @override
+  State<_EpisodeRows> createState() => _EpisodeRowsState();
+}
+
+class _EpisodeRowsState extends State<_EpisodeRows> {
+  static const double _rowHeight = 84;
+  static const int _step = 50;
+
+  late final ScrollController _scroll =
+      ScrollController(initialScrollOffset: _startOffset());
+
+  PlayerController get controller => widget.controller;
+
+  double _offsetOf(int index) => (index * _rowHeight).toDouble();
+
+  double _startOffset() {
+    final end = _offsetOf(controller.episodeList.length) - 250;
+    return _offsetOf(_playingIndex()).clamp(0.0, end < 0 ? 0.0 : end);
+  }
+
+  bool _isPlaying(Episode episode) => controller.isOffline.value
+      ? episode.link == controller.selectedVideo.value?.url
+      : episode.isSameEpisode(controller.currentEpisode.value);
+
+  int _playingIndex() {
+    final episodes = controller.episodeList;
+    if (episodes.isEmpty) return 0;
+    final index = episodes.indexWhere(_isPlaying);
+    if (index >= 0) return index;
+    if (controller.isOffline.value) return 0;
+    return (controller.currentEpisode.value.number.toInt() - 1)
+        .clamp(0, episodes.length - 1);
+  }
+
+  void _jumpTo(int index) {
+    if (!_scroll.hasClients) return;
+    _scroll.animateTo(
+      _offsetOf(index).clamp(0, _scroll.position.maxScrollExtent),
+      duration: const Duration(milliseconds: 350),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      final episodes = controller.episodeList.toList();
+      controller.currentEpisode.value;
+      controller.selectedVideo.value;
+      final watched = controller.offlineStorage
+              .getAnimeById(controller.anilistData.id)
+              ?.watchedEpisodes ??
+          const <Episode>[];
+
+      return WatchSettingsPane(
+        title: context.l10n.episodes,
+        onClose: widget.onClose,
+        actions: [
+          if (episodes.length > _step) _parts(context, episodes),
+        ],
+        child: ListView.builder(
+          controller: _scroll,
+          padding: const EdgeInsets.fromLTRB(8, 0, 8, 14),
+          itemExtent: _rowHeight,
+          itemCount: episodes.length,
+          itemBuilder: (context, index) {
+            final episode = episodes[index];
+            final seen =
+                watched.firstWhereOrNull((e) => e.isSameEpisode(episode));
+            final length = seen?.durationInMilliseconds ?? 0;
+            return _row(
+              context,
+              episode,
+              playing: _isPlaying(episode),
+              seen: seen != null,
+              progress: length > 0
+                  ? (seen!.timeStampInMilliseconds ?? 0) / length
+                  : 0,
+            );
+          },
+        ),
+      );
+    });
+  }
+
+  /// Long shows: jump to a part of the list.
+  Widget _parts(BuildContext context, List<Episode> episodes) {
+    String name(int from) {
+      final to = (from + _step).clamp(0, episodes.length);
+      return '${episodes[from].number}–${episodes[to - 1].number}';
+    }
+
+    final now = (_playingIndex() ~/ _step) * _step;
+    return AnymeXPopupMenuButton<int>(
+      tooltip: 'Jump to',
+      title: 'Jump to',
+      onSelected: (from) {
+        if (from != null) _jumpTo(from);
+      },
+      items: [
+        for (var from = 0; from < episodes.length; from += _step)
+          AnymeXMenuItem<int>(value: from, title: name(from)),
+      ],
+      child: SizedBox(
+        height: 44,
+        child: Row(
+          children: [
+            AnymeXText.semiBold(name(now), size: 14),
+            const Icon(Icons.keyboard_arrow_down_rounded, size: 20),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _row(
+    BuildContext context,
+    Episode episode, {
+    required bool playing,
+    required bool seen,
+    required double progress,
+  }) {
+    final colors = Theme.of(context).colorScheme;
+    final media = controller.anilistData;
+    final number = 'Episode ${episode.number}';
+    final title = resolveEpisodeTitle(episode, media).trim();
+    final hasName = title.isNotEmpty &&
+        title.toLowerCase() != number.toLowerCase() &&
+        title != episode.number;
+    final length = formatEpisodeDuration(episode);
+    final facts = [
+      if (hasName) number,
+      if (seen && !playing) 'Watched' else if (length != null) length,
+      if (episode.filler ?? false) context.l10n.filler,
+    ].join(' • ');
+
+    return Semantics(
+      button: true,
+      selected: playing,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => controller.changeEpisode(episode),
+        child: Container(
+          margin: const EdgeInsets.symmetric(vertical: 2),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          decoration: BoxDecoration(
+            color: colors.onSurface.withValues(alpha: playing ? 0.13 : 0),
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: Row(
+            children: [
+              buildEpisodeThumbnail(
+                context,
+                episode: episode,
+                progress: progress.clamp(0.0, 1.0),
+                media: media,
+                width: 116,
+                height: 65,
+                showPlay: false,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AnymeXText.semiBold(hasName ? title : number,
+                        size: 15, maxLines: 2),
+                    const SizedBox(height: 2),
+                    if (playing)
+                      Row(
+                        children: [
+                          Icon(Icons.equalizer_rounded,
+                              size: 17, color: colors.secondary),
+                          const SizedBox(width: 4),
+                          Flexible(
+                            child: AnymeXText('Playing',
+                                size: 13,
+                                maxLines: 1,
+                                color: colors.secondary),
+                          ),
+                        ],
+                      )
+                    else if (facts.isNotEmpty)
+                      AnymeXText(facts,
+                          size: 13, maxLines: 1, color: context.lookMuted),
+                  ],
+                ),
+              ),
+              if (seen && !playing) ...[
+                const SizedBox(width: 8),
+                Icon(Icons.check_rounded, size: 21, color: colors.secondary),
+              ],
+              const SizedBox(width: 4),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

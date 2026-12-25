@@ -4,7 +4,6 @@ import 'package:anymex/database/isar_models/episode.dart';
 import 'package:anymex/models/Media/media.dart';
 import 'package:anymex/screens/anime/watch/controller/player_controller.dart';
 import 'package:anymex/screens/anime/watch/controls/themes/setup/themed_controls.dart';
-import 'package:anymex/screens/anime/watch/controls/widgets/audio_popup.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/double_tap_seek.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/episodes_pane.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/overlay.dart';
@@ -168,13 +167,6 @@ class _OfflineWatchPageState extends State<OfflineWatchPage> {
                     bottom: 0,
                     left: 0,
                     child: SourcePopup(controller: controller),
-                  ),
-                  Positioned(
-                    right: 0,
-                    top: 0,
-                    bottom: 0,
-                    left: 0,
-                    child: AudioPopup(controller: controller),
                   ),
                   Positioned(
                     right: 0,

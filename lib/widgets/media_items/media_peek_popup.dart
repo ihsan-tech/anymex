@@ -375,7 +375,8 @@ class _MediaPeekPopupState extends State<MediaPeekPopup> {
           _animeStatus.value = '';
         },
       ),
-      rootContext,
+        rootContext,
+        showDragHandle: true,
     );
   }
 

@@ -1,15 +1,14 @@
+import 'package:flutter/foundation.dart';
+import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
-import 'dart:async';
 import 'package:anymex/database/kv_helper.dart';
 import 'package:anymex/screens/anime/watch/controller/player_controller.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/episodes_pane.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/watch_settings_pane.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_dialog.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_section_builder.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_selectable_grid.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_tile.dart';
 import 'package:anymex/widgets/common/anymex_slider_m3.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -79,8 +78,6 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
 
   late List<double> _speedChips;
   late double _currentSpeed;
-  bool _resetDone = false;
-  Timer? _resetTimer;
 
   @override
   void initState() {
@@ -95,22 +92,11 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
 
   @override
   void dispose() {
-    _resetTimer?.cancel();
     super.dispose();
   }
 
   bool get _isCurrentDefault =>
       (widget.controller.settings.speed - _currentSpeed).abs() < 0.001;
-
-  String get _speedLabel {
-    if ((_currentSpeed - 1.0).abs() < 0.001) return context.l10n.normalSpeed;
-    if (_currentSpeed < 0.75) return context.l10n.slowMotion;
-    if (_currentSpeed < 1.0) return context.l10n.relaxedPace;
-    if (_currentSpeed <= 1.25) return context.l10n.briskPace;
-    if (_currentSpeed <= 1.75) return context.l10n.fastPace;
-    if (_currentSpeed <= 2.0) return context.l10n.doubleSpeed;
-    return context.l10n.ultraFast;
-  }
 
   void _setSpeed(double v) {
     final rounded = (v * 100).round() / 100.0;
@@ -157,15 +143,6 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
     KvHelper.set('custom_playback_speeds', _speedChips);
     widget.controller.setRate(_currentSpeed);
     HapticFeedback.mediumImpact();
-  }
-
-  void _restoreSpeed() {
-    _setSpeed(1.0);
-    setState(() => _resetDone = true);
-    _resetTimer?.cancel();
-    _resetTimer = Timer(const Duration(milliseconds: 1500), () {
-      if (mounted) setState(() => _resetDone = false);
-    });
   }
 
   String _fmt(double v) {
@@ -283,269 +260,109 @@ class _SpeedPopupContentState extends State<_SpeedPopupContent> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = context.theme;
-    final cs = theme.colorScheme;
+    const least = 0.25;
+    const most = 4.0;
+    final colors = context.theme.colorScheme;
+
+    Widget step(IconData icon, String label, double by) => Semantics(
+          button: true,
+          label: label,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _setSpeed((_currentSpeed + by).clamp(0.05, 50.0)),
+            child: SizedBox(
+              width: 44,
+              height: 44,
+              child: Icon(icon, size: 24, color: colors.onSurface),
+            ),
+          ),
+        );
 
     return WatchSettingsPane(
-      title: context.l10n.playbackSpeed,
-      subtitle: AnymeXText(
-        '${_fmt(_currentSpeed)} · $_speedLabel',
-        style: TextStyle(fontSize: 12, color: context.lookMuted),
-      ),
+      title: 'Speed',
       onClose: widget.onClose,
-      child: Column(
+      actions: [
+        if ((_currentSpeed - 1).abs() > 0.001)
+          LookTextAction(
+              label: context.l10n.actionReset, onTap: () => _setSpeed(1)),
+      ],
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 18),
         children: [
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildPresetsSection(cs, theme),
-                  const SizedBox(height: 16),
-                  _buildPreferencesSection(cs, theme),
-                ],
-              ),
+          Center(
+            child: Semantics(
+              liveRegion: true,
+              child: AnymeXText.bold(_fmt(_currentSpeed), size: 50),
             ),
           ),
-          _buildBottomBar(cs, theme),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              step(Icons.remove_rounded, 'Slower', -0.05),
+              Expanded(
+                child: Slider(
+                  value: _currentSpeed.clamp(least, most),
+                  min: least,
+                  max: most,
+                  divisions: 75,
+                  onChanged: (v) => _setSpeed((v * 20).round() / 20),
+                ),
+              ),
+              step(Icons.add_rounded, 'Faster', 0.05),
+            ],
+          ),
+          const SizedBox(height: 12),
+          AnymeXSelectableGrid<double>(
+            columns: 4,
+            itemHeight: 48,
+            selectedValue: _speedChips.firstWhereOrNull(
+                    (s) => (_currentSpeed - s).abs() < 0.001) ??
+                -2,
+            onSelected: (v) => v < 0 ? _addChip() : _setSpeed(v),
+            items: [
+              for (final speed in _speedChips)
+                AnymeXGridItem<double>(
+                  value: speed,
+                  label: _fmt(speed),
+                  onLongPress:
+                      _speedChips.length > 1 ? () => _removeChip(speed) : null,
+                ),
+              const AnymeXGridItem<double>(value: -1, label: 'Add'),
+            ],
+          ),
+          const SizedBox(height: 16),
+          LookGroup(
+            children: [
+              LookRow(
+                title: 'Always start at ${_fmt(_currentSpeed)}',
+                onTap: () => _setDefault(!_isCurrentDefault),
+                trailing: Switch(
+                  value: _isCurrentDefault,
+                  onChanged: _setDefault,
+                ),
+              ),
+              if (!listEquals(_speedChips, _defaultSpeeds))
+                LookRow(
+                  title: context.l10n.restoreDefaults,
+                  chevron: true,
+                  onTap: _restoreChips,
+                ),
+            ],
+          ),
+          AnymeXText(
+            'Hold a speed to remove it.',
+            size: 13,
+            textAlign: TextAlign.center,
+            color: context.lookMuted,
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildPresetsSection(ColorScheme cs, ThemeData theme) {
-    return AnymeXSectionBuilder(
-      title: context.l10n.speedPresets,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            InkWell(
-              onTap: _restoreChips,
-              borderRadius: BorderRadius.circular(10),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  color: context.lookRaised,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.restore_rounded,
-                      size: 14,
-                      color: cs.onSurfaceVariant,
-                    ),
-                    const SizedBox(width: 4),
-                    AnymeXText.semiBold(
-                      context.l10n.restoreDefaults,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: cs.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            InkWell(
-              onTap: _addChip,
-              borderRadius: BorderRadius.circular(10),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  color: context.lookRaised,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.add_rounded,
-                      size: 15,
-                      color: cs.onPrimaryContainer,
-                    ),
-                    const SizedBox(width: 4),
-                    AnymeXText.semiBold(
-                      'Add speed',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: cs.onPrimaryContainer,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        AnymeXSelectableGrid<double>(
-          columns: 4,
-          spacing: 8,
-          runSpacing: 8,
-          itemHeight: 50,
-          unselectedRadius: 14,
-          selectedRadius: 999,
-          selectedValue: _speedChips.firstWhereOrNull(
-            (s) => (_currentSpeed - s).abs() < 0.001,
-          ),
-          onSelected: _setSpeed,
-          items: [
-            for (final speed in _speedChips)
-              AnymeXGridItem<double>(
-                value: speed,
-                label: _fmt(speed),
-                onLongPress:
-                    _speedChips.length > 1 ? () => _removeChip(speed) : null,
-                childBuilder: (context, isActive) {
-                  final canDelete = _speedChips.length > 1 &&
-                      !isActive &&
-                      !_defaultSpeeds.contains(speed);
-                  return Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      AnymeXText.semiBold(
-                        _fmt(speed),
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: isActive ? cs.onPrimary : cs.onSurface,
-                        ),
-                      ),
-                      if (canDelete) ...[
-                        const SizedBox(width: 2),
-                        GestureDetector(
-                          onTap: () => _removeChip(speed),
-                          child: Icon(
-                            Icons.close_rounded,
-                            size: 13,
-                            color: cs.onSurfaceVariant.withValues(alpha: 0.6),
-                          ),
-                        ),
-                      ],
-                    ],
-                  );
-                },
-              ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _buildPreferencesSection(ColorScheme cs, ThemeData theme) {
-    return AnymeXSectionBuilder(
-      title: context.l10n.preferences,
-      children: [
-        AnymeXTile.checkbox(
-          icon: _isCurrentDefault
-              ? Icons.star_rounded
-              : Icons.star_outline_rounded,
-          title: context.l10n.rememberAsDefaultSpeed,
-          subtitle: _isCurrentDefault
-              ? context.l10n.speedIsDefault(_fmt(_currentSpeed))
-              : context.l10n.setSpeedAsDefault(_fmt(_currentSpeed)),
-          value: _isCurrentDefault,
-          onChanged: (val) {
-            if (val) {
-              widget.controller.settings.speed = _currentSpeed;
-            } else {
-              widget.controller.settings.speed = 1.0;
-            }
-            setState(() {});
-            HapticFeedback.lightImpact();
-          },
-        ),
-      ],
-    );
-  }
-
-  Widget _buildBottomBar(ColorScheme cs, ThemeData theme) {
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-          20, 6, 20, MediaQuery.paddingOf(context).bottom + 10),
-      child: Row(
-        children: [
-          Expanded(
-            child: InkWell(
-              onTap: _restoreSpeed,
-              borderRadius: BorderRadius.circular(24),
-              child: Container(
-                height: 48,
-                decoration: BoxDecoration(
-                  color: context.lookRaised,
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                alignment: Alignment.center,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      _resetDone
-                          ? Icons.check_circle_rounded
-                          : Icons.restart_alt_rounded,
-                      size: 18,
-                      color: _resetDone ? cs.primary : cs.onSurface,
-                    ),
-                    const SizedBox(width: 8),
-                    AnymeXText.semiBold(
-                      _resetDone
-                          ? context.l10n.resetDone
-                          : context.l10n.resetTo1,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: _resetDone ? cs.primary : cs.onSurface,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: InkWell(
-              onTap: widget.onClose,
-              borderRadius: BorderRadius.circular(24),
-              child: Container(
-                height: 48,
-                decoration: BoxDecoration(
-                  color: cs.primary,
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                alignment: Alignment.center,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.check_rounded,
-                      size: 18,
-                      color: cs.onPrimary,
-                    ),
-                    const SizedBox(width: 8),
-                    AnymeXText.semiBold(
-                      'Done',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: cs.onPrimary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
+  void _setDefault(bool on) {
+    widget.controller.settings.speed = on ? _currentSpeed : 1.0;
+    setState(() {});
+    HapticFeedback.lightImpact();
   }
 }

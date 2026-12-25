@@ -62,7 +62,7 @@ Future<void> fetchCalendarData(RxList<Media> callbackData,
           status
           averageScore
           coverImage {
-            large
+            large: extraLarge
           }
           title {
             english

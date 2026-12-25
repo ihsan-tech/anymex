@@ -1,14 +1,12 @@
+import 'package:anymex/widgets/common/look_section.dart';
 import 'package:get/get.dart';
 import 'package:anymex/widgets/common/cloudflare_webview.dart';
 import 'package:anymex/utils/plain_error.dart';
 import 'package:anymex/controllers/network/cloudflare_watch.dart';
-import 'package:anymex/widgets/common/app_segmented.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
-import 'package:anymex/screens/search/search_view.dart';
 import 'package:anymex/utils/function.dart';
 import 'package:anymex/utils/theme_extensions.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_border.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_image.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_popup_menu.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_tabbar.dart';
@@ -17,26 +15,18 @@ import 'package:anymex/widgets/common/reusable_carousel.dart';
 import 'package:anymex_extension_runtime_bridge/Models/Source.dart';
 import 'package:anymex_extension_runtime_bridge/anymex_extension_runtime_bridge.dart';
 import 'package:flutter/material.dart';
-import 'package:iconsax/iconsax.dart';
 
-class SearchFloatingBar extends StatelessWidget {
+/// Small button inside the search box: where to look for titles.
+class SearchServiceButton extends StatelessWidget {
   final ItemType itemType;
   final ServicesType serviceType;
   final ValueChanged<ServicesType> onServiceChanged;
-  final ViewMode viewMode;
-  final ValueChanged<ViewMode> onViewModeChanged;
-  final bool showScrollToTop;
-  final VoidCallback onScrollToTop;
 
-  const SearchFloatingBar({
+  const SearchServiceButton({
     super.key,
     required this.itemType,
     required this.serviceType,
     required this.onServiceChanged,
-    required this.viewMode,
-    required this.onViewModeChanged,
-    required this.showScrollToTop,
-    required this.onScrollToTop,
   });
 
   bool _isServiceAllowed(ServicesType type) {
@@ -50,15 +40,8 @@ class SearchFloatingBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final bottomPadding = MediaQuery.paddingOf(context).bottom + 14;
 
-    return Positioned(
-      left: 16,
-      right: 16,
-      bottom: bottomPadding,
-      child: Row(
-        children: [
-          AnymeXPopupMenuButton<ServicesType>(
+    return AnymeXPopupMenuButton<ServicesType>(
             tooltip: _serviceLabel(serviceType),
             title: 'Search Service',
             onSelected: (nextService) {
@@ -206,74 +189,23 @@ class SearchFloatingBar extends StatelessWidget {
                     : null,
               ),
             ],
-            child: AnymeXBorder(
-              radius: 50,
-              child: Material(
+            child: Container(
+              width: 58,
+              height: 38,
+              decoration: BoxDecoration(
                 color: context.lookRaised,
-                borderRadius: BorderRadius.circular(50),
-                child: SizedBox(
-                  width: 48,
-                  height: 48,
-                  child: Center(
-                    child: _buildServiceIcon(serviceType, colors.onSurface),
-                  ),
-                ),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  _buildServiceIcon(serviceType, colors.onSurface, size: 19),
+                  const SizedBox(width: 1),
+                  Icon(Icons.keyboard_arrow_down_rounded,
+                      size: 19, color: colors.onSurface),
+                ],
               ),
             ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: AppSegmented(
-              labels: const ['Grid', 'List'],
-              iconBuilders: [
-                (color, size) => Icon(Iconsax.grid_1, size: size, color: color),
-                (color, size) => Icon(Iconsax.menu_1, size: size, color: color),
-              ],
-              selectedIndex: viewMode == ViewMode.grid ? 0 : 1,
-              height: 50,
-              rounded: true,
-              onChanged: (index) => onViewModeChanged(
-                index == 0 ? ViewMode.grid : ViewMode.list,
-              ),
-            ),
-          ),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 260),
-            curve: Curves.easeOutCubic,
-            child: showScrollToTop
-                ? Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const SizedBox(width: 10),
-                      Tooltip(
-                        message: 'Scroll to top',
-                        child: AnymeXBorder(
-                          radius: 50,
-                          child: Material(
-                            color: context.lookRaised,
-                            borderRadius: BorderRadius.circular(50),
-                            child: InkWell(
-                              onTap: onScrollToTop,
-                              borderRadius: BorderRadius.circular(50),
-                              child: SizedBox(
-                                width: 48,
-                                height: 48,
-                                child: Icon(
-                                  Icons.arrow_upward_rounded,
-                                  size: 20,
-                                  color: colors.onSurface,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  )
-                : const SizedBox.shrink(),
-          ),
-        ],
-      ),
     );
   }
 
@@ -433,6 +365,9 @@ class SourceSearchCarousel extends StatefulWidget {
   final bool isFeed;
   final String? emptyText;
 
+  /// Opens this extension on a page of its own.
+  final VoidCallback? onOpen;
+
   const SourceSearchCarousel({
     super.key,
     required this.source,
@@ -446,6 +381,7 @@ class SourceSearchCarousel extends StatefulWidget {
     this.onItemTap,
     this.isFeed = false,
     this.emptyText,
+    this.onOpen,
   });
 
   @override
@@ -545,13 +481,13 @@ class _SourceSearchCarouselState extends State<SourceSearchCarousel> {
         padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
         decoration: BoxDecoration(
           color: context.lookCard,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(14),
         ),
         child: Row(
           children: [
             Icon(icon, size: 18, color: context.lookMuted),
             const SizedBox(width: 10),
-            Expanded(child: AnymeXText(text, size: 12.5, maxLines: 3)),
+            Expanded(child: AnymeXText(text, size: 13.5, maxLines: 3)),
             const SizedBox(width: 10),
             GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -561,13 +497,13 @@ class _SourceSearchCarouselState extends State<SourceSearchCarousel> {
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(horizontal: 14),
                 decoration: BoxDecoration(
-                  color: colors.primary,
-                  borderRadius: BorderRadius.circular(17),
+                  color: AppLook.action,
+                  borderRadius: BorderRadius.circular(11),
                 ),
                 child: AnymeXText.semiBold(
                   button,
-                  size: 12.5,
-                  color: colors.onPrimary,
+                  size: 13.5,
+                  color: Colors.white,
                 ),
               ),
             ),
@@ -589,25 +525,30 @@ class _SourceSearchCarouselState extends State<SourceSearchCarousel> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+            Semantics(
+              button: widget.onOpen != null,
+              child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: widget.onOpen,
+              child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
               child: Row(
                 children: [
                   Stack(
                     clipBehavior: Clip.none,
                     children: [
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(7),
+                        borderRadius: BorderRadius.circular(8),
                         child: (widget.source.iconUrl?.isNotEmpty ?? false)
                             ? AnymeXImage(
                                 imageUrl: widget.source.iconUrl!,
-                                width: 26,
-                                height: 26,
+                                width: 30,
+                                height: 30,
                                 fit: BoxFit.cover,
                               )
                             : Container(
-                                width: 26,
-                                height: 26,
+                                width: 30,
+                                height: 30,
                                 color: colors.surfaceContainerHighest,
                                 child: Icon(
                                   Icons.extension_rounded,
@@ -642,7 +583,7 @@ class _SourceSearchCarouselState extends State<SourceSearchCarousel> {
                   Expanded(
                     child: AnymeXText.bold(
                       widget.source.name ?? 'Unknown',
-                      size: 15.5,
+                      size: 19,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -663,31 +604,38 @@ class _SourceSearchCarouselState extends State<SourceSearchCarousel> {
                         const SizedBox(width: 6),
                         AnymeXText.regular(
                           widget.isFeed ? 'Loading...' : 'Searching...',
-                          size: 11.5,
-                          color: colors.onSurfaceVariant,
+                          size: 13,
+                          color: context.lookMuted,
                         ),
                       ],
                     )
                   else if (!hasError && !widget.isFeed)
                     AnymeXText.regular(
-                      '${data.length} results',
-                      size: 11.5,
-                      color: colors.onSurfaceVariant,
+                      data.length == 1 ? '1 result' : '${data.length} results',
+                      size: 13,
+                      color: context.lookMuted,
+                    ),
+                  if (!isWaiting && widget.onOpen != null && data.isNotEmpty)
+                    LookSeeAll(
+                      onTap: widget.onOpen!,
+                      of: widget.source.name ?? '',
                     ),
                 ],
               ),
             ),
+              ),
+            ),
             if (isWaiting)
               SizedBox(
-                height: 188,
+                height: 236,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   physics: const NeverScrollableScrollPhysics(),
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   itemCount: 4,
-                  separatorBuilder: (_, __) => const SizedBox(width: 10),
+                  separatorBuilder: (_, __) => const SizedBox(width: 12),
                   itemBuilder: (context, _) => SizedBox(
-                    width: 112,
+                    width: 126,
                     child: buildSearchCardSkeleton(context),
                   ),
                 ),
@@ -714,7 +662,7 @@ class _SourceSearchCarouselState extends State<SourceSearchCarousel> {
                         (widget.isFeed
                             ? 'Nothing to show here'
                             : 'No results found'),
-                    size: 12.5,
+                    size: 14,
                     color: context.lookMuted,
                   ),
                 );
@@ -728,6 +676,7 @@ class _SourceSearchCarouselState extends State<SourceSearchCarousel> {
                 isLoading: false,
                 source: widget.source,
                 onItemTap: widget.onItemTap,
+                isCompact: true,
               ),
           ],
         );

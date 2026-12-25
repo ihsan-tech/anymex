@@ -1,11 +1,12 @@
+import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
 import 'package:anymex/widgets/common/navbar.dart';
 import 'package:anymex/widgets/common/navbar/navbar_registry.dart';
 import 'package:flutter/material.dart';
 
-/// Black floating bar with a label under every icon and a soft blue light
-/// behind the open tab.
+/// Glass bar that floats over the page. The open tab sits on a lighter
+/// capsule.
 class FourTabNavBarStyle extends NavBarStyleDef {
   @override
   String get id => 'fourTab';
@@ -14,7 +15,7 @@ class FourTabNavBarStyle extends NavBarStyleDef {
   String get displayName => 'AnymeX bar';
 
   @override
-  String get description => 'Icons with labels and a soft light on the tab';
+  String get description => 'Glass bar with a label under every icon';
 
   @override
   Widget buildNavBar(BuildContext context, NavBarProps props) {
@@ -63,7 +64,6 @@ class _FourTabNavBar extends StatelessWidget {
     final homeIndicator = MediaQuery.paddingOf(context).bottom;
     final bottom = (homeIndicator > 0 ? homeIndicator : 14.0) +
         (props.margin?.bottom ?? 0);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final surface = Theme.of(context).colorScheme.surface;
 
     return Stack(
@@ -78,7 +78,7 @@ class _FourTabNavBar extends StatelessWidget {
                   end: Alignment.bottomCenter,
                   colors: [
                     surface.withValues(alpha: 0),
-                    surface.withValues(alpha: 0.92),
+                    surface.withValues(alpha: 0.88),
                   ],
                 ),
               ),
@@ -86,19 +86,18 @@ class _FourTabNavBar extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: EdgeInsets.fromLTRB(21, 22, 21, bottom),
+          padding: EdgeInsets.fromLTRB(16, 26, 16, bottom),
           child: Center(
             heightFactor: 1,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 460),
-              child: Container(
-                height: 60,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
-                  color: isDark ? const Color(0xFF030303) : Colors.white,
-                  borderRadius: BorderRadius.circular(30),
-                  border: Border.all(color: context.lookLine),
-                ),
+              child: LookGlass(
+                borderRadius: BorderRadius.circular(34),
+                opacity: 0.74,
+                child: SizedBox(
+                  height: 66,
+                  child: Padding(
+                padding: const EdgeInsets.all(4),
                 child: Row(
                   children: [
                     for (var i = 0; i < items.length; i++)
@@ -110,6 +109,8 @@ class _FourTabNavBar extends StatelessWidget {
                         ),
                       ),
                   ],
+                ),
+                  ),
                 ),
               ),
             ),
@@ -134,7 +135,9 @@ class _FourTabItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final foreground = selected ? colors.onSurface : context.lookMuted;
+    final foreground = selected
+        ? colors.onSurface
+        : colors.onSurface.withValues(alpha: 0.78);
 
     return Semantics(
       button: true,
@@ -147,26 +150,14 @@ class _FourTabItem extends StatelessWidget {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            Positioned(
-              top: 0,
-              child: IgnorePointer(
-                child: AnimatedOpacity(
-                  opacity: selected ? 1 : 0,
-                  duration: const Duration(milliseconds: 250),
-                  child: Container(
-                    width: 56,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      gradient: RadialGradient(
-                        radius: 0.62,
-                        colors: [
-                          AppLook.glow.withValues(alpha: 0.55),
-                          AppLook.glow.withValues(alpha: 0.18),
-                          AppLook.glow.withValues(alpha: 0),
-                        ],
-                        stops: const [0, 0.55, 1],
-                      ),
-                    ),
+            Positioned.fill(
+              child: AnimatedOpacity(
+                opacity: selected ? 1 : 0,
+                duration: const Duration(milliseconds: 220),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: colors.onSurface.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(30),
                   ),
                 ),
               ),
@@ -180,15 +171,15 @@ class _FourTabItem extends StatelessWidget {
                     child: item.altIcon ??
                         Icon(
                           selected ? item.selectedIcon : item.unselectedIcon,
-                          size: 21,
+                          size: 23,
                           color: foreground,
                         ),
                   ),
                 ),
-                const SizedBox(height: 4),
-                AnymeXText(
+                const SizedBox(height: 3),
+                AnymeXText.semiBold(
                   item.label,
-                  size: 10,
+                  size: 11,
                   maxLines: 1,
                   color: foreground,
                 ),

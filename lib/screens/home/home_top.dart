@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
 import 'package:anymex/controllers/services/anilist/anilist_data.dart';
@@ -13,7 +11,6 @@ import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/models/Media/media.dart';
 import 'package:anymex/screens/manga/widgets/search_selector.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_animated_logo.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_image.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
 import 'package:anymex/widgets/common/carousel/carousel_types.dart';
 import 'package:anymex/widgets/common/carousel/themes/big_carousel_cinematic.dart';
@@ -82,69 +79,9 @@ class HomeHero extends StatelessWidget {
         carouselType: hero.isManga ? CarouselType.manga : CarouselType.anime,
         tagPrefix: 'home',
         onActiveChanged: onActiveChanged,
+        fullBleed: true,
       );
     });
-  }
-}
-
-/// Soft light from the open poster, behind the top of the page.
-class HomeGlow extends StatelessWidget {
-  final ValueNotifier<String> imageUrl;
-
-  const HomeGlow({super.key, required this.imageUrl});
-
-  @override
-  Widget build(BuildContext context) {
-    final surface = Theme.of(context).colorScheme.surface;
-    return IgnorePointer(
-      child: RepaintBoundary(
-        child: SizedBox(
-          height: 420,
-          child: ValueListenableBuilder<String>(
-            valueListenable: imageUrl,
-            builder: (context, url, _) => AnimatedSwitcher(
-              duration: const Duration(milliseconds: 700),
-              child: url.isEmpty
-                  ? const SizedBox.expand()
-                  : Stack(
-                      key: ValueKey(url),
-                      fit: StackFit.expand,
-                      children: [
-                        ClipRect(
-                          child: ImageFiltered(
-                            imageFilter:
-                                ImageFilter.blur(sigmaX: 50, sigmaY: 50),
-                            child: AnymeXImage(
-                              imageUrl: url,
-                              fit: BoxFit.cover,
-                              width: double.infinity,
-                              height: 420,
-                              radius: 0,
-                              memCacheWidth: 90,
-                            ),
-                          ),
-                        ),
-                        DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                surface.withValues(alpha: 0.55),
-                                surface.withValues(alpha: 0.72),
-                                surface,
-                              ],
-                              stops: const [0, 0.55, 1],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-            ),
-          ),
-        ),
-      ),
-    );
   }
 }
 
@@ -189,9 +126,9 @@ class HomeHeader extends StatelessWidget {
                 return Row(
                   children: [
                     Flexible(
-                      child: AnymeXText.semiBold(
+                      child: AnymeXText.bold(
                         signedIn ? '$hey $name' : 'AnymeX',
-                        size: 20,
+                        size: 21,
                         maxLines: 1,
                       ),
                     ),
@@ -213,6 +150,7 @@ class HomeHeader extends StatelessWidget {
                 children: [
                   if (!offline)
                     RoundButton(
+                      onImage: true,
                       icon: IconlyLight.search,
                       label: context.l10n.search,
                       onTap: () =>
@@ -249,13 +187,13 @@ class HomeSignInCard extends StatelessWidget {
         return const SizedBox.shrink();
       }
       return Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
         child: Container(
-          constraints: const BoxConstraints(minHeight: 56),
+          constraints: const BoxConstraints(minHeight: 60),
           padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
           decoration: BoxDecoration(
             color: context.lookCard,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(14),
           ),
           child: Row(
             children: [
@@ -277,14 +215,14 @@ class HomeSignInCard extends StatelessWidget {
                   alignment: Alignment.center,
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   decoration: BoxDecoration(
-                    color: colors.primary,
-                    borderRadius: BorderRadius.circular(18),
+                    color: AppLook.action,
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   child: AnymeXText.semiBold(
                     context.l10n.signIn,
                     size: 13,
                     maxLines: 1,
-                    color: colors.onPrimary,
+                    color: Colors.white,
                   ),
                 ),
               ),

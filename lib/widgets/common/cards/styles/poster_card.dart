@@ -78,7 +78,7 @@ class PosterCard extends CarouselCard {
 
     return Container(
       width: cardWidth,
-      margin: const EdgeInsets.symmetric(horizontal: 4.5),
+      margin: const EdgeInsets.symmetric(horizontal: 6),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -89,7 +89,7 @@ class PosterCard extends CarouselCard {
                 MediaPoster(
                   imageUrl: itemData.poster ?? '',
                   heroTag: tag,
-                  radius: 8,
+                  radius: 10,
                   sourceId: itemData.source,
                   isAnime: type == ItemType.anime,
                   cacheWidth: (cardWidth * 3.0).round(),
@@ -108,7 +108,7 @@ class PosterCard extends CarouselCard {
                   Flexible(
                     child: AnymeXText.semiBold(
                       itemData.title ?? '?',
-                      size: desktop ? 14 : 13,
+                      size: 14,
                       maxLines: config.titleLines,
                     ),
                   ),
@@ -124,7 +124,7 @@ class PosterCard extends CarouselCard {
                         Expanded(
                           child: AnymeXText(
                             caption,
-                            size: 11,
+                            size: 12,
                             maxLines: 1,
                             color: context.lookMuted,
                           ),

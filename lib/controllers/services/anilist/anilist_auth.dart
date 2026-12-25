@@ -489,7 +489,7 @@ class AnilistAuth extends GetxController {
           nodes {
             id
             title { userPreferred english romaji }
-            coverImage { large }
+            coverImage { large: extraLarge }
             averageScore
             format
           }
@@ -499,7 +499,7 @@ class AnilistAuth extends GetxController {
           nodes {
             id
             title { userPreferred english romaji }
-            coverImage { large }
+            coverImage { large: extraLarge }
             averageScore
             format
           }
@@ -1013,7 +1013,7 @@ class AnilistAuth extends GetxController {
           nodes {
             id
             title { userPreferred english romaji }
-            coverImage { large }
+            coverImage { large: extraLarge }
             averageScore
             format
             genres
@@ -1025,7 +1025,7 @@ class AnilistAuth extends GetxController {
           nodes {
             id
             title { userPreferred english romaji }
-            coverImage { large }
+            coverImage { large: extraLarge }
             averageScore
             format
             genres
@@ -1213,7 +1213,7 @@ class AnilistAuth extends GetxController {
             startDate { year month day }
             endDate { year month day }
             title { userPreferred english romaji native }
-            coverImage { large }
+            coverImage { large: extraLarge }
             nextAiringEpisode {
               episode
               airingAt
@@ -1487,7 +1487,7 @@ class AnilistAuth extends GetxController {
           media {
             id
             title { userPreferred }
-            coverImage { large }
+            coverImage { large: extraLarge }
             bannerImage
           }
           user {
@@ -2207,7 +2207,7 @@ class AnilistAuth extends GetxController {
               day
             }
             coverImage {
-              large
+              large: extraLarge
             }
           }
           progress
@@ -2247,7 +2247,7 @@ class AnilistAuth extends GetxController {
               year
             }
             coverImage {
-              large
+              large: extraLarge
             }
           }
           progress
@@ -2390,7 +2390,7 @@ class AnilistAuth extends GetxController {
               day
             }
             coverImage {
-              large
+              large: extraLarge
             }
           }
           progress
@@ -2846,7 +2846,7 @@ class AnilistAuth extends GetxController {
                 year
               }
               coverImage {
-                large
+                large: extraLarge
               }
             }
             progress
@@ -3217,7 +3217,7 @@ class AnilistAuth extends GetxController {
               }
               coverImage {
                 extraLarge
-                large
+                large: extraLarge
                 medium
               }
             }
@@ -3428,7 +3428,7 @@ class AnilistAuth extends GetxController {
               }
               coverImage {
                 extraLarge
-                large
+                large: extraLarge
                 medium
               }
             }
@@ -3450,7 +3450,7 @@ class AnilistAuth extends GetxController {
               }
               coverImage {
                 extraLarge
-                large
+                large: extraLarge
                 medium
               }
             }
@@ -3473,7 +3473,7 @@ class AnilistAuth extends GetxController {
               }
               coverImage {
                 extraLarge
-                large
+                large: extraLarge
                 medium
               }
             }

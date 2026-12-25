@@ -47,6 +47,7 @@ class CardCustomization {
     final baseWidth = switch (styleIndex) {
       0 => (isDesktop ? 175.0 : 140.0),
       2 => (isDesktop ? 165.0 : 125.0),
+      5 => (isDesktop ? 140.0 : 148.0),
       _ => (isDesktop ? 155.0 : 120.0),
     };
     return baseWidth * scale;
@@ -75,7 +76,7 @@ class CardCustomization {
       2 => 8.0 + (titleLines * (isDesktop ? 22.0 : 20.0)) + 8.0 + 26.0 + 6.0,
       3 => 38.0,
       4 => 0.0,
-      5 => (isDesktop ? 32.0 : 30.0) + (titleLines * lineHeight),
+      5 => 32.0 + (titleLines * 19.0),
       _ => (isDesktop ? 48.0 : 46.0) + (titleLines * lineHeight),
     };
   }

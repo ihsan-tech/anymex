@@ -1,3 +1,4 @@
+import 'package:anymex/widgets/common/look_section.dart';
 import 'dart:math' as math;
 
 import 'package:anymex/controllers/service_handler/params.dart';
@@ -361,10 +362,7 @@ class KitsuService extends GetxController
               final itemWidth = isDesktop
                   ? math.min(240.0, (constraints.maxWidth - 46) / 3)
                   : (constraints.maxWidth / 2) - 20;
-              return Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 15,
-                runSpacing: 10,
+              return HomeListTiles(
                 children: [
                   ImageButton(
                     width: itemWidth,

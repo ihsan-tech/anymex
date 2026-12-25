@@ -1,3 +1,4 @@
+import 'package:anymex/widgets/common/look_section.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:convert';
 import 'dart:math' show min;
@@ -147,7 +148,6 @@ class AnilistData extends GetxController implements BaseService, OnlineService {
           anilistAuth.mangaList.value.length;
           return LayoutBuilder(
             builder: (context, constraints) {
-              final isDesktop = constraints.maxWidth > 600;
               const buttonHeight = 70.0;
               final animeButtonMedia = _firstMediaWithCover(trendingAnimes);
               final mangaButtonMedia = _firstMediaWithCover(trendingMangas);
@@ -217,7 +217,7 @@ class AnilistData extends GetxController implements BaseService, OnlineService {
                   ),
                 ImageButton(
                   height: buttonHeight,
-                  subText: Get.context!.l10n.calendarAiPicksAndMore,
+                  subText: 'Calendar, AI',
                   buttonText: context.l10n.otherUpper,
                   borderRadius: 16.multiplyRadius(),
                   backgroundImage: otherButtonMedia?.cover ?? '',
@@ -229,28 +229,7 @@ class AnilistData extends GetxController implements BaseService, OnlineService {
                 ),
               ];
 
-              final availableWidth =
-                  (constraints.maxWidth - 40).clamp(0.0, double.infinity);
-              const spacing = 15.0;
-              final cols = availableWidth >= 920
-                  ? buttons.length.clamp(1, 4)
-                  : buttons.length.clamp(1, 2);
-              final itemWidth =
-                  ((availableWidth - spacing * (cols - 1)) / cols)
-                      .clamp(120.0, 320.0);
-
-              return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: spacing,
-                  runSpacing: 10,
-                  children: [
-                    for (final btn in buttons)
-                      SizedBox(width: itemWidth, child: btn),
-                  ],
-                ),
-              );
+              return HomeListTiles(children: buttons);
             },
           );
         }),
@@ -699,7 +678,7 @@ class AnilistData extends GetxController implements BaseService, OnlineService {
         type
         averageScore
         coverImage {
-          large
+          large: extraLarge
           color
         }
       }
@@ -717,7 +696,7 @@ class AnilistData extends GetxController implements BaseService, OnlineService {
         type
         averageScore
         coverImage {
-          large
+          large: extraLarge
           color
         }
       }
@@ -737,7 +716,7 @@ class AnilistData extends GetxController implements BaseService, OnlineService {
         episodes
         averageScore
         coverImage {
-          large
+          large: extraLarge
           extraLarge
           color
         }
@@ -761,7 +740,7 @@ class AnilistData extends GetxController implements BaseService, OnlineService {
         type
         averageScore
         coverImage {
-          large
+          large: extraLarge
           color
         }
       }
@@ -784,7 +763,7 @@ class AnilistData extends GetxController implements BaseService, OnlineService {
         type
         averageScore
         coverImage {
-          large
+          large: extraLarge
           color
         }
         updatedAt
@@ -888,7 +867,7 @@ class AnilistData extends GetxController implements BaseService, OnlineService {
           native
         }
         coverImage {
-          large
+          large: extraLarge
         }
         type
 averageScore
@@ -906,7 +885,7 @@ averageScore
           native
         }
         coverImage {
-          large
+          large: extraLarge
         }
         type
 averageScore
@@ -927,7 +906,7 @@ averageScore
           native
         }
         coverImage {
-          large
+          large: extraLarge
         }
         type
 averageScore
@@ -945,7 +924,7 @@ averageScore
           native
         }
         coverImage {
-          large
+          large: extraLarge
         }
         type
 averageScore
@@ -963,7 +942,7 @@ averageScore
           native
         }
         coverImage {
-          large
+          large: extraLarge
         }
         chapters
         type
@@ -982,7 +961,7 @@ averageScore
           native
         }
         coverImage {
-          large
+          large: extraLarge
         }
         chapters
         type
@@ -1001,7 +980,7 @@ averageScore
           native
         }
         coverImage {
-          large
+          large: extraLarge
         }
         chapters
         type
@@ -1022,7 +1001,7 @@ averageScore
         description
         bannerImage
         coverImage {
-          large
+          large: extraLarge
           extraLarge
           color
         }
@@ -1123,7 +1102,7 @@ averageScore
                   romaji
                   english
                 }
-                coverImage { large }
+                coverImage { large: extraLarge }
                 type
                 format
                 status
@@ -1434,7 +1413,7 @@ averageScore
       native
     }
     coverImage {
-      large
+      large: extraLarge
     }
     type
     averageScore

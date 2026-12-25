@@ -543,7 +543,8 @@ class _TrackSheetState extends State<_TrackSheet> {
           await _ctrl.unbind(_mediaId, b.trackerId);
         },
       ),
-      context,
+        context,
+        showDragHandle: true,
     ).then((_) {
       handler.changeService(previousServiceType);
       if (mounted) setState(() {});

@@ -1,3 +1,4 @@
+import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/utils/theme_extensions.dart';
@@ -91,6 +92,10 @@ class AnymeXTileBuilder<T> extends StatelessWidget {
     final isModern = effectiveStyle == TileStyle.modern;
     final effectiveIconShape =
         iconShape ?? AnymeXTileScope.of(context)?.iconShape;
+
+    if (LookPanelScope.of(context)) {
+      return _buildInPanel(context, resolvedHeaderChildren, footerItems);
+    }
 
     if (isSelection &&
         resolvedHeaderChildren.isEmpty &&
@@ -492,6 +497,75 @@ class AnymeXTileBuilder<T> extends StatelessWidget {
         ...itemWidgets,
         ...footerItems,
       ],
+    );
+  }
+
+  /// Groups of plain rows, the chosen one with a tick.
+  Widget _buildInPanel(
+      BuildContext context, List<Widget> header, List<Widget> footer) {
+    Widget row(int i) {
+      final item = items[i];
+      final own = getSubtitleWidget?.call(item);
+      final chosen = isSelection && _isItemChecked(item);
+      final icon = getIcon?.call(item);
+      final radius = BorderRadius.vertical(
+        top: Radius.circular(i == 0 ? 20 : 0),
+        bottom: Radius.circular(i == items.length - 1 ? 20 : 0),
+      );
+      return Material(
+        color: LookGroup.fill(context),
+        borderRadius: radius,
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (i > 0) LookGroup.line(context),
+            LookRow(
+              title: getTitle(item),
+              subtitle: own == null ? getSubtitle?.call(item) : null,
+              leading: getLeading?.call(item) ??
+                  // Choices that are only told apart by a picture keep it.
+                  (!isSelection && icon != null
+                      ? Icon(icon,
+                          size: 21, color: context.colors.onSurface)
+                      : null),
+              trailing: own ?? getTrailing?.call(item),
+              chevron: !isSelection && (showChevron?.call(item) ?? false),
+              selected: chosen,
+              enabled: isEnabled?.call(item) ?? true,
+              onTap: () => onItemPressed(item),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final before = header.isEmpty ? 0 : 1;
+    final after = footer.isEmpty ? 0 : 1;
+    final count = before + items.length + after;
+    Widget at(int index) {
+      if (index < before) return LookGroup(children: header);
+      if (index >= before + items.length) {
+        return LookGroup(
+          margin: const EdgeInsets.only(top: 14),
+          children: footer,
+        );
+      }
+      return row(index - before);
+    }
+
+    if (lazy) {
+      return ListView.builder(
+        padding: const EdgeInsets.only(bottom: 14),
+        shrinkWrap: true,
+        physics: const BouncingScrollPhysics(),
+        itemCount: count,
+        itemBuilder: (context, index) => at(index),
+      );
+    }
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [for (var i = 0; i < count; i++) at(i)],
     );
   }
 }

@@ -1,3 +1,4 @@
+import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/widgets/animation/widget_animations.dart';
@@ -27,7 +28,7 @@ class AnymeXSectionBuilder extends StatelessWidget {
     required this.children,
     this.margin,
     this.padding,
-    this.borderRadius = 10.0,
+    this.borderRadius = 16.0,
     this.backgroundColor,
     this.disableSeperator = false,
     this.borderSide,
@@ -66,6 +67,26 @@ class AnymeXSectionBuilder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (children.isEmpty) return const SizedBox.shrink();
+    if (LookPanelScope.of(context)) {
+      final name = title ?? '';
+      final rows = [
+        for (final child in children)
+          if (!(child is SizedBox && child.child == null)) child,
+      ];
+      final group = LookGroup(
+        margin: margin ?? const EdgeInsets.only(bottom: 14),
+        children: rows,
+      );
+      if (name.isEmpty) return group;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          LookGroupTitle(name),
+          ExpansionSectionScope(sectionTitle: name, child: group),
+        ],
+      );
+    }
 
     final effectiveStyle = style ??
         (settingsController.tileStyle == 1
@@ -208,7 +229,7 @@ class AnymeXSectionBuilder extends StatelessWidget {
               padding: const EdgeInsets.only(left: 0, bottom: 10),
               child: AnymeXText(
                 title!,
-                size: 12.5,
+                size: 13.5,
                 color: context.lookMuted,
               ),
             ),

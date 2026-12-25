@@ -1,8 +1,9 @@
+import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/screens/search/widgets/search_filter_kit.dart';
 import 'package:anymex/utils/theme_extensions.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_expansion_tile.dart';
+import 'package:get/get.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
 import 'package:anymex/widgets/common/anymex_pills.dart';
 import 'package:anymex_extension_runtime_bridge/Services/Mangayomi/Eval/dart/model/filter.dart';
@@ -138,89 +139,40 @@ class ExtensionFilterSheetState extends State<ExtensionFilterSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final horizontalPad = widget.isInSheet ? 0.0 : 16.0;
-    final bottomPad = widget.isInSheet ? 72.0 : 88.0;
-
-    return Stack(
+    return FilterPanel(
+      isInSheet: widget.isInSheet,
+      isResetting: _isResetting,
+      activeCount: _activeCount(),
+      onReset: _reset,
+      onApply: _apply,
+      onClose: widget.onClose ?? () => Navigator.pop(context),
       children: [
-        Column(
-          children: [
-            if (!widget.isInSheet)
-              buildFilterHeader(
-                context,
-                onClose: widget.onClose ?? () => Navigator.pop(context),
-              ),
-            Expanded(
-              child: ListView(
-                physics: const BouncingScrollPhysics(),
-                padding: EdgeInsets.fromLTRB(
-                  horizontalPad,
-                  2,
-                  horizontalPad,
-                  bottomPad,
-                ),
-                children: [
-                  Container(
-                    margin: const EdgeInsets.only(bottom: 12),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 10,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colors.primary.opaque(0.08, iReallyMeanIt: true),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Icon(
-                          Icons.info_outline_rounded,
-                          size: 15,
-                          color: colors.primary,
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: AnymeXText.regular(
-                            context.l10n.extensionResetFiltersNote,
-                            size: 11.5,
-                            maxLines: 5,
-                            color: colors.onSurface
-                                .opaque(0.75, iReallyMeanIt: true),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  for (int i = 0; i < _filters.length; i++) _buildFilter(i),
-                ],
-              ),
-            ),
-          ],
-        ),
-        FilterFloatingActions(
-          onApply: _apply,
-          onReset: _reset,
-          activeCount: _activeCount(),
-          isResetting: _isResetting,
-          margin: widget.isInSheet
-              ? EdgeInsets.zero
-              : const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        for (int i = 0; i < _filters.length; i++) _buildFilter(i),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 6, 4, 4),
+          child: AnymeXText(
+            context.l10n.extensionResetFiltersNote,
+            size: 13,
+            maxLines: 5,
+            color: context.lookMuted,
+          ),
         ),
       ],
     );
+  }
+
+  static String? _chosenIn(SelectFilter f) {
+    if (f.state < 0 || f.state >= f.values.length) return null;
+    final option = f.values[f.state];
+    return option is SelectFilterOption ? option.name : null;
   }
 
   Widget _buildFilter(int index) {
     final f = _filters[index];
     if (f is HeaderFilter) {
       return Padding(
-        padding: const EdgeInsets.fromLTRB(2, 14, 2, 6),
-        child: AnymeXText.bold(
-          f.name,
-          size: 14,
-          color: Theme.of(context).colorScheme.primary,
-        ),
+        padding: const EdgeInsets.fromLTRB(4, 10, 4, 8),
+        child: AnymeXText.semiBold(f.name, size: 15.5, maxLines: 3),
       );
     }
     if (f is SeparatorFilter) return const SizedBox(height: 8);
@@ -316,16 +268,20 @@ class ExtensionFilterSheetState extends State<ExtensionFilterSheet> {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: AnymeXExpansionTile(
-        title: f.name,
-        content: Padding(
-          padding: const EdgeInsets.only(top: 6),
-          child: AnymeXPills(
-            style: PillStyle.expressive,
-            wrap: true,
-            items: options,
+      child: LookGroup(
+        margin: EdgeInsets.zero,
+        children: [
+          LookExpandRow(
+            title: f.name,
+            value: _chosenIn(f),
+            child: AnymeXPills(
+              style: PillStyle.expressive,
+              wrap: true,
+              scrollPadding: EdgeInsets.zero,
+              items: options,
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -362,37 +318,30 @@ class ExtensionFilterSheetState extends State<ExtensionFilterSheet> {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: AnymeXExpansionTile(
-        title: f.name,
-        content: Padding(
-          padding: const EdgeInsets.only(top: 6),
-          child: AnymeXPills(
-            style: PillStyle.expressive,
-            wrap: true,
-            items: options,
+      child: LookGroup(
+        margin: EdgeInsets.zero,
+        children: [
+          LookExpandRow(
+            title: f.name,
+            value: options.firstWhereOrNull((o) => o.isSelected)?.label,
+            child: AnymeXPills(
+              style: PillStyle.expressive,
+              wrap: true,
+              scrollPadding: EdgeInsets.zero,
+              items: options,
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
 
   Widget _buildText(int i, TextFilter f) {
-    final colors = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: TextFormField(
         initialValue: f.state,
-        decoration: InputDecoration(
-          labelText: f.name,
-          isDense: true,
-          filled: true,
-          fillColor:
-              context.lookRaised,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide.none,
-          ),
-        ),
+        decoration: filterFieldDecoration(context, label: f.name),
         onChanged: (v) {
           _filters[i] = TextFilter(f.type, f.name, f.typeName, state: v);
         },
@@ -425,32 +374,22 @@ class ExtensionFilterSheetState extends State<ExtensionFilterSheet> {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: AnymeXExpansionTile(
+      child: LookGroup(
+        margin: EdgeInsets.zero,
+        children: [
+          LookExpandRow(
         title: group.name,
-        initialExpanded: false,
-        content: Column(
+        value: _chosenInGroup(group),
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 6),
             TextField(
               onChanged: (val) =>
                   setState(() => _groupQueries[idx] = val.trim()),
-              decoration: InputDecoration(
-                hintText: context.l10n.search2(group.name.toLowerCase()),
-                prefixIcon: const Icon(Icons.search_rounded, size: 18),
-                isDense: true,
-                contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                filled: true,
-                fillColor: Theme.of(context)
-                    .colorScheme
-                    .surfaceContainerHighest
-                    .opaque(0.35, iReallyMeanIt: true),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
-                ),
-              ),
+              decoration: filterFieldDecoration(context,
+                  hint: context.l10n.search2(group.name.toLowerCase()),
+                  search: true),
             ),
             const SizedBox(height: 10),
             if (flatItems.isEmpty && subGroups.isEmpty)
@@ -469,8 +408,24 @@ class ExtensionFilterSheetState extends State<ExtensionFilterSheet> {
             ],
           ],
         ),
+          ),
+        ],
       ),
     );
+  }
+
+  static String? _chosenInGroup(GroupFilter group) {
+    var count = 0;
+    void add(List<dynamic> items) {
+      for (final item in items) {
+        if (item is CheckBoxFilter && item.state) count++;
+        if (item is TriStateFilter && item.state != 0) count++;
+        if (item is GroupFilter) add(item.state);
+      }
+    }
+
+    add(group.state);
+    return count == 0 ? null : '$count chosen';
   }
 
   Widget _buildSubGroup(GroupFilter subGroup, String query) {
@@ -485,16 +440,12 @@ class ExtensionFilterSheetState extends State<ExtensionFilterSheet> {
 
     if (subItems.isEmpty) return const SizedBox.shrink();
 
-    return Padding(
-      padding: const EdgeInsets.only(left: 6),
-      child: AnymeXExpansionTile(
-        title: subGroup.name,
-        initialExpanded: false,
-        content: Padding(
-          padding: const EdgeInsets.only(top: 6),
-          child: _buildGroupItemPills(subItems),
-        ),
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        LookGroupTitle(subGroup.name),
+        _buildGroupItemPills(subItems),
+      ],
     );
   }
 

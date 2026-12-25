@@ -1,5 +1,6 @@
 // ignore_for_file: invalid_use_of_protected_member
 
+import 'package:anymex/widgets/common/look_section.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:convert';
 import 'package:anymex/utils/oauth_helper.dart';
@@ -541,8 +542,7 @@ class SimklService extends GetxController
               final itemWidth = isDesktop
                   ? math.min(300.0, (constraints.maxWidth - 15) / 2)
                   : (constraints.maxWidth / 2) - 20;
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              return HomeListTiles(
                 children: [
                   ImageButton(
                     width: itemWidth,
@@ -589,14 +589,23 @@ class SimklService extends GetxController
                           ));
                     },
                   ),
+                  ImageButton(
+                    height: buttonHeight,
+                    tagIcon: Icons.calendar_month_outlined,
+                    subText: 'What airs when',
+                    buttonText: context.l10n.calendarUpper,
+                    backgroundImage: '',
+                    onPressed: () => navigate(() => const Calendar()),
+                  ),
                 ],
               );
             },
           );
         }),
-      const SizedBox(height: 15),
+      if (!isLoggedIn.value) const SizedBox(height: 15),
       Obx(() {
         trendingMovies.length;
+        if (isLoggedIn.value) return const SizedBox.shrink();
         return LayoutBuilder(
           builder: (context, constraints) {
             final isDesktop = constraints.maxWidth > 600;
@@ -621,7 +630,7 @@ class SimklService extends GetxController
           },
         );
       }),
-      const SizedBox(height: 25),
+      SizedBox(height: isLoggedIn.value ? 8 : 25),
       if (isLoggedIn.value)
         Obx(() {
           final acceptedLists = SectionRegistry.to

@@ -59,7 +59,6 @@ import 'package:anymex/utils/function.dart';
 import 'package:anymex/database/isar_models/episode.dart';
 import 'package:anymex/screens/anime/watch/controller/player_controller.dart';
 import 'package:anymex/screens/anime/watch/controls/themes/setup/themed_controls.dart';
-import 'package:anymex/screens/anime/watch/controls/widgets/audio_popup.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/episodes_pane.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/player_settings_pane.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/source_popup.dart';
@@ -78,6 +77,13 @@ import 'package:anymex/screens/settings/widgets/history_card_gate.dart';
 import 'package:anymex/screens/settings/widgets/history_card_selector.dart';
 import 'package:anymex/widgets/common/anymex_scaffold.dart';
 import 'package:anymex/widgets/common/reader_chapters_panel.dart';
+import 'package:anymex/models/Anilist/anilist_media_user.dart';
+import 'package:anymex/widgets/anymex_widgets/anymex_bottomsheet.dart';
+import 'package:anymex/screens/anime/widgets/list_editor.dart';
+import 'package:anymex/controllers/media_mode_controller.dart';
+import 'package:anymex/widgets/common/reusable_carousel.dart';
+import 'package:anymex/widgets/common/look_section.dart';
+import 'package:anymex/widgets/history/continue_watching_row.dart';
 import 'package:anymex_extension_runtime_bridge/Models/Source.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -289,9 +295,15 @@ Future<void> _feeds() async {
   await _page('24_feed_all',
       () => const SearchPage(searchTerm: '', type: ItemType.anime),
       wait: 5000, more: 1, then: () async {
-    await _more('24_feed_one', () => _tapText('AniTest (EN)'));
+    await _more('24_feed_one', () => _tapText('AniTest'));
     await _more('24_feed_one_latest', () => _tapText('Latest'));
-    await _more('24_feed_back', () => _tapText('All'));
+    await _more('24_feed_one_filters', () => _tapIcon(Icons.tune_rounded));
+    await _more('24_feed_back', () async {
+      Navigator.of(Get.context!).pop();
+      await _wait(700);
+      Navigator.of(Get.context!).pop();
+      await _wait(900);
+    });
   });
   await _page('24_search_all',
       () => const SearchPage(searchTerm: 'one', type: ItemType.anime),
@@ -309,30 +321,135 @@ Future<void> _feeds() async {
   manager.installedAnimeExtensions.clear();
 }
 
-/// The list buttons that Home shows after signing in.
-Widget _homeButtons() => _own(Center(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Wrap(spacing: 15, runSpacing: 10, children: [
-          for (final (name, sub) in const [
-            ('ANIME LIST', '2 items'),
-            ('MANGA LIST', '0 items'),
-            ('NOVEL LIST', '0 items'),
-            ('OTHER', 'Calendar, AI Picks and more'),
+/// Home for someone who has watched things and is signed in.
+Widget _homeRows() => _own(ListView(
+      padding: const EdgeInsets.only(top: 60),
+      children: [
+        const ContinueWatchingRow(),
+        HomeListTiles(children: [
+          for (final (name, sub, icon) in const [
+            ('ANIME LIST', '2 items', Icons.movie_filter_outlined),
+            ('MANGA LIST', '0 items', Icons.book_outlined),
+            ('NOVEL LIST', '0 items', Icons.auto_stories_outlined),
+            ('OTHER', 'Calendar, AI', Icons.auto_awesome_outlined),
           ])
-            SizedBox(
-              width: 168,
-              child: ImageButton(
-                height: 70,
-                buttonText: name,
-                subText: sub,
-                backgroundImage: _art,
-                onPressed: () {},
-              ),
+            ImageButton(
+              buttonText: name,
+              subText: sub,
+              tagIcon: icon,
+              backgroundImage: _art,
+              onPressed: () {},
             ),
         ]),
-      ),
+        ReusableCarousel(
+          data: Get.find<ServiceHandler>().anilistService.popularAnimes,
+          title: 'Recommended Animes',
+        ),
+      ],
     ));
+
+/// What changed last: panels, info for extension titles, See all.
+Future<void> _changed() async {
+  final trending = Get.find<ServiceHandler>().anilistService.trendingAnimes;
+  final mode = Get.isRegistered<MediaModeController>()
+      ? Get.find<MediaModeController>()
+      : Get.put(MediaModeController());
+  mode.animeHistory.assignAll([
+    for (final m in trending.take(4))
+      m.toOfflineMedia()
+        ..currentEpisode = Episode(
+          number: '7',
+          title: 'Episode 7',
+          thumbnail: m.cover ?? m.poster,
+          timeStampInMilliseconds: 400000,
+          durationInMilliseconds: 1400000,
+        ),
+  ]);
+  await _page('04_buttons', _homeRows, wait: 4000, then: () async {
+    await _more('04_see_all', () => _tapText('See all'));
+  });
+
+  Media fromExtension(String title, ItemType type) => Media(
+        id: '/$title',
+        title: title,
+        romajiTitle: title,
+        poster: _art,
+        cover: _art,
+        totalEpisodes: '??',
+        status: '??',
+        aired: 'Unknown',
+        mediaType: type,
+        characters: [],
+        relations: [],
+        serviceType: ServicesType.extensions,
+      );
+  await _page(
+      '25_info_onepiece',
+      () => AnimeDetailsPage(
+          media: fromExtension('One Piece (Dub)', ItemType.anime),
+          tag: 'x1',
+          initialTabIndex: 0),
+      wait: 11000,
+      more: 3, then: () async {
+    final p = _front();
+    p?.jumpTo(500);
+    await _wait(900);
+    await _more('25_info_wrong', () => _tapText('Wrong one?'));
+    await _wait(3000);
+    await _shoot('25_info_wrong');
+    Navigator.of(Get.context!).pop();
+    await _wait(600);
+    p?.jumpTo(0);
+  });
+  await _page(
+      '25_info_none',
+      () => AnimeDetailsPage(
+          media: fromExtension('Qxzzw Nothing Like This', ItemType.anime),
+          tag: 'x2',
+          initialTabIndex: 0),
+      wait: 11000,
+      more: 1);
+  await _page(
+      '25_info_manga',
+      () => MangaDetailsPage(
+          media: fromExtension('Berserk', ItemType.manga),
+          tag: 'x3',
+          initialTabIndex: 0),
+      wait: 11000);
+
+  await _page('22_filters',
+      () => const SearchPage(searchTerm: '', type: ItemType.anime),
+      wait: 5000, then: () async {
+    await _more('22_filters', () => _tapIcon(Icons.tune_rounded));
+    await _wait(2500);
+    await _shoot('22_filters');
+    await _more('22_filters_year', () => _tapText('Year'));
+  });
+  final item = _media('154587', "Frieren: Beyond Journey's End", ItemType.anime)
+    ..totalEpisodes = '28';
+  await _page('26_editor', () => _own(const SizedBox.shrink()), wait: 500,
+      then: () async {
+    await _more('26_editor', () async {
+      unawaited(AnymeXSheet.custom(
+        ListEditorModal(
+          animeStatus: 'CURRENT'.obs,
+          animeScore: 85.0.obs,
+          animeProgress: 9.obs,
+          currentAnime: Rxn<TrackedMedia>(),
+          media: item,
+          isManga: false,
+          onUpdate: (_, __, ___, ____, _____, ______, _______, ________) {},
+          onDelete: (_) {},
+        ),
+        Get.context!,
+        showDragHandle: true,
+      ));
+      await _wait(1500);
+    });
+  });
+  await _readerPanel();
+  await _players();
+}
 
 /// The same pages on a turned phone.
 Future<void> _turned() async {
@@ -405,7 +522,7 @@ Future<void> _walk() async {
         ? hero.first.cover!
         : hero.first.poster;
   }
-  await _page('04_buttons', _homeButtons);
+  await _changed();
   await _feeds();
   await _turned();
   if (_quick) return;
@@ -429,7 +546,7 @@ Future<void> _walk() async {
   await _page('20_search_list',
       () => const SearchPage(searchTerm: 'Frieren', type: ItemType.anime),
       wait: 5000, then: () async {
-    await _more('20_search_list', () => _tapText('List'));
+    await _more('20_search_list', () => _tapIcon(Icons.view_agenda_outlined));
   });
   await _page('21_search_empty',
       () => const SearchPage(searchTerm: '', type: ItemType.anime),
@@ -501,22 +618,6 @@ Future<void> _walk() async {
               ),
         ],
       )));
-  final reader = ReaderController.preview();
-  await _page('61_manga_reader', () => Material(
-        color: Colors.black,
-        child: Stack(children: [
-          Positioned.fill(child: Image.network(_art, fit: BoxFit.cover)),
-          ReaderTopControls(controller: reader),
-          ReaderBottomControls(controller: reader),
-        ]),
-      ), then: () async {
-    await _more('62_reader_settings', () async {
-      unawaited(TabbedReaderSettings(controller: reader)
-          .showSettings(Get.context!));
-      await _wait(1500);
-    });
-    await _more('62_reader_settings_general', () => _tapText('General'));
-  });
   await _page('63_novel_reader', () {
     final novel = NovelReaderController(
       initialChapter: Chapter(number: 3, title: 'The Golden Fairy'),
@@ -544,7 +645,6 @@ Future<void> _walk() async {
       ]),
     );
   });
-  await _players();
   await _page(
     '60_chapters_panel',
     () => _own(ReaderChaptersPanel(
@@ -581,6 +681,27 @@ Future<void> _walk() async {
   await _page('84_people', () => const ContributorsPage(), wait: 5000);
 }
 
+Future<void> _readerPanel() async {
+  final reader = ReaderController.preview();
+  await _page('61_manga_reader', () => Material(
+        color: Colors.black,
+        child: Stack(children: [
+          Positioned.fill(child: Image.network(_art, fit: BoxFit.cover)),
+          ReaderTopControls(controller: reader),
+          ReaderBottomControls(controller: reader),
+        ]),
+      ), then: () async {
+    await _more('62_reader_settings', () async {
+      unawaited(TabbedReaderSettings(controller: reader)
+          .showSettings(Get.context!));
+      await _wait(1500);
+    });
+    await _more('62_reader_settings_general', () => _tapText('General'));
+    await _more('62_reader_settings_colour', () => _tapText('Colour'));
+    await _more('62_reader_settings_upscale', () => _tapText('Upscale'));
+  });
+}
+
 /// Player controls and panels, on a turned phone.
 Future<void> _players() async {
   await windowManager.setSize(const Size(852, 433));
@@ -607,7 +728,7 @@ Future<void> _players() async {
   final panes = <String, (Widget, Rx<bool>)>{
     'episodes': (EpisodesPane(controller: player), player.isEpisodePaneOpened),
     'subtitles': (TracksPopup(controller: player), player.isTracksPaneOpened),
-    'audio': (AudioPopup(controller: player), player.isAudioPaneOpened),
+    'audio': (TracksPopup(controller: player), player.isAudioPaneOpened),
     'speed': (SpeedPopup(controller: player), player.isSpeedPaneOpened),
     'quality': (SourcePopup(controller: player), player.isSourcePaneOpened),
     'settings': (
@@ -623,9 +744,27 @@ Future<void> _players() async {
         e.value.$2.value = true;
         await _wait(1600);
       });
+      if (e.key == 'settings') {
+        await _more('64_player_settings_controls',
+            () => _tapText('Controls and gestures'));
+        PlayerSettingsPane.openAt.value = 'subtitles';
+        await _wait(900);
+        await _shoot('64_player_settings_subtitles');
+        PlayerSettingsPane.openAt.value = '';
+      }
       e.value.$2.value = false;
     });
   }
+  await windowManager.setSize(const Size(393, 852));
+  await _wait(1200);
+  await _page('64_player_upright', () => stage(EpisodesPane(controller: player)),
+      wait: 700, then: () async {
+    await _more('64_player_upright', () async {
+      player.isEpisodePaneOpened.value = true;
+      await _wait(1600);
+    });
+    player.isEpisodePaneOpened.value = false;
+  });
   await windowManager.setSize(const Size(393, 852));
   await _wait(1500);
 }
