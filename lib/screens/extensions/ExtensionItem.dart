@@ -1,5 +1,6 @@
 // ignore_for_file: invalid_use_of_protected_member
 
+import 'package:anymex/utils/plain_error.dart';
 import 'package:anymex/widgets/common/source_selector.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
@@ -78,7 +79,7 @@ class _ExtensionListTileWidgetState extends State<ExtensionListTileWidget> {
       if (!mounted) return false;
 
       if (runtimeLoaded) {
-        errorSnackBar(l10n.failedToInstall(_sourceName, e.toString()));
+        errorSnackBar(l10n.failedToInstall(_sourceName, plainError(e)));
         return false;
       }
 
@@ -106,7 +107,7 @@ class _ExtensionListTileWidgetState extends State<ExtensionListTileWidget> {
         stackTrace: stackTrace,
       );
       if (mounted) {
-        errorSnackBar(context.l10n.failedToInstall(_sourceName, e.toString()));
+        errorSnackBar(context.l10n.failedToInstall(_sourceName, plainError(e)));
       }
     } finally {
       _setLoading(false);
@@ -132,7 +133,7 @@ class _ExtensionListTileWidgetState extends State<ExtensionListTileWidget> {
         stackTrace: stackTrace,
       );
       if (mounted) {
-        errorSnackBar(context.l10n.failedToInstall(_sourceName, e.toString()));
+        errorSnackBar(context.l10n.failedToInstall(_sourceName, plainError(e)));
       }
     } finally {
       _setLoading(false);

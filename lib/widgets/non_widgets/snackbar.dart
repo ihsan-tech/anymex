@@ -9,6 +9,10 @@ import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
 
 OverlayEntry? _currentSnackBar;
 
+/// Height of the bar at the bottom of the page in front, so a message sits
+/// above that bar and not on it.
+final ValueNotifier<double> snackBarLift = ValueNotifier<double>(0);
+
 void _removeSnackBarEntry(OverlayEntry entry) {
   if (identical(_currentSnackBar, entry)) {
     _currentSnackBar = null;
@@ -24,7 +28,7 @@ void snackBar(
   String? title,
   Color? backgroundColor,
   SnackPosition? snackPosition,
-  int? maxLines = 2,
+  int? maxLines = 3,
   IconData? icon,
   Color? iconColor,
   bool showCloseButton = false,
@@ -143,6 +147,13 @@ class _SnackBarWidgetState extends State<_SnackBarWidget>
   late final Animation<double> _progressAnimation;
 
   double _dragOffset = 0.0;
+
+  // The first page has the tab bar at the bottom.
+  late final double _lift = snackBarLift.value > 0
+      ? snackBarLift.value
+      : (Get.key.currentState?.canPop() ?? true)
+          ? 8
+          : 72;
   bool _isDragging = false;
   bool _hasDismissed = false;
 
@@ -258,7 +269,7 @@ class _SnackBarWidgetState extends State<_SnackBarWidget>
               child: Padding(
                 padding: EdgeInsets.only(
                   top: _isTop ? topPad + 16 + windowsTopOffset : 0,
-                  bottom: _isTop ? 0 : bottomPad + 24,
+                  bottom: _isTop ? 0 : bottomPad + 16 + _lift,
                   left: 16,
                   right: 16,
                 ),

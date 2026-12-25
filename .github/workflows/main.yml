@@ -72,6 +72,21 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
 
+      # Downloads are kept between builds, so the next one starts sooner.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pub-cache/hosted
+            ~/.pub-cache/git
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/Library/Caches/CocoaPods
+            ~/Library/Caches/org.swift.swiftpm
+            ~/Library/Caches/anymex_extension_bridge
+          key: ios-downloads-v1-${{ runner.arch }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            ios-downloads-v1-${{ runner.arch }}-
+
       # All of these are optional. Add them under
       # Settings > Secrets and variables > Actions.
       - name: Write the settings file
@@ -109,6 +124,19 @@ jobs:
           cd "$APP_DIR"
           flutter pub get 2>&1 | tee "$RUNNER_TEMP/build-log.txt"
           flutter build ios --release --no-codesign 2>&1 | tee -a "$RUNNER_TEMP/build-log.txt"
+
+      # Aniyomi and CloudStream extensions need the Java part of the app.
+      - name: Check that the Java part is in the app
+        run: |
+          set -euo pipefail
+          cd "$APP_DIR/build/ios/iphoneos/Runner.app"
+          ls -la Frameworks | grep -iE "jdk|torr|extension" || true
+          du -sh Frameworks/OpenJDKRuntime.framework || true
+          test -f Frameworks/OpenJDKRuntime.framework/OpenJDKRuntime
+          test -f Frameworks/OpenJDKRuntime.framework/lib/lib/modules
+          find . -name "embedded-bridge.jar" -o -name "java-logging-shim.jar" | tee /tmp/jars.txt
+          grep -q embedded-bridge.jar /tmp/jars.txt
+          echo "The Java part is in the app"
 
       - name: Pack the IPA
         run: |

@@ -125,8 +125,12 @@ class _BigCarouselCinematicState
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final screenHeight = MediaQuery.sizeOf(context).height;
-        final height = ((width - AppLook.gutter * 2) * 1.35)
-            .clamp(320.0, (screenHeight * 0.58).clamp(320.0, 640.0));
+        // Wide and low on a turned phone, tall otherwise.
+        final wide = width > 600;
+        final height = wide
+            ? (screenHeight * 0.62).clamp(230.0, 420.0)
+            : ((width - AppLook.gutter * 2) * 1.35)
+                .clamp(320.0, (screenHeight * 0.58).clamp(320.0, 640.0));
         final active = activeIndex.clamp(0, items.length - 1);
 
         return Padding(
@@ -149,7 +153,7 @@ class _BigCarouselCinematicState
                     itemBuilder: (context, index) => Padding(
                       padding:
                           const EdgeInsets.symmetric(horizontal: _gap / 2),
-                      child: _card(context, items[index], index),
+                      child: _card(context, items[index], index, wide),
                     ),
                   ),
                 ),
@@ -183,12 +187,16 @@ class _BigCarouselCinematicState
     );
   }
 
-  Widget _card(BuildContext context, Media media, int index) {
+  Widget _card(BuildContext context, Media media, int index, bool wide) {
     final tag = '${widget.tagPrefix}-${widget.carouselType.name}'
         '-cinematic-${media.id}-$index';
-    final image = media.largePoster.isNotEmpty && media.largePoster != '?'
-        ? media.largePoster
-        : media.poster;
+    final banner = media.cover ?? '';
+    final image = wide && banner.isNotEmpty && banner != '?'
+        ? banner
+        : media.largePoster.isNotEmpty && media.largePoster != '?'
+            ? media.largePoster
+            : media.poster;
+    final align = wide ? TextAlign.left : TextAlign.center;
     final genres = media.genres
         .where((g) => g.trim().isNotEmpty && g != '?')
         .take(3)
@@ -219,13 +227,13 @@ class _BigCarouselCinematicState
                 radius: 0,
               ),
             ),
-            const DecoratedBox(
+            DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  stops: [0.42, 0.72, 1],
-                  colors: [
+                  begin: wide ? Alignment.centerRight : Alignment.topCenter,
+                  end: wide ? Alignment.centerLeft : Alignment.bottomCenter,
+                  stops: wide ? const [0.1, 0.6, 1] : const [0.42, 0.72, 1],
+                  colors: const [
                     Color(0x000A0A0A),
                     Color(0xC70A0A0A),
                     Color(0xFF0A0A0A),
@@ -234,23 +242,28 @@ class _BigCarouselCinematicState
               ),
             ),
             Positioned(
-              left: 16,
-              right: 16,
+              left: wide ? 20 : 16,
+              right: wide ? null : 16,
+              width: wide ? 340 : null,
               bottom: 20,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: wide
+                    ? CrossAxisAlignment.start
+                    : CrossAxisAlignment.center,
                 children: [
                   AnymeXText.semiBold(
                     media.displayTitle,
                     size: 23,
                     maxLines: 2,
-                    textAlign: TextAlign.center,
+                    textAlign: align,
                     color: Colors.white,
                   ),
                   if (genres.isNotEmpty) ...[
                     const SizedBox(height: 10),
                     Wrap(
-                      alignment: WrapAlignment.center,
+                      alignment:
+                          wide ? WrapAlignment.start : WrapAlignment.center,
                       spacing: 6,
                       runSpacing: 6,
                       children: [for (final genre in genres) _genre(genre)],

@@ -357,7 +357,7 @@ class KitsuService extends GetxController
           child: LayoutBuilder(
             builder: (context, constraints) {
               final isDesktop = constraints.maxWidth > 600;
-              final buttonHeight = !isDesktop ? 70.0 : 90.0;
+              const buttonHeight = 70.0;
               final itemWidth = isDesktop
                   ? math.min(240.0, (constraints.maxWidth - 46) / 3)
                   : (constraints.maxWidth / 2) - 20;

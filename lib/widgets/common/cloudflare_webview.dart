@@ -1,3 +1,4 @@
+import 'package:anymex/controllers/network/cloudflare_watch.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/utils/function.dart';
@@ -58,6 +59,7 @@ class _CloudflareBypassWebViewState extends State<CloudflareBypassWebView> {
             final cleared = await _syncCookiesAndUserAgent();
             _initialLoad = false;
             if (cleared && mounted) {
+              CloudflareWatch.solved(widget.url);
               setState(() => _synced = true);
               snackBar(context.l10n.cloudflareChallengeSolved);
               await Future.delayed(const Duration(milliseconds: 600));
@@ -171,6 +173,7 @@ class _CloudflareBypassWebViewState extends State<CloudflareBypassWebView> {
 
   void _onSyncPressed() async {
     await _syncCookiesAndUserAgent();
+    CloudflareWatch.solved(widget.url);
     if (mounted) {
       setState(() => _synced = true);
       snackBar(context.l10n.cookiesUserAgentSynced);

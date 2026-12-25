@@ -30,6 +30,9 @@ class AppSegmented extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fits = labels.length <= 4;
+    // Four labels of very different lengths don't fit in four equal parts.
+    final byLength = labels.length == 4 &&
+        labels.any((label) => label.length > 9);
 
     final row = Row(
       mainAxisSize: fits ? MainAxisSize.max : MainAxisSize.min,
@@ -37,7 +40,10 @@ class AppSegmented extends StatelessWidget {
       children: [
         for (var i = 0; i < labels.length; i++)
           if (fits)
-            Expanded(child: _segment(context, i, scrolls: false))
+            Expanded(
+              flex: byLength ? labels[i].length + 2 : 1,
+              child: _segment(context, i, scrolls: false, tight: byLength),
+            )
           else
             _segment(context, i, scrolls: true),
       ],
@@ -62,7 +68,8 @@ class AppSegmented extends StatelessWidget {
     );
   }
 
-  Widget _segment(BuildContext context, int index, {required bool scrolls}) {
+  Widget _segment(BuildContext context, int index,
+      {required bool scrolls, bool tight = false}) {
     final colors = Theme.of(context).colorScheme;
     final selected = index == selectedIndex;
     final foreground = selected ? colors.onSurface : context.lookMuted;
@@ -95,7 +102,8 @@ class AppSegmented extends StatelessWidget {
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOutCubic,
             alignment: Alignment.center,
-            padding: EdgeInsets.symmetric(horizontal: scrolls ? 16 : 6),
+            padding: EdgeInsets.symmetric(
+                horizontal: scrolls ? 16 : (tight ? 2 : 6)),
             decoration: BoxDecoration(
               color: selected
                   ? context.lookRaised
@@ -113,7 +121,7 @@ class AppSegmented extends StatelessWidget {
                 Flexible(
                   child: AnymeXText(
                     labels[index],
-                    size: fontSize,
+                    size: tight ? fontSize - 0.5 : fontSize,
                     maxLines: 1,
                     variant: TextVariant.semiBold,
                     color: foreground,

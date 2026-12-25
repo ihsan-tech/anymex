@@ -609,12 +609,14 @@ class FilterScreen extends StatefulWidget {
 class _FilterScreenState extends State<FilterScreen> {
   static const Duration _doubleTapWindow = Duration(milliseconds: 350);
 
-  int _selectedIndex = 1;
-  int _mobileSelectedIndex = 0;
-  int? _lastDesktopTapIndex;
-  DateTime? _lastDesktopTapTime;
-  int? _lastMobileTapIndex;
-  DateTime? _lastMobileTapTime;
+  /// The open tab, shared by the upright and the turned layout.
+  int _tabIndex = 0;
+  int? _lastTapIndex;
+  DateTime? _lastTapTime;
+
+  /// Moves the open pages from one layout to the other when the phone turns,
+  /// so they keep their place.
+  final GlobalKey _pagesKey = GlobalKey();
 
   @override
   void initState() {
@@ -626,8 +628,7 @@ class _FilterScreenState extends State<FilterScreen> {
     final tabs = _getNavTabs(serviceHandler, settings);
     final defaultIdx = tabs.indexOf(settings.defaultHomeTab);
     final initialIdx = defaultIdx >= 0 ? defaultIdx : 0;
-    _mobileSelectedIndex = initialIdx;
-    _selectedIndex = initialIdx + 1;
+    _tabIndex = initialIdx;
 
     _unregisterShortcuts = ShortcutService.maybe?.registerHandlers({
       'nav.home': () => _goToTab('Home'),
@@ -662,8 +663,7 @@ class _FilterScreenState extends State<FilterScreen> {
     if (i == -1) return;
     Navigator.of(context).popUntil((route) => route.isFirst);
     setState(() {
-      _selectedIndex = i + 1;
-      _mobileSelectedIndex = i;
+      _tabIndex = i;
     });
   }
 
@@ -779,41 +779,15 @@ class _FilterScreenState extends State<FilterScreen> {
     }
   }
 
-  void _onItemTapped(int index) {
+  void _onTabTapped(int index) {
     final now = DateTime.now();
-    final isDoubleTap = _lastDesktopTapIndex == index &&
-        _lastDesktopTapTime != null &&
-        now.difference(_lastDesktopTapTime!) <= _doubleTapWindow;
+    final isDoubleTap = _lastTapIndex == index &&
+        _lastTapTime != null &&
+        now.difference(_lastTapTime!) <= _doubleTapWindow;
 
     if (isDoubleTap) {
-      _lastDesktopTapIndex = null;
-      _lastDesktopTapTime = null;
-      final authService = Get.find<ServiceHandler>();
-      final settings = Get.find<Settings>();
-      final navTabs = _getNavTabs(authService, settings);
-      final tabIdx = index - 1;
-      if (tabIdx >= 0 && tabIdx < navTabs.length) {
-        if (_handleTabDoubleTap(navTabs[tabIdx])) return;
-      }
-    } else {
-      _lastDesktopTapIndex = index;
-      _lastDesktopTapTime = now;
-    }
-
-    setState(() {
-      _selectedIndex = index;
-    });
-  }
-
-  void _onMobileItemTapped(int index) {
-    final now = DateTime.now();
-    final isDoubleTap = _lastMobileTapIndex == index &&
-        _lastMobileTapTime != null &&
-        now.difference(_lastMobileTapTime!) <= _doubleTapWindow;
-
-    if (isDoubleTap) {
-      _lastMobileTapIndex = null;
-      _lastMobileTapTime = null;
+      _lastTapIndex = null;
+      _lastTapTime = null;
       final authService = Get.find<ServiceHandler>();
       final settings = Get.find<Settings>();
       final navTabs = _getNavTabs(authService, settings);
@@ -821,11 +795,11 @@ class _FilterScreenState extends State<FilterScreen> {
         if (_handleTabDoubleTap(navTabs[index])) return;
       }
     } else {
-      _lastMobileTapIndex = index;
-      _lastMobileTapTime = now;
+      _lastTapIndex = index;
+      _lastTapTime = now;
     }
 
-    if (_mobileSelectedIndex == index) {
+    if (_tabIndex == index) {
       PrimaryScrollController.maybeOf(context)?.animateTo(
         0,
         duration: const Duration(milliseconds: 350),
@@ -835,7 +809,7 @@ class _FilterScreenState extends State<FilterScreen> {
     }
     HapticFeedback.lightImpact();
     setState(() {
-      _mobileSelectedIndex = index;
+      _tabIndex = index;
     });
   }
 
@@ -887,8 +861,7 @@ class _FilterScreenState extends State<FilterScreen> {
           mediaModeController.continueWatchingAnime.isNotEmpty) {
         subWidget = const HomeContinueWatchingBar();
       }
-    } else if (!settings.useLegacyNavbar &&
-        (isDesktop || settings.navBarStyle != 2)) {
+    } else if (!settings.useLegacyNavbar && settings.navBarStyle != 2) {
       if (tabKey == 'Discover') {
         subWidget = MediaModeSelector(
           isVertical: isDesktop,
@@ -1059,8 +1032,13 @@ class _FilterScreenState extends State<FilterScreen> {
             final isSimkl = authService.serviceType.value == ServicesType.simkl ||
                 authService.serviceType.value == ServicesType.trakt;
             final navTabs = _getNavTabs(authService, settings);
-            final navRailWidth = settings.navBarStyle == 0 ? 120.0 : 120.0;
-            final validIndex = _selectedIndex.clamp(0, navTabs.length);
+            final newLook = settings.navBarStyle == 2;
+            final navRailWidth = newLook ? 92.0 : 120.0;
+            // The "You" tab already opens the profile.
+            final hasProfileItem = !navTabs.contains('You');
+            final offset = hasProfileItem ? 1 : 0;
+            final validIndex =
+                _tabIndex.clamp(0, navTabs.length - 1) + offset;
 
             return SizedBox(
                 width: navRailWidth,
@@ -1069,10 +1047,13 @@ class _FilterScreenState extends State<FilterScreen> {
                     ResponsiveNavBar(
                       isDesktop: true,
                       currentIndex: validIndex,
-                      margin: const EdgeInsets.fromLTRB(12, 18, 12, 10),
+                      margin: newLook
+                          ? const EdgeInsets.fromLTRB(12, 12, 4, 24)
+                          : const EdgeInsets.fromLTRB(12, 18, 12, 10),
                       borderRadius: BorderRadius.circular(50),
                       items: [
-                        NavItem(
+                        if (hasProfileItem)
+                          NavItem(
                             unselectedIcon: IconlyBold.profile,
                             selectedIcon: IconlyBold.profile,
                             onTap: (index) {
@@ -1138,7 +1119,8 @@ class _FilterScreenState extends State<FilterScreen> {
                               return avatar;
                             })),
                         for (final tab in navTabs)
-                          _getNavItemForTab(tab, isSimkl, _onItemTapped,
+                          _getNavItemForTab(tab, isSimkl,
+                              (index) => _onTabTapped(index - offset),
                               isDesktop: true),
                       ],
                     ),
@@ -1149,12 +1131,11 @@ class _FilterScreenState extends State<FilterScreen> {
             child: Obx(() {
               final navTabs = _getNavTabs(authService, settings);
               final desktopRoutes = [
-                const SizedBox.shrink(),
                 for (final tab in navTabs) _getWidgetForTab(tab),
               ];
-              final validIndex =
-                  _selectedIndex.clamp(0, desktopRoutes.length - 1);
+              final validIndex = _tabIndex.clamp(0, desktopRoutes.length - 1);
               return LazyIndexedStack(
+                key: _pagesKey,
                 index: validIndex,
                 children: desktopRoutes,
               );
@@ -1175,7 +1156,7 @@ class _FilterScreenState extends State<FilterScreen> {
       final mobileRoutes = [
         for (final tab in navTabs) _getWidgetForTab(tab),
       ];
-      final validIndex = _mobileSelectedIndex.clamp(0, mobileRoutes.length - 1);
+      final validIndex = _tabIndex.clamp(0, mobileRoutes.length - 1);
 
       return PopScope(
           canPop: false,
@@ -1184,7 +1165,7 @@ class _FilterScreenState extends State<FilterScreen> {
             final homeIndex = navTabs.indexOf('Home');
             if (validIndex != homeIndex && homeIndex != -1) {
               setState(() {
-                _mobileSelectedIndex = homeIndex;
+                _tabIndex = homeIndex;
               });
             } else {
               const MethodChannel("com.ryan.anymex/utils")
@@ -1196,6 +1177,7 @@ class _FilterScreenState extends State<FilterScreen> {
             body: Stack(
               children: [
                 LazyIndexedStack(
+                  key: _pagesKey,
                   index: validIndex,
                   children: mobileRoutes,
                 ),
@@ -1213,7 +1195,7 @@ class _FilterScreenState extends State<FilterScreen> {
                         top: 10),
                     items: [
                       for (final tab in navTabs)
-                        _getNavItemForTab(tab, isSimkl, _onMobileItemTapped,
+                        _getNavItemForTab(tab, isSimkl, _onTabTapped,
                             isDesktop: false),
                     ],
                   ),

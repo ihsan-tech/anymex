@@ -155,7 +155,7 @@ class Header extends StatelessWidget {
         );
       }
 
-      if (isDesktop) {
+      if (isDesktop && settingsController.navBarStyle != 2) {
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [

@@ -314,7 +314,7 @@ class _HomePageState extends State<HomePage> {
         getResponsiveValue(context, desktopValue: false, mobileValue: true);
     final TextAlign textAlignment =
         isMobile ? TextAlign.center : TextAlign.left;
-    final bool newLook = !isDesktop && settings.navBarStyle == 2;
+    final bool newLook = settings.navBarStyle == 2;
     final bool showLegacyHero = !newLook &&
         serviceHandler.serviceType.value != ServicesType.offline &&
             (serviceHandler.serviceType.value != ServicesType.anilist ||

@@ -1,3 +1,7 @@
+import 'package:get/get.dart';
+import 'package:anymex/widgets/common/cloudflare_webview.dart';
+import 'package:anymex/utils/plain_error.dart';
+import 'package:anymex/controllers/network/cloudflare_watch.dart';
 import 'package:anymex/widgets/common/app_segmented.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/controllers/service_handler/service_handler.dart';
@@ -425,6 +429,10 @@ class SourceSearchCarousel extends StatefulWidget {
   final void Function(List<dynamic>? data, Object? error)? onResolved;
   final void Function(dynamic item)? onItemTap;
 
+  /// Popular titles, and not the answer to a search.
+  final bool isFeed;
+  final String? emptyText;
+
   const SourceSearchCarousel({
     super.key,
     required this.source,
@@ -436,6 +444,8 @@ class SourceSearchCarousel extends StatefulWidget {
     this.initialError,
     this.onResolved,
     this.onItemTap,
+    this.isFeed = false,
+    this.emptyText,
   });
 
   @override
@@ -502,6 +512,69 @@ class _SourceSearchCarouselState extends State<SourceSearchCarousel> {
         _attachFuture(widget.future);
       }
     }
+  }
+
+  void _retry() {
+    final retry = widget.onRetry;
+    if (retry == null) return;
+    setState(() {
+      _resolved = false;
+      _data = null;
+      _error = null;
+      _attachFuture(retry());
+    });
+  }
+
+  /// Opens the site so the person can pass its check, then asks again.
+  Future<void> _verify() async {
+    final address = widget.source.baseUrl;
+    if (address == null || address.isEmpty) return;
+    final done = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(builder: (_) => CloudflareBypassWebView(url: address)),
+    );
+    if (done == true && mounted) _retry();
+  }
+
+  /// A quiet card with what went wrong and one button.
+  Widget _notice(BuildContext context, String text, String button,
+      IconData icon, VoidCallback onTap) {
+    final colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
+        decoration: BoxDecoration(
+          color: context.lookCard,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, size: 18, color: context.lookMuted),
+            const SizedBox(width: 10),
+            Expanded(child: AnymeXText(text, size: 12.5, maxLines: 3)),
+            const SizedBox(width: 10),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onTap,
+              child: Container(
+                height: 34,
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                decoration: BoxDecoration(
+                  color: colors.primary,
+                  borderRadius: BorderRadius.circular(17),
+                ),
+                child: AnymeXText.semiBold(
+                  button,
+                  size: 12.5,
+                  color: colors.onPrimary,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -589,19 +662,13 @@ class _SourceSearchCarouselState extends State<SourceSearchCarousel> {
                         ),
                         const SizedBox(width: 6),
                         AnymeXText.regular(
-                          'Searching...',
+                          widget.isFeed ? 'Loading...' : 'Searching...',
                           size: 11.5,
                           color: colors.onSurfaceVariant,
                         ),
                       ],
                     )
-                  else if (hasError)
-                    AnymeXText.semiBold(
-                      'Failed',
-                      size: 11.5,
-                      color: colors.error,
-                    )
-                  else
+                  else if (!hasError && !widget.isFeed)
                     AnymeXText.regular(
                       '${data.length} results',
                       size: 11.5,
@@ -625,80 +692,33 @@ class _SourceSearchCarouselState extends State<SourceSearchCarousel> {
                   ),
                 ),
               )
-            else if (hasError)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 2, 16, 10),
-                child: Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color:
-                        colors.errorContainer.opaque(0.22, iReallyMeanIt: true),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: colors.error.opaque(0.3, iReallyMeanIt: true),
-                      width: 0.6,
-                    ),
+            else if (hasError || data.isEmpty)
+              Obx(() {
+                if (CloudflareWatch.isBlocked(widget.source.baseUrl)) {
+                  return _notice(
+                    context,
+                    'This site wants to check that you are a person',
+                    'Verify',
+                    Icons.shield_outlined,
+                    _verify,
+                  );
+                }
+                if (hasError) {
+                  return _notice(context, plainError(_error), 'Retry',
+                      Icons.error_outline_rounded, _retry);
+                }
+                return Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 2, 16, 10),
+                  child: AnymeXText.regular(
+                    widget.emptyText ??
+                        (widget.isFeed
+                            ? 'Nothing to show here'
+                            : 'No results found'),
+                    size: 12.5,
+                    color: context.lookMuted,
                   ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.error_outline_rounded,
-                        size: 18,
-                        color: colors.error,
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: AnymeXText.regular(
-                          '$_error',
-                          size: 12,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          color: colors.onSurface
-                              .opaque(0.82, iReallyMeanIt: true),
-                        ),
-                      ),
-                      if (widget.onRetry != null) ...[
-                        const SizedBox(width: 8),
-                        GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              _resolved = false;
-                              _data = null;
-                              _error = null;
-                              _attachFuture(widget.onRetry!());
-                            });
-                          },
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 5,
-                            ),
-                            decoration: BoxDecoration(
-                              color: colors.error
-                                  .opaque(0.16, iReallyMeanIt: true),
-                              borderRadius: BorderRadius.circular(50),
-                            ),
-                            child: AnymeXText.semiBold(
-                              'Retry',
-                              size: 11,
-                              color: colors.error,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              )
-            else if (data.isEmpty)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 2, 16, 10),
-                child: AnymeXText.regular(
-                  'No results found',
-                  size: 12,
-                  color: colors.onSurfaceVariant,
-                ),
-              )
+                );
+              })
             else
               ReusableCarousel(
                 data: data,

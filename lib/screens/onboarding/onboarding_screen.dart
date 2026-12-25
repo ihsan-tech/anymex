@@ -1186,6 +1186,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     ),
                   ),
                 Expanded(
+                  // Without a key the pages would start over when the bars
+                  // above and below them appear.
+                  key: const ValueKey('onboarding-pages'),
                   child: PageView(
                     controller: _pageController,
                     physics: const NeverScrollableScrollPhysics(),

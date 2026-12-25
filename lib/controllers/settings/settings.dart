@@ -648,18 +648,9 @@ class Settings extends GetxController {
   }
 
   void showWelcomeDialog(BuildContext context) {
-    // if (General.isFirstTime.get<bool>(true)) {
-    if (true) {
+    // Only until the person has finished or skipped it once.
+    if (General.isFirstTime.get<bool>(true)) {
       OnboardingScreen.show(context);
-      return;
-    }
-
-    if (linksFetched) {
-      _checkAndShowJoinDialog(context);
-    } else {
-      onLinksReady = () {
-        _checkAndShowJoinDialog(context);
-      };
     }
   }
 
@@ -905,8 +896,9 @@ class Settings extends GetxController {
 
   List<String> get navigationTabOrder {
     final raw = KvHelper.get<String>(_currentTabOrderKey, defaultVal: '');
-    final isDesktop =
-        Get.context != null && MediaQuery.of(Get.context!).size.width > 600;
+    // The shorter side, so a phone keeps its tabs when it is turned.
+    final isDesktop = Get.context != null &&
+        MediaQuery.of(Get.context!).size.shortestSide > 600;
     final authService =
         Get.isRegistered<ServiceHandler>() ? Get.find<ServiceHandler>() : null;
     final isExtensionsService =

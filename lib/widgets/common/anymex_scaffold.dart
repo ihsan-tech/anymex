@@ -205,7 +205,19 @@ class AnymeXScaffold extends StatelessWidget {
       restorationId: restorationId,
     );
 
-    final ch = scaffold;
+    // On a turned phone the camera cut-out covers one side of the screen.
+    final sides = MediaQuery.paddingOf(context);
+    final ch = sides.left > 0 || sides.right > 0
+        ? Padding(
+            padding: EdgeInsets.only(left: sides.left, right: sides.right),
+            child: MediaQuery.removePadding(
+              context: context,
+              removeLeft: true,
+              removeRight: true,
+              child: scaffold,
+            ),
+          )
+        : scaffold;
 
     return Obx(() {
       settings.liquidBackgroundPath;

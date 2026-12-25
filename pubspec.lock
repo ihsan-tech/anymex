@@ -60,11 +60,9 @@ packages:
   anymex_extension_runtime_bridge:
     dependency: "direct main"
     description:
-      path: "."
-      ref: main
-      resolved-ref: cc55b042f142621a31c6d586064503f0baf1e79c
-      url: "https://github.com/RyanYuuki/AnymeXExtensionRuntimeBridge.git"
-    source: git
+      path: "packages/anymex_extension_runtime_bridge"
+      relative: true
+    source: path
     version: "1.6.1"
   anymex_unrar:
     dependency: "direct main"

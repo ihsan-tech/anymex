@@ -148,7 +148,7 @@ class AnilistData extends GetxController implements BaseService, OnlineService {
           return LayoutBuilder(
             builder: (context, constraints) {
               final isDesktop = constraints.maxWidth > 600;
-              final buttonHeight = !isDesktop ? 70.0 : 90.0;
+              const buttonHeight = 70.0;
               final animeButtonMedia = _firstMediaWithCover(trendingAnimes);
               final mangaButtonMedia = _firstMediaWithCover(trendingMangas);
               final otherButtonMedia = _lastMediaWithCover([

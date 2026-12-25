@@ -77,7 +77,7 @@ class ThemeController extends GetxController {
       currentThemeMode == "default" && selectedVariantIndex == 0;
 
   void _applyTheme() {
-    final lightSeed = _usesAppLook
+    var lightSeed = _usesAppLook
         ? AppLook.light
         : ColorScheme.fromSeed(
             seedColor: _seedColor,
@@ -85,7 +85,7 @@ class ThemeController extends GetxController {
             dynamicSchemeVariant:
                 dynamicSchemeVariantList[selectedVariantIndex],
           );
-    final darkSeed = _usesAppLook
+    var darkSeed = _usesAppLook
         ? AppLook.dark
         : ColorScheme.fromSeed(
             seedColor: _seedColor,
@@ -93,6 +93,14 @@ class ThemeController extends GetxController {
             dynamicSchemeVariant:
                 dynamicSchemeVariantList[selectedVariantIndex],
           );
+
+    // With the black theme, headers and bars are black like the pages.
+    if (isOled) {
+      lightSeed = lightSeed.copyWith(
+          surface: Colors.white, surfaceDim: Colors.white);
+      darkSeed = darkSeed.copyWith(
+          surface: Colors.black, surfaceDim: Colors.black);
+    }
 
     final hasCustomFont = appFontFamily.isNotEmpty;
     final customFontFamily = appFontFamily == 'System' ? null : appFontFamily;

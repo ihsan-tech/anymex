@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
+import 'package:anymex/constants/app_look.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_image.dart';
-import 'package:anymex/controllers/settings/methods.dart';
-import 'package:anymex/utils/theme_extensions.dart';
+import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
+import 'package:flutter/material.dart';
 
+/// Flat card with a name, a small line under it and a picture that fades in
+/// on the right.
 class ImageButton extends StatelessWidget {
   final String buttonText;
   final String? subText;
@@ -36,166 +37,108 @@ class ImageButton extends StatelessWidget {
     this.imageProportion = 0.4,
   });
 
+  /// "ANIME LIST" reads as "Anime list".
+  static String _name(String text) {
+    final clean = text.trim();
+    if (clean.length < 2 || clean != clean.toUpperCase()) return clean;
+    return clean[0] + clean.substring(1).toLowerCase();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+    final colors = Theme.of(context).colorScheme;
+    final card = backgroundColor ?? context.lookCard;
+    final sub = subText ?? '';
+    final name = _name(buttonText);
 
-    final bgColor = theme.brightness == Brightness.dark
-        ? colors.primaryContainer.withOpacity(0.2)
-        : colors.surfaceContainerLowest;
-
-    final buttonColor = backgroundColor ?? bgColor;
-
-    final icon = tagIcon ?? Icons.auto_awesome;
-    final hasSubText = subText != null && subText!.isNotEmpty;
-    final radius = borderRadius.multiplyRadius();
-
-    return Container(
-      width: width,
-      height: height,
-      margin: EdgeInsets.symmetric(vertical: margin),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(radius),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.opaque(0.06, iReallyMeanIt: true),
-            blurRadius: 8,
-            spreadRadius: -2,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(radius),
-        child: Container(
-          decoration: BoxDecoration(
-            color: buttonColor,
-            border: Border.all(
-              width: 0.8,
-              color: colors.onSurface.opaque(0.08, iReallyMeanIt: true),
-            ),
-            borderRadius: BorderRadius.circular(radius),
-          ),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final actualWidth = constraints.maxWidth;
-              return GestureDetector(
-                onTap: onPressed,
-                onLongPress: onLongPress,
-                behavior: HitTestBehavior.opaque,
-                child: Stack(
-                  children: [
+    return Semantics(
+      button: true,
+      label: sub.isEmpty ? name : '$name, $sub',
+      excludeSemantics: true,
+      child: Container(
+        width: width,
+        height: height,
+        margin: EdgeInsets.symmetric(vertical: margin),
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: card,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final width = constraints.maxWidth;
+            final picture = width * 0.42;
+            return GestureDetector(
+              onTap: onPressed,
+              onLongPress: onLongPress,
+              behavior: HitTestBehavior.opaque,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  if (backgroundImage.isNotEmpty)
                     Positioned(
                       top: 0,
                       bottom: 0,
                       right: 0,
-                      width: actualWidth * imageProportion,
-                      child: Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          onTap: onPressed,
-                          onLongPress: onLongPress,
-                          splashColor: colors.onSurface
-                              .opaque(0.08, iReallyMeanIt: true),
-                          highlightColor: colors.onSurface
-                              .opaque(0.05, iReallyMeanIt: true),
-                          child: Stack(
-                            children: [
-                              Positioned.fill(
-                                right: 1,
-                                top: 1,
-                                bottom: 1,
-                                left: 0,
-                                child: AnymeXImage(
-                                  imageUrl: backgroundImage,
-                                  fit: BoxFit.cover,
-                                  borderRadius: BorderRadius.horizontal(
-                                      left: const Radius.circular(0),
-                                      right: Radius.circular(radius)),
-                                ),
-                              ),
-                              Positioned.fill(
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      begin: Alignment.centerLeft,
-                                      end: Alignment.centerRight,
-                                      colors: [
-                                        bgColor,
-                                        bgColor.withOpacity(0.6),
-                                        bgColor.withOpacity(0),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
+                      width: picture,
+                      child: AnymeXImage(
+                        imageUrl: backgroundImage,
+                        fit: BoxFit.cover,
+                        width: picture,
+                        height: double.infinity,
+                        radius: 0,
+                      ),
+                    ),
+                  Positioned(
+                    top: 0,
+                    bottom: 0,
+                    right: 0,
+                    // One pixel wider, so no picture edge shows on the left.
+                    width: picture + 1,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            card,
+                            card.withValues(alpha: 0.55),
+                            card.withValues(alpha: 0.15),
+                          ],
+                          stops: const [0, 0.55, 1],
                         ),
                       ),
                     ),
-                    Positioned(
-                      left: 12,
-                      top: 8,
-                      bottom: 8,
-                      right: actualWidth * (imageProportion - 0.05) + 12,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          if (hasSubText) ...[
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  icon,
-                                  size: 10,
-                                  color: colors.onSurface.withOpacity(0.55),
-                                ),
-                                const SizedBox(width: 4),
-                                Flexible(
-                                  child: AnymeXText(
-                                    subText!,
-                                    size: 9.5,
-                                    variant: TextVariant.semiBold,
-                                    color: colors.onSurface.withOpacity(0.55),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    autoResize: true,
-                                    minFontSize: 7,
-                                  ),
-                                ),
-                                const SizedBox(width: 2),
-                                Icon(
-                                  Icons.chevron_right_rounded,
-                                  size: 10,
-                                  color: colors.onSurface.withOpacity(0.35),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                          ],
-                          Flexible(
-                            child: AnymeXText(
-                              buttonText,
-                              size: hasSubText ? 13.5 : 14.5,
-                              variant: TextVariant.bold,
-                              color: colors.onSurface,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              autoResize: true,
-                              minFontSize: 10,
-                            ),
+                  ),
+                  Positioned(
+                    left: 14,
+                    top: 0,
+                    bottom: 0,
+                    right: width * 0.24,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        AnymeXText.semiBold(
+                          name,
+                          size: 15,
+                          maxLines: 1,
+                          color: colors.onSurface,
+                        ),
+                        if (sub.isNotEmpty) ...[
+                          const SizedBox(height: 3),
+                          AnymeXText(
+                            sub,
+                            size: 11,
+                            maxLines: 1,
+                            color: context.lookMuted,
                           ),
                         ],
-                      ),
+                      ],
                     ),
-                  ],
-                ),
-              );
-            },
-          ),
+                  ),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );

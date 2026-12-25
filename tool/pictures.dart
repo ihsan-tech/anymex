@@ -84,6 +84,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 import 'package:window_manager/window_manager.dart';
+import 'package:anymex/controllers/network/cloudflare_watch.dart';
+import 'package:anymex/widgets/anymex_widgets/anymex_image_button.dart';
+import 'package:anymex/widgets/non_widgets/snackbar.dart';
+import 'package:anymex_extension_runtime_bridge/anymex_extension_runtime_bridge.dart'
+    show ExtensionManager, MSource, SourceCodeLanguage;
 
 final _out = Directory(Platform.environment['PICTURES'] ?? 'pictures');
 final _log = File('${_out.path}/log.txt');
@@ -214,6 +219,156 @@ Future<void> _more(String name, Future<void> Function() step) async {
   }
 }
 
+/// A small extension that answers the way the real ones do.
+MSource _extension(String name, String body, {ItemType type = ItemType.anime}) =>
+    MSource(
+      id: '${name.hashCode.abs()}',
+      name: name,
+      lang: 'en',
+      version: '1.0.0',
+      baseUrl: 'https://${name.toLowerCase()}.example',
+      itemType: type,
+      sourceCodeLanguage: SourceCodeLanguage.javascript,
+      sourceCode: '''
+class DefaultExtension extends MProvider {
+  titles(word) {
+    const list = [];
+    for (let i = 1; i < 15; i++) {
+      list.push({name: word + ' ' + i, imageUrl: '$_art', link: '/' + i});
+    }
+    return {list: list, hasNextPage: true};
+  }
+  $body
+}
+''',
+    )..managerId = 'mangayomi';
+
+const _answers = '''
+  async getPopular(page) { return this.titles('Popular'); }
+  async getLatestUpdates(page) { return this.titles('Latest'); }
+  async search(query, page, filters) { return this.titles(query); }
+''';
+const _fails = '''
+  async getPopular(page) {
+    throw new Error('[RhttpConnectionException] Connection error. URL: https://x.example');
+  }
+  async search(query, page, filters) { throw new Error('status code 503'); }
+''';
+
+/// The page looks as on a turned iPhone, with room kept for the camera.
+Widget _iphoneSides(Widget page) => Builder(
+      builder: (context) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          padding: const EdgeInsets.fromLTRB(59, 0, 59, 21),
+          viewPadding: const EdgeInsets.fromLTRB(59, 0, 59, 21),
+        ),
+        child: page,
+      ),
+    );
+
+/// The search page before typing, with real extension code, and Verify.
+Future<void> _feeds() async {
+  await _page('23_feed_service',
+      () => const SearchPage(searchTerm: '', type: ItemType.anime),
+      wait: 6000, more: 1);
+  await _page('23_feed_manga',
+      () => const SearchPage(searchTerm: '', type: ItemType.manga),
+      wait: 6000);
+  final manager = Get.find<ExtensionManager>();
+  final good = _extension('AniTest', _answers);
+  manager.installedAnimeExtensions.assignAll([
+    good,
+    _extension('Broken', _fails),
+    _extension('Guarded', _fails),
+    _extension('Second', _answers),
+  ]);
+  CloudflareWatch.blocked['guarded.example'] = 'https://guarded.example/';
+  final services = Get.find<ServiceHandler>();
+  final was = services.serviceType.value;
+  services.serviceType.value = ServicesType.extensions;
+  await _page('24_feed_all',
+      () => const SearchPage(searchTerm: '', type: ItemType.anime),
+      wait: 5000, more: 1, then: () async {
+    await _more('24_feed_one', () => _tapText('AniTest (EN)'));
+    await _more('24_feed_one_latest', () => _tapText('Latest'));
+    await _more('24_feed_back', () => _tapText('All'));
+  });
+  await _page('24_search_all',
+      () => const SearchPage(searchTerm: 'one', type: ItemType.anime),
+      wait: 5000);
+  await _page('24_message',
+      () => const SearchPage(searchTerm: '', type: ItemType.anime),
+      wait: 3000, then: () async {
+    await _more('24_message', () async {
+      snackBar('Detected Cloudflare protection (Tap to solve)',
+          title: 'Cloudflare', icon: Icons.warning_amber_rounded);
+      await _wait(900);
+    });
+  });
+  services.serviceType.value = was;
+  manager.installedAnimeExtensions.clear();
+}
+
+/// The list buttons that Home shows after signing in.
+Widget _homeButtons() => _own(Center(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Wrap(spacing: 15, runSpacing: 10, children: [
+          for (final (name, sub) in const [
+            ('ANIME LIST', '2 items'),
+            ('MANGA LIST', '0 items'),
+            ('NOVEL LIST', '0 items'),
+            ('OTHER', 'Calendar, AI Picks and more'),
+          ])
+            SizedBox(
+              width: 168,
+              child: ImageButton(
+                height: 70,
+                buttonText: name,
+                subText: sub,
+                backgroundImage: _art,
+                onPressed: () {},
+              ),
+            ),
+        ]),
+      ),
+    ));
+
+/// The same pages on a turned phone.
+Future<void> _turned() async {
+  await _tapText('Library');
+  await _shoot('05_tab_upright');
+  await windowManager.setSize(const Size(852, 393));
+  await _wait(2500);
+  await _shoot('05_tab_turned');
+  await _more('05_turned_home', () => _tapText('Home'));
+  await _more('05_turned_explore', () => _tapText('Explore'));
+  await _more('05_turned_you', () => _tapText('You'));
+  final pages = <String, Widget Function()>{
+    'search': () => const SearchPage(searchTerm: '', type: ItemType.anime),
+    'details': () => AnimeDetailsPage(
+        media: _media(
+            '154587', "Frieren: Beyond Journey's End", ItemType.anime),
+        tag: 'turned'),
+    'extensions': () => const ExtensionScreen(),
+    'repos': () => const SettingsExtensions(),
+    'calendar': () => const Calendar(),
+    'downloads': () => const DownloadScreen(),
+    'about': () => const AboutPage(),
+    'history': () => _own(const AnymeXHistoryPage()),
+  };
+  for (final e in pages.entries) {
+    await _page('06_turned_${e.key}', () => _iphoneSides(e.value()),
+        wait: 5000);
+  }
+  await windowManager.setSize(const Size(393, 852));
+  await _wait(2500);
+  await _shoot('05_tab_back');
+  await _tapText('Home');
+}
+
+final _quick = Platform.environment['QUICK'] == 'true';
+
 Future<void> _walk() async {
   final before = FlutterError.onError;
   FlutterError.onError = (d) {
@@ -243,6 +398,17 @@ Future<void> _walk() async {
     await _wait(1500);
     await _shoot('01_home_1');
   }
+
+  final hero = Get.find<ServiceHandler>().anilistService.trendingAnimes;
+  if (hero.isNotEmpty) {
+    _art = (hero.first.cover ?? '').startsWith('http')
+        ? hero.first.cover!
+        : hero.first.poster;
+  }
+  await _page('04_buttons', _homeButtons);
+  await _feeds();
+  await _turned();
+  if (_quick) return;
 
   final frieren = _media('154587', "Frieren: Beyond Journey's End", ItemType.anime);
   final manga = _media('118586', "Frieren: Beyond Journey's End", ItemType.manga);
@@ -308,12 +474,6 @@ Future<void> _walk() async {
   await _page('57_watchium', () => const WatchiumPage());
   await _page('58_sauce', () => const SauceFinderView());
   await _page('59_other', () => const OtherFeaturesPage());
-  final hero = Get.find<ServiceHandler>().anilistService.trendingAnimes;
-  if (hero.isNotEmpty) {
-    _art = (hero.first.cover ?? '').startsWith('http')
-        ? hero.first.cover!
-        : hero.first.poster;
-  }
   await _page('17_history_rows', () => _own(ListView(
         padding: const EdgeInsets.fromLTRB(16, 60, 16, 20),
         children: [
@@ -476,7 +636,7 @@ void main(List<String> args) {
   app.main(args);
   Future<void>(() async {
     try {
-      await _walk().timeout(const Duration(minutes: 14));
+      await _walk().timeout(const Duration(minutes: 17));
       _say('done');
     } catch (e, st) {
       _say('stopped: $e\n$st');

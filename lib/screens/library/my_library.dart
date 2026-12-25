@@ -92,10 +92,10 @@ class _MyLibraryState extends State<MyLibrary>
 
     return Obx(() {
       final isLegacy = settings.useLegacyNavbar;
-      final newLook = !isDesktop && settings.navBarStyle == 2;
+      final newLook = settings.navBarStyle == 2;
       final showsHistory = controller.selectedListIndex.value == -1;
       final double extraHeight = isDesktop
-          ? 100.0
+          ? (newLook ? (showsHistory ? 54.0 : 106.0) : 100.0)
           : newLook
               ? (showsHistory ? 98.0 : 150.0)
               : (isLegacy ? 96.0 : 60.0);
@@ -152,7 +152,9 @@ class _MyLibraryState extends State<MyLibrary>
                       ? Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            AppSegmented(
+                            _LibrarySwitches(
+                              sideBySide: isDesktop,
+                              first: AppSegmented(
                               labels: [
                                 context.l10n.history,
                                 context.l10n.customLists,
@@ -168,9 +170,10 @@ class _MyLibraryState extends State<MyLibrary>
                                   navigate(() => const DownloadScreen());
                                 }
                               },
+                              ),
+                              second: LibrarySegmentedControl(
+                                  controller: controller),
                             ),
-                            const SizedBox(height: 10),
-                            LibrarySegmentedControl(controller: controller),
                             if (!showsHistory) ChipTabs(controller: controller),
                           ],
                         )
@@ -210,6 +213,37 @@ class _MyLibraryState extends State<MyLibrary>
         ),
       );
     });
+  }
+}
+
+/// The two switches of the Library header: under each other on an upright
+/// phone, next to each other on a turned one.
+class _LibrarySwitches extends StatelessWidget {
+  final bool sideBySide;
+  final Widget first;
+  final Widget second;
+
+  const _LibrarySwitches({
+    required this.sideBySide,
+    required this.first,
+    required this.second,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (sideBySide) {
+      return Row(
+        children: [
+          Expanded(child: first),
+          const SizedBox(width: 10),
+          Expanded(child: second),
+        ],
+      );
+    }
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [first, const SizedBox(height: 10), second],
+    );
   }
 }
 

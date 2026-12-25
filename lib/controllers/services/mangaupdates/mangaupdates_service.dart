@@ -285,7 +285,7 @@ class MangaUpdatesService extends GetxController
           child: LayoutBuilder(
             builder: (context, constraints) {
               final isDesktop = constraints.maxWidth > 600;
-              final buttonHeight = !isDesktop ? 70.0 : 90.0;
+              const buttonHeight = 70.0;
               final itemWidth = isDesktop
                   ? math.min(300.0, (constraints.maxWidth - 15) / 2)
                   : (constraints.maxWidth / 2) - 20;
