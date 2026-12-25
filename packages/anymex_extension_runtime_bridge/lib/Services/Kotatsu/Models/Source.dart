@@ -22,11 +22,18 @@ class KotatsuSource extends Source {
     this.pkgName,
   });
 
+  /// Kotatsu names its sites without "https://", for example "mangadex.org".
+  static String? siteAddress(String? site) {
+    final name = site?.trim() ?? '';
+    if (name.isEmpty || name.contains('://')) return site;
+    return 'https://${name.replaceFirst(RegExp(r'^/+'), '')}';
+  }
+
   factory KotatsuSource.fromJson(Map<String, dynamic> json) {
     return KotatsuSource(
       id: json['id']?.toString(),
       name: json['name'],
-      baseUrl: json['baseUrl'],
+      baseUrl: siteAddress(json['baseUrl']?.toString()),
       lang: json['lang'],
       iconUrl: json['iconUrl'],
       isNsfw: json['isNsfw'],

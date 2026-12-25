@@ -981,7 +981,7 @@ class _AddRepoDialogState extends State<_AddRepoDialog> {
           const SizedBox(height: 10),
           AnymeXText(
             _isKotatsu
-                ? 'Paste the direct link of a Kotatsu .jar file. Only one can be used at a time, a new one replaces the old one.'
+                ? 'Paste the direct link of a .jar file. A new one replaces the old one.'
                 : context.l10n.enterOneOrMoreRepository,
             variant: TextVariant.regular,
             size: 12,
