@@ -466,7 +466,7 @@ class Ios26PlayerControlTheme extends PlayerControlTheme {
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      if (!controller.isNativePlayer) ...[
+                                      ...[
                                         _Ios26CapsuleIconButton(
                                           icon: CupertinoIcons.timer,
                                           tooltip: context.l10n.syncSubtitles,

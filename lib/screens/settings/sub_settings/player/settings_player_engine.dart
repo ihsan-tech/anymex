@@ -1,3 +1,6 @@
+import 'package:anymex/screens/anime/watch/controls/widgets/player_settings_pane.dart'
+    show pickVideoBuffer;
+import 'package:anymex/utils/video_options.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 
@@ -675,6 +678,13 @@ class _SettingsPlayerEngineState extends State<SettingsPlayerEngine> {
                         ? '${context.l10n.experimentalMpvTuning} (MediaKit only)'
                         : context.l10n.experimentalMpvTuning,
                   children: [
+                    AnymeXTile(
+                      icon: Icons.downloading_rounded,
+                      title: 'Load ahead',
+                      subtitle:
+                          '${VideoBuffer.names[VideoBuffer.choice]}. More helps when a video keeps stopping.',
+                      onTap: () => pickVideoBuffer(() => setState(() {})),
+                    ),
                     AnymeXTile.toggle(
                       icon: Icons.science_outlined,
                       title: context.l10n.enableExperimentalSettings,

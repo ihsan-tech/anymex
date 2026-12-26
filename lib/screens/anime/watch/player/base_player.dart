@@ -5,6 +5,9 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 abstract class BasePlayer {
+  /// Sends the list of tracks again, for a listener that came late.
+  void announceTracks() {}
+
   Stream<Duration> get positionStream;
 
   Stream<Duration> get durationStream;

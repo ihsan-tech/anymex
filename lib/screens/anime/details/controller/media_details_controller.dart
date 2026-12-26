@@ -1,3 +1,5 @@
+import 'package:anymex/services/other_extensions.dart';
+import 'package:anymex/widgets/anymex_widgets/anymex_toast.dart';
 import 'package:anymex/controllers/info/info_finder.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
@@ -377,6 +379,11 @@ class MediaDetailsController extends GetxController {
   void onClose() {
     countdownTimer?.cancel();
     _activeSourceWorker?.dispose();
+    _otherSearch?.cancelled = true;
+    // Other titles start with the chosen extension again.
+    if (_standIn != null && _sharedSource.value?.id == _standIn!.id) {
+      _sharedSource.value = _chosenSource;
+    }
     _isAnifyWorker?.dispose();
     _loginWorker?.dispose();
     _serviceTypeWorker?.dispose();
@@ -734,8 +741,76 @@ class MediaDetailsController extends GetxController {
     }
   }
 
-  Future<void> _fetchContentFromSource({int? requestId}) async {
+  d.Source? _chosenSource;
+  d.Source? _standIn;
+  OtherSearch? _otherSearch;
+
+  Rxn<d.Source> get _sharedSource => isAnime
+      ? sourceController.activeSource
+      : sourceController.activeMangaSource;
+
+  Future<void> _fetchContentFromSource(
+      {int? requestId, bool allowOthers = true}) async {
     final reqId = requestId ?? _beginSourceRequest();
+    _otherSearch?.cancelled = true;
+    await _fetchFromChosenSource(reqId);
+    if (allowOthers) await _tryOtherExtensions(reqId);
+  }
+
+  /// Opens the same title from another installed extension when the chosen one
+  /// gives an error or doesn't have it. The choice itself is not changed.
+  Future<void> _tryOtherExtensions(int reqId) async {
+    if (isClosed || _isStaleSourceRequest(reqId)) return;
+    if (!episodeError.value || !OtherExtensions.enabled) return;
+    if (!isAnime && !isManga) return;
+    if (LocalLibraryPaths.isLocalMediaId(media.value.id)) return;
+    if (!const ['search', 'detail', 'no_match', 'empty']
+        .contains(errorType.value)) {
+      return;
+    }
+    final failed = activeSource.value;
+    if (failed == null) return;
+    final type = errorType.value;
+    final message = errorMessage.value;
+    final status = searchedTitle.value;
+    final search = _otherSearch = OtherSearch();
+    episodeError.value = false;
+    isLoading.value = true;
+    final found = await OtherExtensions.findTitle(
+      media.value,
+      failed: failed,
+      search: search,
+      onTry: (source) {
+        if (!_isStaleSourceRequest(reqId)) {
+          searchedTitle.value = 'Trying ${source.name}';
+        }
+      },
+    );
+    if (isClosed || search.cancelled || _isStaleSourceRequest(reqId)) return;
+    if (found == null) {
+      isLoading.value = false;
+      episodeError.value = true;
+      errorType.value = type;
+      errorMessage.value = message;
+      searchedTitle.value = status;
+      return;
+    }
+    _chosenSource ??= _sharedSource.value ?? failed;
+    _standIn = found.source;
+    // Set here first, so the listener below doesn't start another search.
+    activeSource.value = found.source;
+    _sharedSource.value = found.source;
+    await fetchSourceDetailsFromMedia(
+        Media.froXMedia(found.media, media.value.mediaType));
+    if (!isClosed && !episodeError.value) {
+      AnymeXToast.show(
+        message: "${failed.name} didn't work, using ${found.source.name}",
+        duration: const Duration(seconds: 4),
+      );
+    }
+  }
+
+  Future<void> _fetchFromChosenSource(int reqId) async {
     episodeError.value = false;
     errorMessage.value = '';
     errorType.value = '';
@@ -1335,7 +1410,9 @@ class MediaDetailsController extends GetxController {
     activeSource.value = newSource;
     sourceController.setActiveSource(newSource,
         mediaId: media.value.id.toString());
-    await _fetchContentFromSource(requestId: reqId);
+    _standIn = null;
+    // Picked by hand, so it stays even when it doesn't work.
+    await _fetchContentFromSource(requestId: reqId, allowOthers: false);
   }
 
   Future<void> syncDetails() async {

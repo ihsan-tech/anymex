@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'package:anymex/screens/anime/watch/controller/player_controller.dart';
+import 'package:anymex/utils/video_options.dart';
 import 'package:anymex/constants/app_look.dart';
 import 'dart:io';
 
@@ -244,6 +247,7 @@ class _SettingsPlayerShadersState extends State<SettingsPlayerShaders> {
     _defaultShader.value = shaderName;
     _enableShaders.value = true;
     PlayerUiKeys.shadersEnabled.set(true);
+    _applyNow();
     HapticFeedback.lightImpact();
     setState(() {});
   }
@@ -254,12 +258,32 @@ class _SettingsPlayerShadersState extends State<SettingsPlayerShaders> {
     _defaultShader.value = 'Default';
     _enableShaders.value = false;
     PlayerUiKeys.shadersEnabled.set(false);
+    _applyNow();
     HapticFeedback.lightImpact();
     setState(() {});
   }
 
+  /// Changes the video that is playing too, not only the next one.
+  void _applyNow() {
+    if (!Get.isRegistered<PlayerController>()) return;
+    final player = Get.find<PlayerController>();
+    if (!player.isPreview) unawaited(player.applyShaderSettings());
+  }
+
+  void _setUpscale(bool on) {
+    Anime4kUpscale.isOn = on;
+    // The big files are far too slow on an enlarged picture.
+    if (on && settings.selectedProfile != 'MID-END') {
+      _selectTier('MID-END');
+    } else {
+      _applyNow();
+      setState(() {});
+    }
+  }
+
   void _selectTier(String tier) {
     settings.selectedProfile = tier;
+    if (tier == 'HIGH-END') Anime4kUpscale.isOn = false;
     if (_enableShaders.value &&
         _defaultShader.value.isNotEmpty &&
         _defaultShader.value != 'Default') {
@@ -270,6 +294,7 @@ class _SettingsPlayerShadersState extends State<SettingsPlayerShaders> {
       PlayerUiKeys.selectedShader.set(shaderName);
       _defaultShader.value = shaderName;
     }
+    _applyNow();
     HapticFeedback.lightImpact();
     setState(() {});
   }
@@ -480,12 +505,32 @@ class _SettingsPlayerShadersState extends State<SettingsPlayerShaders> {
                         PlayerUiKeys.shadersEnabled.set(val);
                         if (val && _defaultShader.value == 'Default') {
                           _selectShaderMode('B');
+                        } else {
+                          _applyNow();
                         }
                       },
                     );
                   }),
                 ],
               ),
+              if (Platform.isIOS)
+                Obx(() => !_shadersDownloaded.value || !_enableShaders.value
+                    ? const SizedBox.shrink()
+                    : Padding(
+                        padding: const EdgeInsets.only(top: 16),
+                        child: AnymeXSectionBuilder(
+                          title: 'Small videos',
+                          children: [
+                            AnymeXTile.toggle(
+                              title: 'Upscale 480p and 720p',
+                              subtitle:
+                                  'Uses Mid-range and more battery. Turns off by itself if the video stutters.',
+                              value: Anime4kUpscale.isOn,
+                              onChanged: _setUpscale,
+                            ),
+                          ],
+                        ),
+                      )),
               const SizedBox(height: 16),
               AnymeXSectionBuilder(
                 title: context.l10n.devicePerformanceTier,
@@ -506,7 +551,9 @@ class _SettingsPlayerShadersState extends State<SettingsPlayerShaders> {
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: AnymeXText(
-                      context.l10n.midRangeOptimizedForMobile,
+                      context.l10n.midRangeOptimizedForMobile
+                          .replaceAll(r'\n', '\n'),
+                      maxLines: 12,
                       style: TextStyle(
                         color: colors.onSurfaceVariant,
                         fontSize: 12,

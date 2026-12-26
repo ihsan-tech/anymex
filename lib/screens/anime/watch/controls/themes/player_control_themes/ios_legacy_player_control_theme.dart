@@ -386,7 +386,7 @@ class IosLegacyPlayerControlTheme extends PlayerControlTheme {
         Map<String, dynamic>.from(decodedConfig['buttonConfigs'] ?? {});
 
     bool isVisible(String id) {
-      if ((id == 'shaders' || id == 'sync_subs') && controller.isNativePlayer) {
+      if (id == 'shaders' && controller.isNativePlayer) {
         return false;
       }
       if (id == 'airplay' && (!Platform.isIOS || !controller.isNativePlayer)) {

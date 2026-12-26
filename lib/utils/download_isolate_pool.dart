@@ -92,6 +92,7 @@ class DownloadIsolatePool {
     required String taskId,
     required List<PageUrl> pageUrls,
     required int concurrentDownloads,
+    int chunks = 1,
     required ItemType itemType,
     required void Function(DownloadProgress) onProgress,
     required void Function() onComplete,
@@ -112,6 +113,7 @@ class DownloadIsolatePool {
         taskId: taskId,
         pageUrls: pageUrls,
         concurrentDownloads: concurrentDownloads,
+        chunks: chunks,
         itemType: itemType,
       ),
       sendPort: receivePort.sendPort,
@@ -293,12 +295,16 @@ class FileDownloadParams {
   final String taskId;
   final List<PageUrl> pageUrls;
   final int concurrentDownloads;
+
+  /// Connections used for one big video file.
+  final int chunks;
   final ItemType itemType;
 
   FileDownloadParams({
     required this.taskId,
     required this.pageUrls,
     required this.concurrentDownloads,
+    this.chunks = 1,
     required this.itemType,
   });
 }
@@ -493,6 +499,183 @@ void _workerEntryPoint(_WorkerInit init) async {
   }
 }
 
+/// How many requests may run at once. Goes down when a site starts to refuse
+/// them and slowly back up while everything works.
+class DownloadPace {
+  final int most;
+  int limit;
+  int _fine = 0;
+
+  DownloadPace(int most)
+      : most = most < 1 ? 1 : most,
+        limit = most < 1 ? 1 : most;
+
+  void worked() {
+    if (limit < most && ++_fine >= 15) {
+      limit++;
+      _fine = 0;
+    }
+  }
+
+  void failed(Object? error) {
+    _fine = 0;
+    if (isRefused(error)) limit = limit <= 2 ? 1 : limit ~/ 2;
+  }
+
+  static bool isRefused(Object? error) {
+    final text = error.toString();
+    return const ['403', '429', '503', '509'].any((c) => text.contains('HTTP $c'));
+  }
+}
+
+/// Starts the next item as soon as one is done, instead of waiting for a whole
+/// group. [work] handles its own errors.
+Future<void> runPaced<T>(
+  Queue<T> queue,
+  DownloadPace pace,
+  Future<void> Function(T item) work, {
+  required bool Function() cancelled,
+}) async {
+  final active = <Future<void>>{};
+  while (queue.isNotEmpty || active.isNotEmpty) {
+    if (cancelled()) {
+      await Future.wait(active.toList());
+      throw DownloadPoolException('Download cancelled');
+    }
+    while (queue.isNotEmpty && active.length < pace.limit) {
+      late final Future<void> task;
+      task = work(queue.removeFirst()).whenComplete(() => active.remove(task));
+      active.add(task);
+    }
+    if (active.isNotEmpty) await Future.any(active.toList());
+  }
+}
+
+/// Downloads one big file over several connections. Returns null when the site
+/// only gives out the whole file at once.
+Future<int?> downloadInParts(
+  PageUrl page,
+  http.Client client, {
+  required int connections,
+  required bool Function() cancelled,
+  required void Function(int received, int total) onProgress,
+  int partSize = 8 * 1024 * 1024,
+}) async {
+  final uri = Uri.parse(page.url);
+
+  Future<http.StreamedResponse> ask(int from, int to) {
+    final request = http.Request('GET', uri);
+    page.headers?.forEach((name, value) {
+      if (name.toLowerCase() != 'range') request.headers[name] = value;
+    });
+    request.headers['Range'] = 'bytes=$from-$to';
+    // A packed answer would not line up with the asked bytes.
+    request.headers['Accept-Encoding'] = 'identity';
+    return client.send(request).timeout(const Duration(seconds: 30));
+  }
+
+  final int total;
+  try {
+    final probe = await ask(0, 0);
+    final range = probe.headers['content-range'] ?? '';
+    // Stops here when the site ignores the range and sends everything.
+    await probe.stream.listen((_) {}).cancel();
+    if (probe.statusCode != 206) return null;
+    total = int.tryParse(range.split('/').last.trim()) ?? 0;
+  } catch (_) {
+    return null;
+  }
+  if (total < partSize * 2) return null;
+
+  final target = File(page.fileName!);
+  await target.parent.create(recursive: true);
+  final partial = File('${page.fileName!}.part');
+  final empty = await partial.open(mode: FileMode.write);
+  await empty.truncate(total);
+  await empty.close();
+
+  var received = 0;
+  var lastSent = DateTime.fromMillisecondsSinceEpoch(0);
+  Object? problem;
+  bool stop() => cancelled() || problem != null;
+
+  Future<void> part(int from) async {
+    final to = (from + partSize < total ? from + partSize : total) - 1;
+    var done = 0;
+    try {
+      await _withRetry((_) async {
+      if (stop()) throw DownloadPoolException('Cancelled');
+      final res = await ask(from + done, to);
+      if (res.statusCode != 206) {
+        await res.stream.listen((_) {}).cancel();
+        throw DownloadPoolException('HTTP ${res.statusCode} for a part');
+      }
+      final out = await partial.open(mode: FileMode.append);
+      try {
+        await out.setPosition(from + done);
+        await for (final bytes
+            in res.stream.timeout(const Duration(seconds: 30))) {
+          if (stop()) throw DownloadPoolException('Cancelled');
+          final room = to - from + 1 - done;
+          final piece = bytes.length > room ? bytes.sublist(0, room) : bytes;
+          await out.writeFrom(piece);
+          done += piece.length;
+          received += piece.length;
+          final now = DateTime.now();
+          if (now.difference(lastSent).inMilliseconds > 200) {
+            lastSent = now;
+            onProgress(received, total);
+          }
+          if (done > to - from) break;
+        }
+      } finally {
+        await out.close();
+      }
+      if (done <= to - from) throw DownloadPoolException('Part ended early');
+      }, 3);
+    } catch (_) {
+      // This part starts over, so what it got doesn't count.
+      received -= done;
+      rethrow;
+    }
+  }
+
+  final pace = DownloadPace(connections);
+  final tries = <int, int>{};
+  final queue = Queue<int>.from([
+    for (var from = 0; from < total; from += partSize) from,
+  ]);
+  try {
+    await runPaced<int>(queue, pace, (from) async {
+      try {
+        await part(from);
+        pace.worked();
+      } catch (e) {
+        if (stop()) return;
+        pace.failed(e);
+        final tried = tries[from] = (tries[from] ?? 0) + 1;
+        final neverWorked = received == 0 && DownloadPace.isRefused(e);
+        if (tried > 2 || neverWorked) {
+          problem = e;
+          queue.clear();
+        } else {
+          queue.add(from);
+        }
+      }
+    }, cancelled: cancelled);
+    if (problem != null) throw problem!;
+    await partial.rename(target.path);
+    onProgress(total, total);
+    return total;
+  } catch (e) {
+    try {
+      if (await partial.exists()) await partial.delete();
+    } catch (_) {}
+    if (cancelled()) rethrow;
+    return null;
+  }
+}
+
 Future<void> _processFileDownload(
   FileDownloadParams params,
   SendPort replyPort,
@@ -504,6 +687,7 @@ Future<void> _processFileDownload(
   final queue = Queue<PageUrl>.from(params.pageUrls);
   final List<PageUrl> failedPages = [];
   const int maxPasses = 3;
+  final pace = DownloadPace(params.concurrentDownloads);
 
   try {
     for (int pass = 1; pass <= maxPasses; pass++) {
@@ -518,52 +702,38 @@ Future<void> _processFileDownload(
         failedPages.clear();
       }
 
-      final List<Future<void>> activeTasks = [];
-
-      while (queue.isNotEmpty || activeTasks.isNotEmpty) {
-        if (downloadTaskCancellation[params.taskId] == true) {
-          throw DownloadPoolException('Download cancelled');
-        }
-
-        while (queue.isNotEmpty &&
-            activeTasks.length < params.concurrentDownloads) {
-          if (downloadTaskCancellation[params.taskId] == true) break;
-          final pageUrl = queue.removeFirst();
-          final task = _downloadFile(
+      await runPaced<PageUrl>(queue, pace, (pageUrl) async {
+        try {
+          final bytes = await _downloadFile(
             pageUrl,
             client,
             params.itemType,
             replyPort,
             taskId: params.taskId,
-          ).then((bytes) {
-            if (params.itemType != ItemType.anime) {
-              completed++;
-              totalBytes += bytes;
-              replyPort.send(
-                DownloadProgress(
-                  completed,
-                  total,
-                  params.itemType,
-                  pageUrl: pageUrl,
-                  bytes: totalBytes,
-                ),
-              );
-            }
-          }).catchError((error) {
-            if (kDebugMode) {
-              print('[DownloadIsolate] Page ${pageUrl.fileName} deferred to retry queue (Pass $pass): $error');
-            }
-            failedPages.add(pageUrl);
-          });
-
-          activeTasks.add(task);
+            chunks: params.chunks,
+          );
+          pace.worked();
+          if (params.itemType != ItemType.anime) {
+            completed++;
+            totalBytes += bytes;
+            replyPort.send(
+              DownloadProgress(
+                completed,
+                total,
+                params.itemType,
+                pageUrl: pageUrl,
+                bytes: totalBytes,
+              ),
+            );
+          }
+        } catch (error) {
+          if (kDebugMode) {
+            print('[DownloadIsolate] Page ${pageUrl.fileName} deferred to retry queue (Pass $pass): $error');
+          }
+          pace.failed(error);
+          failedPages.add(pageUrl);
         }
-
-        if (activeTasks.isNotEmpty) {
-          await Future.wait(activeTasks.toList());
-          activeTasks.clear();
-        }
-      }
+      }, cancelled: () => downloadTaskCancellation[params.taskId] == true);
 
       if (failedPages.isEmpty) {
         break;
@@ -587,6 +757,7 @@ Future<int> _downloadFile(
   ItemType itemType,
   SendPort replyPort, {
   String? taskId,
+  int chunks = 1,
 }) async {
   try {
     if (taskId != null && downloadTaskCancellation[taskId] == true) {
@@ -630,6 +801,20 @@ Future<int> _downloadFile(
       await file.writeAsBytes(response.bodyBytes);
       return response.bodyBytes.length;
     } else {
+      if (chunks > 1) {
+        final inParts = await downloadInParts(
+          pageUrl,
+          client,
+          connections: chunks,
+          cancelled: () =>
+              taskId != null && downloadTaskCancellation[taskId] == true,
+          onProgress: (received, total) => replyPort.send(
+            DownloadProgress(received, total, itemType,
+                pageUrl: pageUrl, bytes: received),
+          ),
+        );
+        if (inParts != null) return inParts;
+      }
       int received = 0;
       await _withRetry((_) async {
         if (taskId != null && downloadTaskCancellation[taskId] == true) {
@@ -640,7 +825,7 @@ Future<int> _downloadFile(
         http.StreamedResponse response = await client.send(request);
         if (response.statusCode != 200) {
           throw DownloadPoolException(
-            'Failed to download file: ${pageUrl.fileName!}',
+            'HTTP ${response.statusCode} downloading ${pageUrl.fileName!}',
           );
         }
         int total = response.contentLength ?? 0;
@@ -696,6 +881,7 @@ Future<void> _processM3u8Download(
   final Queue<TsInfo> queue = Queue<TsInfo>.from(params.segments);
   final List<TsInfo> failedSegments = [];
   int maxPasses = 5;
+  final pace = DownloadPace(params.concurrentDownloads);
 
   try {
     for (int pass = 1; pass <= maxPasses; pass++) {
@@ -710,42 +896,29 @@ Future<void> _processM3u8Download(
         failedSegments.clear();
       }
 
-      final List<Future<void>> activeTasks = [];
-
-      while (queue.isNotEmpty || activeTasks.isNotEmpty) {
-        if (downloadTaskCancellation[params.taskId] == true) {
-          throw DownloadPoolException('M3U8 download cancelled');
+      await runPaced<TsInfo>(queue, pace, (segment) async {
+        try {
+          final bytes = await _downloadSegment(segment, params, client);
+          pace.worked();
+          completed++;
+          totalBytes += bytes;
+          replyPort.send(
+            DownloadProgress(
+              completed,
+              total,
+              params.itemType,
+              segment: segment,
+              bytes: totalBytes,
+            ),
+          );
+        } catch (error) {
+          if (kDebugMode) {
+            print('[DownloadIsolate] Segment ${segment.name} deferred to retry queue (Pass $pass): $error');
+          }
+          pace.failed(error);
+          failedSegments.add(segment);
         }
-        while (queue.isNotEmpty && activeTasks.length < params.concurrentDownloads) {
-          if (downloadTaskCancellation[params.taskId] == true) break;
-          final segment = queue.removeFirst();
-          final task = _downloadSegment(segment, params, client).then((bytes) {
-            completed++;
-            totalBytes += bytes;
-            replyPort.send(
-              DownloadProgress(
-                completed,
-                total,
-                params.itemType,
-                segment: segment,
-                bytes: totalBytes,
-              ),
-            );
-          }).catchError((error) {
-            if (kDebugMode) {
-              print('[DownloadIsolate] Segment ${segment.name} deferred to retry queue (Pass $pass): $error');
-            }
-            failedSegments.add(segment);
-          });
-
-          activeTasks.add(task);
-        }
-
-        if (activeTasks.isNotEmpty) {
-          await Future.wait(activeTasks.toList());
-          activeTasks.clear();
-        }
-      }
+      }, cancelled: () => downloadTaskCancellation[params.taskId] == true);
 
       if (failedSegments.isEmpty) {
         break;
@@ -792,13 +965,15 @@ Future<int> _downloadSegment(
       if (params.headers != null) {
         request.headers.addAll(params.headers!);
       }
-      final response = await client.send(request);
+      final response =
+          await client.send(request).timeout(const Duration(seconds: 30));
       if (response.statusCode != 200) {
         throw DownloadPoolException('HTTP ${response.statusCode} downloading ${ts.name}');
       }
       final sink = file.openWrite();
       try {
-        await for (var chunk in response.stream) {
+        await for (var chunk
+            in response.stream.timeout(const Duration(seconds: 30))) {
           if (downloadTaskCancellation[params.taskId] == true) {
             await sink.close();
             if (file.existsSync()) await file.delete();
@@ -834,6 +1009,11 @@ Future<int> _downloadSegment(
     if (kDebugMode) {
       print('[DownloadIsolate] Error downloading segment ${ts.name}: $e');
     }
+    // A half written piece would be taken for a finished one on the next try.
+    try {
+      final broken = File(path.join(params.tempDir, '${ts.name}.ts'));
+      if (broken.existsSync()) broken.deleteSync();
+    } catch (_) {}
     throw DownloadPoolException('Failed to process segment: ${ts.name}', e);
   }
 }

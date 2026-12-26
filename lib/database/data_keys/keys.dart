@@ -3,6 +3,7 @@ export 'package:anymex/database/kv_helper.dart';
 export 'watchium_keys.dart';
 
 enum General {
+  tryOtherExtensions,
   shouldAskForTrack,
   autoSwitchToComplete,
   promptToRateOnCompletion,
@@ -74,6 +75,8 @@ enum PlayerKeys {
   audioChannelLayout,
   ambientMode,
   autoOnlineSubtitles,
+  videoBuffer,
+  anime4kUpscale,
 }
 
 enum PlayerUiKeys {
@@ -283,6 +286,7 @@ enum DynamicKeys {
   librarySortOrder,
   libraryGridSize,
   mappedMediaTitle,
+  subtitleTiming,
   linkedInfoId,
   offlineVideoProgress,
   stickySource,

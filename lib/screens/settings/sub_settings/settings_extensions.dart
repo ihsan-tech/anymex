@@ -1,3 +1,4 @@
+import 'package:anymex/database/data_keys/keys.dart';
 import 'package:anymex/widgets/common/top_fade.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_section_builder.dart';
 import 'package:anymex/widgets/common/anymex_pills.dart';
@@ -409,6 +410,19 @@ class _SettingsExtensionsState extends State<SettingsExtensions> {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: hPad),
                 child: _buildTypeBar(),
+              ),
+              const SizedBox(height: 12),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: hPad),
+                child: AnymeXTile.toggle(
+                  icon: Icons.alt_route_rounded,
+                  title: 'Try other extensions automatically',
+                  subtitle:
+                      'When one fails, looks for the same title and episode in your other extensions, in your own order',
+                  value: General.tryOtherExtensions.get<bool>(true),
+                  onChanged: (val) => setState(
+                      () => General.tryOtherExtensions.set(val)),
+                ),
               ),
               const SizedBox(height: 12),
               Padding(

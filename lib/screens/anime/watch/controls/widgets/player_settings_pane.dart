@@ -1,3 +1,4 @@
+import 'package:anymex/utils/video_options.dart';
 import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/database/data_keys/keys.dart';
@@ -13,6 +14,24 @@ import 'package:anymex/widgets/non_widgets/reusable_checkmark.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
+
+/// How much of the video is kept ahead, for slow or uneven internet.
+void pickVideoBuffer(VoidCallback onDone) {
+  showSelectionDialog<String>(
+    title: 'Load ahead',
+    items: VideoBuffer.names.keys.toList(),
+    selectedItem: VideoBuffer.choice.obs,
+    getTitle: (key) => VideoBuffer.names[key]!,
+    onItemSelected: (key) {
+      VideoBuffer.choice = key;
+      if (Get.isRegistered<PlayerController>()) {
+        Get.find<PlayerController>().applyVideoBuffer();
+      }
+      onDone();
+    },
+    leadingIcon: Icons.downloading_rounded,
+  );
+}
 
 class PlayerSettingsPane extends StatefulWidget {
   final PlayerController controller;
@@ -162,6 +181,12 @@ class _PlayerSettingsPaneState extends State<PlayerSettingsPane> {
                   onChanged: settings.setAmbientMode,
                 ),
               )),
+          LookRow(
+            title: 'Load ahead',
+            value: VideoBuffer.names[VideoBuffer.choice],
+            chevron: true,
+            onTap: () => pickVideoBuffer(() => setState(() {})),
+          ),
           LookRow(
             title: 'Open in another player',
             onTap: () => _setExternal(!_useExternalPlayer),

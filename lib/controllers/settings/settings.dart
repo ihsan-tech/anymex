@@ -159,8 +159,8 @@ class Settings extends GetxController {
 
   RxString downloadPath = ''.obs;
   RxInt concurrentDownloads = 3.obs;
-  RxInt downloadChunks = 1.obs;
-  RxInt hlsParallelSegments = 3.obs;
+  RxInt downloadChunks = 4.obs;
+  RxInt hlsParallelSegments = 6.obs;
   RxBool enableJxlCompression = false.obs;
 
   RxBool isTV = false.obs;
@@ -251,8 +251,8 @@ class Settings extends GetxController {
 
     downloadPath.value = DownloadKeys.downloadPath.get<String>("");
     concurrentDownloads.value = DownloadKeys.concurrentDownloads.get<int>(3);
-    downloadChunks.value = DownloadKeys.downloadChunks.get<int>(1);
-    hlsParallelSegments.value = DownloadKeys.hlsParallelSegments.get<int>(3);
+    downloadChunks.value = DownloadKeys.downloadChunks.get<int>(4);
+    hlsParallelSegments.value = DownloadKeys.hlsParallelSegments.get<int>(6);
     enableJxlCompression.value =
         DownloadKeys.enableJxlCompression.get<bool>(false);
 

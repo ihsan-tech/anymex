@@ -1229,10 +1229,8 @@ class ThemeRenderer {
             !controller.isEpisodePaneOpened.value;
         break;
       case 'sync_subs':
-        if (!controller.isNativePlayer) {
-          controller.isSyncSubsPaneOpened.value =
-              !controller.isSyncSubsPaneOpened.value;
-        }
+        controller.isSyncSubsPaneOpened.value =
+            !controller.isSyncSubsPaneOpened.value;
         break;
       case 'airplay':
         if (Platform.isIOS && controller.isNativePlayer) {

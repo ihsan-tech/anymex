@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:anymex/constants/contants.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/screens/anime/watch/player/base_player.dart' as base;
+import 'package:anymex/utils/subtitle_file.dart';
 import 'package:better_native_video_player/better_native_video_player.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -40,6 +41,16 @@ class NativePlayer extends base.BasePlayer {
   List<NativeVideoPlayerQuality> _nativeQualities = const [];
   List<NativeVideoPlayerAudioTrack> _nativeAudioTracks = const [];
   List<NativeVideoPlayerSubtitleTrack> _nativeSubtitleTracks = const [];
+
+  /// The subtitle that didn't come with the video, as it was downloaded.
+  base.SubtitleTrack? _sideTrack;
+  String? _sideText;
+  String _sideLabel = 'External';
+  String _sideLanguage = 'und';
+  int _sideRequest = 0;
+  Duration _subtitleDelay = Duration.zero;
+  Timer? _delayTimer;
+  Map<String, String>? _headers;
 
   NativePlayer({
     base.PlayerConfiguration? configuration,
@@ -268,6 +279,7 @@ class NativePlayer extends base.BasePlayer {
     final subtitleTracks = <base.SubtitleTrack>[
       base.SubtitleTrack.no(),
       for (final s in _nativeSubtitleTracks)
+        if (s.source != SubtitleTrackSource.sidecar)
         base.SubtitleTrack(
           id: '${s.source.name}:${s.index}',
           title: s.displayName,
@@ -295,6 +307,7 @@ class NativePlayer extends base.BasePlayer {
       await initialize();
     }
     if (_isDisposed) return;
+    _headers = headers;
     _nativeQualities = const [];
     _nativeAudioTracks = const [];
     _nativeSubtitleTracks = const [];
@@ -311,7 +324,15 @@ class NativePlayer extends base.BasePlayer {
       force: true,
     );
     await _refreshTracks();
+    // Loading a video throws away the subtitle that was set before it.
+    final side = _sideTrack;
+    if (side != null && !_isDisposed) {
+      unawaited(setSubtitleTrack(side).catchError((_) {}));
+    }
   }
+
+  @override
+  void announceTracks() => _refreshTracks();
 
   String _resolveNativeUrl(String url) {
     final trimmed = url.trim();
@@ -411,52 +432,40 @@ class NativePlayer extends base.BasePlayer {
 
   @override
   Future<void> setSubtitleTrack(base.SubtitleTrack track) async {
+    final fromOutside =
+        (track.url?.isNotEmpty ?? false) || (track.data?.isNotEmpty ?? false);
+    _sideTrack = fromOutside ? track : null;
     if (_isDisposed || !_isInitialized) return;
     if (track.id == 'no') {
+      _sideRequest++;
+      _sideText = null;
       await _controller.setSubtitleTrack(NativeVideoPlayerSubtitleTrack.off());
       return;
     }
 
-    if (track.url != null && track.url!.isNotEmpty) {
-      await _controller.setSidecarSubtitles([
-        NativeVideoPlayerSidecarSubtitle.url(
-          track.url!,
-          language: track.language ?? 'und',
-          label: track.title ?? 'External',
-        ),
-      ]);
-      if (_isDisposed) return;
-      final available = await _controller.getAvailableSubtitleTracks();
-      if (_isDisposed) return;
-      final sidecar = available.firstWhereOrNull(
-        (t) => t.source == SubtitleTrackSource.sidecar,
-      );
-      if (sidecar != null) {
-        await _controller.setSubtitleTrack(sidecar);
+    final address = track.url ?? '';
+    var text = track.data ?? '';
+    if (address.isNotEmpty || text.isNotEmpty) {
+      final request = ++_sideRequest;
+      if (text.isEmpty) {
+        text = await SubtitleFile.load(address,
+                headers: {...?_headers, ...?track.headers}) ??
+            '';
+        if (_isDisposed || request != _sideRequest) return;
       }
+      if (text.isEmpty || SubtitleFile.toSrt(text) == null) {
+        _sideText = null;
+        throw const FormatException('Subtitle could not be loaded');
+      }
+      _sideText = text;
+      _sideLabel = track.title ?? 'External';
+      _sideLanguage = track.language ?? 'und';
+      await _showSideText();
       return;
     }
 
-    if (track.data != null && track.data!.isNotEmpty) {
-      await _controller.setSidecarSubtitles([
-        NativeVideoPlayerSidecarSubtitle.content(
-          track.data!,
-          language: track.language ?? 'und',
-          label: track.title ?? 'Custom',
-        ),
-      ]);
-      if (_isDisposed) return;
-      final available = await _controller.getAvailableSubtitleTracks();
-      if (_isDisposed) return;
-      final sidecar = available.firstWhereOrNull(
-        (t) => t.source == SubtitleTrackSource.sidecar,
-      );
-      if (sidecar != null) {
-        await _controller.setSubtitleTrack(sidecar);
-      }
-      return;
-    }
-
+    _sideRequest++;
+    _sideText = null;
     final parts = track.id.split(':');
     final sourceName = parts.length > 1 ? parts.first : null;
     final idx = int.tryParse(parts.length > 1 ? parts.last : track.id);
@@ -471,7 +480,35 @@ class NativePlayer extends base.BasePlayer {
   }
 
   @override
-  Future<void> setSubtitleDelay(Duration delay) async {}
+  Future<void> setSubtitleDelay(Duration delay) async {
+    if (_subtitleDelay == delay) return;
+    _subtitleDelay = delay;
+    _delayTimer?.cancel();
+    _delayTimer = Timer(const Duration(milliseconds: 350), () {
+      if (!_isDisposed && _sideText != null) _showSideText();
+    });
+  }
+
+  /// Hands the lines to the player with their times already moved.
+  Future<void> _showSideText() async {
+    final request = _sideRequest;
+    final srt = SubtitleFile.toSrt(_sideText ?? '', delay: _subtitleDelay);
+    if (srt == null) return;
+    await _controller.setSidecarSubtitles([
+      NativeVideoPlayerSidecarSubtitle.content(
+        srt,
+        language: _sideLanguage,
+        label: _sideLabel,
+      ),
+    ]);
+    if (_isDisposed || request != _sideRequest) return;
+    final available = await _controller.getAvailableSubtitleTracks();
+    if (_isDisposed || request != _sideRequest) return;
+    final sidecar = available.firstWhereOrNull(
+      (t) => t.source == SubtitleTrackSource.sidecar,
+    );
+    if (sidecar != null) await _controller.setSubtitleTrack(sidecar);
+  }
 
   @override
   Future<void> setAudioDelay(Duration delay) async {}
@@ -600,6 +637,7 @@ class NativePlayer extends base.BasePlayer {
     await _tracksController.close();
     await _rateController.close();
     await _errorController.close();
+    _delayTimer?.cancel();
     await _subtitleController.close();
     await _heightController.close();
     await _completedController.close();
