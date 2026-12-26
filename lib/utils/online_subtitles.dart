@@ -64,6 +64,12 @@ class OnlineSubtitle {
   final bool packed;
   final String provider;
 
+  /// Every name the file goes by, to tell halves of a film apart.
+  final String release;
+
+  /// Made for a video running at another speed, so it drifts away.
+  final bool otherSpeed;
+
   const OnlineSubtitle({
     required this.id,
     required this.name,
@@ -76,6 +82,8 @@ class OnlineSubtitle {
     required this.episodeMatch,
     this.packed = true,
     this.provider = 'OpenSubtitles',
+    this.release = '',
+    this.otherSpeed = false,
   });
 }
 
@@ -93,7 +101,8 @@ int? seasonGuess(String title) {
 String _norm(String s) =>
     s.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), ' ').trim();
 
-Future<String?> imdbIdFor(String title, {int? year, bool movie = false}) async {
+Future<String?> imdbIdFor(String title,
+    {int? year, bool movie = false, SubtitleSites? sites}) async {
   final key = '${movie ? 'm' : 's'}:${_norm(title)}:${year ?? ''}';
   if (_imdbCache.containsKey(key)) return _imdbCache[key];
   String? found;
@@ -103,7 +112,7 @@ Future<String?> imdbIdFor(String title, {int? year, bool movie = false}) async {
       Uri.parse(
         'https://v3-cinemeta.strem.io/catalog/$kind/top/search=${Uri.encodeComponent(title)}.json',
       ),
-    );
+    ).timeout(_siteLimit);
     if (response.statusCode == 200) {
       final json = jsonDecode(response.body);
       final metas = json is Map ? json['metas'] : null;
@@ -127,6 +136,8 @@ Future<String?> imdbIdFor(String title, {int? year, bool movie = false}) async {
     }
   } catch (e) {
     debugPrint('IMDb lookup failed for $title: $e');
+    sites?.silent++;
+    return null;
   }
   _imdbCache[key] = found;
   return found;
@@ -167,28 +178,109 @@ Future<String?> openSubtitlesHash(String path) async {
 bool _mentionsEpisode(String name, int episode) =>
     RegExp('(?<![0-9])0*$episode(?![0-9])').hasMatch(name);
 
+const _siteLimit = Duration(seconds: 10);
+const _downloadLimit = Duration(seconds: 15);
+
+/// Which sites could not be reached during a search.
+class SubtitleSites {
+  int answered = 0;
+  int silent = 0;
+
+  bool get allSilent => answered == 0 && silent > 0;
+}
+
 Future<List<dynamic>> _fetchOpenSubtitles(String path) async {
   final response = await NetworkManager.instance.compatibleClient.get(
     Uri.parse('$_openSubtitlesBase/$path'),
     headers: {'User-Agent': _openSubtitlesUa},
-  );
+  ).timeout(_siteLimit);
   if (response.statusCode == 200) {
     final decoded = jsonDecode(response.body);
     if (decoded is List) return decoded;
   }
-  return const [];
+  throw HttpException('HTTP ${response.statusCode}');
 }
 
-Future<List<OnlineSubtitle>> searchOnlineSubtitles({
-  required String query,
+/// The quick list. Knows films and episodes by their IMDb number.
+Future<List<OnlineSubtitle>> searchStremio({
+  required String title,
   required String language,
   int? episode,
-  String? filePath,
-  String? imdbTitle,
   int? year,
   int? season,
   bool movie = false,
   bool onlyThisSeason = false,
+  String? imdb,
+  SubtitleSites? sites,
+}) async {
+  final id = imdb ??
+      await imdbIdFor(title, year: year, movie: movie, sites: sites);
+  if (id == null) return const [];
+  final seasons = movie
+      ? const <int>[0]
+      : onlyThisSeason
+          ? [season ?? 1]
+          : [if (season != null && season > 1) season, 1];
+  for (final s in seasons) {
+    final path = movie ? 'movie/$id.json' : 'series/$id:$s:${episode ?? 1}.json';
+    try {
+      final response = await NetworkManager.instance.compatibleClient
+          .get(Uri.parse('https://opensubtitles-v3.strem.io/subtitles/$path'))
+          .timeout(_siteLimit);
+      if (response.statusCode != 200) {
+        throw HttpException('HTTP ${response.statusCode}');
+      }
+      sites?.answered++;
+      final decoded = jsonDecode(response.body);
+      final rows = decoded is Map ? decoded['subtitles'] : null;
+      final list = readStremio(rows is List ? rows : const [], language);
+      if (list.isNotEmpty) return list;
+    } catch (e) {
+      sites?.silent++;
+      debugPrint('Stremio subtitles: $e');
+    }
+  }
+  return const [];
+}
+
+List<OnlineSubtitle> readStremio(List rows, String language) {
+  final list = <OnlineSubtitle>[];
+  for (final row in rows) {
+    if (row is! Map || '${row['lang']}' != language) continue;
+    final name =
+        '${row['subtitleFileName'] ?? row['movieReleaseName'] ?? row['id']}';
+    final ending = p.extension(name).replaceFirst('.', '').toLowerCase();
+    final speed = row['fpsMilli'];
+    list.add(OnlineSubtitle(
+      id: 'stremio-${row['id']}',
+      name: name,
+      language: '${row['lang']}',
+      format: const ['srt', 'vtt', 'ass', 'ssa'].contains(ending)
+          ? ending
+          : 'srt',
+      link: '${row['url']}',
+      downloads: 0,
+      hearingImpaired: false,
+      hashMatch: false,
+      episodeMatch: true,
+      packed: false,
+      provider: 'Stremio',
+      release: '$name ${row['movieReleaseName'] ?? ''}',
+      // Anime runs at 23.976 pictures a second.
+      otherSpeed: speed is num && speed > 0 && (speed - 23976).abs() > 60,
+    ));
+  }
+  return list;
+}
+
+Future<List<OnlineSubtitle>> searchOpenSubtitles({
+  required String query,
+  required String language,
+  int? episode,
+  String? filePath,
+  int? season,
+  bool onlyThisSeason = false,
+  SubtitleSites? sites,
 }) async {
   final lang = 'sublanguageid-$language';
   final q = 'query-${Uri.encodeComponent(query.trim().toLowerCase())}';
@@ -204,6 +296,7 @@ Future<List<OnlineSubtitle>> searchOnlineSubtitles({
       final episodeMatch = episode != null &&
           (row['SeriesEpisode']?.toString() == '$episode' ||
               _mentionsEpisode(name, episode));
+      final speed = double.tryParse('${row['MovieFPS']}') ?? 0;
       found.putIfAbsent(
         id,
         () => OnlineSubtitle(
@@ -216,15 +309,24 @@ Future<List<OnlineSubtitle>> searchOnlineSubtitles({
           hearingImpaired: '${row['SubHearingImpaired']}' == '1',
           hashMatch: hash,
           episodeMatch: episodeMatch,
+          release: '$name ${row['MovieReleaseName'] ?? ''}'
+              '${(int.tryParse('${row['SubSumCD']}') ?? 1) > 1 ? ' cd1' : ''}',
+          otherSpeed: speed > 1 && (speed - 23.976).abs() > 0.06,
         ),
       );
     }
   }
 
   Future<void> attempt(String path, {bool hash = false}) async {
+    // A site that is blocked stays blocked, so asking again only costs time.
+    if (sites != null && sites.silent > 1) return;
     try {
       collect(await _fetchOpenSubtitles(path), hash: hash);
-    } catch (_) {}
+      sites?.answered++;
+    } catch (e) {
+      sites?.silent++;
+      debugPrint('OpenSubtitles: $e');
+    }
   }
 
   if (filePath != null && File(filePath).existsSync()) {
@@ -234,65 +336,48 @@ Future<List<OnlineSubtitle>> searchOnlineSubtitles({
       await attempt('moviebytesize-$size/moviehash-$hash/$lang', hash: true);
     }
   }
+  final listed = onlyThisSeason ? (season ?? 1) : 1;
+  await Future.wait([
+    if (episode != null) attempt('episode-$episode/$q/season-$listed/$lang'),
+    attempt('$q/$lang'),
+  ]);
+  return found.values.toList();
+}
 
-  final imdb = await imdbIdFor(imdbTitle ?? query, year: year, movie: movie);
-  if (imdb != null) {
-    final seasons = movie
-        ? const <int>[0]
-        : onlyThisSeason
-            ? [season ?? 1]
-            : [if (season != null && season > 1) season, 1];
-    for (final s in seasons) {
-      final path = movie
-          ? 'movie/$imdb.json'
-          : 'series/$imdb:$s:${episode ?? 1}.json';
-      try {
-        final response = await NetworkManager.instance.compatibleClient.get(
-          Uri.parse('https://opensubtitles-v3.strem.io/subtitles/$path'),
-        );
-        if (response.statusCode == 200) {
-          final decoded = jsonDecode(response.body);
-          final rows = decoded is Map ? decoded['subtitles'] : null;
-          if (rows is List) {
-            for (final row in rows) {
-              if (row is! Map || '${row['lang']}' != language) continue;
-              final name =
-                  '${row['subtitleFileName'] ?? row['movieReleaseName'] ?? row['id']}';
-              final id = 'stremio-${row['id']}';
-              found.putIfAbsent(
-                id,
-                () => OnlineSubtitle(
-                  id: id,
-                  name: name,
-                  language: '${row['lang']}',
-                  format: p.extension(name).replaceFirst('.', '').isEmpty
-                      ? 'srt'
-                      : p.extension(name).replaceFirst('.', '').toLowerCase(),
-                  link: '${row['url']}',
-                  downloads: 0,
-                  hearingImpaired: false,
-                  hashMatch: false,
-                  episodeMatch: true,
-                  packed: false,
-                  provider: 'Stremio',
-                ),
-              );
-            }
-          }
-        }
-        if (found.values.any((s) => s.provider == 'Stremio')) break;
-      } catch (_) {}
-    }
-  }
-
-  if (episode != null) {
-    final listed = onlyThisSeason ? (season ?? 1) : 1;
-    await attempt('episode-$episode/$q/season-$listed/$lang');
-  }
-  await attempt('$q/$lang');
-
-  final list = found.values.toList()
-    ..sort((a, b) {
+/// Asks all sites at the same time, for the search by hand.
+Future<List<OnlineSubtitle>> searchOnlineSubtitles({
+  required String query,
+  required String language,
+  int? episode,
+  String? filePath,
+  String? imdbTitle,
+  String? imdb,
+  int? year,
+  int? season,
+  bool movie = false,
+  bool onlyThisSeason = false,
+}) async {
+  final parts = await Future.wait([
+    searchStremio(
+      title: imdbTitle ?? query,
+      language: language,
+      episode: episode,
+      year: year,
+      season: season,
+      movie: movie,
+      onlyThisSeason: onlyThisSeason,
+      imdb: imdb,
+    ),
+    searchOpenSubtitles(
+      query: query,
+      language: language,
+      episode: movie ? null : episode,
+      filePath: filePath,
+      season: season,
+      onlyThisSeason: onlyThisSeason,
+    ),
+  ]);
+  final list = [...parts[0], ...parts[1]]..sort((a, b) {
       int score(OnlineSubtitle s) =>
           (s.hashMatch ? 4 : 0) + (s.episodeMatch ? 2 : 0);
       final byScore = score(b).compareTo(score(a));
@@ -316,13 +401,20 @@ Future<String> downloadOnlineSubtitle(OnlineSubtitle subtitle) async {
   final packed = File('${target.path}.gz');
   if (!subtitle.packed) {
     final response = await NetworkManager.instance.compatibleClient
-        .get(Uri.parse(subtitle.link));
+        .get(Uri.parse(subtitle.link))
+        .timeout(_downloadLimit);
+    if (response.statusCode != 200) {
+      throw HttpException('HTTP ${response.statusCode}');
+    }
     await target.writeAsBytes(response.bodyBytes, flush: true);
   } else {
     final response = await NetworkManager.instance.compatibleClient.get(
       Uri.parse(subtitle.link),
       headers: {'User-Agent': _openSubtitlesUa},
-    );
+    ).timeout(_downloadLimit);
+    if (response.statusCode != 200) {
+      throw HttpException('HTTP ${response.statusCode}');
+    }
     await packed.writeAsBytes(response.bodyBytes, flush: true);
     try {
       final bytes = gzip.decode(await packed.readAsBytes());

@@ -2669,8 +2669,16 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
     if (episode.source == 'local') return;
     final preferred = playerSettings.preferredSubtitleLanguage;
     final label = (selectedVideo.value?.quality ?? '').toLowerCase();
-    if (preferred == 'none' && (selectedVideo.value?.isDub ?? false)) return;
-    if (RegExp(r'hard[\s_-]?sub').hasMatch(label)) return;
+    // Only when the name of the server says so. "English" alone doesn't mean
+    // that it is spoken in English.
+    if (preferred == 'none' && RegExp(r'\bdub(bed)?\b').hasMatch(label)) {
+      Logger.i('No subtitle search for a dub: $label');
+      return;
+    }
+    if (RegExp(r'hard[\s_-]?sub').hasMatch(label)) {
+      Logger.i('Subtitles are part of the picture: $label');
+      return;
+    }
 
     final request = ++_subtitleSearch;
     bool stillWanted() =>
@@ -2683,6 +2691,7 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
       fallbackTitle: itemName,
       episode: episode.number,
       languageCode: preferred == 'none' ? 'en' : preferred,
+      length: () => _basePlayer.state.duration,
     );
     // The player lists the subtitles inside the video once it is playing.
     var last = Duration.zero;
@@ -2691,6 +2700,8 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
       final now = _basePlayer.state.position;
       final moving = !isBuffering.value && now > last && last > Duration.zero;
       if (i > 3 && (moving || _insideSubs.isNotEmpty)) break;
+      // Opened but paused.
+      if (i > 12 && !isBuffering.value && now > Duration.zero) break;
       last = now;
     }
     if (!stillWanted()) return;
@@ -2711,8 +2722,22 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
       return;
     }
 
-    final online = await found;
-    if (online == null || !stillWanted()) return;
+    final answer = await Future.any<SubtitleAnswer?>([
+      found,
+      Future.delayed(const Duration(milliseconds: 400), () => null),
+    ]);
+    if (!stillWanted()) return;
+    if (answer == null) AnymeXToast.show(message: 'Looking for subtitles…');
+    final result = answer ?? await found;
+    if (!stillWanted()) return;
+    final online = result.subtitle;
+    if (online == null) {
+      AnymeXToast.show(
+        message: result.problem ?? 'No subtitle found',
+        duration: const Duration(seconds: 4),
+      );
+      return;
+    }
     final track = model.Track(file: online.path, label: online.label);
     // Drops the ones found for earlier episodes.
     localSubtitles.removeWhere((t) => t.label?.endsWith('(online)') ?? false);

@@ -299,7 +299,6 @@ class AnymeXPlayerControlTheme extends PlayerControlTheme {
                             _PillControl(
                               icon: CupertinoIcons.layers_alt,
                               label: context.l10n.episodes,
-                              filled: true,
                               onTap: () => _togglePane(
                                   controller, controller.isEpisodePaneOpened),
                             ),
@@ -308,7 +307,6 @@ class AnymeXPlayerControlTheme extends PlayerControlTheme {
                               _RoundControl(
                                 icon: Icons.skip_previous_rounded,
                                 label: context.l10n.previousEpisode,
-                                filled: true,
                                 onTap: () => controller.navigator(false),
                               ),
                             ],
@@ -317,7 +315,6 @@ class AnymeXPlayerControlTheme extends PlayerControlTheme {
                               _RoundControl(
                                 icon: Icons.skip_next_rounded,
                                 label: context.l10n.nextEpisode,
-                                filled: true,
                                 onTap: () => controller.navigator(true),
                               ),
                             ],
@@ -481,13 +478,11 @@ class _RoundControl extends StatelessWidget {
   final IconData icon;
   final String label;
   final VoidCallback onTap;
-  final bool filled;
 
   const _RoundControl({
     required this.icon,
     required this.label,
     required this.onTap,
-    this.filled = false,
   });
 
   @override
@@ -499,7 +494,6 @@ class _RoundControl extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: _Glass(
-          filled: filled,
           child: SizedBox(
             width: 44,
             height: 44,
@@ -515,13 +509,11 @@ class _PillControl extends StatelessWidget {
   final IconData icon;
   final String label;
   final VoidCallback onTap;
-  final bool filled;
 
   const _PillControl({
     required this.icon,
     required this.label,
     required this.onTap,
-    this.filled = false,
   });
 
   @override
@@ -534,7 +526,6 @@ class _PillControl extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: _Glass(
-          filled: filled,
           child: SizedBox(
             height: 44,
             child: Padding(
@@ -561,10 +552,9 @@ class _PillControl extends StatelessWidget {
 }
 
 class _Glass extends StatelessWidget {
-  final bool filled;
   final Widget child;
 
-  const _Glass({required this.filled, required this.child});
+  const _Glass({required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -574,12 +564,10 @@ class _Glass extends StatelessWidget {
         filter: ui.ImageFilter.blur(sigmaX: 14, sigmaY: 14),
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: filled
-                ? Colors.white.withValues(alpha: 0.2)
-                : Colors.black.withValues(alpha: 0.28),
+            color: Colors.black.withValues(alpha: 0.32),
             borderRadius: BorderRadius.circular(22),
             border: Border.all(
-              color: Colors.white.withValues(alpha: filled ? 0.06 : 0.24),
+              color: Colors.white.withValues(alpha: 0.24),
             ),
           ),
           child: child,

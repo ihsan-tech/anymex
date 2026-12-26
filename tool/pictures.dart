@@ -48,6 +48,9 @@ import 'package:anymex/screens/settings/sub_settings/player/settings_player_subt
 import 'package:anymex/screens/settings/sub_settings/settings_extensions.dart';
 import 'package:anymex/screens/settings/sub_settings/player/settings_player_engine.dart';
 import 'package:anymex/screens/settings/sub_settings/player/settings_player_shaders.dart';
+import 'package:anymex/services/banner_art.dart';
+import 'package:anymex/utils/media_downloader.dart';
+import 'package:anymex/widgets/common/carousel/themes/big_carousel_cinematic.dart';
 import 'package:anymex/utils/auto_subtitle.dart';
 import 'package:anymex/utils/subtitle_file.dart';
 import 'package:anymex/screens/settings/sub_settings/settings_player.dart';
@@ -353,31 +356,109 @@ Widget _homeRows() => _own(ListView(
       ],
     ));
 
-/// What changed last: panels, info for extension titles, See all.
-/// What the last build changed: the repositories page, the subtitle settings
-/// and the automatic subtitle search (its results go to the log).
+/// What the last build changed: sharp banners, the automatic subtitles, the
+/// player buttons and downloads a site refuses. The numbers go to the log.
 Future<void> _latest() async {
-  await _page('06_repos', () => const SettingsExtensions(), more: 1);
-  await _page('06_subtitle_settings', () => const SettingsPlayerSubtitles(),
-      more: 1);
-  await _page('06_shaders', () => const SettingsPlayerShaders(), more: 1);
-  await _page('06_engine', () => const SettingsPlayerEngine(), more: 1);
-  final clock = Stopwatch()..start();
-  final found = await AutoSubtitle.find(
-    media: _media('test-subtitle', 'JUJUTSU KAISEN Season 2', ItemType.anime),
-    episode: '5',
-    languageCode: 'en',
-  );
-  if (found == null) {
-    _say('SUBTITLE nothing');
-  } else {
-    final text = await SubtitleFile.load(found.path);
-    final moved = SubtitleFile.toSrt(text ?? '',
-        delay: const Duration(milliseconds: 1500));
-    _say('SUBTITLE ${found.path.split('/').last}: '
-        '${SubtitleFile.parse(text ?? '').length} lines, moved: '
-        '${moved?.split('\n').take(3).join(' / ')} '
-        '(${clock.elapsedMilliseconds} ms)');
+  Media anime(String id, String title, String format, int year, int minutes) =>
+      _media(id, title, ItemType.anime)
+        ..format = format
+        ..seasonYear = year
+        ..duration = '${minutes}m';
+  final film = anime('32',
+      'Neon Genesis Evangelion: The End of Evangelion', 'Movie', 1997, 87);
+
+  const small = 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/'
+      'medium/bx165790-OwIZI9ArGR4Q.jpg';
+  final banners = {
+    'wedding': anime('165790', '365 Days to the Wedding', 'TV', 2024, 24)
+      ..poster = small,
+    'eva': film..poster = small,
+    'frieren': anime(
+        '154587', "Frieren: Beyond Journey's End", 'TV', 2023, 24)
+      ..poster = small,
+    'rezero': anime('163134',
+        'Re:ZERO -Starting Life in Another World- Season 3', 'TV', 2024, 25)
+      ..poster = small,
+  };
+  Widget banner(Media m) => _own(ListView(padding: EdgeInsets.zero, children: [
+        BigCarouselCinematic(data: [m], tagPrefix: 'test', fullBleed: true),
+      ]));
+  for (final e in banners.entries) {
+    final clock = Stopwatch()..start();
+    final art = await BannerArt.of(e.value);
+    _say('BANNER ${e.key} (${clock.elapsedMilliseconds} ms) '
+        '${art.tall} ${art.wide}');
+    await _page('07_banner_${e.key}', () => banner(e.value), wait: 6000);
+  }
+  await windowManager.setSize(const Size(852, 393));
+  await _page('07_banner_turned', () => banner(banners['wedding']!),
+      wait: 7000);
+  await windowManager.setSize(const Size(393, 852));
+  await _wait(1500);
+
+  final searches = <(Media, String)>[
+    (film, '1'),
+    (_media('113415', 'JUJUTSU KAISEN Season 2', ItemType.anime), '5'),
+    (anime('154587', "Frieren: Beyond Journey's End", 'TV', 2023, 24), '3'),
+    (anime('21', 'ONE PIECE', 'TV', 1999, 24), '1100'),
+    (anime('101922', 'Demon Slayer: Kimetsu no Yaiba', 'TV', 2019, 24), '1'),
+    (anime('21519', 'Your Name.', 'Movie', 2016, 106), '1'),
+    (anime('199', 'Spirited Away', 'Movie', 2001, 125), '1'),
+    (anime('112151',
+        'Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train', 'Movie',
+        2020, 117), '1'),
+    (anime('999999', 'No Such Anime At All Xyz', 'TV', 2020, 24), '1'),
+  ];
+  for (final (media, episode) in searches) {
+    final clock = Stopwatch()..start();
+    final answer = await AutoSubtitle.find(
+        media: media, episode: episode, languageCode: 'en');
+    final found = answer.subtitle;
+    final cues = found == null
+        ? const <SubtitleCue>[]
+        : SubtitleFile.parse(await SubtitleFile.load(found.path) ?? '');
+    _say('SUBTITLE ${media.title} $episode (${clock.elapsedMilliseconds} ms): '
+        '${found?.path.split('/').last ?? answer.problem} '
+        '${cues.length} lines, last at '
+        '${cues.isEmpty ? '-' : Duration(milliseconds: cues.last.end)}');
+  }
+
+  await _refusedDownload();
+}
+
+/// A site that hands out the list of pieces but none of the pieces.
+Future<void> _refusedDownload() async {
+  for (final code in [403, 429]) {
+    var asked = 0;
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    server.listen((request) async {
+      if (request.uri.path.endsWith('.m3u8')) {
+        request.response.write('#EXTM3U\n#EXT-X-TARGETDURATION:6\n'
+            '${[for (var i = 0; i < 900; i++) '#EXTINF:6,\ns$i.ts'].join('\n')}'
+            '\n#EXT-X-ENDLIST\n');
+      } else {
+        asked++;
+        request.response.statusCode = code;
+      }
+      await request.response.close();
+    });
+    final clock = Stopwatch()..start();
+    try {
+      await MediaDownloader(
+        taskId: 'refused$code',
+        itemType: ItemType.anime,
+        m3u8Url: 'http://127.0.0.1:${server.port}/list.m3u8',
+        videoFileName: 'x.ts',
+        subDownloadDir: Directory.systemTemp.createTempSync('dl').path,
+        concurrentDownloads: 6,
+        episodeNumber: '1',
+      ).download((_) {}).timeout(const Duration(seconds: 90));
+      _say('REFUSED $code finished?!');
+    } catch (e) {
+      _say('REFUSED $code after ${clock.elapsedMilliseconds} ms, '
+          '$asked requests: $e');
+    }
+    await server.close(force: true);
   }
 }
 
@@ -557,6 +638,7 @@ Future<void> _walk() async {
   await _changed();
   await _feeds();
   await _turned();
+  if (_quick) await _players();
   if (_quick) return;
 
   final frieren = _media('154587', "Frieren: Beyond Journey's End", ItemType.anime);

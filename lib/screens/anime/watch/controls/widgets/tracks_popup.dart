@@ -1,3 +1,5 @@
+import 'package:anymex/services/anime_ids.dart';
+import 'package:anymex/utils/auto_subtitle.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/player_settings_pane.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/delay_row.dart';
 import 'package:anymex/screens/anime/watch/controls/widgets/audio_popup.dart';
@@ -112,7 +114,7 @@ class _TracksPopupContentState extends State<_TracksPopupContent> {
         widget.controller.itemName ?? widget.controller.anilistData.title;
     final ep = widget.controller.currentEpisode.value.number;
     _onlineSearchController = TextEditingController(
-      text: '$animeName $ep'.trim(),
+      text: _isMovie ? animeName : '$animeName $ep'.trim(),
     );
   }
 
@@ -122,18 +124,30 @@ class _TracksPopupContentState extends State<_TracksPopupContent> {
     super.dispose();
   }
 
+  bool get _isMovie => widget.controller.anilistData.format
+      .toUpperCase()
+      .contains('MOVIE');
+
   Future<void> _performOnlineSearch() async {
     final term = _onlineSearchController.text.trim();
     if (term.isEmpty) return;
     _isSearchingOnline.value = true;
     try {
+      final media = widget.controller.anilistData;
+      final name = widget.controller.itemName ?? media.title;
       final epNum = int.tryParse(widget.controller.currentEpisode.value.number);
+      // Another name was typed, so the search is for something else.
+      final own = term.toLowerCase().startsWith(name.toLowerCase());
+      final title = own ? name : term.replaceFirst(RegExp(r'\s+\d+$'), '');
       final list = await searchOnlineSubtitles(
         query: term,
         language: _selectedLanguageCode.value,
-        episode: epNum,
-        imdbTitle:
-            widget.controller.itemName ?? widget.controller.anilistData.title,
+        episode: _isMovie ? null : epNum,
+        imdbTitle: AutoSubtitle.baseTitle(title),
+        imdb: own && _isMovie ? (await AnimeIds.of(media))?.imdb : null,
+        year: own && _isMovie ? media.seasonYear : null,
+        season: AutoSubtitle.seasonOf(title),
+        movie: _isMovie,
       );
       _onlineResults.value = list;
     } catch (e) {

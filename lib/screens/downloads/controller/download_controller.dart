@@ -1,3 +1,4 @@
+import 'package:anymex/widgets/anymex_widgets/anymex_toast.dart';
 import 'package:anymex/utils/logger.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
@@ -1200,6 +1201,12 @@ class DownloadController extends GetxController {
       task.status = DownloadStatus.failed;
       task.errorMessage = e.toString();
       _activeFileTasks.remove(task.taskId);
+      if (e.toString().contains(dl.downloadRefused)) {
+        AnymeXToast.show(
+          message: dl.downloadRefused,
+          duration: const Duration(seconds: 4),
+        );
+      }
       _activeTaskCount--;
       _processScrapeQueue();
     } finally {
