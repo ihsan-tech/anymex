@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'package:anymex/widgets/anymex_widgets/anymex_toast.dart';
 import 'package:anymex/widgets/common/look_section.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:convert';
@@ -571,6 +573,7 @@ class AnilistData extends GetxController implements BaseService, OnlineService {
               parseMediaList(animeCached['popularAnimes']['media']);
         }
         if (animeCached['trendingAnimes']?['media'] != null) {
+          _showsBackup = false;
           trendingAnimes.value =
               parseMediaList(animeCached['trendingAnimes']['media']);
         }
@@ -621,8 +624,40 @@ class AnilistData extends GetxController implements BaseService, OnlineService {
     } catch (_) {}
   }
 
+  /// Home shows the list built into the app, because AniList hasn't answered
+  /// yet and there is nothing from an earlier visit.
+  bool _showsBackup = false;
+  Timer? _homeRetry;
+  int _homeTries = 0;
+
+  @override
+  void onClose() {
+    _homeRetry?.cancel();
+    super.onClose();
+  }
+
+  /// Tries again by itself a few times, further and further apart.
+  void _tryHomeAgain() {
+    const waits = [5, 15, 40, 90, 180];
+    if (_homeTries >= waits.length) return;
+    if (_showsBackup && _homeTries == 0) {
+      AnymeXToast.show(
+        message: "AniList didn't answer, so this is an older list. "
+            'Trying again…',
+        duration: const Duration(seconds: 4),
+      );
+    }
+    _homeRetry?.cancel();
+    _homeRetry = Timer(Duration(seconds: waits[_homeTries++]), () {
+      if (isClosed) return;
+      if (serviceHandler.serviceType.value != ServicesType.anilist) return;
+      fetchHomePage();
+    });
+  }
+
   void _initFallback() {
     if (trendingAnimes.isEmpty) {
+      _showsBackup = true;
       upcomingAnimes.value = fb.upcomingAnimes.removeDupes();
       popularAnimes.value = fb.popularAnimes.removeDupes();
       trendingAnimes.value = fb.trendingAnimes.removeDupes();
@@ -784,12 +819,13 @@ class AnilistData extends GetxController implements BaseService, OnlineService {
       body: json.encode({
         'query': query,
       }),
-    );
+    ).timeout(const Duration(seconds: 20));
 
     if (response.statusCode == 200) {
       final Map<String, dynamic> responseJson =
           await compute(_parseJson, response.body);
       final responseData = responseJson['data'];
+      _showsBackup = false;
       ColdCache.write('anilist_anime_home', responseData);
       AnilistCache.instance.put(
         'anilist_anime_home',
@@ -1601,11 +1637,29 @@ averageScore
 
   @override
   Future<void> fetchHomePage() async {
+    var failed = false;
+    Future<void> attempt(Future<void> Function() load) async {
+      try {
+        await load();
+      } catch (e) {
+        failed = true;
+        Logger.i('Home did not load from AniList: $e');
+      }
+    }
+
     await Future.wait([
-      fetchAnilistHomepage(),
-      fetchAnilistMangaPage(),
-      communityService.fetchAll(),
+      attempt(fetchAnilistHomepage),
+      attempt(fetchAnilistMangaPage),
+      communityService
+          .fetchAll()
+          .catchError((Object e) => Logger.i('Community lists: $e')),
     ]);
+    if (failed) {
+      _tryHomeAgain();
+    } else {
+      _homeTries = 0;
+      _homeRetry?.cancel();
+    }
   }
 
   static Map<String, dynamic>? _cachedAnimeFilterData;

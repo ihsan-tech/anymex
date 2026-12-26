@@ -499,6 +499,8 @@ void _workerEntryPoint(_WorkerInit init) async {
   }
 }
 
+const downloadRefused = 'This server refuses downloads. Try another server';
+
 /// How many requests may run at once. Goes down when a site starts to refuse
 /// them and slowly back up while everything works.
 class DownloadPace {
@@ -511,6 +513,7 @@ class DownloadPace {
         limit = most < 1 ? 1 : most;
 
   void worked() {
+    _ever = true;
     if (limit < most && ++_fine >= 15) {
       limit++;
       _fine = 0;
@@ -519,8 +522,19 @@ class DownloadPace {
 
   void failed(Object? error) {
     _fine = 0;
+    if (isRefused(error)) _refused++;
+    if (error.toString().contains('HTTP 403')) _forbidden++;
     if (isRefused(error)) limit = limit <= 2 ? 1 : limit ~/ 2;
   }
+
+  int _refused = 0;
+  int _forbidden = 0;
+
+  /// Nothing came through and the site keeps saying no, so going on is no use.
+  /// "Too many requests" may still pass once it goes slower, so that gets more
+  /// time.
+  bool get hopeless => !_ever && (_forbidden >= 10 || _refused >= 18);
+  bool _ever = false;
 
   static bool isRefused(Object? error) {
     final text = error.toString();
@@ -732,12 +746,14 @@ Future<void> _processFileDownload(
           }
           pace.failed(error);
           failedPages.add(pageUrl);
+          if (pace.hopeless) queue.clear();
         }
       }, cancelled: () => downloadTaskCancellation[params.taskId] == true);
 
       if (failedPages.isEmpty) {
         break;
       }
+      if (pace.hopeless) throw DownloadPoolException(downloadRefused);
     }
 
     if (failedPages.isNotEmpty) {
@@ -917,12 +933,14 @@ Future<void> _processM3u8Download(
           }
           pace.failed(error);
           failedSegments.add(segment);
+          if (pace.hopeless) queue.clear();
         }
       }, cancelled: () => downloadTaskCancellation[params.taskId] == true);
 
       if (failedSegments.isEmpty) {
         break;
       }
+      if (pace.hopeless) throw DownloadPoolException(downloadRefused);
     }
 
     if (failedSegments.isNotEmpty) {

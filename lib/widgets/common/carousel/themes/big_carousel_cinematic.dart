@@ -1,3 +1,4 @@
+import 'package:anymex/widgets/common/carousel/themes/banner_picture.dart';
 import 'package:anymex/widgets/common/look_panel.dart';
 import 'package:anymex/screens/anime/widgets/custom_list_dialog.dart';
 import 'dart:async';
@@ -162,6 +163,7 @@ class _BigCarouselCinematicState
                     onPageChanged: (index) {
                       setState(() => activeIndex = index);
                       widget.onActiveChanged?.call(items[index]);
+                      _prepareNext(items, index, wide);
                     },
                     itemBuilder: (context, index) => Padding(
                       padding:
@@ -204,15 +206,26 @@ class _BigCarouselCinematicState
     );
   }
 
-  Widget _card(BuildContext context, Media media, int index, bool wide) {
-    final tag = '${widget.tagPrefix}-${widget.carouselType.name}'
-        '-cinematic-${media.id}-$index';
+  String _cover(Media media, bool wide) {
     final banner = media.cover ?? '';
-    final image = wide && banner.isNotEmpty && banner != '?'
+    return wide && banner.isNotEmpty && banner != '?'
         ? banner
         : media.largePoster.isNotEmpty && media.largePoster != '?'
             ? media.largePoster
             : media.poster;
+  }
+
+  /// So the sharp picture of the next page is there before it slides in.
+  void _prepareNext(List<Media> items, int index, bool wide) {
+    if (items.length < 2) return;
+    final next = items[(index + 1) % items.length];
+    SharpBannerPicture.prepare(context, next, wide, _cover(next, wide));
+  }
+
+  Widget _card(BuildContext context, Media media, int index, bool wide) {
+    final tag = '${widget.tagPrefix}-${widget.carouselType.name}'
+        '-cinematic-${media.id}-$index';
+    final image = _cover(media, wide);
     final surface = Theme.of(context).colorScheme.surface;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final ground = widget.fullBleed && isDark ? surface : Colors.black;
@@ -243,6 +256,7 @@ class _BigCarouselCinematicState
                 radius: 0,
               ),
             ),
+            SharpBannerPicture(media: media, wide: wide, cover: image),
             // Dark behind the clock and the header.
             if (widget.fullBleed)
               Align(
