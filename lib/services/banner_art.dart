@@ -72,13 +72,18 @@ class BannerArt {
 
     final ids = await AnimeIds.of(media);
     if (ids == null) return (none, false);
+    final movie = ids.type == 'MOVIE';
+    // These belong to the whole series, which would be wrong for a film.
+    String? own(String? link) =>
+        movie && (link ?? '').contains('/series/') ? null : link;
+    final poster = own(ids.poster);
+    final background = movie ? null : ids.background;
     final spare = BannerArt(
-      tall: [if (ids.poster != null) ids.poster!],
-      wide: [if (ids.background != null) ids.background!],
+      tall: [if (poster != null) poster],
+      wide: [if (background != null) background],
     );
     if (ids.tmdb == null) return (spare, true);
 
-    final movie = ids.type == 'MOVIE';
     final json = await _tmdb(movie, ids.tmdb!);
     if (json == null) return (spare, false);
     // The number alone doesn't say whether it is a film or a series. For
@@ -168,7 +173,10 @@ class BannerArt {
               row,
         ];
 
-    final posters = rows('posters', 1000);
+    final posters = [
+      ...rows('posters', 1000),
+      ...rows('posters', 750).where((p) => (p['width'] as num) < 1000),
+    ];
     final poster = posters.where((p) => p['iso_639_1'] == null).firstOrNull ??
         posters.where((p) => p['iso_639_1'] == 'en').firstOrNull ??
         posters.firstOrNull;
