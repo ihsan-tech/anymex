@@ -1,0 +1,166 @@
+start
+00_welcome 393x852
+00_welcome_look 393x852
+00_welcome_service 393x852
+00_welcome_use 393x852
+01_home 393x852
+01_home_1 393x852
+BANNER wedding (276 ms) [https://image.tmdb.org/t/p/w1280/pYRtkRPi3UObDG94kqAusZXSi8L.jpg, https://image.tmdb.org/t/p/original/pYRtkRPi3UObDG94kqAusZXSi8L.jpg, https://artworks.thetvdb.com/banners/v4/series/433584/posters/65ff9c497cf97.jpg] [https://image.tmdb.org/t/p/original/hMLGxMnc3OQ6iE8IzKj4wWOIW6C.jpg, https://artworks.thetvdb.com/banners/v4/series/433584/backgrounds/6692e2a88cbe7.jpg]
+07_banner_wedding 393x852
+BANNER eva (154 ms) [] [https://image.tmdb.org/t/p/original/ioOJOynKH49uTRXYhKDgGJkHDud.jpg]
+07_banner_eva 393x852
+BANNER frieren (93 ms) [https://image.tmdb.org/t/p/w1280/2IGeAnIbToKIalm624kd0OVD7Iv.jpg, https://image.tmdb.org/t/p/original/2IGeAnIbToKIalm624kd0OVD7Iv.jpg, https://artworks.thetvdb.com/banners/v4/series/424536/posters/64e6a8b95dfad.jpg] [https://image.tmdb.org/t/p/original/rBOnrVlck7BIlGeWVlzYiZeg4l2.jpg, https://artworks.thetvdb.com/banners/v4/series/424536/backgrounds/64e6cbe29d9c0.jpg]
+07_banner_frieren 393x852
+BANNER rezero (95 ms) [https://image.tmdb.org/t/p/w1280/x5UiAc6ry6uDMrT2FTJ75Y68WrV.jpg, https://image.tmdb.org/t/p/original/x5UiAc6ry6uDMrT2FTJ75Y68WrV.jpg, https://artworks.thetvdb.com/banners/posters/305089-1.jpg] [https://image.tmdb.org/t/p/original/7ZruEnSnHD6Jx5mF0hBt1E306Vt.jpg, https://artworks.thetvdb.com/banners/fanart/original/305089-1.jpg]
+07_banner_rezero 393x852
+07_banner_turned 852x400
+SUBTITLE Neon Genesis Evangelion: The End of Evangelion 1 (943 ms): stremio-8067769.srt 711 lines, last at 1:26:52.160000
+SUBTITLE JUJUTSU KAISEN Season 2 5 (400 ms): stremio-9799205.srt 356 lines, last at 0:23:55.458000
+SUBTITLE Frieren: Beyond Journey's End 3 (300 ms): stremio-9732668.srt 291 lines, last at 0:24:31.970000
+SUBTITLE ONE PIECE 1100 (658 ms): stremio-9985905.srt 261 lines, last at 0:23:16.770000
+SUBTITLE Demon Slayer: Kimetsu no Yaiba 1 (290 ms): stremio-8512945.srt 315 lines, last at 0:23:38.416000
+SUBTITLE Your Name. 1 (573 ms): stremio-7062675.srt 1154 lines, last at 1:46:25.087000
+SUBTITLE Spirited Away 1 (736 ms): stremio-5757535.srt 1092 lines, last at 2:04:26.200000
+SUBTITLE Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train 1 (965 ms): stremio-8708427.srt 1412 lines, last at 1:52:31.023000
+SUBTITLE No Such Anime At All Xyz 1 (475 ms): No English subtitle found online for this video 0 lines, last at -
+REFUSED 403 after 2578 ms, 20 requests: MediaDownloaderException: Download failed (DownloadPoolException: M3U8 download failed (DownloadPoolException: This server refuses downloads. Try another server))
+REFUSED 429 after 6612 ms, 36 requests: MediaDownloaderException: Download failed (DownloadPoolException: M3U8 download failed (DownloadPoolException: This server refuses downloads. Try another server))
+04_buttons 393x852
+04_see_all 393x852
+25_info_onepiece 393x852
+25_info_wrong 393x852
+25_info_wrong 393x852
+25_info_onepiece_1 393x852
+25_info_onepiece_2 393x852
+25_info_onepiece_3 393x852
+25_info_none 393x852
+25_info_none_1 393x852
+25_info_manga 393x852
+22_filters 393x852
+22_filters 393x852
+22_filters 393x852
+22_filters_year 393x852
+26_editor 393x852
+26_editor 393x852
+61_manga_reader 393x852
+62_reader_settings 393x852
+62_reader_settings_general 393x852
+62_reader_settings_colour 393x852
+62_reader_settings_upscale 393x852
+64_player 852x433
+64_player_episodes 852x433
+64_player_episodes 852x433
+64_player_subtitles 852x433
+64_player_subtitles 852x433
+64_player_audio 852x433
+64_player_audio 852x433
+64_player_speed 852x433
+64_player_speed 852x433
+64_player_quality 852x433
+64_player_quality 852x433
+64_player_settings 852x433
+64_player_settings 852x433
+64_player_settings_controls 852x433
+64_player_settings_engine 852x433
+64_player_settings_subtitles 852x433
+64_player_upright 393x852
+64_player_upright 393x852
+23_feed_service 393x852
+23_feed_service_1 393x852
+23_feed_manga 393x852
+24_feed_all 393x852
+24_feed_one 393x852
+24_feed_one_latest 393x852
+24_feed_all: nothing to tap
+24_feed_one_filters 393x852
+24_feed_back 393x852
+24_search_all 393x852
+24_message 393x852
+24_message 393x852
+05_tab_upright 393x852
+05_tab_turned 852x400
+05_turned_home 852x400
+05_turned_explore 852x400
+05_turned_you 852x400
+06_turned_search 852x400
+06_turned_details 852x400
+06_turned_extensions 852x400
+06_turned_repos 852x400
+06_turned_calendar 852x400
+06_turned_downloads 852x400
+06_turned_about 852x400
+06_turned_history 852x400
+05_tab_back 393x852
+02_explore 393x852
+02_explore_1 393x852
+03_you 393x852
+03_you_1 393x852
+10_library 393x852
+11_history 393x852
+12_stats 393x852
+13_user_stats 393x852
+13_user_stats_1 393x852
+14_local 393x852
+15_local_add 393x852
+16_lists 393x852
+20_search 393x852
+20_search_list 393x852
+20_search_list 393x852
+21_search_empty 393x852
+22_filters 393x852
+30_details 393x852
+30_details_1 393x852
+30_details_2 393x852
+30_details_3 393x852
+30_details_4 393x852
+31_details_watch 393x852
+31_details_watch_1 393x852
+32_details_talk 393x852
+33_manga 393x852
+33_manga_1 393x852
+34_comments 393x852
+35_order 393x852
+36_calendar 393x852
+37_ai 393x852
+38_community 393x852
+40_extensions 393x852
+41_repos 393x852
+42_test 393x852
+43_addons 393x852
+44_manager 393x852
+50_downloads 393x852
+51_active 393x852
+52_notifications 393x852
+53_profile 393x852
+54_user 393x852
+54_user_1 393x852
+55_match 393x852
+56_closet 393x852
+57_watchium 393x852
+58_sauce 393x852
+59_other 393x852
+17_history_rows 393x852
+63_novel_reader 393x852
+60_chapters_panel 393x852
+70_settings 393x852
+70_settings 393x852
+70_settings_1 393x852
+71_accounts 393x852
+72_theme 393x852
+72_theme_1 393x852
+73_ui 393x852
+73_ui_1 393x852
+74_common 393x852
+75_player 393x852
+76_reader 393x852
+76_reader_1 393x852
+77_downloads 393x852
+78_services 393x852
+79_storage 393x852
+80_backup 393x852
+81_about 393x852
+81_about_1 393x852
+82_cards 393x852
+83_zones 393x852
+84_people 393x852
+done

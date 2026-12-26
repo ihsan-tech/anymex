@@ -1,0 +1,294 @@
+Openbox-Message: Unable to find a valid menu file "/var/lib/openbox/debian-menu.xml"
+
+(anymex:12851): dbind-WARNING **: 17:55:12.458: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+dbus-daemon[12850]: [session uid=1001 pid=12850 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.0' (uid=1001 pid=12851 comm="build/linux/x64/debug/bundle/anymex" label="unconfined")
+dbus-daemon[12850]: [session uid=1001 pid=12850 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.2' (uid=1001 pid=12862 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+dbus-daemon[12850]: [session uid=1001 pid=12850 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[12850]: [session uid=1001 pid=12850 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.2' (uid=1001 pid=12862 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+dbus-daemon[12850]: [session uid=1001 pid=12850 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+
+(/usr/libexec/xdg-desktop-portal:12862): xdg-desktop-portal-WARNING **: 17:55:12.487: Choosing gtk.portal for org.freedesktop.impl.portal.Lockdown as a last-resort fallback
+dbus-daemon[12850]: [session uid=1001 pid=12850 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.2' (uid=1001 pid=12862 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+
+(xdg-desktop-portal-gtk:12884): dbind-WARNING **: 17:55:12.501: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+dbus-daemon[12850]: [session uid=1001 pid=12850 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'
+
+(/usr/libexec/xdg-desktop-portal:12862): xdg-desktop-portal-WARNING **: 17:55:12.511: Choosing gtk.portal for org.freedesktop.impl.portal.Access as a last-resort fallback
+
+(/usr/libexec/xdg-desktop-portal:12862): xdg-desktop-portal-WARNING **: 17:55:12.521: Choosing gtk.portal for org.freedesktop.impl.portal.Settings as a last-resort fallback
+
+(/usr/libexec/xdg-desktop-portal:12862): xdg-desktop-portal-WARNING **: 17:55:12.521: Choosing gtk.portal for org.freedesktop.impl.portal.FileChooser as a last-resort fallback
+
+(/usr/libexec/xdg-desktop-portal:12862): xdg-desktop-portal-WARNING **: 17:55:12.522: Choosing gtk.portal for org.freedesktop.impl.portal.AppChooser as a last-resort fallback
+
+(/usr/libexec/xdg-desktop-portal:12862): xdg-desktop-portal-WARNING **: 17:55:12.522: Choosing gtk.portal for org.freedesktop.impl.portal.Print as a last-resort fallback
+
+(/usr/libexec/xdg-desktop-portal:12862): xdg-desktop-portal-WARNING **: 17:55:12.523: Choosing gtk.portal for org.freedesktop.impl.portal.Notification as a last-resort fallback
+
+(/usr/libexec/xdg-desktop-portal:12862): xdg-desktop-portal-WARNING **: 17:55:12.524: Choosing gtk.portal for org.freedesktop.impl.portal.Inhibit as a last-resort fallback
+[W][17:55:12.525029] pw.conf      | [          conf.c: 1182 try_load_conf()] can't load config client.conf: No such file or directory
+[E][17:55:12.525078] pw.conf      | [          conf.c: 1215 pw_conf_load_conf_for_context()] can't load config client.conf: No such file or directory
+
+(/usr/libexec/xdg-desktop-portal:12862): xdg-desktop-portal-WARNING **: 17:55:12.525: Failed to connect to PipeWire: Couldn't create PipeWire context
+
+(/usr/libexec/xdg-desktop-portal:12862): xdg-desktop-portal-WARNING **: 17:55:12.525: Choosing gtk.portal for org.freedesktop.impl.portal.Account as a last-resort fallback
+
+(/usr/libexec/xdg-desktop-portal:12862): xdg-desktop-portal-WARNING **: 17:55:12.525: Choosing gtk.portal for org.freedesktop.impl.portal.Email as a last-resort fallback
+
+(/usr/libexec/xdg-desktop-portal:12862): xdg-desktop-portal-WARNING **: 17:55:12.526: Choosing gtk.portal for org.freedesktop.impl.portal.DynamicLauncher as a last-resort fallback
+dbus-daemon[12850]: [session uid=1001 pid=12850 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+
+(anymex:12851): Atk-CRITICAL **: 17:55:13.286: atk_socket_embed: assertion 'plug_id != NULL' failed
+The Dart VM service is listening on http://127.0.0.1:44557/5jY_jwWEw-I=/
+package:media_kit_libs_linux registered.
+
+** (anymex:12851): WARNING **: 17:55:14.235: Timed out waiting for OpenGL frame of size 1278x720 (have 0x0)
+
+** (anymex:12851): WARNING **: 17:55:21.995: Timed out waiting for OpenGL frame of size 1278x720 (have 0x0)
+
+** (anymex:12851): WARNING **: 17:55:23.396: Timed out waiting for OpenGL frame of size 393x852 (have 0x0)
+
+** (anymex:12851): WARNING **: 17:55:24.382: Timed out waiting for OpenGL frame of size 393x852 (have 1278x720)
+→ GET https://api.ani.zip/mappings?anilist_id=165790
+← 200 https://api.ani.zip/mappings?anilist_id=165790 (208ms)
+→ GET https://api.themoviedb.org/3/tv/230189?api_key=ad301b7cc82ffe19273e55e4d4206885&append_to_response=images&include_image_language=null,en,ja
+← 200 https://api.themoviedb.org/3/tv/230189?api_key=ad301b7cc82ffe19273e55e4d4206885&append_to_response=images&include_image_language=null,en,ja (54ms)
+→ GET https://api.ani.zip/mappings?anilist_id=32
+← 200 https://api.ani.zip/mappings?anilist_id=32 (45ms)
+→ GET https://api.themoviedb.org/3/movie/890?api_key=ad301b7cc82ffe19273e55e4d4206885&append_to_response=images&include_image_language=null,en,ja
+← 200 https://api.themoviedb.org/3/movie/890?api_key=ad301b7cc82ffe19273e55e4d4206885&append_to_response=images&include_image_language=null,en,ja (38ms)
+→ GET https://api.ani.zip/mappings?anilist_id=154587
+← 200 https://api.ani.zip/mappings?anilist_id=154587 (48ms)
+→ GET https://api.themoviedb.org/3/tv/209867?api_key=ad301b7cc82ffe19273e55e4d4206885&append_to_response=images&include_image_language=null,en,ja
+← 200 https://api.themoviedb.org/3/tv/209867?api_key=ad301b7cc82ffe19273e55e4d4206885&append_to_response=images&include_image_language=null,en,ja (28ms)
+→ GET https://api.ani.zip/mappings?anilist_id=163134
+← 200 https://api.ani.zip/mappings?anilist_id=163134 (53ms)
+→ GET https://api.themoviedb.org/3/tv/65942?api_key=ad301b7cc82ffe19273e55e4d4206885&append_to_response=images&include_image_language=null,en,ja
+← 200 https://api.themoviedb.org/3/tv/65942?api_key=ad301b7cc82ffe19273e55e4d4206885&append_to_response=images&include_image_language=null,en,ja (27ms)
+
+** (anymex:12851): WARNING **: 17:56:16.514: Timed out waiting for OpenGL frame of size 393x852 (have 852x400)
+→ GET https://opensubtitles-v3.strem.io/subtitles/movie/tt0169858.json
+← 200 https://opensubtitles-v3.strem.io/subtitles/movie/tt0169858.json (678ms)
+→ GET https://subs5.strem.io/en/download/subencoding-stremio-utf8/src-api/file/1956636912
+← 200 https://subs5.strem.io/en/download/subencoding-stremio-utf8/src-api/file/1956636912 (85ms)
+→ GET https://v3-cinemeta.strem.io/catalog/series/top/search=JUJUTSU%20KAISEN.json
+← 200 https://v3-cinemeta.strem.io/catalog/series/top/search=JUJUTSU%20KAISEN.json (43ms)
+→ GET https://opensubtitles-v3.strem.io/subtitles/series/tt12343534:2:5.json
+← 200 https://opensubtitles-v3.strem.io/subtitles/series/tt12343534:2:5.json (303ms)
+→ GET https://subs5.strem.io/en/download/subencoding-stremio-utf8/src-api/file/1958365115
+← 200 https://subs5.strem.io/en/download/subencoding-stremio-utf8/src-api/file/1958365115 (15ms)
+→ GET https://v3-cinemeta.strem.io/catalog/series/top/search=Frieren%3A%20Beyond%20Journey's%20End.json
+← 200 https://v3-cinemeta.strem.io/catalog/series/top/search=Frieren%3A%20Beyond%20Journey's%20End.json (11ms)
+→ GET https://opensubtitles-v3.strem.io/subtitles/series/tt22248376:1:3.json
+← 200 https://opensubtitles-v3.strem.io/subtitles/series/tt22248376:1:3.json (244ms)
+→ GET https://subs5.strem.io/en/download/subencoding-stremio-utf8/src-api/file/1958299569
+← 200 https://subs5.strem.io/en/download/subencoding-stremio-utf8/src-api/file/1958299569 (15ms)
+→ GET https://v3-cinemeta.strem.io/catalog/series/top/search=ONE%20PIECE.json
+← 200 https://v3-cinemeta.strem.io/catalog/series/top/search=ONE%20PIECE.json (11ms)
+→ GET https://opensubtitles-v3.strem.io/subtitles/series/tt0388629:1:1100.json
+← 200 https://opensubtitles-v3.strem.io/subtitles/series/tt0388629:1:1100.json (242ms)
+→ GET https://subs5.strem.io/en/download/subencoding-stremio-utf8/src-api/file/1958549614
+← 200 https://subs5.strem.io/en/download/subencoding-stremio-utf8/src-api/file/1958549614 (273ms)
+→ GET https://v3-cinemeta.strem.io/catalog/series/top/search=Demon%20Slayer%3A%20Kimetsu%20no%20Yaiba.json
+← 200 https://v3-cinemeta.strem.io/catalog/series/top/search=Demon%20Slayer%3A%20Kimetsu%20no%20Yaiba.json (9ms)
+→ GET https://opensubtitles-v3.strem.io/subtitles/series/tt9335498:1:1.json
+← 200 https://opensubtitles-v3.strem.io/subtitles/series/tt9335498:1:1.json (232ms)
+→ GET https://subs5.strem.io/en/download/subencoding-stremio-utf8/src-api/file/1957081807
+← 200 https://subs5.strem.io/en/download/subencoding-stremio-utf8/src-api/file/1957081807 (19ms)
+→ GET https://api.ani.zip/mappings?anilist_id=21519
+← 200 https://api.ani.zip/mappings?anilist_id=21519 (18ms)
+→ GET https://opensubtitles-v3.strem.io/subtitles/movie/tt5311514.json
+← 200 https://opensubtitles-v3.strem.io/subtitles/movie/tt5311514.json (272ms)
+→ GET https://subs5.strem.io/en/download/subencoding-stremio-utf8/src-api/file/1955643561
+← 200 https://subs5.strem.io/en/download/subencoding-stremio-utf8/src-api/file/1955643561 (19ms)
+→ GET https://api.ani.zip/mappings?anilist_id=199
+← 200 https://api.ani.zip/mappings?anilist_id=199 (109ms)
+→ GET https://opensubtitles-v3.strem.io/subtitles/movie/tt0245429.json
+← 200 https://opensubtitles-v3.strem.io/subtitles/movie/tt0245429.json (242ms)
+→ GET https://subs5.strem.io/en/download/subencoding-stremio-utf8/src-api/file/1954335647
+← 200 https://subs5.strem.io/en/download/subencoding-stremio-utf8/src-api/file/1954335647 (24ms)
+→ GET https://api.ani.zip/mappings?anilist_id=112151
+← 200 https://api.ani.zip/mappings?anilist_id=112151 (52ms)
+→ GET https://opensubtitles-v3.strem.io/subtitles/movie/tt11032374.json
+← 200 https://opensubtitles-v3.strem.io/subtitles/movie/tt11032374.json (237ms)
+→ GET https://subs5.strem.io/en/download/subencoding-stremio-utf8/src-api/file/1957275261
+← 200 https://subs5.strem.io/en/download/subencoding-stremio-utf8/src-api/file/1957275261 (255ms)
+→ GET https://v3-cinemeta.strem.io/catalog/series/top/search=No%20Such%20Anime%20At%20All%20Xyz.json
+← 200 https://v3-cinemeta.strem.io/catalog/series/top/search=No%20Such%20Anime%20At%20All%20Xyz.json (150ms)
+→ GET https://rest.opensubtitles.org/search/episode-1/query-no%20such%20anime%20at%20all%20xyz/season-1/sublanguageid-eng
+→ GET https://rest.opensubtitles.org/search/query-no%20such%20anime%20at%20all%20xyz/sublanguageid-eng
+← 200 https://rest.opensubtitles.org/search/episode-1/query-no%20such%20anime%20at%20all%20xyz/season-1/sublanguageid-eng (317ms)
+← 200 https://rest.opensubtitles.org/search/query-no%20such%20anime%20at%20all%20xyz/sublanguageid-eng (318ms)
+[DownloadIsolate] Downloading TS_1 (attempt 1) -> http://127.0.0.1:33171/s0.ts
+[DownloadIsolate] Downloading TS_2 (attempt 1) -> http://127.0.0.1:33171/s1.ts
+[DownloadIsolate] Downloading TS_3 (attempt 1) -> http://127.0.0.1:33171/s2.ts
+[DownloadIsolate] Downloading TS_4 (attempt 1) -> http://127.0.0.1:33171/s3.ts
+[DownloadIsolate] Downloading TS_5 (attempt 1) -> http://127.0.0.1:33171/s4.ts
+[DownloadIsolate] Downloading TS_6 (attempt 1) -> http://127.0.0.1:33171/s5.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_1: DownloadPoolException: HTTP 403 downloading TS_1
+[DownloadIsolate] Attempt 1/2 failed for TS_2: DownloadPoolException: HTTP 403 downloading TS_2
+[DownloadIsolate] Attempt 1/2 failed for TS_3: DownloadPoolException: HTTP 403 downloading TS_3
+[DownloadIsolate] Attempt 1/2 failed for TS_4: DownloadPoolException: HTTP 403 downloading TS_4
+[DownloadIsolate] Attempt 1/2 failed for TS_5: DownloadPoolException: HTTP 403 downloading TS_5
+[DownloadIsolate] Attempt 1/2 failed for TS_6: DownloadPoolException: HTTP 403 downloading TS_6
+[DownloadIsolate] Downloading TS_1 (attempt 2) -> http://127.0.0.1:33171/s0.ts
+[DownloadIsolate] Downloading TS_2 (attempt 2) -> http://127.0.0.1:33171/s1.ts
+[DownloadIsolate] Downloading TS_3 (attempt 2) -> http://127.0.0.1:33171/s2.ts
+[DownloadIsolate] Downloading TS_4 (attempt 2) -> http://127.0.0.1:33171/s3.ts
+[DownloadIsolate] Downloading TS_5 (attempt 2) -> http://127.0.0.1:33171/s4.ts
+[DownloadIsolate] Downloading TS_6 (attempt 2) -> http://127.0.0.1:33171/s5.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_1: DownloadPoolException: HTTP 403 downloading TS_1
+[DownloadIsolate] Error downloading segment TS_1: DownloadPoolException: Operation failed after 2 attempts for TS_1 (DownloadPoolException: HTTP 403 downloading TS_1)
+[DownloadIsolate] Segment TS_1 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_1 (DownloadPoolException: Operation failed after 2 attempts for TS_1 (DownloadPoolException: HTTP 403 downloading TS_1))
+[DownloadIsolate] Attempt 2/2 failed for TS_2: DownloadPoolException: HTTP 403 downloading TS_2
+[DownloadIsolate] Error downloading segment TS_2: DownloadPoolException: Operation failed after 2 attempts for TS_2 (DownloadPoolException: HTTP 403 downloading TS_2)
+[DownloadIsolate] Segment TS_2 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_2 (DownloadPoolException: Operation failed after 2 attempts for TS_2 (DownloadPoolException: HTTP 403 downloading TS_2))
+[DownloadIsolate] Attempt 2/2 failed for TS_3: DownloadPoolException: HTTP 403 downloading TS_3
+[DownloadIsolate] Error downloading segment TS_3: DownloadPoolException: Operation failed after 2 attempts for TS_3 (DownloadPoolException: HTTP 403 downloading TS_3)
+[DownloadIsolate] Segment TS_3 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_3 (DownloadPoolException: Operation failed after 2 attempts for TS_3 (DownloadPoolException: HTTP 403 downloading TS_3))
+[DownloadIsolate] Attempt 2/2 failed for TS_4: DownloadPoolException: HTTP 403 downloading TS_4
+[DownloadIsolate] Error downloading segment TS_4: DownloadPoolException: Operation failed after 2 attempts for TS_4 (DownloadPoolException: HTTP 403 downloading TS_4)
+[DownloadIsolate] Segment TS_4 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_4 (DownloadPoolException: Operation failed after 2 attempts for TS_4 (DownloadPoolException: HTTP 403 downloading TS_4))
+[DownloadIsolate] Attempt 2/2 failed for TS_5: DownloadPoolException: HTTP 403 downloading TS_5
+[DownloadIsolate] Error downloading segment TS_5: DownloadPoolException: Operation failed after 2 attempts for TS_5 (DownloadPoolException: HTTP 403 downloading TS_5)
+[DownloadIsolate] Segment TS_5 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_5 (DownloadPoolException: Operation failed after 2 attempts for TS_5 (DownloadPoolException: HTTP 403 downloading TS_5))
+[DownloadIsolate] Attempt 2/2 failed for TS_6: DownloadPoolException: HTTP 403 downloading TS_6
+[DownloadIsolate] Error downloading segment TS_6: DownloadPoolException: Operation failed after 2 attempts for TS_6 (DownloadPoolException: HTTP 403 downloading TS_6)
+[DownloadIsolate] Segment TS_6 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_6 (DownloadPoolException: Operation failed after 2 attempts for TS_6 (DownloadPoolException: HTTP 403 downloading TS_6))
+[DownloadIsolate] Downloading TS_7 (attempt 1) -> http://127.0.0.1:33171/s6.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_7: DownloadPoolException: HTTP 403 downloading TS_7
+[DownloadIsolate] Downloading TS_7 (attempt 2) -> http://127.0.0.1:33171/s6.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_7: DownloadPoolException: HTTP 403 downloading TS_7
+[DownloadIsolate] Error downloading segment TS_7: DownloadPoolException: Operation failed after 2 attempts for TS_7 (DownloadPoolException: HTTP 403 downloading TS_7)
+[DownloadIsolate] Segment TS_7 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_7 (DownloadPoolException: Operation failed after 2 attempts for TS_7 (DownloadPoolException: HTTP 403 downloading TS_7))
+[DownloadIsolate] Downloading TS_8 (attempt 1) -> http://127.0.0.1:33171/s7.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_8: DownloadPoolException: HTTP 403 downloading TS_8
+[DownloadIsolate] Downloading TS_8 (attempt 2) -> http://127.0.0.1:33171/s7.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_8: DownloadPoolException: HTTP 403 downloading TS_8
+[DownloadIsolate] Error downloading segment TS_8: DownloadPoolException: Operation failed after 2 attempts for TS_8 (DownloadPoolException: HTTP 403 downloading TS_8)
+[DownloadIsolate] Segment TS_8 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_8 (DownloadPoolException: Operation failed after 2 attempts for TS_8 (DownloadPoolException: HTTP 403 downloading TS_8))
+[DownloadIsolate] Downloading TS_9 (attempt 1) -> http://127.0.0.1:33171/s8.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_9: DownloadPoolException: HTTP 403 downloading TS_9
+[DownloadIsolate] Downloading TS_9 (attempt 2) -> http://127.0.0.1:33171/s8.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_9: DownloadPoolException: HTTP 403 downloading TS_9
+[DownloadIsolate] Error downloading segment TS_9: DownloadPoolException: Operation failed after 2 attempts for TS_9 (DownloadPoolException: HTTP 403 downloading TS_9)
+[DownloadIsolate] Segment TS_9 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_9 (DownloadPoolException: Operation failed after 2 attempts for TS_9 (DownloadPoolException: HTTP 403 downloading TS_9))
+[DownloadIsolate] Downloading TS_10 (attempt 1) -> http://127.0.0.1:33171/s9.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_10: DownloadPoolException: HTTP 403 downloading TS_10
+[DownloadIsolate] Downloading TS_10 (attempt 2) -> http://127.0.0.1:33171/s9.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_10: DownloadPoolException: HTTP 403 downloading TS_10
+[DownloadIsolate] Error downloading segment TS_10: DownloadPoolException: Operation failed after 2 attempts for TS_10 (DownloadPoolException: HTTP 403 downloading TS_10)
+[DownloadIsolate] Segment TS_10 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_10 (DownloadPoolException: Operation failed after 2 attempts for TS_10 (DownloadPoolException: HTTP 403 downloading TS_10))
+[DownloadIsolate] Downloading TS_2 (attempt 1) -> http://127.0.0.1:37397/s1.ts
+[DownloadIsolate] Downloading TS_1 (attempt 1) -> http://127.0.0.1:37397/s0.ts
+[DownloadIsolate] Downloading TS_3 (attempt 1) -> http://127.0.0.1:37397/s2.ts
+[DownloadIsolate] Downloading TS_4 (attempt 1) -> http://127.0.0.1:37397/s3.ts
+[DownloadIsolate] Downloading TS_5 (attempt 1) -> http://127.0.0.1:37397/s4.ts
+[DownloadIsolate] Downloading TS_6 (attempt 1) -> http://127.0.0.1:37397/s5.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_2: DownloadPoolException: HTTP 429 downloading TS_2
+[DownloadIsolate] Attempt 1/2 failed for TS_1: DownloadPoolException: HTTP 429 downloading TS_1
+[DownloadIsolate] Attempt 1/2 failed for TS_3: DownloadPoolException: HTTP 429 downloading TS_3
+[DownloadIsolate] Attempt 1/2 failed for TS_4: DownloadPoolException: HTTP 429 downloading TS_4
+[DownloadIsolate] Attempt 1/2 failed for TS_5: DownloadPoolException: HTTP 429 downloading TS_5
+[DownloadIsolate] Attempt 1/2 failed for TS_6: DownloadPoolException: HTTP 429 downloading TS_6
+[DownloadIsolate] Downloading TS_2 (attempt 2) -> http://127.0.0.1:37397/s1.ts
+[DownloadIsolate] Downloading TS_1 (attempt 2) -> http://127.0.0.1:37397/s0.ts
+[DownloadIsolate] Downloading TS_3 (attempt 2) -> http://127.0.0.1:37397/s2.ts
+[DownloadIsolate] Downloading TS_4 (attempt 2) -> http://127.0.0.1:37397/s3.ts
+[DownloadIsolate] Downloading TS_5 (attempt 2) -> http://127.0.0.1:37397/s4.ts
+[DownloadIsolate] Downloading TS_6 (attempt 2) -> http://127.0.0.1:37397/s5.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_2: DownloadPoolException: HTTP 429 downloading TS_2
+[DownloadIsolate] Error downloading segment TS_2: DownloadPoolException: Operation failed after 2 attempts for TS_2 (DownloadPoolException: HTTP 429 downloading TS_2)
+[DownloadIsolate] Segment TS_2 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_2 (DownloadPoolException: Operation failed after 2 attempts for TS_2 (DownloadPoolException: HTTP 429 downloading TS_2))
+[DownloadIsolate] Attempt 2/2 failed for TS_1: DownloadPoolException: HTTP 429 downloading TS_1
+[DownloadIsolate] Error downloading segment TS_1: DownloadPoolException: Operation failed after 2 attempts for TS_1 (DownloadPoolException: HTTP 429 downloading TS_1)
+[DownloadIsolate] Segment TS_1 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_1 (DownloadPoolException: Operation failed after 2 attempts for TS_1 (DownloadPoolException: HTTP 429 downloading TS_1))
+[DownloadIsolate] Attempt 2/2 failed for TS_3: DownloadPoolException: HTTP 429 downloading TS_3
+[DownloadIsolate] Error downloading segment TS_3: DownloadPoolException: Operation failed after 2 attempts for TS_3 (DownloadPoolException: HTTP 429 downloading TS_3)
+[DownloadIsolate] Segment TS_3 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_3 (DownloadPoolException: Operation failed after 2 attempts for TS_3 (DownloadPoolException: HTTP 429 downloading TS_3))
+[DownloadIsolate] Attempt 2/2 failed for TS_4: DownloadPoolException: HTTP 429 downloading TS_4
+[DownloadIsolate] Error downloading segment TS_4: DownloadPoolException: Operation failed after 2 attempts for TS_4 (DownloadPoolException: HTTP 429 downloading TS_4)
+[DownloadIsolate] Segment TS_4 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_4 (DownloadPoolException: Operation failed after 2 attempts for TS_4 (DownloadPoolException: HTTP 429 downloading TS_4))
+[DownloadIsolate] Attempt 2/2 failed for TS_5: DownloadPoolException: HTTP 429 downloading TS_5
+[DownloadIsolate] Error downloading segment TS_5: DownloadPoolException: Operation failed after 2 attempts for TS_5 (DownloadPoolException: HTTP 429 downloading TS_5)
+[DownloadIsolate] Segment TS_5 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_5 (DownloadPoolException: Operation failed after 2 attempts for TS_5 (DownloadPoolException: HTTP 429 downloading TS_5))
+[DownloadIsolate] Attempt 2/2 failed for TS_6: DownloadPoolException: HTTP 429 downloading TS_6
+[DownloadIsolate] Error downloading segment TS_6: DownloadPoolException: Operation failed after 2 attempts for TS_6 (DownloadPoolException: HTTP 429 downloading TS_6)
+[DownloadIsolate] Segment TS_6 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_6 (DownloadPoolException: Operation failed after 2 attempts for TS_6 (DownloadPoolException: HTTP 429 downloading TS_6))
+[DownloadIsolate] Downloading TS_7 (attempt 1) -> http://127.0.0.1:37397/s6.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_7: DownloadPoolException: HTTP 429 downloading TS_7
+[DownloadIsolate] Downloading TS_7 (attempt 2) -> http://127.0.0.1:37397/s6.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_7: DownloadPoolException: HTTP 429 downloading TS_7
+[DownloadIsolate] Error downloading segment TS_7: DownloadPoolException: Operation failed after 2 attempts for TS_7 (DownloadPoolException: HTTP 429 downloading TS_7)
+[DownloadIsolate] Segment TS_7 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_7 (DownloadPoolException: Operation failed after 2 attempts for TS_7 (DownloadPoolException: HTTP 429 downloading TS_7))
+[DownloadIsolate] Downloading TS_8 (attempt 1) -> http://127.0.0.1:37397/s7.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_8: DownloadPoolException: HTTP 429 downloading TS_8
+[DownloadIsolate] Downloading TS_8 (attempt 2) -> http://127.0.0.1:37397/s7.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_8: DownloadPoolException: HTTP 429 downloading TS_8
+[DownloadIsolate] Error downloading segment TS_8: DownloadPoolException: Operation failed after 2 attempts for TS_8 (DownloadPoolException: HTTP 429 downloading TS_8)
+[DownloadIsolate] Segment TS_8 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_8 (DownloadPoolException: Operation failed after 2 attempts for TS_8 (DownloadPoolException: HTTP 429 downloading TS_8))
+[DownloadIsolate] Downloading TS_9 (attempt 1) -> http://127.0.0.1:37397/s8.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_9: DownloadPoolException: HTTP 429 downloading TS_9
+[DownloadIsolate] Downloading TS_9 (attempt 2) -> http://127.0.0.1:37397/s8.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_9: DownloadPoolException: HTTP 429 downloading TS_9
+[DownloadIsolate] Error downloading segment TS_9: DownloadPoolException: Operation failed after 2 attempts for TS_9 (DownloadPoolException: HTTP 429 downloading TS_9)
+[DownloadIsolate] Segment TS_9 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_9 (DownloadPoolException: Operation failed after 2 attempts for TS_9 (DownloadPoolException: HTTP 429 downloading TS_9))
+[DownloadIsolate] Downloading TS_10 (attempt 1) -> http://127.0.0.1:37397/s9.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_10: DownloadPoolException: HTTP 429 downloading TS_10
+[DownloadIsolate] Downloading TS_10 (attempt 2) -> http://127.0.0.1:37397/s9.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_10: DownloadPoolException: HTTP 429 downloading TS_10
+[DownloadIsolate] Error downloading segment TS_10: DownloadPoolException: Operation failed after 2 attempts for TS_10 (DownloadPoolException: HTTP 429 downloading TS_10)
+[DownloadIsolate] Segment TS_10 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_10 (DownloadPoolException: Operation failed after 2 attempts for TS_10 (DownloadPoolException: HTTP 429 downloading TS_10))
+[DownloadIsolate] Downloading TS_11 (attempt 1) -> http://127.0.0.1:37397/s10.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_11: DownloadPoolException: HTTP 429 downloading TS_11
+[DownloadIsolate] Downloading TS_11 (attempt 2) -> http://127.0.0.1:37397/s10.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_11: DownloadPoolException: HTTP 429 downloading TS_11
+[DownloadIsolate] Error downloading segment TS_11: DownloadPoolException: Operation failed after 2 attempts for TS_11 (DownloadPoolException: HTTP 429 downloading TS_11)
+[DownloadIsolate] Segment TS_11 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_11 (DownloadPoolException: Operation failed after 2 attempts for TS_11 (DownloadPoolException: HTTP 429 downloading TS_11))
+[DownloadIsolate] Downloading TS_12 (attempt 1) -> http://127.0.0.1:37397/s11.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_12: DownloadPoolException: HTTP 429 downloading TS_12
+[DownloadIsolate] Downloading TS_12 (attempt 2) -> http://127.0.0.1:37397/s11.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_12: DownloadPoolException: HTTP 429 downloading TS_12
+[DownloadIsolate] Error downloading segment TS_12: DownloadPoolException: Operation failed after 2 attempts for TS_12 (DownloadPoolException: HTTP 429 downloading TS_12)
+[DownloadIsolate] Segment TS_12 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_12 (DownloadPoolException: Operation failed after 2 attempts for TS_12 (DownloadPoolException: HTTP 429 downloading TS_12))
+[DownloadIsolate] Downloading TS_13 (attempt 1) -> http://127.0.0.1:37397/s12.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_13: DownloadPoolException: HTTP 429 downloading TS_13
+[DownloadIsolate] Downloading TS_13 (attempt 2) -> http://127.0.0.1:37397/s12.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_13: DownloadPoolException: HTTP 429 downloading TS_13
+[DownloadIsolate] Error downloading segment TS_13: DownloadPoolException: Operation failed after 2 attempts for TS_13 (DownloadPoolException: HTTP 429 downloading TS_13)
+[DownloadIsolate] Segment TS_13 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_13 (DownloadPoolException: Operation failed after 2 attempts for TS_13 (DownloadPoolException: HTTP 429 downloading TS_13))
+[DownloadIsolate] Downloading TS_14 (attempt 1) -> http://127.0.0.1:37397/s13.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_14: DownloadPoolException: HTTP 429 downloading TS_14
+[DownloadIsolate] Downloading TS_14 (attempt 2) -> http://127.0.0.1:37397/s13.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_14: DownloadPoolException: HTTP 429 downloading TS_14
+[DownloadIsolate] Error downloading segment TS_14: DownloadPoolException: Operation failed after 2 attempts for TS_14 (DownloadPoolException: HTTP 429 downloading TS_14)
+[DownloadIsolate] Segment TS_14 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_14 (DownloadPoolException: Operation failed after 2 attempts for TS_14 (DownloadPoolException: HTTP 429 downloading TS_14))
+[DownloadIsolate] Downloading TS_15 (attempt 1) -> http://127.0.0.1:37397/s14.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_15: DownloadPoolException: HTTP 429 downloading TS_15
+[DownloadIsolate] Downloading TS_15 (attempt 2) -> http://127.0.0.1:37397/s14.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_15: DownloadPoolException: HTTP 429 downloading TS_15
+[DownloadIsolate] Error downloading segment TS_15: DownloadPoolException: Operation failed after 2 attempts for TS_15 (DownloadPoolException: HTTP 429 downloading TS_15)
+[DownloadIsolate] Segment TS_15 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_15 (DownloadPoolException: Operation failed after 2 attempts for TS_15 (DownloadPoolException: HTTP 429 downloading TS_15))
+[DownloadIsolate] Downloading TS_16 (attempt 1) -> http://127.0.0.1:37397/s15.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_16: DownloadPoolException: HTTP 429 downloading TS_16
+[DownloadIsolate] Downloading TS_16 (attempt 2) -> http://127.0.0.1:37397/s15.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_16: DownloadPoolException: HTTP 429 downloading TS_16
+[DownloadIsolate] Error downloading segment TS_16: DownloadPoolException: Operation failed after 2 attempts for TS_16 (DownloadPoolException: HTTP 429 downloading TS_16)
+[DownloadIsolate] Segment TS_16 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_16 (DownloadPoolException: Operation failed after 2 attempts for TS_16 (DownloadPoolException: HTTP 429 downloading TS_16))
+[DownloadIsolate] Downloading TS_17 (attempt 1) -> http://127.0.0.1:37397/s16.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_17: DownloadPoolException: HTTP 429 downloading TS_17
+[DownloadIsolate] Downloading TS_17 (attempt 2) -> http://127.0.0.1:37397/s16.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_17: DownloadPoolException: HTTP 429 downloading TS_17
+[DownloadIsolate] Error downloading segment TS_17: DownloadPoolException: Operation failed after 2 attempts for TS_17 (DownloadPoolException: HTTP 429 downloading TS_17)
+[DownloadIsolate] Segment TS_17 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_17 (DownloadPoolException: Operation failed after 2 attempts for TS_17 (DownloadPoolException: HTTP 429 downloading TS_17))
+[DownloadIsolate] Downloading TS_18 (attempt 1) -> http://127.0.0.1:37397/s17.ts
+[DownloadIsolate] Attempt 1/2 failed for TS_18: DownloadPoolException: HTTP 429 downloading TS_18
+[DownloadIsolate] Downloading TS_18 (attempt 2) -> http://127.0.0.1:37397/s17.ts
+[DownloadIsolate] Attempt 2/2 failed for TS_18: DownloadPoolException: HTTP 429 downloading TS_18
+[DownloadIsolate] Error downloading segment TS_18: DownloadPoolException: Operation failed after 2 attempts for TS_18 (DownloadPoolException: HTTP 429 downloading TS_18)
+[DownloadIsolate] Segment TS_18 deferred to retry queue (Pass 1): DownloadPoolException: Failed to process segment: TS_18 (DownloadPoolException: Operation failed after 2 attempts for TS_18 (DownloadPoolException: HTTP 429 downloading TS_18))
+→ POST https://graphql.anilist.co/
+← 200 https://graphql.anilist.co/ (67ms) Remaining: 7
+
+** (anymex:12851): WARNING **: 17:58:19.157: Timed out waiting for OpenGL frame of size 393x852 (have 852x433)
+X connection to :99 broken (explicit kill or server shutdown).
