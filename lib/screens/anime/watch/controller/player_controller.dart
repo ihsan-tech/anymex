@@ -3317,6 +3317,7 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
       subtitleTrack = SubtitleTrack.uri(
         subtitleUrl,
         title: track.label,
+        headers: selectedVideo.value?.headers,
       );
     }
 

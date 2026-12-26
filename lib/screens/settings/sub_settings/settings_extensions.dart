@@ -422,6 +422,8 @@ class _SettingsExtensionsState extends State<SettingsExtensions> {
                   value: General.tryOtherExtensions.get<bool>(true),
                   onChanged: (val) => setState(
                       () => General.tryOtherExtensions.set(val)),
+                  borderRadius: BorderRadius.circular(10),
+                  backgroundColor: context.lookCard,
                 ),
               ),
               const SizedBox(height: 12),
