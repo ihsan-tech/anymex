@@ -33,6 +33,7 @@ class MediaDownloader {
   final ItemType itemType;
   final List<PageUrl>? pageUrls;
   final int concurrentDownloads;
+  final int chunks;
   final List<hive.Track>? subtitles;
   final List<hive.Track>? audios;
   final String? subDownloadDir;
@@ -56,6 +57,7 @@ class MediaDownloader {
     this.videoFileName,
     this.headers,
     this.concurrentDownloads = 1,
+    this.chunks = 1,
     this.episodeNumber,
   });
 
@@ -223,6 +225,7 @@ class MediaDownloader {
     await DownloadIsolatePool.instance.submitFileDownload(
       taskId: taskId,
       pageUrls: pageUrls,
+      chunks: chunks,
       concurrentDownloads: concurrentDownloads,
       itemType: itemType,
       onProgress: (progress) {

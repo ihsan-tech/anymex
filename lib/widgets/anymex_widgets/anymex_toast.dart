@@ -13,6 +13,8 @@ class AnymeXToast {
   static void show({
     required String message,
     Duration duration = const Duration(seconds: 2),
+    String? action,
+    VoidCallback? onAction,
   }) {
     final context = Get.context;
     if (context == null) return;
@@ -76,6 +78,20 @@ class AnymeXToast {
                       maxLines: 2,
                     ),
                   ),
+                  if (action != null) ...[
+                    10.width(),
+                    TextButton(
+                      onPressed: () {
+                        _activeSnackbar?.close();
+                        onAction?.call();
+                      },
+                      child: AnymeXText.semiBold(
+                        action,
+                        size: 13,
+                        color: colorScheme.primary,
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),

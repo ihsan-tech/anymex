@@ -1,3 +1,4 @@
+import 'package:anymex/services/other_extensions.dart';
 import 'package:anymex/services/video_prefetch.dart';
 import 'package:anymex/widgets/common/app_segmented.dart';
 import 'package:anymex/constants/app_look.dart';
@@ -1808,6 +1809,75 @@ class _ServerSheetContentState extends State<ServerSheetContent> {
   String? scrapeToken;
   bool _handedOffStream = false;
   bool _hasAutoSelected = false;
+  final OtherSearch _others = OtherSearch();
+  bool _othersAsked = false;
+  Timer? _slowTimer;
+
+  /// Shown under the loader while other extensions are tried.
+  final RxnString _tryingOther = RxnString();
+  final RxnString _playsFrom = RxnString();
+
+  /// The chosen extension has nothing for this episode, or takes very long.
+  Future<void> _askOthers() async {
+    if (_othersAsked || !mounted || streamList.isNotEmpty) return;
+    final source = sourceController.activeSource.value;
+    if (!OtherExtensions.enabled ||
+        OtherExtensions.candidates(ItemType.anime, source).isEmpty) {
+      return;
+    }
+    _othersAsked = true;
+    isServerStreamLoading.value = true;
+    final savedAnime = Get.find<OfflineStorageController>()
+        .getAnimeById(widget.anilistData.id.toString());
+    final sticky =
+        DynamicKeys.stickyServer.get<String?>(widget.anilistData.id.toString());
+    final dub = hive.isDubTrack(savedAnime?.currentEpisode?.currentTrack ??
+            savedAnime?.watchedEpisodes?.lastOrNull?.currentTrack) ||
+        hive.isDubLabel(sticky);
+    final found = await OtherExtensions.findVideos(
+      media: widget.anilistData,
+      episode: widget.episode,
+      failed: source,
+      dub: dub,
+      search: _others,
+      onTry: (other) {
+        if (mounted) {
+          _tryingOther.value =
+              "${source?.name ?? 'This extension'} didn't work, trying ${other.name}";
+        }
+      },
+    );
+    if (!mounted || _others.cancelled) return;
+    _tryingOther.value = null;
+    if (found != null && streamList.isEmpty) {
+      await streamSubscription?.cancel();
+      streamSubscription = null;
+      if (scrapeToken != null) source?.cancelRequest(scrapeToken!);
+      streamError.value = null;
+      _playsFrom.value = found.source.name;
+      streamList.value = found.videos;
+    }
+    if (_ownDone || streamList.isNotEmpty) isServerStreamLoading.value = false;
+    if (streamList.isNotEmpty) _checkAndAutoSelect(isStreamCompleted: true);
+  }
+
+  bool _ownDone = false;
+
+  /// The chosen extension has finished, with or without videos.
+  void _ownFinished() {
+    _ownDone = true;
+    _slowTimer?.cancel();
+    if (streamList.isNotEmpty) {
+      if (_playsFrom.value == null) _others.cancelled = true;
+      _tryingOther.value = null;
+      isServerStreamLoading.value = false;
+    } else if (!_othersAsked) {
+      isServerStreamLoading.value = false;
+      _askOthers();
+    } else if (_tryingOther.value == null) {
+      isServerStreamLoading.value = false;
+    }
+  }
 
   bool get _isAniyomiSource {
     final source = sourceController.activeSource.value;
@@ -1835,6 +1905,8 @@ class _ServerSheetContentState extends State<ServerSheetContent> {
 
   @override
   void dispose() {
+    _others.cancelled = true;
+    _slowTimer?.cancel();
     if (!_handedOffStream) {
       streamSubscription?.cancel();
       if (scrapeToken != null) {
@@ -1913,15 +1985,20 @@ class _ServerSheetContentState extends State<ServerSheetContent> {
       return;
     }
 
+    _slowTimer = Timer(
+        Duration(
+            seconds: OtherExtensions.patience(
+                activeSource, widget.anilistData, 30)),
+        _askOthers);
     VideoPrefetch.stopOthers(activeSource, ep);
     if (!useReady) VideoPrefetch.drop(activeSource, ep);
     final early = VideoPrefetch.take(activeSource, ep);
     if (early != null) {
       final videos = await early;
-      if (!mounted) return;
+      if (!mounted || _playsFrom.value != null) return;
       if (videos.isNotEmpty) {
         streamList.value = videos.map((e) => hive.Video.fromVideo(e)).toList();
-        isServerStreamLoading.value = false;
+        _ownFinished();
         _checkAndAutoSelect(isStreamCompleted: true);
         return;
       }
@@ -1945,6 +2022,9 @@ class _ServerSheetContentState extends State<ServerSheetContent> {
     if (videoStream != null) {
       streamSubscription = videoStream.listen(
         (data) {
+          if (_playsFrom.value != null) return;
+          _others.cancelled = true;
+          _tryingOther.value = null;
           final nextVideo = hive.Video.fromVideo(data);
           final alreadyExists = streamList.any((video) =>
               video.quality == nextVideo.quality &&
@@ -1956,21 +2036,23 @@ class _ServerSheetContentState extends State<ServerSheetContent> {
         },
         onError: (e) {
           streamError.value = e.toString();
-          isServerStreamLoading.value = false;
+          _ownFinished();
         },
         onDone: () {
-          isServerStreamLoading.value = false;
+          _ownFinished();
           _checkAndAutoSelect(isStreamCompleted: true);
         },
       );
     } else if (videoFuture != null) {
       videoFuture.then((vids) {
-        isServerStreamLoading.value = false;
+        if (!mounted || _playsFrom.value != null) return;
         streamList.value = vids.map((e) => hive.Video.fromVideo(e)).toList();
+        _ownFinished();
         _checkAndAutoSelect(isStreamCompleted: true);
       }).catchError((e) {
-        isServerStreamLoading.value = false;
+        if (!mounted || _playsFrom.value != null) return;
         streamError.value = e.toString();
+        _ownFinished();
       });
     }
   }
@@ -2032,11 +2114,11 @@ class _ServerSheetContentState extends State<ServerSheetContent> {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
-            AnymeXText(
-              context.l10n.thisMayTakeAFewSeconds,
-              size: 12,
-              textAlign: TextAlign.center,
-            ),
+            Obx(() => AnymeXText(
+                  _tryingOther.value ?? context.l10n.thisMayTakeAFewSeconds,
+                  size: 12,
+                  textAlign: TextAlign.center,
+                )),
           ],
         ),
       ),
@@ -2171,6 +2253,15 @@ class _ServerSheetContentState extends State<ServerSheetContent> {
             );
           },
           headerChildren: [
+            if (_playsFrom.value != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(6, 2, 6, 10),
+                child: AnymeXText(
+                  "${sourceController.activeSource.value?.name ?? 'Your extension'} didn't work. These are from ${_playsFrom.value}.",
+                  size: 12.5,
+                  color: context.lookMuted,
+                ),
+              ),
             Obx(
               () => AnymeXTile.toggle(
                 style: TileStyle.modern,
@@ -2220,7 +2311,7 @@ class _ServerSheetContentState extends State<ServerSheetContent> {
     return Obx(() {
       if (isServerStreamLoading.value && streamList.isEmpty) {
         return _buildScrapingLoadingState();
-      } else if (streamError.value != null) {
+      } else if (streamError.value != null && streamList.isEmpty) {
         return _buildErrorState(streamError.value!);
       } else if (streamList.isEmpty && !isServerStreamLoading.value) {
         return _buildEmptyState();

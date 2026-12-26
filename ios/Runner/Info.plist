@@ -74,6 +74,10 @@
       <string>bhim</string>
       <string>credpay</string>
       <string>upi</string>
+      <string>vlc-x-callback</string>
+      <string>infuse</string>
+      <string>outplayer</string>
+      <string>nplayer-http</string>
     </array>
     <key>CFBundleURLTypes</key>
     <array>

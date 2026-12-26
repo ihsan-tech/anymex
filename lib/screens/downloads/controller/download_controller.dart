@@ -1,3 +1,4 @@
+import 'package:anymex/utils/logger.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -382,6 +383,7 @@ class DownloadController extends GetxController {
   Future<void> _initialize() async {
     final concurrency = DownloadKeys.concurrentDownloads.get<int>(3);
     await MediaDownloader.initializeIsolatePool(poolSize: concurrency);
+    Timer(const Duration(seconds: 20), _dropLeftovers);
 
     await _loadIndex();
     await _loadActiveTasks();
@@ -1145,6 +1147,7 @@ class DownloadController extends GetxController {
         videoFileName: fileName,
         headers: chosenVideo?.headers ?? task.videoHeaders,
         concurrentDownloads: Get.find<Settings>().hlsParallelSegments.value,
+        chunks: Get.find<Settings>().downloadChunks.value,
         episodeNumber: task.episode.number,
       );
 
@@ -1607,9 +1610,27 @@ class DownloadController extends GetxController {
     _saveMangaActiveTasks();
   }
 
+  /// Deletes half downloaded files that nothing writes to any more.
+  Future<void> _dropLeftovers() async {
+    try {
+      final root = await _getRootDir();
+      if (!await root.exists()) return;
+      await for (final item in root.list(recursive: true, followLinks: false)) {
+        if (item is! File || !item.path.endsWith('.part')) continue;
+        final changed = (await item.stat()).modified;
+        if (DateTime.now().difference(changed) > const Duration(minutes: 2)) {
+          await item.delete();
+        }
+      }
+    } catch (e) {
+      Logger.i('Could not clean up downloads: $e');
+    }
+  }
+
   Future<void> cancelDownload(String taskId) async {
     _clearSpeed(taskId);
     dl.DownloadIsolatePool.instance.cancelTask(taskId);
+    Timer(const Duration(seconds: 130), _dropLeftovers);
 
     bool isRunning = false;
     if (Platform.isAndroid || Platform.isIOS) {

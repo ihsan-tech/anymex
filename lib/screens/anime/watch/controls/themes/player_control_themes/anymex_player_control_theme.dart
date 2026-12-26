@@ -398,8 +398,7 @@ class AnymeXPlayerControlTheme extends PlayerControlTheme {
                   context.l10n.audioTracks,
                   () =>
                       PlayerBottomSheets.showAudioTracks(context, controller)),
-              if (!controller.isNativePlayer)
-                row(
+              row(
                     CupertinoIcons.timer,
                     context.l10n.syncSubtitles,
                     () => _togglePane(

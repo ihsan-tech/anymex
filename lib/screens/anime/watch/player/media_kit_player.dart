@@ -160,33 +160,10 @@ class MediaKitPlayer extends base.BasePlayer {
     await PlayerCoreVisualSettings.applyMpvConf(_player);
   }
 
-  void _setupListeners() {
-    _subscriptions.add(_player.stream.position.listen((position) {
-      _state = _state.copyWith(position: position);
-      _positionController.add(position);
-    }));
+  @override
+  void announceTracks() => _sendTracks(_player.state.tracks);
 
-    _subscriptions.add(_player.stream.duration.listen((duration) {
-      _state = _state.copyWith(duration: duration);
-      _durationController.add(duration);
-    }));
-
-    _subscriptions.add(_player.stream.buffer.listen((buffer) {
-      _state = _state.copyWith(buffer: buffer);
-      _bufferController.add(buffer);
-    }));
-
-    _subscriptions.add(_player.stream.playing.listen((playing) {
-      _state = _state.copyWith(isPlaying: playing);
-      _playingController.add(playing);
-    }));
-
-    _subscriptions.add(_player.stream.buffering.listen((buffering) {
-      _state = _state.copyWith(isBuffering: buffering);
-      _bufferingController.add(buffering);
-    }));
-
-    _subscriptions.add(_player.stream.tracks.listen((tracks) {
+  void _sendTracks(Tracks tracks) {
       final playerTracks = base.PlayerTracks(
         audio: tracks.audio
             .map((t) => base.AudioTrack(
@@ -215,7 +192,68 @@ class MediaKitPlayer extends base.BasePlayer {
             .toList(),
       );
       _tracksController.add(playerTracks);
+  }
+
+  /// How much of the video is kept ahead, also while it plays.
+  Future<void> setBufferSize(int bytes) async {
+    try {
+      await (_player.platform as dynamic)
+          .setProperty('demuxer-max-bytes', '$bytes');
+    } catch (e) {
+      Logger.e('Could not change the buffer: $e');
+    }
+  }
+
+  Size get pictureSize => Size((_player.state.width ?? 0).toDouble(),
+      (_player.state.height ?? 0).toDouble());
+
+  /// Draws the video at this size instead of its own. Null goes back to that.
+  Future<void> setDrawSize(int? width, int? height) async {
+    if (!Platform.isIOS) return;
+    try {
+      await _videoController.setSize(width: width, height: height);
+    } catch (e) {
+      Logger.e('Could not change the picture size: $e');
+    }
+  }
+
+  Future<double> readNumber(String property) async {
+    try {
+      final value =
+          await (_player.platform as dynamic).getProperty(property) as String;
+      return double.tryParse(value) ?? 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  void _setupListeners() {
+    _subscriptions.add(_player.stream.position.listen((position) {
+      _state = _state.copyWith(position: position);
+      _positionController.add(position);
     }));
+
+    _subscriptions.add(_player.stream.duration.listen((duration) {
+      _state = _state.copyWith(duration: duration);
+      _durationController.add(duration);
+    }));
+
+    _subscriptions.add(_player.stream.buffer.listen((buffer) {
+      _state = _state.copyWith(buffer: buffer);
+      _bufferController.add(buffer);
+    }));
+
+    _subscriptions.add(_player.stream.playing.listen((playing) {
+      _state = _state.copyWith(isPlaying: playing);
+      _playingController.add(playing);
+    }));
+
+    _subscriptions.add(_player.stream.buffering.listen((buffering) {
+      _state = _state.copyWith(isBuffering: buffering);
+      _bufferingController.add(buffering);
+    }));
+
+    _subscriptions.add(_player.stream.tracks.listen(_sendTracks));
 
     _subscriptions.add(_player.stream.rate.listen((rate) {
       _state = _state.copyWith(rate: rate);

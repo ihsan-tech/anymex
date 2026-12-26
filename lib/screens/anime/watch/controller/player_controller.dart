@@ -1,3 +1,6 @@
+import 'package:anymex/services/other_extensions.dart';
+import 'package:anymex/utils/subtitle_file.dart';
+import 'package:anymex/utils/video_options.dart';
 import 'package:anymex/services/video_prefetch.dart';
 import 'package:anymex/utils/auto_subtitle.dart';
 import 'package:anymex/utils/online_subtitles.dart';
@@ -506,8 +509,11 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
     final savedShader = PlayerUiKeys.selectedShader.get<String>('');
     if (savedShader.isEmpty || savedShader == 'Default') return;
     try {
+      if (_shadersPaused) return;
       await PlayerShaders.setShaders(nativePlayer, savedShader);
       activeShaderName.value = savedShader;
+      _watchForStutter();
+      await _updateDrawSize();
       Logger.i('Auto-applied saved shader: $savedShader');
     } catch (e) {
       Logger.e('Failed to auto-apply shader: $e');
@@ -522,17 +528,141 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
 
     final nativePlayer = (_basePlayer as MediaKitPlayer).nativePlayer;
     try {
+      _shadersPaused = false;
+      _upscalePaused = false;
       await PlayerShaders.setShaders(nativePlayer, shaderName);
     } catch (e) {
       Logger.e('Failed to apply shader: $e');
     }
 
     activeShaderName.value = shaderName;
+    _watchForStutter();
+    unawaited(_updateDrawSize());
     showShaderOsd.value = true;
     _shaderOsdTimer?.cancel();
     _shaderOsdTimer = Timer(const Duration(seconds: 2), () {
       showShaderOsd.value = false;
     });
+  }
+
+  bool _shadersPaused = false;
+  bool _upscalePaused = false;
+  Timer? _stutterTimer;
+
+  bool get _shadersRunning =>
+      !_shadersPaused &&
+      activeShaderName.value.isNotEmpty &&
+      activeShaderName.value != 'Default' &&
+      _hasBasePlayer &&
+      _basePlayer is MediaKitPlayer;
+
+  /// Puts what is saved in the settings to work on the video that is playing.
+  Future<void> applyShaderSettings() async {
+    if (!_hasBasePlayer || _basePlayer is! MediaKitPlayer) return;
+    final player = (_basePlayer as MediaKitPlayer).nativePlayer;
+    _shadersPaused = false;
+    _upscalePaused = false;
+    final wanted = PlayerUiKeys.shadersEnabled.get<bool>(false)
+        ? PlayerUiKeys.selectedShader.get<String>('')
+        : '';
+    if (wanted.isEmpty || wanted == 'Default') {
+      await _clearShaders();
+      return;
+    }
+    if (!await PlayerShaders.areShadersDownloaded()) return;
+    await PlayerShaders.setShaders(player, wanted);
+    activeShaderName.value = wanted;
+    _watchForStutter();
+    await _updateDrawSize();
+  }
+
+  /// Leaves the saved choice alone, so it is back for the next video.
+  Future<void> _clearShaders() async {
+    activeShaderName.value = 'Default';
+    _stutterTimer?.cancel();
+    final player = _basePlayer as MediaKitPlayer;
+    try {
+      await (player.nativePlayer.platform as dynamic)
+          .setProperty('glsl-shaders', '');
+    } catch (e) {
+      Logger.e('Failed to clear shaders: $e');
+    }
+    await player.setDrawSize(null, null);
+  }
+
+  /// Anime4K only enlarges a picture that is drawn bigger than it is. On
+  /// iPhone a video is drawn at its own size, so it needs the screen's size.
+  Future<void> _updateDrawSize() async {
+    if (!Platform.isIOS || !_hasBasePlayer || _basePlayer is! MediaKitPlayer) {
+      return;
+    }
+    final player = _basePlayer as MediaKitPlayer;
+    final size = Anime4kUpscale.drawSize(
+      video: player.pictureSize,
+      screen: Get.context == null
+          ? Size.zero
+          : MediaQuery.sizeOf(Get.context!) *
+              MediaQuery.devicePixelRatioOf(Get.context!),
+      wanted: _shadersRunning && !_upscalePaused && Anime4kUpscale.isOn,
+    );
+    await player.setDrawSize(size?.width.toInt(), size?.height.toInt());
+  }
+
+  /// Turns the heavy parts off again when the phone can't keep up.
+  void _watchForStutter() {
+    _stutterTimer?.cancel();
+    if (isPreview || !_shadersRunning) return;
+    var strikes = 0;
+    double? dropsBefore;
+    _stutterTimer =
+        Timer.periodic(const Duration(seconds: 2), (timer) async {
+      if (isClosed || !_shadersRunning) {
+        timer.cancel();
+        return;
+      }
+      final player = _basePlayer as MediaKitPlayer;
+      final drops = await player.readNumber('frame-drop-count');
+      final behind = (await player.readNumber('avsync')).abs();
+      final before = dropsBefore;
+      dropsBefore = drops;
+      final settled = DateTime.now().difference(_jumpedAt) >
+          const Duration(seconds: 6);
+      if (before == null ||
+          drops < before ||
+          !isPlaying.value ||
+          isBuffering.value ||
+          !settled ||
+          currentPosition.value.inSeconds < 6) {
+        strikes = 0;
+        return;
+      }
+      strikes = drops - before >= 3 || behind > 0.15 ? strikes + 1 : 0;
+      if (strikes < 3 || !timer.isActive) return;
+      strikes = 0;
+      if (Platform.isIOS && Anime4kUpscale.isOn && !_upscalePaused) {
+        _upscalePaused = true;
+        await _updateDrawSize();
+        AnymeXToast.show(
+          message: 'Upscaling is off for this video because it was stuttering',
+          duration: const Duration(seconds: 4),
+        );
+        return;
+      }
+      timer.cancel();
+      _shadersPaused = true;
+      await _clearShaders();
+      AnymeXToast.show(
+        message: 'Anime4K is off for this video because it was stuttering',
+        duration: const Duration(seconds: 4),
+      );
+    });
+  }
+
+  void applyVideoBuffer() {
+    if (!_hasBasePlayer || _basePlayer is! MediaKitPlayer) return;
+    if (PlayerCoreVisualSettings.isExperimentalEnabled) return;
+    (_basePlayer as MediaKitPlayer)
+        .setBufferSize(VideoBuffer.megabytes * 1024 * 1024);
   }
 
   void setAudioChannelLayout(String layout) {
@@ -1278,6 +1408,37 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
     return PlayerKeys.useMediaKit.get<bool>(true);
   }
 
+  bool _timingRestored = false;
+
+  /// Timing set for an earlier episode of this title usually fits the next one
+  /// too. Also needed after a reload, since a new player starts at zero.
+  Future<void> _restoreTiming() async {
+    if (!_timingRestored) {
+      _timingRestored = true;
+      final saved = DynamicKeys.subtitleTiming.get<int>(anilistData.id, 0);
+      if (saved != 0) {
+        subtitleDelay.value = Duration(milliseconds: saved);
+        final seconds = (saved / 1000).toStringAsFixed(1);
+        Future.delayed(const Duration(seconds: 3), () {
+          if (isClosed || subtitleDelay.value.inMilliseconds != saved) return;
+          AnymeXToast.show(
+            message:
+                'Subtitle timing kept: ${saved > 0 ? '+' : ''}$seconds s',
+            duration: const Duration(seconds: 4),
+            action: 'Reset',
+            onAction: () => setSubtitleDelay(Duration.zero),
+          );
+        });
+      }
+    }
+    if (subtitleDelay.value != Duration.zero) {
+      await _basePlayer.setSubtitleDelay(subtitleDelay.value);
+    }
+    if (audioDelay.value != Duration.zero) {
+      await _basePlayer.setAudioDelay(audioDelay.value);
+    }
+  }
+
   Future<void> _initializePlayer({
     Duration? startPositionOverride,
     bool? resumePlaybackOverride,
@@ -1288,7 +1449,9 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
     final betterCore = PlayerCoreVisualSettings.getBetterPlayerCoreSettings();
     final decoderHwdec = _resolveDecoderHwdec();
     final bufferSizeMb = (useMediaKit
-            ? (mpvCore['demuxerMaxBytesMb'] as num? ?? 32)
+            ? (PlayerCoreVisualSettings.isExperimentalEnabled
+                ? (mpvCore['demuxerMaxBytesMb'] as num? ?? 32)
+                : VideoBuffer.megabytes)
             : (betterCore['bufferSizeMb'] as num? ?? 32))
         .toInt();
 
@@ -1323,6 +1486,7 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
 
     _hasBasePlayer = true;
     await _basePlayer.initialize();
+    await _restoreTiming();
     _isPlayerInitialized.value = true;
     _bindPlayerStreams();
     _initSeekPreviewEngine();
@@ -1682,6 +1846,10 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
         .listen((pos) {
       if (_isReloadingPlayer.value) return;
       if (isSeeking.value) return;
+      if ((pos - _lastSeenPosition).abs() > const Duration(seconds: 4)) {
+        _jumpedAt = DateTime.now();
+      }
+      _lastSeenPosition = pos;
       currentPosition.value = pos;
       currentEpisode.value.timeStampInMilliseconds = pos.inMilliseconds;
       currentEpisode.value.durationInMilliseconds =
@@ -1780,6 +1948,7 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
         isBuffering.value = true;
       } else {
         isBuffering.value = e;
+        if (e) _noteStall();
       }
     }));
 
@@ -1840,7 +2009,14 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
         if (isOffline.value) {
           snackBar('Failed to play local file: $errorStr');
         } else {
-          snackBar(Get.context!.l10n.failedToOpenStreamPleaseTry);
+          final subtitle = selectedExternalSub.value.file ?? '';
+          if (!isNativePlayer &&
+              subtitle.startsWith('http') &&
+              errorStr.contains(subtitle)) {
+            unawaited(_loadSubtitleHere());
+          } else {
+            unawaited(_videoDidNotOpen(errorStr));
+          }
         }
       }
     }));
@@ -1918,6 +2094,7 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
     _playerSubscriptions.add(_basePlayer.heightStream.listen((height) {
       if (_isReloadingPlayer.value) return;
       videoHeight.value = height;
+      if (_shadersRunning) unawaited(_updateDrawSize());
     }));
 
     _playerSubscriptions.add(_basePlayer.completedStream.listen((e) {
@@ -2114,6 +2291,11 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
   void setSubtitleDelay(Duration delay) {
     subtitleDelay.value = delay;
     _basePlayer.setSubtitleDelay(delay);
+    if (delay == Duration.zero) {
+      DynamicKeys.subtitleTiming.delete(anilistData.id);
+    } else {
+      DynamicKeys.subtitleTiming.set(anilistData.id, delay.inMilliseconds);
+    }
   }
 
   void setAudioDelay(Duration delay) {
@@ -2212,12 +2394,29 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
     try {
       PlayerBottomSheets.showLoader();
 
-      final data = await VideoPrefetch.load(
-        sourceController.activeSource.value!,
-        episode,
-      );
+      var tracks = <model.Video>[];
+      Object? problem;
+      try {
+        final data = await VideoPrefetch.load(
+          sourceController.activeSource.value!,
+          episode,
+        ).timeout(Duration(
+            seconds: OtherExtensions.enabled
+                ? OtherExtensions.patience(
+                    sourceController.activeSource.value, anilistData, 45)
+                : 300));
+        tracks = data.map((e) => model.Video.fromVideo(e)).toList();
+      } catch (e) {
+        problem = e;
+      }
+      if (tracks.isEmpty) {
+        final other = await _askOtherExtensions(
+            episode, selectedVideo.value?.isDub ?? false);
+        tracks = other?.videos ?? tracks;
+      }
+      if (tracks.isEmpty && problem != null) throw problem;
 
-      if (data.isEmpty) {
+      if (tracks.isEmpty) {
         PlayerBottomSheets.hideLoader();
         snackBar(Get.context!.l10n.noServersFoundForThisEpisode);
         isEpisodePaneOpened.value = true;
@@ -2235,7 +2434,12 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
       selectedSubsTrack.value = null;
       embeddedSubs.value = [];
 
-      episodeTracks.value = data.map((e) => model.Video.fromVideo(e)).toList();
+      _brokenLinks.clear();
+      _smootherOffered = false;
+      _stalls.clear();
+      _shadersPaused = false;
+      _upscalePaused = false;
+      episodeTracks.value = tracks;
 
       final previousTrack = selectedVideo.value;
       final matched = _findBestMatchingTrack(episodeTracks, previousTrack);
@@ -2446,6 +2650,11 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
     }
   }
 
+  /// Real subtitles inside the video, without the "off" and "auto" entries.
+  List<SubtitleTrack> get _insideSubs => embeddedSubs.value
+      .where((t) => t.id != 'no' && t.id != 'auto')
+      .toList();
+
   /// Goes up whenever a subtitle is chosen or turned off, so a search that is
   /// still running can't replace what the person picked in the meantime.
   int _subtitleSearch = 0;
@@ -2453,7 +2662,7 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
   /// For videos that come without subtitles: first the ones inside the video,
   /// then those of another server of this episode, then an online search.
   Future<void> _findMissingSubtitle() async {
-    if (isPreview || isOffline.value || isNativePlayer) return;
+    if (isPreview || isOffline.value) return;
     if (!PlayerKeys.autoOnlineSubtitles.get<bool>(true)) return;
 
     final episode = currentEpisode.value;
@@ -2481,13 +2690,13 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
       await Future.delayed(const Duration(milliseconds: 500));
       final now = _basePlayer.state.position;
       final moving = !isBuffering.value && now > last && last > Duration.zero;
-      if (i > 3 && (moving || embeddedSubs.value.isNotEmpty)) break;
+      if (i > 3 && (moving || _insideSubs.isNotEmpty)) break;
       last = now;
     }
     if (!stillWanted()) return;
 
     final wanted = preferred == 'none' ? 'en' : preferred;
-    final inside = embeddedSubs.value.firstWhereOrNull((t) =>
+    final inside = _insideSubs.firstWhereOrNull((t) =>
         _matchesPreferredLanguage('${t.language ?? ''} ${t.title ?? ''}', wanted));
     if (inside != null) {
       setSubtitleTrack(inside);
@@ -2649,6 +2858,8 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
 
     await _deactivateMediaSession();
     await _basePlayer.pause();
+    _stutterTimer?.cancel();
+    _otherSearch?.cancelled = true;
     _subSyncWorker?.dispose();
     _panePauseWorker?.dispose();
     _seekDebounce?.cancel();
@@ -3106,6 +3317,7 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
       subtitleTrack = SubtitleTrack.uri(
         subtitleUrl,
         title: track.label,
+        headers: selectedVideo.value?.headers,
       );
     }
 
@@ -3228,6 +3440,149 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
     }
   }
 
+  final List<DateTime> _stalls = [];
+  Duration _lastSeenPosition = Duration.zero;
+  DateTime _jumpedAt = DateTime.fromMillisecondsSinceEpoch(0);
+  bool _smootherOffered = false;
+
+  /// Counts how often the video stops by itself. After the third time in three
+  /// minutes it offers a lighter version, once per episode.
+  void _noteStall() {
+    if (isPreview || isOffline.value || _smootherOffered) return;
+    if (!isPlaying.value || currentPosition.value.inSeconds < 8) return;
+    final now = DateTime.now();
+    if (now.difference(_jumpedAt) < const Duration(seconds: 6)) return;
+    _stalls.removeWhere((t) => now.difference(t) > const Duration(minutes: 3));
+    if (_stalls.isNotEmpty &&
+        now.difference(_stalls.last) < const Duration(seconds: 3)) {
+      return;
+    }
+    _stalls.add(now);
+    if (_stalls.length < 3) return;
+    _smootherOffered = true;
+    _stalls.clear();
+    final lighter = _lighterTrack();
+    AnymeXToast.show(
+      message: 'This video keeps stopping',
+      duration: const Duration(seconds: 8),
+      action: lighter != null
+          ? 'Play ${_pictureHeight(lighter)}p'
+          : 'Other servers',
+      onAction: () => lighter != null
+          ? setServerTrack(lighter)
+          : isSourcePaneOpened.value = true,
+    );
+  }
+
+  int _pictureHeight(model.Video? video) {
+    final match =
+        RegExp(r'(\d{3,4})\s*p\b', caseSensitive: false)
+            .firstMatch(video?.quality ?? '');
+    return int.tryParse(match?.group(1) ?? '') ?? 0;
+  }
+
+  /// The next lower quality, from the same server if it has one.
+  model.Video? _lighterTrack() {
+    final now = selectedVideo.value;
+    final height = _pictureHeight(now);
+    if (now == null || height == 0) return null;
+    String server(model.Video v) => (v.quality ?? '')
+        .toLowerCase()
+        .replaceAll(RegExp(r'\d{3,4}\s*p'), '')
+        .replaceAll(RegExp(r'[^a-z0-9]'), '');
+    final lower = episodeTracks
+        .where((v) =>
+            v.isDub == now.isDub &&
+            (v.url?.isNotEmpty ?? false) &&
+            _pictureHeight(v) >= 360 &&
+            _pictureHeight(v) < height)
+        .toList()
+      ..sort((a, b) => _pictureHeight(b).compareTo(_pictureHeight(a)));
+    return lower.firstWhereOrNull((v) => server(v) == server(now)) ??
+        lower.firstOrNull;
+  }
+
+  final Set<String> _brokenLinks = {};
+  bool _findingOther = false;
+
+  /// Moves on to another server, and then to another extension, when a video
+  /// can't be opened at all.
+  Future<void> _videoDidNotOpen(String error) async {
+    final url = selectedVideo.value?.url ?? '';
+    if (url.isEmpty || isTorrentStream.value) {
+      snackBar(Get.context!.l10n.failedToOpenStreamPleaseTry);
+      return;
+    }
+    // An error about another file, such as a sound track.
+    if (!isNativePlayer && !error.contains(url.split('?').first)) return;
+    if (_findingOther || _brokenLinks.contains(url)) return;
+    _findingOther = true;
+    try {
+      await Future.delayed(const Duration(milliseconds: 2500));
+      if (isClosed || selectedVideo.value?.url != url) return;
+      if (_basePlayer.state.duration > Duration.zero) return;
+      _brokenLinks.add(url);
+
+      final dub = selectedVideo.value?.isDub ?? false;
+      var next = episodeTracks.firstWhereOrNull((v) =>
+          v.isDub == dub &&
+          (v.url?.isNotEmpty ?? false) &&
+          !_brokenLinks.contains(v.url));
+      if (next != null) {
+        AnymeXToast.show(
+            message: "This server didn't work, trying ${next.quality ?? 'the next one'}");
+      } else {
+        final other = await _askOtherExtensions(currentEpisode.value, dub);
+        if (isClosed || selectedVideo.value?.url != url) return;
+        if (other != null) {
+          episodeTracks.value = other.videos;
+          next = other.videos.first;
+        }
+      }
+      if (next == null) {
+        snackBar(Get.context!.l10n.failedToOpenStreamPleaseTry);
+        return;
+      }
+      final resumeAt = currentPosition.value > Duration.zero
+          ? currentPosition.value
+          : Duration(milliseconds: savedEpisode?.timeStampInMilliseconds ?? 0);
+      selectedVideo.value = next;
+      selectedExternalAudio.value = null;
+      _extractSubtitles();
+      await _switchMedia(next.url!, next.headers, startPosition: resumeAt);
+    } finally {
+      _findingOther = false;
+    }
+  }
+
+  OtherSearch? _otherSearch;
+
+  Future<OtherVideos?> _askOtherExtensions(Episode episode, bool dub) async {
+    _otherSearch?.cancelled = true;
+    final search = _otherSearch = OtherSearch();
+    final failed = sourceController.activeSource.value;
+    final found = await OtherExtensions.findVideos(
+      media: anilistData,
+      episode: episode,
+      failed: failed,
+      dub: dub,
+      search: search,
+      onTry: (source) => AnymeXToast.show(
+        message: "${failed?.name ?? 'This extension'} didn't work, "
+            'trying ${source.name}',
+        duration: const Duration(seconds: 4),
+      ),
+    );
+    if (search.cancelled || isClosed) return null;
+    if (found != null) {
+      AnymeXToast.show(
+        message: 'Playing from ${found.source.name}',
+        duration: const Duration(seconds: 3),
+      );
+    }
+    return found;
+  }
+
   void setServerTrack(model.Video track) async {
     if (track.url?.isEmpty ?? true) {
       snackBar(Get.context!.l10n.corruptedQuality);
@@ -3307,6 +3662,14 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
 
     final preservedPosition = currentPosition.value;
     final preservedSubtitle = subtitleOverride ?? selectedSubsTrack.value;
+    final wasNative = isNativePlayer;
+    // The engines number the subtitles inside a video in their own way.
+    final insideSubtitle = preservedSubtitle != null &&
+            preservedSubtitle.id != 'no' &&
+            (preservedSubtitle.url?.isEmpty ?? true) &&
+            (preservedSubtitle.data?.isEmpty ?? true)
+        ? preservedSubtitle
+        : null;
     final resumePlayback = isPlaying.value;
 
     try {
@@ -3333,6 +3696,31 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
 
       playerReloadVersion.value++;
       refresh();
+      _basePlayer.announceTracks();
+      if (insideSubtitle != null && wasNative != isNativePlayer) {
+        unawaited(_chooseSameSubtitle(insideSubtitle));
+      }
+    }
+  }
+
+  Future<void> _chooseSameSubtitle(SubtitleTrack before) async {
+    final request = ++_subtitleSearch;
+    selectedSubsTrack.value = null;
+    await Future.delayed(const Duration(milliseconds: 1500));
+    if (isClosed || request != _subtitleSearch) return;
+    String plain(String? s) => (s ?? '').trim().toLowerCase();
+    final language = plain(before.language);
+    final title = plain(before.title);
+    final match = _insideSubs.firstWhereOrNull(
+            (t) => title.isNotEmpty && plain(t.title) == title) ??
+        _insideSubs.firstWhereOrNull((t) =>
+            language.length > 1 &&
+            plain(t.language).length > 1 &&
+            plain(t.language).substring(0, 2) == language.substring(0, 2));
+    if (match != null) {
+      setSubtitleTrack(match);
+    } else {
+      await _findMissingSubtitle();
     }
   }
 
@@ -3408,8 +3796,39 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
       return;
     }
 
+    try {
+      await _basePlayer.setSubtitleTrack(track);
+    } catch (e) {
+      Logger.e('Subtitle did not load: $e');
+      if (isClosed || selectedSubsTrack.value?.id != track.id) return;
+      AnymeXToast.show(message: 'This subtitle could not be loaded');
+      if (!localSubtitles.any((t) => t.file == track.url)) {
+        unawaited(_findMissingSubtitle());
+      }
+    }
+  }
+
+  /// The player gave up on the subtitle link, often because the site wants the
+  /// same headers as for the video. Gets the file here instead.
+  Future<void> _loadSubtitleHere() async {
+    final chosen = selectedExternalSub.value;
+    final address = chosen.file ?? '';
+    if (address.isEmpty || !_subtitlesTriedHere.add(address)) return;
+    final request = _subtitleSearch;
+    final text = await SubtitleFile.load(_resolveSubtitleUrl(address),
+        headers: selectedVideo.value?.headers);
+    if (isClosed || request != _subtitleSearch) return;
+    if (text == null) {
+      AnymeXToast.show(message: 'This subtitle could not be loaded');
+      unawaited(_findMissingSubtitle());
+      return;
+    }
+    final track = SubtitleTrack.data(text, title: chosen.label);
+    selectedSubsTrack.value = track;
     await _basePlayer.setSubtitleTrack(track);
   }
+
+  final Set<String> _subtitlesTriedHere = {};
 
   bool _shouldReloadForSubtitle(SubtitleTrack track) {
     if (isNativePlayer || track.id == 'no') return false;
@@ -3594,6 +4013,53 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
     }
   }
 
+  Future<void> _openInOtherApp(String url) async {
+    final apps = await ExternalPlayer.installedApps();
+    if (isClosed) return;
+    if (apps.isEmpty) {
+      AnymeXToast.show(
+        message: 'Install VLC, Infuse, Outplayer or nPlayer first',
+        duration: const Duration(seconds: 4),
+      );
+      return;
+    }
+    final subtitle = ExternalPlayer.webLink(selectedExternalSub.value.file) ??
+        getCurrentStreamSubtitleOptions()
+            .map((t) => ExternalPlayer.webLink(t.file))
+            .whereType<String>()
+            .firstOrNull;
+
+    Future<void> open(PlayerApp app) async {
+      pause();
+      final opened =
+          await ExternalPlayer.launchApp(app, url, subtitle: subtitle);
+      if (!opened) {
+        AnymeXToast.show(
+            message: Get.context!.l10n.failedToLaunchExternalPlayer);
+      }
+    }
+
+    if (apps.length == 1) {
+      await open(apps.first);
+      return;
+    }
+    await PlayerBottomSheets.show(
+      context: Get.context!,
+      title: 'Open in',
+      items: [
+        for (final app in apps)
+          BottomSheetItem(
+            title: app.name,
+            icon: Icons.open_in_new_rounded,
+            subtitle: subtitle == null || app.takesSubtitles
+                ? null
+                : 'Without the subtitles',
+          ),
+      ],
+      onItemSelected: (i) => open(apps[i]),
+    );
+  }
+
   Future<void> launchExternalPlayer() async {
     final url = selectedVideo.value?.url;
     if (url == null || url.isEmpty) {
@@ -3601,6 +4067,11 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
         message: Get.context!.l10n.noStreamUrlAvailable,
         duration: const Duration(seconds: 2),
       );
+      return;
+    }
+
+    if (Platform.isIOS) {
+      await _openInOtherApp(url);
       return;
     }
 

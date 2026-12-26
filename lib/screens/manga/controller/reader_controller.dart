@@ -1,3 +1,4 @@
+import 'package:anymex/services/other_extensions.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'dart:async';
 import 'dart:io';
@@ -654,6 +655,7 @@ class ReaderController extends GetxController with WidgetsBindingObserver {
 
   @override
   void onClose() {
+    _otherSearch?.cancelled = true;
     if (isPreview) {
       super.onClose();
       return;
@@ -2396,8 +2398,19 @@ class ReaderController extends GetxController with WidgetsBindingObserver {
                 : 'No active manga source selected',
           );
         }
-        data = await activeSource.methods
-            .getPageList(XEpisode(episodeNumber: '1', url: url));
+        Object? problem;
+        try {
+          data = await activeSource.methods
+              .getPageList(XEpisode(episodeNumber: '1', url: url))
+              .timeout(Duration(seconds: OtherExtensions.enabled ? 45 : 300));
+        } catch (e) {
+          problem = e;
+        }
+        if (data.isEmpty && curChapter != null && !isClosed) {
+          data = await _pagesFromOthers(curChapter) ?? data;
+          if (isClosed || currentChapter.value != curChapter) return;
+        }
+        if (data.isEmpty && problem != null) throw problem;
       }
       if (data.isNotEmpty) {
         pageList.assignAll(data);
@@ -2463,6 +2476,28 @@ class ReaderController extends GetxController with WidgetsBindingObserver {
         _syncAvailability();
       });
     }
+  }
+
+  OtherSearch? _otherSearch;
+
+  Future<List<PageUrl>?> _pagesFromOthers(Chapter chapter) async {
+    _otherSearch?.cancelled = true;
+    final search = _otherSearch = OtherSearch();
+    final failed = sourceController.activeMangaSource.value;
+    final found = await OtherExtensions.findPages(
+      media: media,
+      chapter: chapter,
+      failed: failed,
+      search: search,
+      onTry: (source) => AnymeXToast.show(
+        message: "${failed?.name ?? 'This extension'} didn't work, "
+            'trying ${source.name}',
+        duration: const Duration(seconds: 4),
+      ),
+    );
+    if (found == null || search.cancelled || isClosed) return null;
+    AnymeXToast.show(message: 'Reading from ${found.source.name}');
+    return found.pages;
   }
 
   void retryFetchImages() {

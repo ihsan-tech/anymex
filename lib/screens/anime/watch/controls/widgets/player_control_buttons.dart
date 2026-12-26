@@ -519,9 +519,6 @@ bool shouldDisplayPlayerControl(String id, PlayerController controller) {
   if (id == 'shaders' && controller.isNativePlayer) {
     return false;
   }
-  if (id == 'sync_subs' && controller.isNativePlayer) {
-    return false;
-  }
   if (id == 'watch_together' && controller.isOffline.value) {
     return false;
   }
